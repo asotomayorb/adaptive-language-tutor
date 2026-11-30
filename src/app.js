@@ -22,6 +22,8 @@ function updateAudioStatus(status) {
 }
 
 let currentActivitySpeechSegments = [];
+// Shared Theory hierarchy state must exist before navigation handlers can reset it.
+let expandedTheoryUnit = null;
 function toggleAudio() {
   const enabled = speech.setEnabled(!speech.enabled);
   if (!enabled) {
@@ -2340,7 +2342,7 @@ function openTheoryTopic(index) {
   $("theory-next").disabled = activeTheoryIndex === activeTheoryTopics.length - 1;
 }
 
-let expandedTheoryUnit = null;
+
 
 function populateTheoryTopics(unitIndex) {
   activeTheoryUnit = Number(unitIndex);
