@@ -1961,11 +1961,13 @@ function closeSessionAndReturn() {
 }
 
 const appearanceSelect = $("appearance-select");
+const appearanceSelectDetail = $("appearance-select-detail");
 const colorThemeStorageKey = "adaptive-language-tutor.color-theme";
 function applyColorTheme(theme, persist = false) {
   const selectedTheme = theme === "verde" ? "verde" : "default";
   document.body.dataset.colorTheme = selectedTheme;
   if (appearanceSelect) appearanceSelect.value = selectedTheme;
+  if (appearanceSelectDetail) appearanceSelectDetail.value = selectedTheme;
   document.querySelector('meta[name="theme-color"]')?.setAttribute("content", selectedTheme === "verde" ? "#EAF3F0" : "#f3f5f8");
   if (persist) {
     try { localStorage.setItem(colorThemeStorageKey, selectedTheme); } catch {}
@@ -1973,6 +1975,7 @@ function applyColorTheme(theme, persist = false) {
 }
 applyColorTheme(localStorage.getItem(colorThemeStorageKey));
 appearanceSelect?.addEventListener("change", () => applyColorTheme(appearanceSelect.value, true));
+appearanceSelectDetail?.addEventListener("change", () => applyColorTheme(appearanceSelectDetail.value, true));
 
  $("nav-language-button")?.addEventListener("click", () => $("language-picker").showModal());
 document.querySelectorAll("[data-screen]").forEach(button => button.addEventListener("click", () => showScreen(button.dataset.screen)));
