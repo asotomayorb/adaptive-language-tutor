@@ -256,11 +256,17 @@ try {
       assert.ok(widths.every(width=>width>0),"table columns should have measurable widths");
     }
     if(i===1) {
+      const articleLayout=await body.locator(".theory-subtopic-content").evaluate(el=>({gap:getComputedStyle(el).gap,margins:[...el.querySelectorAll("table")].map(table=>getComputedStyle(table).margin)}));
+      assert.equal(articleLayout.gap,"8px","article subtopic should use compact, consistent spacing between table sections");
+      assert.ok(articleLayout.margins.every(margin=>margin==="3.5px 0px 6px"),"article tables should retain the common 3.5px/6px outer margins");
       assert.equal(await body.locator(".theory-rule-list").count(),0,"article intro should not be a bullet list");
       assert.equal(await body.locator(".theory-slide-text").count(),2,"article subtopic should explain concordance and plural indefinite forms");
       assert.ok(!(await body.innerText()).includes("…"),"article rules should not end in an unexplained ellipsis");
     }
     if(i===2) {
+      const adjectiveLayout=await body.locator(".theory-subtopic-content").evaluate(el=>({gap:getComputedStyle(el).gap,margins:[...el.querySelectorAll("table")].map(table=>getComputedStyle(table).margin)}));
+      assert.equal(adjectiveLayout.gap,"8px","adjective subtopic should use compact, consistent spacing between table sections");
+      assert.ok(adjectiveLayout.margins.every(margin=>margin==="3.5px 0px 6px"),"adjective tables should retain the common 3.5px/6px outer margins");
       assert.equal(await body.locator(".theory-slide-text").count(),1,"adjectives should retain one introductory paragraph");
       assert.equal(await body.locator(".theory-rule-list").count(),0,"adjective rules should use a simple table, not extended bullets");
       const rules=body.locator(".adjective-rules-table");
@@ -338,6 +344,12 @@ try {
     const content=(await body.innerText()).replace(/\s+/g," ");
     if(check.title==="Presente habitual") assert.equal(await body.locator(".theory-reference-table tbody tr td:first-child .theory-target-tap").count(),7,"all present-tense person labels should be individually pronounceable");
     if(check.title==="Pasado (passato prossimo)") {
+      const pastTables=body.locator("table.theory-past-table");
+      assert.equal(await pastTables.count(),3,"past subtopic should mark all three tables for equal column distribution");
+      const pastWidths=await pastTables.evaluateAll(tables=>tables.map(table=>[...table.querySelectorAll("thead th")].map(cell=>cell.getBoundingClientRect().width)));
+      assert.ok(pastWidths[0].every(width=>Math.abs(width-pastWidths[0][0])<2),"three-column participle table should distribute its width equally");
+      assert.ok(pastWidths.slice(1).every(widths=>Math.abs(widths[0]-widths[1])<2),"two-column auxiliary and irregular participle tables should distribute their width equally");
+      assert.ok(await pastTables.evaluateAll(tables=>tables.every(table=>table.scrollWidth<=table.clientWidth+1)),"past tables must not overflow their content container");
       const participleExample=body.locator(".theory-reference-table tbody tr").first().locator("td").nth(2);
       assert.equal(await participleExample.locator(".theory-target-tap").count(),2,"infinitive and participle separated by an arrow should be independently pronounceable");
       assert.equal(await participleExample.locator(".theory-variant-separator").first().getAttribute("data-separator"),"→","the original arrow separator should remain visible");
