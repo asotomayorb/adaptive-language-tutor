@@ -98,6 +98,17 @@ try {
   });
 
   await page.goto(baseUrl, { waitUntil: "networkidle" });
+  const appearanceSelect = page.locator("#appearance-select");
+  assert.equal(await appearanceSelect.inputValue(), "default", "the standard palette should be selected by default");
+  await appearanceSelect.selectOption("verde");
+  assert.equal(await page.locator("body").getAttribute("data-color-theme"), "verde", "the alternate palette should activate on selection");
+  assert.equal(await page.locator("body").evaluate(el => getComputedStyle(el).backgroundColor), "rgb(234, 243, 240)", "the alternate palette should apply the requested page background");
+  assert.equal(await page.locator("#screen-theory > .screen-heading h1").evaluate(el => getComputedStyle(el).color), "rgb(36, 95, 89)", "the alternate palette should apply the requested section-title color");
+  await page.reload({ waitUntil: "networkidle" });
+  assert.equal(await page.locator("#appearance-select").inputValue(), "verde", "the selected palette should persist after reload");
+  await page.locator("#appearance-select").selectOption("default");
+  assert.equal(await page.locator("body").getAttribute("data-color-theme"), "default", "the standard palette should remain selectable");
+  await page.locator("#appearance-select").selectOption("verde");
   assert.deepEqual(pageErrors, [], "the app should initialize without uncaught browser errors");
   await page.locator("#screen-theory").waitFor({ state: "visible" });
   const theoryHeadingTop = await page.locator("#screen-theory > .screen-heading").evaluate(el => el.getBoundingClientRect().top);
@@ -421,11 +432,12 @@ try {
   assert.ok((await page.locator("#theory-title").innerText()).length > 0, "Theory detail should contain a title");
   const categoryHeading = (await page.locator("#theory-category").textContent()).trim();
   assert.ok(["Gramática","Vocabulario","Expresiones"].some(label => categoryHeading.includes(label)), "category label should remain readable next to its new line icon");
-  assert.equal(await page.locator("#theory-tree .theory-tree-unit.is-expanded .theory-unit-row").evaluate(el => getComputedStyle(el).backgroundColor), "rgb(227, 239, 250)", "unit cells should use the soft blue background");
+  assert.equal(await page.locator("#theory-tree .theory-tree-unit.is-expanded .theory-unit-row").evaluate(el => getComputedStyle(el).backgroundColor), "rgb(220, 236, 231)", "expanded unit cells should use the alternate active color");
   assert.equal(await page.locator("#theory-tree .theory-unit-number").first().evaluate(el => getComputedStyle(el).color), "rgb(38, 62, 89)", "unit numbering should remain neutral");
   assert.equal(await page.locator("#theory-tree .theory-unit-name").first().evaluate(el => getComputedStyle(el).color), "rgb(49, 91, 133)", "unit title should use the blue text accent");
-  assert.equal(await page.locator("#theory-tree .theory-unit-number").first().getAttribute("style"), "color:#263e59!important;-webkit-text-fill-color:#263e59", "unit numbering must carry an explicit neutral color");
-  assert.equal(await page.locator("#theory-tree .theory-unit-name").first().getAttribute("style"), "color:#315b85!important;-webkit-text-fill-color:#315b85", "unit name must carry the blue accent explicitly");
+  assert.equal(await page.locator("#theory-tree .theory-unit-number").first().getAttribute("style"), "color:var(--unit-number-color,#263e59)!important;-webkit-text-fill-color:var(--unit-number-color,#263e59)", "unit numbering must use a theme-aware color token");
+  assert.equal(await page.locator("#theory-tree .theory-unit-name").first().getAttribute("style"), "color:var(--unit-name-color,#315b85)!important;-webkit-text-fill-color:var(--unit-name-color,#315b85)", "unit name must use a theme-aware color token");
+  assert.equal(await page.locator("#theory-tree .theory-unit-name").first().evaluate(el => getComputedStyle(el).color), "rgb(57, 135, 122)", "unit titles should use the alternate subtopic color");
   assert.equal(await page.locator("#theory-tree").evaluate(el => getComputedStyle(el).rowGap), "0px", "unit list should not add extra row gaps");
   assert.equal(await page.locator("#theory-tree .theory-tree-unit").first().evaluate(el => getComputedStyle(el).marginBottom), "2px", "spacing between units should be compact");
   // Content-specific assertions above cover Unit 1; category navigation is tested in its dedicated flow.
@@ -447,6 +459,7 @@ try {
   await page.locator("#theory-tree .theory-tree-topic").first().click();
   const manualPronunciation = page.locator("#theory-description .theory-target-tap").first();
   assert.ok(await manualPronunciation.count() > 0, "short target-language text should be directly tappable");
+  assert.equal(await manualPronunciation.evaluate(el => getComputedStyle(el).color), "rgb(182, 106, 50)", "Italian target text should use the alternate Italian accent color");
   assert.equal(await manualPronunciation.getAttribute("data-locale"), "it-IT", "Italian target text must declare the it-IT locale");
   assert.equal(await manualPronunciation.getAttribute("role"), "button", "tappable target text should expose button semantics");
   await manualPronunciation.click();
