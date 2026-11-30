@@ -204,3 +204,8 @@
 #screen-theory #theory-description table tbody td .theory-target-word{
   font-weight:750!important;
 }
+
+/* Resolve legacy adjective-table selectors: every tappable Italian target uses the same bold weight. */
+#screen-theory #theory-description table tbody td .theory-target-word.theory-target-tap{
+  font-weight:750!important;
+}
