@@ -1505,3 +1505,32 @@ body[data-color-theme="verde"] .panel{color:#263B38}
 body[data-color-theme="verde"] .panel p,
 body[data-color-theme="verde"] .theory-content-section p,
 body[data-color-theme="verde"] .theory-content-section li{color:#263B38}
+
+
+/* Keep appearance control available while the Theory detail header is active. */
+.appearance-picker-detail{margin-top:5px;align-self:flex-start}
+.appearance-picker-detail span{font-size:11px}
+.appearance-picker-detail select{min-height:32px}
+body[data-color-theme="verde"]{background:#EAF3F0!important;color:#263B38!important}
+body[data-color-theme="verde"] .app-shell{color:#263B38}
+body[data-color-theme="verde"] .app-screen>.screen-heading h1{color:#245F59!important}
+body[data-color-theme="verde"] .theory-topic-heading h2,
+body[data-color-theme="verde"] .theory-tree-topic-name,
+body[data-color-theme="verde"] #theory-level-heading,
+body[data-color-theme="verde"] .theory-unit-name{color:#39877A!important;-webkit-text-fill-color:#39877A!important}
+body[data-color-theme="verde"] #screen-theory .theory-topic-heading .eyebrow,
+body[data-color-theme="verde"] #screen-theory .theory-breadcrumb{color:#245F59!important}
+body[data-color-theme="verde"] .theory-detail-inline .theory-topic-heading h2{color:#39877A!important}
+body[data-color-theme="verde"] .panel,
+body[data-color-theme="verde"] .choice-card{border-color:#DCECE7}
+body[data-color-theme="verde"] .nav-item.active,
+body[data-color-theme="verde"] .theory-tree-unit.is-expanded .theory-unit-row,
+body[data-color-theme="verde"] #theory-level-heading{background:#DCECE7!important}
+body[data-color-theme="verde"] .theory-target-word,
+body[data-color-theme="verde"] .theory-target-tap,
+body[data-color-theme="verde"] .theory-speech-variant{color:#B66A32!important;-webkit-text-fill-color:#B66A32!important}
+body[data-color-theme="verde"] .theory-content-section h3{color:#245F59!important}
+body[data-color-theme="verde"] .theory-content-section p,
+body[data-color-theme="verde"] .theory-content-section li,
+body[data-color-theme="verde"] .theory-subtopic-intro,
+body[data-color-theme="verde"] .theory-tree-topic{color:#263B38!important}
