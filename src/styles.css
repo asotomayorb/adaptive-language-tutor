@@ -1462,3 +1462,48 @@ body:has(#screen-theory.is-theory-detail-open)>.app-shell>.topbar{display:none!i
 }
 #screen-theory #theory-description .theory-speech-variant{white-space:normal}
 #screen-theory #theory-description .theory-target-tap{cursor:pointer;touch-action:manipulation}
+
+
+/* Optional alternate palette — activated from the persistent Appearance selector. */
+.appearance-picker{display:inline-flex;align-items:center;gap:6px;color:#718096;font-size:11px;font-weight:700;white-space:nowrap}
+.appearance-picker select{min-height:36px;max-width:112px;padding:6px 24px 6px 9px;border:1px solid #dce3ec;border-radius:9px;background:#fff;color:#29425f;font:inherit;font-size:12px;cursor:pointer}
+.appearance-picker select:focus-visible{outline:2px solid #347fc5;outline-offset:2px}
+@media(max-width:420px){.appearance-picker{gap:4px;font-size:10px}.appearance-picker select{max-width:94px;font-size:11px}}
+body[data-color-theme="verde"]{background:#EAF3F0;color:#263B38}
+body[data-color-theme="verde"] #app-shell{color:#263B38}
+body[data-color-theme="verde"] .app-screen>.screen-heading h1,
+body[data-color-theme="verde"] #screen-theory .section-detail-title{color:#245F59!important}
+body[data-color-theme="verde"] #screen-theory #theory-level-heading,
+body[data-color-theme="verde"] #screen-theory #theory-title,
+body[data-color-theme="verde"] #screen-theory .theory-unit-name,
+body[data-color-theme="verde"] #screen-theory .theory-tree-topic-name,
+body[data-color-theme="verde"] #screen-theory #theory-category{color:#39877A!important;-webkit-text-fill-color:#39877A!important}
+body[data-color-theme="verde"] #screen-theory #theory-level-heading{background:#DCECE7!important}
+body[data-color-theme="verde"] #screen-theory .theory-tree-unit.is-expanded .theory-unit-row{
+  background:#DCECE7!important;color:#263B38!important;
+}
+body[data-color-theme="verde"] #screen-theory .theory-unit-number,
+body[data-color-theme="verde"] #screen-theory .theory-tree-unit.is-expanded .theory-unit-number,
+body[data-color-theme="verde"] #screen-theory .theory-unit-chevron,
+body[data-color-theme="verde"] #screen-theory .theory-tree-unit.is-expanded .theory-unit-chevron{
+  color:#39877A!important;-webkit-text-fill-color:#39877A!important;
+}
+body[data-color-theme="verde"] #screen-theory .theory-unit-name{
+  color:#39877A!important;-webkit-text-fill-color:#39877A!important;
+}
+body[data-color-theme="verde"] #screen-theory .theory-tree-topic{color:#263B38!important}
+body[data-color-theme="verde"] #screen-theory .theory-tree-topic:hover{background:#DCECE7!important}
+body[data-color-theme="verde"] #screen-theory .theory-category-icon{color:#39877A!important}
+body[data-color-theme="verde"] #screen-theory .theory-target-word,
+body[data-color-theme="verde"] #screen-theory .theory-target-tap,
+body[data-color-theme="verde"] #screen-theory .theory-speech-variant{color:#B66A32!important;-webkit-text-fill-color:#B66A32!important}
+body[data-color-theme="verde"] #screen-theory .theory-detail-sticky-head,
+body[data-color-theme="verde"] #screen-theory .theory-slide-footer{background:#EAF3F0!important}
+body[data-color-theme="verde"] #screen-theory .theory-slide-footer{border-top-color:#DCECE7!important}
+body[data-color-theme="verde"] .nav-item.active{background:#DCECE7!important;color:#245F59!important}
+body[data-color-theme="verde"] .primary{background:#245F59!important;color:#fff!important}
+body[data-color-theme="verde"] .secondary{background:#DCECE7!important;color:#263B38!important}
+body[data-color-theme="verde"] .panel{color:#263B38}
+body[data-color-theme="verde"] .panel p,
+body[data-color-theme="verde"] .theory-content-section p,
+body[data-color-theme="verde"] .theory-content-section li{color:#263B38}
