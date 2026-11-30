@@ -69,3 +69,10 @@
 | Severidad | |
 
 **Criterio de salida:** no declarar aceptada una versión si falla una prueba de navegación, contenido, persistencia o pronunciación de las Unidades 1–3, o si aparece contenido dentro de Unidades 4–6.
+
+
+### Ajuste de separación de tablas (30-11-2026)
+
+- [ ] En los subtemas desarrollados, el espacio inmediatamente anterior a cada tabla se percibe reducido a la mitad (margen superior 3,5 px).
+- [ ] El espacio inmediatamente posterior a cada tabla se percibe reducido a la mitad (margen inferior 6 px).
+- [ ] La separación entre párrafo y tabla, y entre encabezado y tabla, se mantiene compacta sin que el texto se adhiera visualmente a la tabla.

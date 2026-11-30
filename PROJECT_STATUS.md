@@ -128,3 +128,11 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 - Archivos: src/theory-polish.css, tests/browser/e2e.js, PRODUCT_SPEC.md, HUMAN_TEST_PLAN.md, PROJECT_STATUS.md y README.md.
 - Validación/deploy: pendiente al crear este registro.
 - Estado: [PENDIENTE: ejecutar pruebas automatizadas, confirmar Render LIVE y revisar visualmente la presentación].
+
+
+## 13. Reducción de espacios alrededor de tablas (30-11-2026)
+
+- Instrucción: reducir a la mitad los espacios antes y después de tablas, incluidos los pares párrafo-tabla y encabezado-tabla.
+- Implementación: margen superior de tablas de 7 px a 3,5 px; margen inferior de 12 px a 6 px. Se conservan tamaños de letra, padding de celdas y margen superior de encabezados E/H.
+- Archivos: src/theory-polish.css, tests/browser/e2e.js, PRODUCT_SPEC.md, HUMAN_TEST_PLAN.md, PROJECT_STATUS.md y README.md.
+- Estado: [PENDIENTE: ejecutar pruebas automatizadas, confirmar Render LIVE y revisar visualmente en Android].

@@ -95,7 +95,8 @@
 #screen-theory #theory-description .theory-content-section li,
 #screen-theory #theory-description .theory-content-section .theory-rule-list,
 #screen-theory #theory-description .theory-content-section .theory-rule-list li{font-size:15px!important}
-#screen-theory #theory-description .theory-content-section table{margin:7px 0 12px!important}
+/* Halve whitespace around every theory table. */
+#screen-theory #theory-description .theory-content-section table{margin:3.5px 0 6px!important}
 #screen-theory #theory-description .theory-content-section table thead th{
   padding:8px 10px!important;
   font-size:14px!important;

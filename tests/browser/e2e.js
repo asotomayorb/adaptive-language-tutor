@@ -40,8 +40,8 @@ async function assertTheoryTypography(page, body) {
       headers:[...el.querySelectorAll("thead th")].map(cell => [getComputedStyle(cell).fontSize,getComputedStyle(cell).paddingTop,getComputedStyle(cell).paddingRight,getComputedStyle(cell).paddingBottom,getComputedStyle(cell).paddingLeft]),
       cells:[...el.querySelectorAll("tbody td")].map(cell => [getComputedStyle(cell).fontSize,getComputedStyle(cell).paddingTop,getComputedStyle(cell).paddingRight,getComputedStyle(cell).paddingBottom,getComputedStyle(cell).paddingLeft,...[...cell.querySelectorAll("*")].map(child=>getComputedStyle(child).fontSize)])
     }));
-    assert.equal(metrics.top, "7px", "table G should have a 7px top margin");
-    assert.equal(metrics.bottom, "12px", "table G should have a 12px bottom margin");
+    assert.equal(metrics.top, "3.5px", "table G should have a halved 3.5px top margin");
+    assert.equal(metrics.bottom, "6px", "table G should have a halved 6px bottom margin");
     assert.ok(metrics.headers.length > 0 && metrics.headers.every(v => v.join("|") === "14px|8px|10px|8px|10px"), "table headers G should use 14px and 8px × 10px padding");
     assert.ok(metrics.cells.every(v => v.slice(0,5).join("|") === "15px|8px|10px|8px|10px" && v.slice(5).every(size => size === "15px")), "table body G should use 15px and 8px × 10px padding");
   }
