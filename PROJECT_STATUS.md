@@ -150,3 +150,12 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 - **Browser E2E:** aprobado para el mismo HEAD ([46456390915](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/46456390915)); valida tamaños, igualdad de contenido entre párrafos/celdas y alineación derecha del contador en la fila de ruta.
 - **Render:** el servicio Preview tiene auto-deploy habilitado, pero aún no aparece un deploy para este HEAD. Último LIVE confirmado: `dep-dc6pi5u1egvs73d19a50`, commit `fd3dd34f01c2587778d43daadba74f6fdd3c27df`. Sin cambios de variables ni configuración de build.
 - **Estado:** [PENDIENTE: confirmar/publicar Render LIVE y realizar revisión visual humana en Android].
+
+
+## Ajuste de espaciado tabular y distribución de columnas (30-11-2026)
+- Checkpoint previo guardado en `checkpoint/theory-hierarchy-before-table-balance-2026-11-30`, apuntando al commit `d2093c3e34829cf51594956f18b5897fdc33ac0f`.
+- Solicitud: revisar los espacios del subtema Artículos y adjetivos y equilibrar las columnas de las tablas del subtema Pasado.
+- Implementación: los subtemas Artículos y concordancia y Artículos y adjetivos usan una separación vertical compacta de 8 px entre bloques tabulares; se conservan los márgenes comunes de tabla (3,5 px superior / 6 px inferior). Las tres tablas de Pasado distribuyen el ancho de forma equitativa: 33,33 % para la tabla de tres columnas y 50/50 para las dos tablas de dos columnas.
+- Archivos de código/pruebas: `src/app.js`, `src/theory-polish.css`, `tests/browser/e2e.js`; documentación: `PRODUCT_SPEC.md`, `HUMAN_TEST_PLAN.md`, `PROJECT_STATUS.md` y `README.md`.
+- Validación y Render: pendiente.
+- Estado: [PENDIENTE: ejecutar CI/E2E, publicar Preview y revisar visualmente en Android].
