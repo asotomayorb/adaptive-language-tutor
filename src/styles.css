@@ -1469,7 +1469,7 @@ body:has(#screen-theory.is-theory-detail-open)>.app-shell>.topbar{display:none!i
 .appearance-picker select{min-height:36px;max-width:112px;padding:6px 24px 6px 9px;border:1px solid #dce3ec;border-radius:9px;background:#fff;color:#29425f;font:inherit;font-size:12px;cursor:pointer}
 .appearance-picker select:focus-visible{outline:2px solid #347fc5;outline-offset:2px}
 @media(max-width:420px){.appearance-picker{gap:4px;font-size:10px}.appearance-picker select{max-width:94px;font-size:11px}}
-body[data-color-theme="verde"]{background:#EAF3F0;color:#263B38;--unit-number-color:#39877A;--unit-name-color:#39877A}
+body[data-color-theme="verde"]{background:#EAF3F0;color:#263B38;--unit-number-color:#263B38;--unit-name-color:#39877A}
 body[data-color-theme="verde"] #app-shell{color:#263B38}
 body[data-color-theme="verde"] .app-screen>.screen-heading h1,
 body[data-color-theme="verde"] #screen-theory .section-detail-title{color:#245F59!important}
@@ -1482,8 +1482,6 @@ body[data-color-theme="verde"] #screen-theory #theory-level-heading{background:#
 body[data-color-theme="verde"] #screen-theory .theory-tree-unit.is-expanded .theory-unit-row{
   background:#DCECE7!important;color:#263B38!important;
 }
-body[data-color-theme="verde"] #screen-theory .theory-unit-number,
-body[data-color-theme="verde"] #screen-theory .theory-tree-unit.is-expanded .theory-unit-number,
 body[data-color-theme="verde"] #screen-theory .theory-unit-chevron,
 body[data-color-theme="verde"] #screen-theory .theory-tree-unit.is-expanded .theory-unit-chevron{
   color:#39877A!important;-webkit-text-fill-color:#39877A!important;
