@@ -27,7 +27,7 @@
 - [ ] Los títulos de sección se ven idénticos en tamaño, peso, color, interlineado, espaciado y alineación: Teoría en la jerarquía, Teoría dentro del subtema y Estadísticas.
 - [ ] El contador de posición (por ejemplo, 3/4) aparece al extremo derecho de la misma fila que la ruta Etapa > Unidad; no aparece junto al título del subtema.
 - [ ] Introducciones, párrafos explicativos, reglas y contenido de celdas mantienen exactamente 15 px; solo los encabezados de tabla usan un tamaño diferente.
-- [ ] Las tablas usan padding 8 px vertical × 10 px horizontal y márgenes 7 px superior / 12 px inferior.
+- [ ] Las tablas usan padding 8 px vertical × 10 px horizontal y márgenes 3,5 px superior / 6 px inferior.
 - [ ] Todas las tablas, incluidas las de conjugación, vocabulario, artículos, adjetivos, profesiones y pasado, usan `table-layout: auto` y dimensionan automáticamente sus columnas según el contenido: etiquetas/palabras cortas ocupan solo el ancho necesario y las columnas con frases reciben más espacio; solo se igualan si el contenido es comparable o hay una razón pedagógica. El texto salta entre palabras, no se parte arbitrariamente y no provoca scroll horizontal de página.
 - [ ] Los encabezados, columnas, traducciones y ejemplos mantienen la jerarquía definida en PRODUCT_SPEC.md.
 - [ ] En Profesiones, las formas de la columna Femenino (por ejemplo, «la medica», «la studentessa») están identificadas visualmente como italiano, se pueden tocar y pronuncian cada forma por separado con locale `it-IT`.
@@ -102,3 +102,12 @@
 - [ ] Al alternar entre Teoría y Estadísticas, el título principal permanece en la misma coordenada vertical y ocupa la misma franja de 42 px.
 - [ ] La cabecera «Teoría» del detalle del subtema conserva la misma línea superior.
 - [ ] Verificar también en Android, orientación vertical, con el área segura del dispositivo.
+
+
+## Apariencia alternativa «Verde» (30-11-2026)
+- [ ] El selector «Apariencia» ofrece «Estándar» y «Verde» sin desplazar ni ocultar controles principales.
+- [ ] «Verde» aplica título #245F59, subtema #39877A, fondo #EAF3F0, italiano #B66A32, activo #DCECE7 y texto #263B38.
+- [ ] El estado activo de la unidad expandida y la navegación seleccionada usa #DCECE7; el texto conserva contraste legible.
+- [ ] Las expresiones italianas pronunciables se distinguen con #B66A32, tanto en párrafos como en tablas, y mantienen TTS it-IT.
+- [ ] Cambiar a «Estándar» restaura la apariencia anterior; la elección activa persiste después de recargar.
+- [ ] Repetir en Android vertical y escritorio, incluyendo jerarquía, detalle de subtema y Estadísticas.
