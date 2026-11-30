@@ -2172,7 +2172,7 @@ function renderItalianAppliedTopic(category, index, locale) {
     const examples = [["-o","Un ragazzo italiano.","Un chico italiano."],["-a","Una ragazza italiana.","Una chica italiana."],["-i","Due ragazzi italiani.","Dos chicos italianos."],["-e (m./f.)","Un ragazzo interessante. / Una ragazza interessante.","Un chico interesante. / Una chica interesante."],["-i (de -e)","Due ragazzi interessanti. / Due ragazze interessanti.","Dos chicos interesantes. / Dos chicas interesantes."]];
     return '<p class="theory-slide-text">El adjetivo normalmente va después del sustantivo y concuerda con él en género y número.</p>' +
       '<h3>Formación de adjetivos</h3><table class="theory-pronoun-table theory-bilingual-table adjective-rules-table"><thead><tr><th>Terminación</th><th>Femenino</th><th>Plural</th></tr></thead><tbody>' +
-      adjectiveRules.map(([ending,feminine,plural]) => '<tr><td><strong>' + ending + '</strong></td><td>' + feminine + '</td><td>' + plural + '</td></tr>').join("") +
+      adjectiveRules.map(([ending,feminine,plural]) => '<tr><td>' + renderSpokenVariants(ending) + '</td><td>' + feminine + '</td><td>' + plural + '</td></tr>').join("") +
       '</tbody></table><h3>Adjetivos frecuentes</h3><table class="theory-pronoun-table theory-bilingual-table adjective-vocabulary-table"><thead><tr><th>Italiano</th><th>Español</th></tr></thead><tbody>' +
       adjectives.map(([word,meaning]) => '<tr><td>' + renderSpokenVariants(word) + '</td><td>' + meaning + '</td></tr>').join("") +
       '</tbody></table><section class="theory-example adjective-example-block"><h3>Ejemplos</h3><table class="theory-pronoun-table theory-bilingual-table adjective-examples-table"><thead><tr><th>Terminación</th><th>Ejemplo aplicado</th></tr></thead><tbody>' +

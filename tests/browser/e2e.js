@@ -25,7 +25,16 @@ async function waitForServer() {
 
 
 async function assertTheoryTypography(page, body) {
-  assert.equal(await page.locator(".section-detail-title").evaluate(el => getComputedStyle(el).fontSize), "24px", "Theory section title should use 24px");
+  const sectionTitleStyle = el => {
+    const style=getComputedStyle(el);
+    return {size:style.fontSize,weight:style.fontWeight,color:style.color,lineHeight:style.lineHeight,letterSpacing:style.letterSpacing,align:style.textAlign};
+  };
+  const detailTitle=await page.locator(".section-detail-title").evaluate(sectionTitleStyle);
+  const hierarchyTitle=await page.locator("#screen-theory > .screen-heading h1").evaluate(sectionTitleStyle);
+  const statisticsTitle=await page.locator("#screen-stats > .screen-heading h1").evaluate(sectionTitleStyle);
+  assert.deepEqual(detailTitle,hierarchyTitle,"Theory hierarchy and subtopic title must share identical section-title formatting");
+  assert.deepEqual(detailTitle,statisticsTitle,"Theory and Statistics section titles must share identical formatting");
+  assert.equal(detailTitle.size,"24px","section titles should use the common 24px size");
   assert.equal(await page.locator("#theory-breadcrumb").evaluate(el => getComputedStyle(el).fontSize), "12px", "route should use 12px");
   assert.equal(await page.locator("#theory-category").evaluate(el => getComputedStyle(el).fontSize), "11px", "category should use 11px");
   assert.equal(await page.locator("#theory-title").evaluate(el => getComputedStyle(el).fontSize), "22px", "subtopic title should use 22px");
@@ -40,7 +49,7 @@ async function assertTheoryTypography(page, body) {
   assert.ok(headings.every(item => item.size === "17px" && item.margin === "4px"), "subsection/example headings should use 17px with a 4px top margin; actual: " + JSON.stringify(headings));
   const proseAndCells = await body.locator(".theory-content-section p, .theory-content-section li, .theory-content-section .theory-rule-list, .theory-content-section table tbody td, .theory-content-section table tbody td *").evaluateAll(nodes => nodes.map(el => getComputedStyle(el).fontSize));
   assert.ok(proseAndCells.every(size => size === "15px"), "introduction, explanations, rules and table body content should all use the same 15px size");
-  const tables = body.locator(".theory-content-section table");
+  const tables = body.locator("table");
   assert.ok(await tables.count() > 0, "developed subtopics should retain reference tables");
   for (let i=0; i<await tables.count(); i++) {
     const metrics = await tables.nth(i).evaluate(el => ({
@@ -48,13 +57,18 @@ async function assertTheoryTypography(page, body) {
       bottom:getComputedStyle(el).marginBottom,
       layout:getComputedStyle(el).tableLayout,
       headers:[...el.querySelectorAll("thead th")].map(cell => [getComputedStyle(cell).fontSize,getComputedStyle(cell).paddingTop,getComputedStyle(cell).paddingRight,getComputedStyle(cell).paddingBottom,getComputedStyle(cell).paddingLeft,getComputedStyle(cell).width]),
-      cells:[...el.querySelectorAll("tbody td")].map(cell => [getComputedStyle(cell).fontSize,getComputedStyle(cell).paddingTop,getComputedStyle(cell).paddingRight,getComputedStyle(cell).paddingBottom,getComputedStyle(cell).paddingLeft,...[...cell.querySelectorAll("*")].map(child=>getComputedStyle(child).fontSize)])
+      cells:[...el.querySelectorAll("tbody td")].map(cell => ({
+        fontSize:getComputedStyle(cell).fontSize,
+        fontWeight:getComputedStyle(cell).fontWeight,
+        padding:[getComputedStyle(cell).paddingTop,getComputedStyle(cell).paddingRight,getComputedStyle(cell).paddingBottom,getComputedStyle(cell).paddingLeft],
+        children:[...cell.querySelectorAll("*")].map(child=>({fontSize:getComputedStyle(child).fontSize,fontWeight:getComputedStyle(child).fontWeight,isItalian:child.classList.contains("theory-target-word")}))
+      }))
     }));
     assert.equal(metrics.top, "3.5px", "table G should have a halved 3.5px top margin");
     assert.equal(metrics.bottom, "6px", "table G should have a halved 6px bottom margin");
     assert.equal(metrics.layout, "auto", "every Theory table should size columns from intrinsic content needs");
     assert.ok(metrics.headers.length > 0 && metrics.headers.every(v => v.slice(0,5).join("|") === "14px|8px|10px|8px|10px"), "table headers G should use 14px and 8px × 10px padding");
-    assert.ok(metrics.cells.every(v => v.slice(0,5).join("|") === "15px|8px|10px|8px|10px" && v.slice(5).every(size => size === "15px")), "table body G should use 15px and 8px × 10px padding");
+    assert.ok(metrics.cells.every(cell => cell.fontSize==="15px" && cell.fontWeight==="400" && cell.padding.join("|")==="8px|10px|8px|10px" && cell.children.every(child=>child.fontSize==="15px" && child.fontWeight===(child.isItalian?"750":"400"))), "table body text should be regular 15px with Italian targets as the only bold text and 8px × 10px padding");
   }
 }
 
@@ -345,6 +359,17 @@ try {
     assert.equal(await body.locator(".speak-button").count(),0,"no Play or speaker buttons should appear in Unit 3");
     const content=(await body.innerText()).replace(/\s+/g," ");
     if(check.title==="Presente habitual") assert.equal(await body.locator(".theory-reference-table tbody tr td:first-child .theory-target-tap").count(),7,"all present-tense person labels should be individually pronounceable");
+    if(check.title==="Profesiones") {
+      const feminineTable=body.locator("table.theory-vocabulary-table").first();
+      const feminineTarget=feminineTable.locator("tbody tr").first().locator("td").nth(1).locator(".theory-target-word");
+      assert.equal(await feminineTarget.innerText(),"la medica","the feminine profession form should be identified as Italian target text");
+      assert.equal(await feminineTarget.getAttribute("role"),"button","the feminine form should be keyboard and touch accessible for TTS");
+      assert.equal(await feminineTarget.getAttribute("aria-label"),"Escuchar la medica en italiano","the feminine form should announce its Italian pronunciation action");
+      assert.equal(await feminineTarget.getAttribute("data-locale"),"it-IT","the feminine form should use the Italian voice");
+      assert.equal(await feminineTarget.evaluate(el=>getComputedStyle(el).fontWeight),"750","Italian feminine profession form should remain bold against regular cell copy");
+      await feminineTarget.click();
+      assert.deepEqual(await page.evaluate(()=>window.__spoken.at(-1)),{text:"la medica",lang:"it-IT"},"tapping the feminine profession should pronounce exactly that form in Italian");
+    }
     if(check.title==="Pasado (passato prossimo)") {
       const pastTables=body.locator("table.theory-past-table");
       assert.equal(await pastTables.count(),3,"past subtopic should mark all three tables for equal column distribution");

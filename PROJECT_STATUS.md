@@ -180,3 +180,12 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 - Corrección durante validación: el primer E2E detectó acceso prematuro a variables de la jerarquía durante la llamada inicial de `showScreen`. Se difirió el reinicio hasta que el árbol esté inicializado; el E2E final quedó aprobado.
 - Render Preview LIVE: deploy `dep-dc6rhsetlv9c7381m2bg`, commit desplegado `b174f04cd932be44b3f8ca207abc8cd12243292e` (incluye el código validado `3346cfc6a214623938a0f0101cb7b8f912333a1d`). Build y deploy finalizaron correctamente. No se modificaron variables ni comandos de build.
 - Estado: [COMPLETADO: columnas proporcionales, reinicio de estado de sección, CI/E2E aprobados y Render LIVE; revisión visual humana Android y validación del reinicio de Estadísticas pendiente].
+
+
+## 30-11-2026 — Auditoría global de tablas y títulos de sección
+- Checkpoint previo fijado por solicitud del usuario en `recovery/intermediate-theory-content`: `edb3b29d1d461e89d2e13c72a19a27932a0780ea`, con el HEAD validado anterior como segundo padre.
+- Solicitud actual: verificar el ancho automático de todas las tablas; unificar formato del título de Teoría entre jerarquía y detalle y hacerlo idéntico al de Estadísticas; reforzar identificación y TTS de las formas femeninas de Profesiones; retirar negrita del texto no italiano en las celdas.
+- Implementación en curso: estilos comunes de título de sección (24 px, peso 800, color #172b4d, centrado y mismo interlineado/espaciado); todas las tablas de Teoría con layout automático; texto de cuerpo de celda regular y términos italianos en negrita; sufijos/adjetivos italianos marcados como objetivos de pronunciación. E2E amplía la auditoría a todas las tablas renderizadas y prueba «la medica» con voz it-IT.
+- Archivos previstos: `src/app.js`, `src/styles.css`, `src/theory-polish.css`, `tests/browser/e2e.js`, `PRODUCT_SPEC.md`, `HUMAN_TEST_PLAN.md`, `PROJECT_STATUS.md` y `README.md`.
+- Validación y Render: pendientes hasta completar CI/E2E y confirmar deploy LIVE.
+- Estado: [PENDIENTE: validar tablas, títulos y TTS; desplegar y verificar Render].

@@ -174,3 +174,33 @@
   hyphens:none!important;
   vertical-align:middle;
 }
+
+
+/* Shared section-title system: hierarchy, detail and Statistics use identical typography and alignment. */
+.app-screen>.screen-heading{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  text-align:center!important;
+}
+.app-screen>.screen-heading h1,
+#screen-theory .theory-detail-topbar .section-detail-title{
+  margin:0!important;
+  color:#172b4d!important;
+  font-size:24px!important;
+  font-weight:800!important;
+  line-height:1.15!important;
+  letter-spacing:-.4px!important;
+  text-align:center!important;
+}
+.app-screen>.screen-heading h1{width:100%!important;}
+#screen-theory .theory-detail-topbar .section-detail-title{width:auto;}
+
+/* Body copy in table cells is regular; only Italian pronunciation targets remain bold. */
+#screen-theory #theory-description table tbody td,
+#screen-theory #theory-description table tbody td *{
+  font-weight:400!important;
+}
+#screen-theory #theory-description table tbody td .theory-target-word{
+  font-weight:750!important;
+}

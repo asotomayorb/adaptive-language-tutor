@@ -294,7 +294,7 @@
 .theory-pronoun-table{width:100%;border-collapse:collapse;margin:17px 0 10px;background:#fff;border-radius:13px;overflow:hidden}
 .theory-pronoun-table th,.theory-pronoun-table td{padding:10px 12px;border-bottom:1px solid #e8edf3;text-align:left;font-size:13px;line-height:1.4}
 .theory-pronoun-table th{background:#edf2f7;color:#53677e;font-size:11px;text-transform:uppercase;letter-spacing:.5px}
-.theory-pronoun-table td:first-child{width:54%}
+
 .theory-target-word{font-size:19px;font-weight:800;color:#1e4269}
 .theory-footnote{font-size:11px;color:#8491a1;line-height:1.5}
 .theory-example{margin-top:16px;padding:15px;border-radius:13px;background:#eef3f8}
@@ -1223,7 +1223,7 @@ body:has(#screen-theory.is-theory-detail-open)>.app-shell>.topbar{display:none!i
 /* Keep theory table columns evenly distributed, regardless of content length. */
 #screen-theory .theory-bilingual-table{
   width:100%;
-  table-layout:fixed;
+  table-layout:auto;
 }
 #screen-theory .theory-bilingual-table th,
 #screen-theory .theory-bilingual-table td{
@@ -1235,7 +1235,7 @@ body:has(#screen-theory.is-theory-detail-open)>.app-shell>.topbar{display:none!i
 #screen-theory .theory-pronoun-table,
 #screen-theory .theory-bilingual-table{
   width:100%;
-  table-layout:fixed;
+  table-layout:auto;
 }
 #screen-theory .theory-pronoun-table th,
 #screen-theory .theory-pronoun-table td,
@@ -1263,24 +1263,18 @@ body:has(#screen-theory.is-theory-detail-open)>.app-shell>.topbar{display:none!i
 #screen-theory .theory-bilingual-table{table-layout:auto!important;width:100%}
 #screen-theory .theory-bilingual-table th,
 #screen-theory .theory-bilingual-table td{overflow-wrap:normal;word-break:normal}
-#screen-theory .country-language-table th:nth-child(1),
-#screen-theory .country-language-table td:nth-child(1){width:34%}
-#screen-theory .country-language-table th:nth-child(2),
-#screen-theory .country-language-table td:nth-child(2){width:33%}
-#screen-theory .country-language-table th:nth-child(3),
-#screen-theory .country-language-table td:nth-child(3){width:33%}
-#screen-theory .article-concordance-table th:nth-child(1),
-#screen-theory .article-concordance-table td:nth-child(1){width:23%}
-#screen-theory .article-concordance-table th:nth-child(2),
-#screen-theory .article-concordance-table td:nth-child(2){width:15%}
-#screen-theory .article-concordance-table th:nth-child(3),
-#screen-theory .article-concordance-table td:nth-child(3){width:62%}
+
+
+
+
+
+
 /* Adjective lesson: equal table footprint, readable typography and no mid-word wrapping. */
 #screen-theory .adjective-rules-table,
 #screen-theory .adjective-vocabulary-table,
 #screen-theory .adjective-examples-table{
   width:100%!important;
-  table-layout:fixed!important;
+  table-layout:auto!important;
   margin:12px 0 16px!important;
 }
 #screen-theory .adjective-rules-table th,
@@ -1306,20 +1300,13 @@ body:has(#screen-theory.is-theory-detail-open)>.app-shell>.topbar{display:none!i
   line-height:1.4!important;
   font-weight:750!important;
 }
-#screen-theory .adjective-rules-table th:nth-child(1),
-#screen-theory .adjective-rules-table td:nth-child(1){width:30%}
-#screen-theory .adjective-rules-table th:nth-child(2),
-#screen-theory .adjective-rules-table td:nth-child(2){width:27%}
-#screen-theory .adjective-rules-table th:nth-child(3),
-#screen-theory .adjective-rules-table td:nth-child(3){width:43%}
-#screen-theory .adjective-vocabulary-table th:nth-child(1),
-#screen-theory .adjective-vocabulary-table td:nth-child(1){width:50%}
-#screen-theory .adjective-vocabulary-table th:nth-child(2),
-#screen-theory .adjective-vocabulary-table td:nth-child(2){width:50%}
-#screen-theory .adjective-examples-table th:nth-child(1),
-#screen-theory .adjective-examples-table td:nth-child(1){width:27%}
-#screen-theory .adjective-examples-table th:nth-child(2),
-#screen-theory .adjective-examples-table td:nth-child(2){width:73%}
+
+
+
+
+
+
+
 #screen-theory .adjective-examples-table td p{margin:.2rem 0 0;font-size:17px!important;line-height:1.5!important}
 
 /* Prevent splitting words in every Theory explanation and table, including mobile layouts. */
@@ -1355,7 +1342,7 @@ body:has(#screen-theory.is-theory-detail-open)>.app-shell>.topbar{display:none!i
 #screen-theory #theory-description .adjective-example-block{width:100%;padding:0!important;background:transparent!important;border-radius:0!important}
 #screen-theory #theory-description table.adjective-rules-table,
 #screen-theory #theory-description table.adjective-vocabulary-table,
-#screen-theory #theory-description table.adjective-examples-table{display:table;width:100%!important;max-width:100%!important;table-layout:fixed!important}
+#screen-theory #theory-description table.adjective-examples-table{display:table;width:100%!important;max-width:100%!important;table-layout:auto!important}
 #screen-theory #theory-description table.adjective-rules-table tbody td:nth-child(n),
 #screen-theory #theory-description table.adjective-vocabulary-table tbody td:nth-child(n),
 #screen-theory #theory-description table.adjective-examples-table tbody td:nth-child(n){font-size:17px!important;line-height:1.5!important;font-weight:400!important}
@@ -1414,12 +1401,7 @@ body:has(#screen-theory.is-theory-detail-open)>.app-shell>.topbar{display:none!i
   hyphens:none;
   line-height:1.4;
 }
-#screen-theory #theory-description table.country-language-table th:first-child,
-#screen-theory #theory-description table.country-language-table td:first-child,
-#screen-theory #theory-description table.country-language-table th:last-child,
-#screen-theory #theory-description table.country-language-table td:last-child {
-  width:25%!important;
-}
+
 #screen-theory #theory-description table.country-language-table .theory-target-word {
   display:inline;
   font-weight:700;
