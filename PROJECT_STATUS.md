@@ -224,3 +224,15 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 - Validación: CI Tests y Browser E2E aprobados en commit `7c2b9cdfc3f04c529e60ea3f7d80439d285f5bcd`.
 - Render: deploy `dep-dc70l1l9fdbs738ffcd0` [LIVE], mismo commit. Variables/build sin cambios.
 - Estado: [COMPLETADO: corrección publicada y validada; pendiente únicamente revisión visual humana en Android].
+
+
+## 30-11-2026 — Ajuste responsive de tablas Pasado/Futuro y zona de lectura
+- Solicitud: corregir el dimensionamiento de las tablas de Pasado y Futuro, y evitar que el texto final de Futuro quede tapado por los controles Anterior/Siguiente.
+- Implementación: se identifican explícitamente las tres tablas de Pasado (formación, auxiliares y participios) y la tabla de cuatro columnas de Futuro. Se establecen proporciones de columna específicas según su función, manteniendo table-layout: auto, ancho máximo del contenedor y ajuste de texto.
+- Lectura: se reduce la altura máxima del área desplazable y se amplía el espacio de desplazamiento inferior a 132 px para que el contenido final quede fuera de la zona fija de navegación.
+- Archivos de código: src/app.js, src/theory-polish.css, tests/browser/e2e.js.
+- Pruebas añadidas: proporciones relativas de columnas, ausencia de overflow, y geometría/espacio de scroll entre el área de lectura y los controles fijos.
+- Commits de código/pruebas: d2ed6df25995f0a81b920245ad60a106712f1d9f, 7881aed0608d25c549c6ee42f9540f7181ccd3c7, 06015d7bcd1a79992d3b36151249f8273d3e5577.
+- Render Preview: LIVE en deploy dep-dc70r559el5s739tj7ig, commit 06015d7bcd1a79992d3b36151249f8273d3e5577. Build npm install y arranque npm start correctos; servicio informa LIVE. No se modificaron variables de entorno ni comandos/configuración de build.
+- CI/E2E: se agregaron aserciones específicas, pero el estado de checks de GitHub no devolvió resultados verificables para este commit; no se declara la suite aprobada.
+- Estado: [COMPLETADO: corrección publicada y Render LIVE; ejecución E2E automatizada y revisión visual humana Android pendientes].
