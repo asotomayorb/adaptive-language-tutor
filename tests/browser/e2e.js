@@ -465,7 +465,7 @@ try {
   assert.ok(await page.locator("#statistics-content").count() === 1, "Statistics content should remain mounted");
   assert.equal(await page.locator("#screen-stats > .screen-heading").evaluate(el => getComputedStyle(el).position), "sticky", "Statistics section title should remain fixed while scrolling, like other sections");
   const statsHeading = page.locator("#screen-stats > .screen-heading");
-  assert.ok(await statsHeading.evaluate(el => Math.abs(el.getBoundingClientRect().top - theoryHeadingTop) < 1), "Theory and Statistics titles must occupy the same vertical screen line when switching sections");
+  assert.ok(await statsHeading.evaluate((el, baseline) => Math.abs(el.getBoundingClientRect().top - baseline) < 1, theoryHeadingTop), "Theory and Statistics titles must occupy the same vertical screen line when switching sections");
   assert.equal(await statsHeading.evaluate(el => el.getBoundingClientRect().height), 42, "Statistics title row should share the common 42px height");
   const statsSelect = page.locator("#stats-view-select");
   const languageOption = await statsSelect.locator("option").nth(1).getAttribute("value");
