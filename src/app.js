@@ -2235,8 +2235,19 @@ function renderItalianAppliedTopic(category, index, locale) {
       '<h3>Ejemplos</h3>' + examplesTable([["Mia sorella si chiama Anna.","Mi hermana se llama Anna."],["Ho due fratelli.","Tengo dos hermanos."],["I miei genitori abitano in Cile.","Mis padres viven en Chile."]]);
   }
   if (category === "Vocabulario" && index === 2) {
+    const professionRows = [
+      ["il medico","la medica","médico/a"],
+      ["lo studente","la studentessa","estudiante"],
+      ["l’insegnante","l’insegnante","docente"],
+      ["il cuoco","la cuoca","cocinero/a"],
+      ["l’impiegato","l’impiegata","empleado/a"],
+      ["l’autista","l’autista","conductor/a"]
+    ];
+    const professionTable = '<table class="theory-pronoun-table theory-bilingual-table theory-vocabulary-table"><thead><tr><th>Masculino</th><th>Femenino</th><th>Español</th></tr></thead><tbody>' +
+      professionRows.map(([masculine,feminine,spanish]) => '<tr><td>' + renderSpokenVariants(masculine) + '</td><td>' + renderSpokenVariants(feminine) + '</td><td>' + escapeHTML(spanish) + '</td></tr>').join("") +
+      '</tbody></table>';
     return '<p class="theory-slide-text">Profesiones frecuentes. En italiano, muchas profesiones cambian de forma según el género; otras mantienen la misma forma y cambian el artículo.</p>' +
-      bilingualTable("theory-vocabulary-table",["Masculino","Femenino","Español"],[["il medico","la medica","médico/a"],["lo studente","la studentessa","estudiante"],["l’insegnante","l’insegnante","docente"],["il cuoco","la cuoca","cocinero/a"],["l’impiegato","l’impiegata","empleado/a"],["l’autista","l’autista","conductor/a"]]) +
+      professionTable +
       '<h3>Ejemplos</h3>' + examplesTable([["Sono insegnante.","Soy docente."],["Mio padre è medico.","Mi padre es médico."],["Mia sorella fa la cuoca.","Mi hermana trabaja como cocinera."]]);
   }
   if (category === "Vocabulario" && index === 3) {
