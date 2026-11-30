@@ -68,7 +68,8 @@ async function assertTheoryTypography(page, body) {
     assert.equal(metrics.bottom, "6px", "table G should have a halved 6px bottom margin");
     assert.equal(metrics.layout, "auto", "every Theory table should size columns from intrinsic content needs");
     assert.ok(metrics.headers.length > 0 && metrics.headers.every(v => v.slice(0,5).join("|") === "14px|8px|10px|8px|10px"), "table headers G should use 14px and 8px × 10px padding");
-    assert.ok(metrics.cells.every(cell => cell.fontSize==="15px" && cell.fontWeight==="400" && cell.padding.join("|")==="8px|10px|8px|10px" && cell.children.every(child=>child.fontSize==="15px" && child.fontWeight===(child.isItalian?"750":"400"))), "table body text should be regular 15px with Italian targets as the only bold text and 8px × 10px padding");
+    const invalidCells=metrics.cells.filter(cell => cell.fontSize!=="15px" || cell.fontWeight!=="400" || cell.padding.join("|")!=="8px|10px|8px|10px" || cell.children.some(child=>child.fontSize!=="15px" || child.fontWeight!==(child.isItalian?"750":"400")));
+    assert.equal(invalidCells.length,0,"table body typography/padding mismatch: "+JSON.stringify(invalidCells));
   }
 }
 
