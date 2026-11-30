@@ -105,3 +105,45 @@
 #screen-theory #theory-description .theory-content-section table tbody td *{font-size:15px!important}
 #screen-theory #theory-description .theory-content-section table th,
 #screen-theory #theory-description .theory-content-section table td{padding:8px 10px!important}
+
+
+/* 30-11-2026: explicit Theory typography hierarchy and route-level progress. */
+#screen-theory .section-detail-title{font-size:22px!important}
+#screen-theory .theory-route-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  min-width:0;
+  margin:0 0 8px 54px;
+}
+#screen-theory #theory-breadcrumb{
+  flex:1 1 auto;
+  min-width:0;
+  margin:0!important;
+  font-size:12px!important;
+  line-height:1.35;
+}
+#screen-theory #theory-category{font-size:11px!important}
+#screen-theory #theory-title{font-size:22px!important}
+#screen-theory #theory-counter{
+  flex:0 0 auto;
+  margin:0;
+  padding:0!important;
+  font-size:12px!important;
+  line-height:1.35;
+  text-align:right;
+  white-space:nowrap;
+}
+#screen-theory #theory-description .theory-subtopic-intro,
+#screen-theory #theory-description .theory-content-section p,
+#screen-theory #theory-description .theory-content-section li,
+#screen-theory #theory-description .theory-content-section .theory-rule-list,
+#screen-theory #theory-description .theory-content-section .theory-rule-list li,
+#screen-theory #theory-description .theory-content-section table tbody td,
+#screen-theory #theory-description .theory-content-section table tbody td *{font-size:15px!important}
+#screen-theory #theory-description .theory-content-section h3{font-size:17px!important}
+#screen-theory #theory-description .theory-content-section table thead th{font-size:14px!important}
+@media(max-width:620px){
+  #screen-theory .theory-route-row{margin-left:51px;gap:8px}
+}

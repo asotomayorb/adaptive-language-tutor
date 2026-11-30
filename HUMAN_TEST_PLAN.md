@@ -22,7 +22,9 @@
 - [ ] Unidades 1 y 2 conservan sus ocho subtemas y contenido aprobado sin regresiones.
 - [ ] Unidad 3 presenta sus nueve subtemas desarrollados: Familia, Profesiones, Rutinas y lugares, Días y fechas, Presente habitual, Pasado (passato prossimo), Futuro simple, Rutinas diarias y La hora.
 - [ ] Todos los subtemas desarrollados usan la misma estructura: introducción breve, bloques de referencia agrupados y ejemplos aplicados cuando corresponda.
-- [ ] Todos los subtemas desarrollados aplican la calibración K 22 px, D 15 px, E/H 17 px, F/G 15 px y encabezados G 14 px, tanto en móvil como en escritorio.
+- [ ] Todos los subtemas desarrollados aplican la jerarquía: título de sección Teoría 22 px; ruta 12 px; categoría 11 px; título de subtema 22 px; títulos internos/ejemplos 17 px; contenido (introducción, explicaciones, reglas, listas y celdas de tablas) 15 px; encabezados de tablas 14 px, tanto en móvil como en escritorio.
+- [ ] El contador de posición (por ejemplo, 3/4) aparece al extremo derecho de la misma fila que la ruta Etapa > Unidad; no aparece junto al título del subtema.
+- [ ] Introducciones, párrafos explicativos, reglas y contenido de celdas mantienen exactamente 15 px; solo los encabezados de tabla usan un tamaño diferente.
 - [ ] Las tablas usan padding 8 px vertical × 10 px horizontal y márgenes 7 px superior / 12 px inferior.
 - [ ] Las columnas se adaptan al contenido; el texto salta entre palabras, no se parte arbitrariamente y no provoca scroll horizontal de página.
 - [ ] Los encabezados, columnas, traducciones y ejemplos mantienen la jerarquía definida en PRODUCT_SPEC.md.

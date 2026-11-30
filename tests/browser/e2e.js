@@ -25,12 +25,21 @@ async function waitForServer() {
 
 
 async function assertTheoryTypography(page, body) {
-  assert.equal(await page.locator("#theory-title").evaluate(el => getComputedStyle(el).fontSize), "22px", "subtopic title K should use 22px");
-  assert.equal(await body.locator(".theory-subtopic-intro").evaluate(el => getComputedStyle(el).fontSize), "15px", "introduction D should use 15px");
+  assert.equal(await page.locator(".section-detail-title").evaluate(el => getComputedStyle(el).fontSize), "22px", "Theory section title should use 22px");
+  assert.equal(await page.locator("#theory-breadcrumb").evaluate(el => getComputedStyle(el).fontSize), "12px", "route should use 12px");
+  assert.equal(await page.locator("#theory-category").evaluate(el => getComputedStyle(el).fontSize), "11px", "category should use 11px");
+  assert.equal(await page.locator("#theory-title").evaluate(el => getComputedStyle(el).fontSize), "22px", "subtopic title should use 22px");
+  assert.equal(await page.locator("#theory-counter").evaluate(el => getComputedStyle(el).fontSize), "12px", "route-level counter should use 12px");
+  assert.ok(await page.locator("#theory-counter").evaluate(el => el.parentElement.classList.contains("theory-route-row")), "subtopic counter should share the route row");
+  assert.ok(await page.locator("#theory-counter").evaluate(el => {
+    const counter=el.getBoundingClientRect(), route=el.parentElement.getBoundingClientRect();
+    return Math.abs(counter.top-route.top)<2 && counter.right<=route.right+1 && counter.right>route.left;
+  }), "counter should be aligned at the far right of the route row");
+  assert.equal(await body.locator(".theory-subtopic-intro").evaluate(el => getComputedStyle(el).fontSize), "15px", "introduction should use the common 15px content size");
   const headings = await body.locator(".theory-content-section h3").evaluateAll(nodes => nodes.map(el => ({size:getComputedStyle(el).fontSize, margin:getComputedStyle(el).marginTop})));
-  assert.ok(headings.every(item => item.size === "17px" && item.margin === "4px"), "any section/example headings E/H should use 17px with a 4px top margin; actual: " + JSON.stringify(headings));
-  const prose = await body.locator(".theory-content-section p, .theory-content-section li").evaluateAll(nodes => nodes.map(el => getComputedStyle(el).fontSize));
-  assert.ok(prose.every(size => size === "15px"), "rule/explanation text F should use 15px");
+  assert.ok(headings.every(item => item.size === "17px" && item.margin === "4px"), "subsection/example headings should use 17px with a 4px top margin; actual: " + JSON.stringify(headings));
+  const proseAndCells = await body.locator(".theory-content-section p, .theory-content-section li, .theory-content-section .theory-rule-list, .theory-content-section table tbody td, .theory-content-section table tbody td *").evaluateAll(nodes => nodes.map(el => getComputedStyle(el).fontSize));
+  assert.ok(proseAndCells.every(size => size === "15px"), "introduction, explanations, rules and table body content should all use the same 15px size");
   const tables = body.locator(".theory-content-section table");
   assert.ok(await tables.count() > 0, "developed subtopics should retain reference tables");
   for (let i=0; i<await tables.count(); i++) {
@@ -378,8 +387,9 @@ try {
    assert.equal(await page.locator(".theory-detail-topbar #theory-audio-toggle").count(), 1, "detail header should include audio control");
    assert.equal(await page.locator(".theory-detail-topbar #theory-breadcrumb").count(), 0, "hierarchy breadcrumb should not occupy the detail header");
    assert.ok(await page.locator("#theory-category").evaluate(el => el.parentElement.classList.contains("theory-topic-heading")), "category and title should align left in their own block");
-  assert.ok(await page.locator("#theory-counter").evaluate(el => el.parentElement.classList.contains("theory-topic-title-row")), "subtopic counter should share the title row");
-  assert.equal(await page.locator(".theory-topic-title-row #theory-counter").count(), 1, "counter should appear exactly once beside the subtopic title");
+  assert.ok(await page.locator("#theory-counter").evaluate(el => el.parentElement.classList.contains("theory-route-row")), "subtopic counter should share the route row");
+  assert.equal(await page.locator(".theory-route-row #theory-counter").count(), 1, "counter should appear exactly once at the right of the route");
+  assert.equal(await page.locator(".theory-topic-title-row #theory-counter").count(), 0, "counter should no longer occupy the subtopic-title row");
   assert.match(await page.locator("#theory-tree [data-category=" + '"vocabulary"' + "] .theory-tree-category-icon").innerText().catch(() => ""), /abc/i, "vocabulary icon should expose bilingual letter glyph");
    assert.ok(await page.locator("#theory-tree .theory-tree-category-icon svg").count() > 0, "category rows should use line icons rather than the former text glyphs");
   assert.equal(await page.locator("#theory-detail .back-control").count(), 1, "detail should contain exactly one back arrow");

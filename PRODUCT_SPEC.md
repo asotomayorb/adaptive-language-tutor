@@ -83,7 +83,7 @@ La navegación vigente es:
 ### Detalle de subtema
 
 - La cabecera interna contiene retorno a la izquierda, «Teoría» centrado y un interruptor global de audio a la derecha. Este interruptor solo habilita/deshabilita la pronunciación táctil; no reproduce el contenido ni sustituye el toque sobre el texto italiano.
-- Debajo se presenta la ruta breve Etapa > Unidad, seguida de categoría e icono, y luego el título del subtema con su contador de posición alineado a la derecha cuando corresponda.
+- Debajo de la cabecera, la ruta breve Etapa > Unidad ocupa una fila propia. El contador de subtemas (por ejemplo, 3/4) se alinea al extremo derecho de esa misma fila, no junto al título del subtema. La categoría e icono aparecen debajo de la ruta y el título del subtema en la línea siguiente.
 - El bloque superior del detalle permanece fijo durante el desplazamiento; el contenido se desplaza debajo y no debe quedar oculto.
 - La flecha de retorno es el único control de regreso del detalle. Devuelve al árbol y conserva expandida la unidad de origen.
 - La navegación Anterior/Siguiente permanece disponible al final del contenido, con área táctil suficiente. El área desplazable reserva al menos 170 px de espacio inferior para que el último elemento no quede cubierto por los controles.
@@ -105,7 +105,7 @@ La navegación vigente es:
 ### Tablas y ejemplos
 
 - Las tablas deben ser sencillas, de ancho exterior coherente dentro del subtema, y con columnas proporcionadas al contenido. No imponer anchos idénticos si perjudican la lectura.
-- Calibración visual común para todos los subtemas desarrollados (Unidades 1–3): título del subtema K **22 px**; introducción D **15 px**; títulos de sección y ejemplos E/H **17 px** con margen superior de **4 px**; texto de explicación/regla y cuerpo de tablas F/G **15 px**; encabezados de tablas G **14 px**; padding de celdas G **8 px vertical y 10 px horizontal**; margen de tablas G **3,5 px superior y 6 px inferior** (mitad del espacio anterior). Los mismos valores se aplican en móvil y escritorio, sin una escala tipográfica distinta por viewport.
+- Jerarquía tipográfica común para todos los subtemas desarrollados (Unidades 1–3): título de sección «Teoría» **22 px**; ruta **12 px**; categoría **11 px**; título del subtema K **22 px**; títulos internos (sub-subtemas, ejemplos y similares) E/H **17 px** con margen superior de **4 px**; contenido —introducciones, explicaciones, reglas, listas y celdas del cuerpo de tablas— D/F/G **15 px**, idéntico en párrafos y tablas; encabezados de tablas **14 px**. El único tamaño de texto distinto dentro de una tabla es el encabezado. Padding de celdas G **8 px vertical y 10 px horizontal**; margen de tablas G **3,5 px superior y 6 px inferior**. Los mismos valores se aplican en móvil y escritorio, sin una escala tipográfica distinta por viewport.
 - No dividir palabras en puntos arbitrarios ni usar separación silábica automática. El texto debe saltar entre palabras; evitar desbordamiento y desplazamiento horizontal de la página.
 - Las tablas pueden desplazarse dentro de su propio contenedor solo cuando sea necesario y sin comprimir el texto hasta volverlo ilegible.
 - Priorizar encabezados breves y columnas que reflejen las categorías relevantes. Usar tablas compactas frente a párrafos o listas extensas cuando la comparación sea más clara.
