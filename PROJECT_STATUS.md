@@ -195,3 +195,12 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 - Browser E2E: aprobado para el mismo HEAD, ejecución [46502034958](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/46502034958). Recorre las tablas de los 17 subtemas desarrollados de Unidades 1–3 y verifica layout automático, formato de títulos, pesos tipográficos y pronunciación de `la medica`.
 - Render Preview LIVE: deploy `dep-dc6tdst9fdbs7398v2f0`, commit desplegado `e719737e2ee169f9cb86fd99afd7179d0cc81fb5`; build y actualización finalizaron correctamente. No se modificaron variables ni comandos de build.
 - Estado: [COMPLETADO: implementación, CI/E2E y Render LIVE; revisión visual humana en Android pendiente].
+
+## 30-11-2026 — Ajuste responsive de tablas y posición de títulos
+- Checkpoint previo fijado en `checkpoint/before-future-table-and-title-position-2026-11-30`, basado en `f209d18375ece38979a81fe71a3f585f189e33d2`.
+- Solicitud: corregir el desbordamiento de la última columna de la tabla Futuro y extender la regla a las demás tablas de subtemas; mantener los títulos de sección en la misma línea vertical al cambiar de sección y aplicar la regla a toda aparición de títulos principales.
+- Implementación: todas las tablas de contenido de subtemas conservan layout automático y ancho 100 %, pero ahora permiten ajuste de palabras/expresiones largas en encabezados, celdas y objetivos italianos antes de desbordar. Los títulos de todas las pantallas usan una franja sticky común de 42 px y el título del detalle de Teoría se alinea con esa franja.
+- Archivos de implementación/pruebas: `src/theory-polish.css`, `tests/browser/e2e.js`. Documentación: `PRODUCT_SPEC.md`, `HUMAN_TEST_PLAN.md`, `PROJECT_STATUS.md` y `README.md`.
+- Validación: E2E ampliado para verificar que cada tabla de los subtemas desarrollados no exceda su contenedor y que Teoría/Estadísticas mantengan la misma coordenada vertical y altura del título. Pendiente ejecutar CI/E2E y confirmar Render LIVE.
+- No se modificaron variables de entorno ni comandos de build.
+- Estado: [PENDIENTE: validar CI/E2E y Render LIVE; revisión visual humana Android pendiente].
