@@ -142,7 +142,7 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 ## 8. Jerarquía tipográfica y contador de ruta (30-11-2026)
 
 - **Instrucción:** extender a todos los subtemas la clasificación tipográfica acordada y mover el contador de posición (p. ej. 3/4) al extremo derecho de la fila de ruta.
-- **Jerarquía:** título de sección Teoría 22 px; ruta 12 px; categoría 11 px; título del subtema 22 px; títulos internos/ejemplos 17 px; contenido de introducción, explicaciones, reglas, listas y celdas 15 px; encabezados de tablas 14 px.
+- **Jerarquía:** título de sección Teoría 24 px; ruta 12 px; categoría 11 px; título del subtema 22 px; títulos internos/ejemplos 17 px; contenido de introducción, explicaciones, reglas, listas y celdas 15 px; encabezados de tablas 14 px.
 - **Regla de igualdad:** párrafos y contenido de celdas comparten exactamente 15 px. Solo los encabezados de tablas difieren dentro de la tabla.
 - **Alcance:** Unidades 1–3, 17 subtemas desarrollados; Unidades 4–6 permanecen vacías y heredarán la jerarquía global cuando se desarrollen.
 - **Archivos:** `index.html`, `src/theory-polish.css`, `tests/browser/e2e.js`, `PRODUCT_SPEC.md`, `HUMAN_TEST_PLAN.md`, `PROJECT_STATUS.md` y `README.md`.

@@ -25,7 +25,7 @@ async function waitForServer() {
 
 
 async function assertTheoryTypography(page, body) {
-  assert.equal(await page.locator(".section-detail-title").evaluate(el => getComputedStyle(el).fontSize), "22px", "Theory section title should use 22px");
+  assert.equal(await page.locator(".section-detail-title").evaluate(el => getComputedStyle(el).fontSize), "24px", "Theory section title should use 24px");
   assert.equal(await page.locator("#theory-breadcrumb").evaluate(el => getComputedStyle(el).fontSize), "12px", "route should use 12px");
   assert.equal(await page.locator("#theory-category").evaluate(el => getComputedStyle(el).fontSize), "11px", "category should use 11px");
   assert.equal(await page.locator("#theory-title").evaluate(el => getComputedStyle(el).fontSize), "22px", "subtopic title should use 22px");

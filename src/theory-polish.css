@@ -108,7 +108,7 @@
 
 
 /* 30-11-2026: explicit Theory typography hierarchy and route-level progress. */
-#screen-theory .section-detail-title{font-size:22px!important}
+#screen-theory .section-detail-title{font-size:24px!important}
 #screen-theory .theory-route-row{
   display:flex;
   align-items:center;
