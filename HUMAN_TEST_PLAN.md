@@ -78,3 +78,10 @@
 - [ ] En los subtemas desarrollados, el espacio inmediatamente anterior a cada tabla se percibe reducido a la mitad (margen superior 3,5 px).
 - [ ] El espacio inmediatamente posterior a cada tabla se percibe reducido a la mitad (margen inferior 6 px).
 - [ ] La separación entre párrafo y tabla, y entre encabezado y tabla, se mantiene compacta sin que el texto se adhiera visualmente a la tabla.
+
+
+## Revisión visual — espaciado y columnas de Teoría (30-11-2026)
+- En Unidad 2, revisar «Artículos y concordancia» y «Artículos y adjetivos»: separación entre introducción, encabezados y tablas; confirmar que los bloques tabulares no dejan huecos mayores que otros subtemas.
+- En «Artículos y adjetivos», comprobar las tres tablas y el espacio antes/después de cada una.
+- En Unidad 3, subtema «Pasado (passato prossimo)», comprobar que las columnas de cada tabla se reparten equitativamente y que las expresiones largas se ajustan entre palabras sin desbordar ni comprimir las columnas derechas.
+- Verificar en Android en orientación vertical; revisar también escritorio/responsive si se dispone de navegador.
