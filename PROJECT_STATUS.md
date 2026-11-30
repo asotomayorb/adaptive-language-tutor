@@ -215,3 +215,12 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 - Render Preview LIVE: deploy dep-dc70ahbl550s73a8ufig, commit 5451cf4ace7ef7b71e04c84f1e45e2249f3cf32b. Build y arranque correctos. No se modificaron variables, comandos de build ni configuración.
 - Revisión visual humana en Android pendiente.
 - Estado: [COMPLETADO: reglas globales, selector de paleta, persistencia, CI/E2E aprobados y Render LIVE; prueba visual humana Android pendiente].
+
+
+## 30-11-2026 — Corrección de selector no visible en detalle de Teoría
+- Causa identificada: el encabezado global que contenía el selector se oculta durante la vista de detalle de subtema.
+- Corrección: selector de apariencia adicional en el encabezado del detalle, sincronizado con el selector global y con persistencia común; paleta extendida a títulos de sección, subtemas, navegación activa, texto y expresiones italianas.
+- Archivos modificados: `index.html`, `src/app.js`, `src/styles.css`, `tests/browser/e2e.js`.
+- Validación: CI Tests y Browser E2E aprobados en commit `7c2b9cdfc3f04c529e60ea3f7d80439d285f5bcd`.
+- Render: deploy `dep-dc70l1l9fdbs738ffcd0` [LIVE], mismo commit. Variables/build sin cambios.
+- Estado: [COMPLETADO: corrección publicada y validada; pendiente únicamente revisión visual humana en Android].
