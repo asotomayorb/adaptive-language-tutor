@@ -24,6 +24,7 @@ function updateAudioStatus(status) {
 let currentActivitySpeechSegments = [];
 // Shared Theory hierarchy state must exist before navigation handlers can reset it.
 let expandedTheoryUnit = null;
+let theoryHierarchyReady = false;
 function toggleAudio() {
   const enabled = speech.setEnabled(!speech.enabled);
   if (!enabled) {
@@ -1877,19 +1878,22 @@ function showScreen(name) {
   $("session-view").classList.add("hidden");
   $("app-shell").classList.remove("session-active");
   if (name === "theory") {
-    // Selecting the section always starts at its root, with every unit collapsed.
-    expandedTheoryUnit = null;
-    activeTheoryUnit = null;
-    activeTheoryTopics = [];
-    activeTheoryIndex = 0;
-    populateTheoryUnits();
+    // The first boot call precedes the Theory data declarations; reset only after
+    // the hierarchy has been rendered once and its state is initialized.
+    if (theoryHierarchyReady) {
+      expandedTheoryUnit = null;
+      activeTheoryUnit = null;
+      activeTheoryTopics = [];
+      activeTheoryIndex = 0;
+      populateTheoryUnits();
+      $("theory-description").replaceChildren();
+      $("theory-title").textContent = "";
+      $("theory-category").textContent = "";
+      $("theory-counter").classList.add("hidden");
+    }
     $("theory-detail").classList.add("hidden");
     $("screen-theory").classList.remove("is-theory-detail-open");
     $("theory-level-list").classList.remove("hidden");
-    $("theory-description").replaceChildren();
-    $("theory-title").textContent = "";
-    $("theory-category").textContent = "";
-    $("theory-counter").classList.add("hidden");
   }
   if (name === "exercises") {
     $("exercise-choice-panel").classList.remove("hidden");
@@ -2395,6 +2399,7 @@ function populateTheoryUnits() {
         populateTheoryTopics(expandedTheoryUnit);
       }
       populateTheoryUnits();
+theoryHierarchyReady = true;
     });
   });
 
