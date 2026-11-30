@@ -209,3 +209,44 @@
 #screen-theory #theory-description table tbody td .theory-target-word.theory-target-tap{
   font-weight:750!important;
 }
+
+/* Responsive table rule for every developed subtopic: keep intrinsic sizing,
+   but allow a long header or Italian form to wrap before the table exceeds the viewport. */
+#screen-theory #theory-description .theory-content-section table{
+  display:table;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  table-layout:auto!important;
+}
+#screen-theory #theory-description .theory-content-section table th,
+#screen-theory #theory-description .theory-content-section table td{
+  box-sizing:border-box;
+  min-width:0!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere!important;
+  word-break:normal!important;
+}
+#screen-theory #theory-description .theory-content-section table .theory-target-word,
+#screen-theory #theory-description .theory-content-section table .theory-speech-variant{
+  white-space:normal!important;
+  overflow-wrap:anywhere!important;
+}
+
+/* One shared vertical slot for every main section heading, including Theory. */
+.app-screen>.screen-heading{
+  box-sizing:border-box!important;
+  height:42px!important;
+  min-height:42px!important;
+  margin-top:-42px!important;
+  padding:0 0 8px!important;
+  top:env(safe-area-inset-top,0px)!important;
+  align-items:center!important;
+}
+#screen-theory>.screen-heading{top:env(safe-area-inset-top,0px)!important;}
+#screen-theory.is-theory-detail-open .theory-detail-sticky-head{
+  top:env(safe-area-inset-top,0px)!important;
+}
+#screen-theory.is-theory-detail-open .theory-detail-topbar{
+  min-height:42px!important;
+}
