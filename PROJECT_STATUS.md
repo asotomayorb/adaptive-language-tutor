@@ -127,7 +127,7 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 - Alcance de contenido: Unidades 1–3 tienen 17 subtemas desarrollados; Unidades 4–6 mantienen sus cuerpos vacíos y reciben únicamente la regla CSS global para cuando se desarrollen.
 - Archivos: src/theory-polish.css, tests/browser/e2e.js, PRODUCT_SPEC.md, HUMAN_TEST_PLAN.md, PROJECT_STATUS.md y README.md.
 - Validación/deploy: pendiente al crear este registro.
-- Estado: [PENDIENTE: ejecutar pruebas automatizadas, confirmar Render LIVE y revisar visualmente la presentación].
+- Estado: [COMPLETADO: calibración tipográfica y Render LIVE; revisión visual humana en Android pendiente].
 
 
 ## 13. Reducción de espacios alrededor de tablas (30-11-2026)
@@ -135,4 +135,6 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 - Instrucción: reducir a la mitad los espacios antes y después de tablas, incluidos los pares párrafo-tabla y encabezado-tabla.
 - Implementación: margen superior de tablas de 7 px a 3,5 px; margen inferior de 12 px a 6 px. Se conservan tamaños de letra, padding de celdas y margen superior de encabezados E/H.
 - Archivos: src/theory-polish.css, tests/browser/e2e.js, PRODUCT_SPEC.md, HUMAN_TEST_PLAN.md, PROJECT_STATUS.md y README.md.
-- Estado: [PENDIENTE: ejecutar pruebas automatizadas, confirmar Render LIVE y revisar visualmente en Android].
+- Tests aprobados: npm run check + npm test en [46453136308](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/46453136308); Browser E2E aprobado en [46453136111](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/46453136111), HEAD fd3dd34f01c2587778d43daadba74f6fdd3c27df.
+- Render Preview LIVE: deploy dep-dc6pi5u1egvs73d19a50 para el mismo HEAD; no se modificaron variables ni comandos de build.
+- Estado: [COMPLETADO: espaciado reducido, pruebas automatizadas aprobadas y Preview LIVE; revisión visual humana en Android pendiente].
