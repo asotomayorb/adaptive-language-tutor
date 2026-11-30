@@ -56,6 +56,10 @@ async function assertTheoryTypography(page, body) {
       top:getComputedStyle(el).marginTop,
       bottom:getComputedStyle(el).marginBottom,
       layout:getComputedStyle(el).tableLayout,
+      clientWidth:el.clientWidth,
+      scrollWidth:el.scrollWidth,
+      right:el.getBoundingClientRect().right,
+      containerRight:el.parentElement.getBoundingClientRect().right,
       headers:[...el.querySelectorAll("thead th")].map(cell => [getComputedStyle(cell).fontSize,getComputedStyle(cell).paddingTop,getComputedStyle(cell).paddingRight,getComputedStyle(cell).paddingBottom,getComputedStyle(cell).paddingLeft,getComputedStyle(cell).width]),
       cells:[...el.querySelectorAll("tbody td")].map(cell => ({
         fontSize:getComputedStyle(cell).fontSize,
@@ -67,6 +71,8 @@ async function assertTheoryTypography(page, body) {
     assert.equal(metrics.top, "3.5px", "table G should have a halved 3.5px top margin");
     assert.equal(metrics.bottom, "6px", "table G should have a halved 6px bottom margin");
     assert.equal(metrics.layout, "auto", "every Theory table should size columns from intrinsic content needs");
+    assert.ok(metrics.scrollWidth <= metrics.clientWidth + 1, "every Theory table must fit its own viewport without horizontal overflow");
+    assert.ok(metrics.right <= metrics.containerRight + 1, "every Theory table must stay inside its content column");
     assert.ok(metrics.headers.length > 0 && metrics.headers.every(v => v.slice(0,5).join("|") === "14px|8px|10px|8px|10px"), "table headers G should use 14px and 8px × 10px padding");
     const invalidCells=metrics.cells.filter(cell => cell.fontSize!=="15px" || cell.fontWeight!=="400" || cell.padding.join("|")!=="8px|10px|8px|10px" || cell.children.some(child=>child.fontSize!=="15px" || child.fontWeight!==(child.isItalian?"750":"400")));
     assert.equal(invalidCells.length,0,"table body typography/padding mismatch: "+JSON.stringify(invalidCells));
@@ -94,6 +100,9 @@ try {
   await page.goto(baseUrl, { waitUntil: "networkidle" });
   assert.deepEqual(pageErrors, [], "the app should initialize without uncaught browser errors");
   await page.locator("#screen-theory").waitFor({ state: "visible" });
+  const theoryHeadingTop = await page.locator("#screen-theory > .screen-heading").evaluate(el => el.getBoundingClientRect().top);
+  const theoryHeadingHeight = await page.locator("#screen-theory > .screen-heading").evaluate(el => el.getBoundingClientRect().height);
+  assert.equal(theoryHeadingHeight, 42, "all section headings should reserve the same 42px screen row");
   assert.equal(await page.locator("#welcome-screen").isVisible(), false, "the app should open directly on its available section");
   assert.equal(await page.locator("#nav-language-button").isVisible(), true, "the central language icon should be visible immediately");
   const languageOptions = page.locator(".language-mosaic [data-language]");
@@ -455,6 +464,9 @@ try {
   await page.locator("#screen-stats").waitFor({ state: "visible" });
   assert.ok(await page.locator("#statistics-content").count() === 1, "Statistics content should remain mounted");
   assert.equal(await page.locator("#screen-stats > .screen-heading").evaluate(el => getComputedStyle(el).position), "sticky", "Statistics section title should remain fixed while scrolling, like other sections");
+  const statsHeading = page.locator("#screen-stats > .screen-heading");
+  assert.ok(await statsHeading.evaluate(el => Math.abs(el.getBoundingClientRect().top - theoryHeadingTop) < 1), "Theory and Statistics titles must occupy the same vertical screen line when switching sections");
+  assert.equal(await statsHeading.evaluate(el => el.getBoundingClientRect().height), 42, "Statistics title row should share the common 42px height");
   const statsSelect = page.locator("#stats-view-select");
   const languageOption = await statsSelect.locator("option").nth(1).getAttribute("value");
   assert.ok(languageOption, "Statistics should expose a language-specific view for the reset test");
