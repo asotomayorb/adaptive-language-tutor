@@ -274,3 +274,48 @@
 #screen-theory #theory-description .theory-content-section table tbody td .theory-target-tap{
   font-weight:750!important;
 }
+
+/* 30-11-2026: sizing tuned for the three Past tables and the four-column Future table. */
+#screen-theory #theory-description table.theory-past-table-3 th:nth-child(1),
+#screen-theory #theory-description table.theory-past-table-3 td:nth-child(1){width:24%!important}
+#screen-theory #theory-description table.theory-past-table-3 th:nth-child(2),
+#screen-theory #theory-description table.theory-past-table-3 td:nth-child(2){width:24%!important}
+#screen-theory #theory-description table.theory-past-table-3 th:nth-child(3),
+#screen-theory #theory-description table.theory-past-table-3 td:nth-child(3){width:52%!important}
+#screen-theory #theory-description table.theory-past-auxiliary-table th:first-child,
+#screen-theory #theory-description table.theory-past-auxiliary-table td:first-child{width:28%!important}
+#screen-theory #theory-description table.theory-past-auxiliary-table th:nth-child(2),
+#screen-theory #theory-description table.theory-past-auxiliary-table td:nth-child(2){width:72%!important}
+#screen-theory #theory-description table.theory-past-participles-table th,
+#screen-theory #theory-description table.theory-past-participles-table td{width:50%!important}
+#screen-theory #theory-description table.theory-future-table th:first-child,
+#screen-theory #theory-description table.theory-future-table td:first-child{width:17%!important}
+#screen-theory #theory-description table.theory-future-table th:nth-child(n+2),
+#screen-theory #theory-description table.theory-future-table td:nth-child(n+2){width:27.66%!important}
+#screen-theory #theory-description table.theory-past-table,
+#screen-theory #theory-description table.theory-future-table{
+  table-layout:auto!important;
+  width:100%!important;
+  max-width:100%!important;
+}
+#screen-theory #theory-description table.theory-past-table th,
+#screen-theory #theory-description table.theory-past-table td,
+#screen-theory #theory-description table.theory-future-table th,
+#screen-theory #theory-description table.theory-future-table td{
+  padding:8px 7px!important;
+  vertical-align:middle!important;
+}
+
+/* Reserve a clear reading zone above the fixed Previous/Next controls. */
+#screen-theory .theory-detail-inline .theory-slide-content{
+  max-height:calc(100dvh - 350px)!important;
+  padding-bottom:132px!important;
+  scroll-padding-bottom:132px!important;
+}
+@media(max-width:620px){
+  #screen-theory .theory-detail-inline .theory-slide-content{
+    max-height:calc(100dvh - 350px)!important;
+    padding-bottom:132px!important;
+    scroll-padding-bottom:132px!important;
+  }
+}
