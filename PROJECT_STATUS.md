@@ -146,4 +146,7 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 - **Regla de igualdad:** párrafos y contenido de celdas comparten exactamente 15 px. Solo los encabezados de tablas difieren dentro de la tabla.
 - **Alcance:** Unidades 1–3, 17 subtemas desarrollados; Unidades 4–6 permanecen vacías y heredarán la jerarquía global cuando se desarrollen.
 - **Archivos:** `index.html`, `src/theory-polish.css`, `tests/browser/e2e.js`, `PRODUCT_SPEC.md`, `HUMAN_TEST_PLAN.md`, `PROJECT_STATUS.md` y `README.md`.
-- **Estado:** implementación preparada; pendiente CI/E2E y confirmación de Render LIVE.
+- **CI Tests:** aprobados para `4330412391f2b45d914337f659850a7d98b5b74b` ([46456390822](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/46456390822)).
+- **Browser E2E:** aprobado para el mismo HEAD ([46456390915](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/46456390915)); valida tamaños, igualdad de contenido entre párrafos/celdas y alineación derecha del contador en la fila de ruta.
+- **Render:** el servicio Preview tiene auto-deploy habilitado, pero aún no aparece un deploy para este HEAD. Último LIVE confirmado: `dep-dc6pi5u1egvs73d19a50`, commit `fd3dd34f01c2587778d43daadba74f6fdd3c27df`. Sin cambios de variables ni configuración de build.
+- **Estado:** [PENDIENTE: confirmar/publicar Render LIVE y realizar revisión visual humana en Android].
