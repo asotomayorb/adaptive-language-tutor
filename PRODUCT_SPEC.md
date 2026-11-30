@@ -49,7 +49,7 @@ Reglas:
 - Si en el futuro se decide incorporar otro idioma, se reconstruirá desde cero replicando los criterios pedagógicos, editoriales y de presentación validados para italiano; no se reactivarán versiones antiguas.
 - Las consignas auxiliares, reglas, traducciones y explicaciones se presentan en español. El contenido que se aprende, produce o escucha se presenta en italiano.
 - En Teoría, la lectura automática está desactivada. El usuario activa la pronunciación manual del fragmento italiano.
-- Palabras y frases italianas breves se pueden pronunciar tocando directamente el texto subrayado; no llevan icono Play. Los fragmentos largos pueden usar un control Play individual. Cada control reproduce únicamente su fragmento y usa `it-IT`.
+- Todo texto italiano visible en Teoría se pronuncia tocándolo directamente; no se muestran botones Play, iconos de altavoz ni controles alternativos, tampoco en frases largas. Cada palabra o variante separada por «/», guion u otro separador es un objetivo táctil independiente y usa `it-IT`. El texto español nunca es objetivo de pronunciación italiana.
 - No reproducir traducciones españolas como si fueran italiano ni sustituir la voz objetivo por una voz española.
 - Al retroceder o cambiar de sección, detener audio y cancelar reproducciones pendientes.
 - En los módulos futuros de Ruta y Entrenamiento, las consignas auxiliares usan `es-CL` y el contenido objetivo usa `it-IT`.
@@ -82,11 +82,11 @@ La navegación vigente es:
 
 ### Detalle de subtema
 
-- La cabecera interna contiene retorno a la izquierda, «Teoría» centrado y audio a la derecha.
-- Debajo se presenta la ruta breve Etapa > Unidad, seguida de categoría e icono, y luego el título del subtema con su contador de posición alineado a la derecha cuando corresponda.
+- La cabecera interna contiene retorno a la izquierda, «Teoría» centrado y un interruptor global de audio a la derecha. Este interruptor solo habilita/deshabilita la pronunciación táctil; no reproduce el contenido ni sustituye el toque sobre el texto italiano.
+- Debajo de la cabecera, la ruta breve Etapa > Unidad ocupa una fila propia. El contador de subtemas (por ejemplo, 3/4) se alinea al extremo derecho de esa misma fila, no junto al título del subtema. La categoría e icono aparecen debajo de la ruta y el título del subtema en la línea siguiente.
 - El bloque superior del detalle permanece fijo durante el desplazamiento; el contenido se desplaza debajo y no debe quedar oculto.
 - La flecha de retorno es el único control de regreso del detalle. Devuelve al árbol y conserva expandida la unidad de origen.
-- La navegación Anterior/Siguiente permanece disponible al final del contenido, con área táctil suficiente.
+- La navegación Anterior/Siguiente permanece disponible al final del contenido, con área táctil suficiente. El área desplazable reserva al menos 170 px de espacio inferior para que el último elemento no quede cubierto por los controles.
 - El detalle no debe mostrar encabezados o controles de audio duplicados.
 
 ## 5. Teoría: reglas editoriales, contenido y presentación
@@ -94,23 +94,23 @@ La navegación vigente es:
 ### Criterios comunes
 
 - El contenido debe ser real, correcto y pertinente al idioma objetivo. No mostrar textos genéricos como si fueran material desarrollado.
-- Cada subtema tiene una introducción breve solo cuando aporta contexto. Evitar redundancias, duplicación de reglas y párrafos extensos que puedan convertirse en una tabla o lista más clara.
+- Todos los subtemas desarrollados siguen la misma estructura visual y editorial: (1) introducción breve que sitúa el contenido; (2) uno o más bloques de referencia con regla/explicación antes de la tabla o lista; (3) ejemplos aplicados con traducción española cuando aporten valor. Si una sección no aplica, se omite su contenido, pero se conserva la misma jerarquía, espaciado y agrupación. No crear excepciones de maquetación por subtema. Evitar redundancias, duplicación de reglas y párrafos extensos que puedan convertirse en una tabla o lista más clara.
 - Explicar las reglas antes de la tabla correspondiente, nunca dentro de las celdas. Los ejemplos trabajados aparecen después de las reglas.
 - Una regla por línea o elemento. Usar listas, subtítulos, tablas breves y sangría para expresar relaciones; una subregla se anida bajo su regla principal. Las excepciones forman un bloque separado y explican el caso, no son ejemplos sueltos.
 - Mantener separado el contenido de tiempos verbales distintos. Una excepción del pasado no se coloca en el futuro, aunque el mismo verbo sea irregular en ambos.
 - Los ejemplos corresponden al idioma activo y llevan traducción española cuando sea útil.
-- En títulos de subtemas, los términos italianos se muestran en cursiva, entre comillas angulares y con traducción española entre paréntesis cuando corresponda. Los encabezados de tablas no heredan ese formato.
+- En títulos y explicaciones, las expresiones italianas se muestran en **negrita y cursiva**, sin delimitadores angulares; se añade la traducción española entre paréntesis cuando corresponda. En tablas se mantienen en **negrita sin cursiva**. Los encabezados de tablas no heredan ese formato.
 - No modificar contenido ya aprobado por una tarea de estilo que no lo incluya expresamente.
 
 ### Tablas y ejemplos
 
-- Las tablas deben ser sencillas, de ancho exterior coherente dentro del subtema, y con columnas proporcionadas al contenido. No imponer anchos idénticos si perjudican la lectura.
-- El cuerpo de texto de las tablas debe mantener el tamaño uniforme establecido para Teoría: 17 px en escritorio y 15 px en móvil. Los encabezados conservan jerarquía propia.
+- Las tablas deben ser sencillas, de ancho exterior coherente dentro del subtema, y con columnas dimensionadas automáticamente según la necesidad intrínseca del contenido. Una columna con palabras o etiquetas breves ocupa el ancho mínimo razonable que permita su contenido más exigente; las columnas con frases o explicaciones reciben proporcionalmente más espacio. No imponer anchos idénticos ni porcentajes fijos por defecto. Solo usar reparto igual cuando la densidad y longitud del contenido sean comparables o exista una razón pedagógica/visual explícita. La regla se aplica a todas las tablas, incluidas las bilingües, de conjugación, adjetivos y Pasado. Mantener ajuste de línea entre palabras, legibilidad y ausencia de desbordamiento; no partir palabras arbitrariamente. En Artículos y Artículos y adjetivos, el espacio entre bloques/tablas se compacta para que no parezca mayor que el resto de los subtemas; se mantienen los márgenes exteriores comunes de tabla de 3,5 px arriba y 6 px abajo.
+- Jerarquía tipográfica común para todos los subtemas desarrollados (Unidades 1–3): título de sección «Teoría» **24 px**; ruta **12 px**; categoría **11 px**; título del subtema K **22 px**; títulos internos (sub-subtemas, ejemplos y similares) E/H **17 px** con margen superior de **4 px**; contenido —introducciones, explicaciones, reglas, listas y celdas del cuerpo de tablas— D/F/G **15 px**, idéntico en párrafos y tablas; encabezados de tablas **14 px**. El único tamaño de texto distinto dentro de una tabla es el encabezado. Padding de celdas G **8 px vertical y 10 px horizontal**; margen de tablas G **3,5 px superior y 6 px inferior**. Los mismos valores se aplican en móvil y escritorio, sin una escala tipográfica distinta por viewport.
 - No dividir palabras en puntos arbitrarios ni usar separación silábica automática. El texto debe saltar entre palabras; evitar desbordamiento y desplazamiento horizontal de la página.
 - Las tablas pueden desplazarse dentro de su propio contenedor solo cuando sea necesario y sin comprimir el texto hasta volverlo ilegible.
 - Priorizar encabezados breves y columnas que reflejen las categorías relevantes. Usar tablas compactas frente a párrafos o listas extensas cuando la comparación sea más clara.
 - Agrupar ejemplos por forma, terminación o categoría gramatical pertinente; no usar pronombres como eje si no representan la regla.
-- Cada frase o variante italiana separada por «/», guion u otro separador debe tener pronunciación individual. Los controles no deben incluir etiquetas de género, traducciones ni puntuación auxiliar.
+- Cada palabra, frase o variante italiana separada por «/», guion u otro separador debe tener pronunciación individual al tocar el propio texto. Si el contenido de origen trae «//» consecutivos, se normalizan visualmente a un único «/». No añadir botones Play, altavoces ni iconos de audio dentro de tablas o ejemplos; tampoco añadir etiquetas de género, traducciones ni puntuación auxiliar al fragmento pronunciado.
 - Las capturas de referencia aportan estructura, no instrucciones para copiar fondos oscuros o tipografía ajena. Conservar la estética clara y tipografía base de la app.
 
 ### Subtemas desarrollados
@@ -128,13 +128,19 @@ Unidad 2 conserva cuatro subtemas desarrollados:
 - Edad y procedencia: explicar `avere` para la edad, `essere di` y `venire da` para el origen, con distinción explícita entre preguntas informales (`hai/sei`) y formales (`ha/è`, tratamiento `Lei`); evitar aclaraciones parentéticas redundantes en las traducciones.
 - Pronombres y ser/estar (Unidad 1): explicar la omisión habitual del pronombre sujeto, el uso formal de `Lei` con tercera persona singular y evitar equivalencias automáticas entre `essere/stare` y «ser/estar»; incluir contextos y ejemplos italianos breves.
 
-Unidad 1 debe permanecer intacta durante cambios limitados a Unidad 2. Las Unidades 3–6 conservan únicamente títulos de unidades y subtemas, categorías y jerarquía. El cuerpo de cada subtema debe permanecer vacío hasta su reconstrucción, tomando como referencia el contenido validado de las Unidades 1 y 2.
+Unidad 3 — «Rutinas y tiempo» se desarrolla con nueve subtemas, respetando la jerarquía y la estructura común:
+- Gramática: Presente habitual, Pasado (`passato prossimo`) y Futuro simple. El presente se enseña como recurso central para hábitos y rutinas; el `passato prossimo` incluye auxiliares `avere/essere`, participios regulares y frecuentes irregulares, y concordancia básica con `essere`. El futuro se presenta como introducción/alcance ampliado, distinguiéndolo del uso del presente con marcadores temporales para planes inmediatos.
+- Vocabulario: Familia, Profesiones, Rutinas y lugares, Días y fechas.
+- Expresiones: Rutinas diarias y La hora.
+Los subtemas incluyen vocabulario y ejemplos funcionales de nivel inicial, con traducción española y pronunciación táctil independiente por frase/variante.
+
+Unidad 1 debe permanecer intacta durante cambios limitados a Unidad 2. Las Unidades 4–6 conservan únicamente títulos de unidades y subtemas, categorías y jerarquía; sus cuerpos permanecen vacíos hasta su desarrollo. Las Unidades 1–3 siguen la misma estructura visual y editorial común.
 
 ## 6. Estética general
 
 - Mobile-first, limpia, clara y minimalista. Evitar desplazamiento horizontal de página.
 - Fondo claro, tipografía común y tamaños legibles; no copiar el tema oscuro de capturas de referencia.
-- El texto italiano se distingue visualmente del español y conserva sus controles TTS individuales.
+- El texto italiano se distingue visualmente del español y se pronuncia tocando directamente cada fragmento; no se añaden controles de reproducción junto al texto.
 - Los colores de jerarquía deben comunicar nivel/unidad/categoría sin crear tarjetas pesadas ni decoraciones innecesarias.
 - Mantener espaciado suficiente entre unidades y subtemas sin huecos excesivos; no reducir áreas táctiles para compactar.
 - Evitar textos cortados, palabras partidas, encabezados duplicados, controles repetidos y estilos contradictorios.
@@ -181,16 +187,20 @@ Estos módulos permanecen temporalmente inaccesibles desde la navegación y en e
 ## 12. Registro breve de decisiones vigentes
 
 - **26-11-2026:** se fija el par español (`es-CL`) → italiano (`it-IT`) como único alcance activo. Las versiones anteriores de otros idiomas se descartan; si se amplía el producto, se reconstruirá desde el modelo italiano.
-- **26-11-2026:** las Unidades 3–6 conservan solo títulos y jerarquía; los cuerpos de todos sus subtemas permanecen vacíos hasta su reconstrucción desde Unidades 1 y 2.
 - **26-11-2026:** el usuario confirma que Render Preview funciona correctamente.
-- **26-11-2026:** el cuerpo de texto de las tablas de Teoría usa 17 px en escritorio y 15 px en móvil; encabezados con jerarquía propia y palabras sin cortes arbitrarios.
+- **30-11-2026:** se sustituye la escala tipográfica anterior por la calibración común K 22 px, D 15 px, E/H 17 px, F/G 15 px, encabezados G 14 px, padding G 8 × 10 px y márgenes G 7/12 px.
 - **26-11-2026:** tablas y ejemplos deben tener columnas proporcionadas al contenido, encabezados breves, reglas antes de tablas y TTS individual por variante italiana.
-- **25-11-2026 (criterio vigente):** se conserva A1 con seis unidades; Unidad 1 intacta y cuatro subtemas desarrollados en Unidad 2. Unidades 3–6 mantienen títulos y cuerpos vacíos.
 - **26-11-2026:** se confirma conservar `recovery/intermediate-theory-content` como rama destinada a guardar checkpoints; no eliminarla ni usarla para desarrollo cotidiano o despliegue. Rama activa: `feature/mobile-bottom-navigation`; Render canónico asociado a esta rama.
 - **21-11-2026:** la app abre en Teoría; Ruta y Entrenamiento están temporalmente bloqueados; Italiano es la única opción de idioma habilitada.
+- **27-11-2026:** se consolida la estructura común de todos los subtemas desarrollados (introducción, bloques de referencia y ejemplos cuando aporten valor). En Teoría, todo texto italiano se pronuncia al tocarlo, sin botones Play ni iconos de altavoz, incluso en fragmentos largos y variantes; cada variante separada es independiente. Unidad 3 queda desarrollada con nueve subtemas; Unidades 4–6 permanecen vacías. Esta decisión sustituye las reglas anteriores de Play para fragmentos largos y de Unidades 3–6 vacías.
 
 ### Historial resumido
 
 - Se consolidaron las reglas de navegación, jerarquía de Teoría, estética, contenido, audio y validación que antes estaban repetidas en entradas cronológicas.
 - Las decisiones históricas incompatibles se consideran reemplazadas por las reglas vigentes de este documento.
 - Los detalles de commits, ejecuciones CI, deploys y diagnósticos de versiones anteriores se conservan en el historial de Git y en `PROJECT_STATUS.md`; no duplicarlos aquí salvo que sean necesarios para el estado actual.
+
+
+### Estado de navegación por sección
+
+- Cada vez que se selecciona una sección desde la navegación principal, se muestra su estado inicial. En Teoría, esto significa volver al menú de jerarquía con todas las unidades colapsadas y sin un subtema abierto. En Estadísticas, se restablece el selector del gráfico a «Global». El retorno desde el detalle de un subtema al menú, sin salir de Teoría, conserva la unidad expandida para mantener el contexto inmediato.

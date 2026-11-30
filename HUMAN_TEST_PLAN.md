@@ -1,6 +1,6 @@
 # Plan de prueba humana — Adaptive Language Tutor
 
-**Alcance vigente — 26-11-2026:** aplicación español (`es-CL`) → italiano (`it-IT`). La UI activa contiene Teoría y Estadísticas. Unidades 1 y 2 tienen contenido desarrollado; Unidades 3–6 conservan títulos y jerarquía, con contenido vacío hasta su reconstrucción. Ruta, Entrenamiento y tutor IA permanecen en espera, sin formar parte de la aceptación visual actual.
+**Alcance vigente — 27-11-2026:** aplicación español (`es-CL`) → italiano (`it-IT`). La UI activa contiene Teoría y Estadísticas. Unidades 1–3 tienen contenido desarrollado; Unidades 4–6 conservan títulos y jerarquía, con cuerpos vacíos. Ruta, Entrenamiento y tutor IA permanecen en espera, sin formar parte de la aceptación visual actual.
 
 ## 1. Preparación
 
@@ -15,30 +15,33 @@
 - [ ] La bandera visible es 🇮🇹 y el alcance se identifica como Español → Italiano.
 - [ ] No aparecen selectores de idioma personalizado ni catálogos de otras lenguas.
 - [ ] La navegación inferior mantiene las secciones y estados establecidos en PRODUCT_SPEC.md.
+- [ ] Al salir de Teoría y volver a seleccionarla, se muestra la jerarquía con todas las unidades colapsadas; volver desde el detalle de un subtema sin cambiar de sección conserva la unidad expandida.
 - [ ] Al cambiar de pantalla o volver desde un detalle, se conserva la navegación prevista y se detiene el audio anterior.
 
-## 3. Teoría — Unidades 1 y 2
+## 3. Teoría — Unidades 1 a 3
 
-- [ ] Unidad 1 conserva sus cuatro subtemas y contenido aprobado sin regresiones.
-- [ ] Unidad 2 conserva sus cuatro subtemas: Países e idiomas, Artículos y concordancia, Artículos y adjetivos, Edad y procedencia.
-- [ ] Las tablas mantienen tamaño de texto de 15 px en móvil y 17 px en escritorio.
-- [ ] Las palabras no se cortan arbitrariamente; el texto salta entre palabras y no provoca scroll horizontal de página.
+- [ ] Unidades 1 y 2 conservan sus ocho subtemas y contenido aprobado sin regresiones.
+- [ ] Unidad 3 presenta sus nueve subtemas desarrollados: Familia, Profesiones, Rutinas y lugares, Días y fechas, Presente habitual, Pasado (passato prossimo), Futuro simple, Rutinas diarias y La hora.
+- [ ] Todos los subtemas desarrollados usan la misma estructura: introducción breve, bloques de referencia agrupados y ejemplos aplicados cuando corresponda.
+- [ ] Todos los subtemas desarrollados aplican la jerarquía: título de sección Teoría 24 px; ruta 12 px; categoría 11 px; título de subtema 22 px; títulos internos/ejemplos 17 px; contenido (introducción, explicaciones, reglas, listas y celdas de tablas) 15 px; encabezados de tablas 14 px, tanto en móvil como en escritorio.
+- [ ] El contador de posición (por ejemplo, 3/4) aparece al extremo derecho de la misma fila que la ruta Etapa > Unidad; no aparece junto al título del subtema.
+- [ ] Introducciones, párrafos explicativos, reglas y contenido de celdas mantienen exactamente 15 px; solo los encabezados de tabla usan un tamaño diferente.
+- [ ] Las tablas usan padding 8 px vertical × 10 px horizontal y márgenes 7 px superior / 12 px inferior.
+- [ ] Todas las tablas dimensionan automáticamente sus columnas según el contenido: etiquetas/palabras cortas ocupan solo el ancho necesario y las columnas con frases reciben más espacio; solo se igualan si el contenido es comparable o hay una razón pedagógica. El texto salta entre palabras, no se parte arbitrariamente y no provoca scroll horizontal de página.
 - [ ] Los encabezados, columnas, traducciones y ejemplos mantienen la jerarquía definida en PRODUCT_SPEC.md.
-- [ ] Cada fragmento italiano tiene pronunciación individual en locale `it-IT`.
-- [ ] En Países e idiomas no aparecen botones Play; tocar cada forma italiana reproduce solo esa forma.
-- [ ] En formas separadas por /, guion o raya, cada variante se pronuncia por separado y el separador original sigue visible.
-- [ ] La traducción española entre paréntesis aparece solo en la primera columna (País); Gentilicio e Idioma no repiten traducciones.
-- [ ] Las tres columnas de Países e idiomas tienen el mismo ancho; las celdas de cada fila mantienen altura y alineación uniformes.
+- [ ] Todo fragmento italiano es pronunciable al tocar el propio texto y utiliza locale `it-IT`; no aparecen botones Play ni iconos de altavoz en Teoría. En prosa y títulos las expresiones italianas están en negrita y cursiva sin comillas angulares; en tablas, en negrita sin cursiva.
+- [ ] En formas separadas por /, guion o raya, cada variante se pronuncia por separado y se ve un solo separador «/» (nunca «//»); guiones y rayas originales se conservan.
+- [ ] La traducción española aparece en su columna/contexto de explicación y nunca se reproduce con voz italiana.
+- [ ] En Países e idiomas, la traducción española entre paréntesis aparece solo junto al país; gentilicio e idioma no repiten traducciones.
+- [ ] La navegación Anterior/Siguiente y el retorno mantienen el subtema y la unidad correctos. Al llegar al final de un tema, queda un margen visible suficiente antes de los botones; el último texto no queda cubierto por ellos.
 
-- [ ] El español se presenta como idioma de explicación y traducción, nunca se reproduce con voz italiana.
+## 4. Teoría — Unidades 4 a 6
 
-## 4. Teoría — Unidades 3 a 6
-
-- [ ] Se mantienen los títulos y subtemas previstos de las seis unidades.
-- [ ] Al abrir cualquier subtema de Unidades 3–6, se muestra su título, categoría y ruta de navegación.
-- [ ] El cuerpo del subtema permanece completamente vacío: sin párrafos, tablas, ejemplos, texto de relleno ni datos residuales.
-- [ ] La navegación Anterior/Siguiente funciona sin introducir contenido no desarrollado.
-- [ ] Ningún cambio de estilo o navegación modifica el contenido de Unidades 1 y 2.
+- [ ] Se mantienen los títulos y subtemas previstos.
+- [ ] Al abrir cualquier subtema, se muestra su título, categoría y ruta de navegación.
+- [ ] El cuerpo permanece completamente vacío: sin párrafos, tablas, ejemplos, texto de relleno ni datos residuales.
+- [ ] La navegación Anterior/Siguiente no introduce contenido no desarrollado.
+- [ ] Ningún cambio de estilo o navegación modifica las Unidades 1–3.
 
 ## 5. Estadísticas y persistencia
 
@@ -68,4 +71,24 @@
 | Captura o log sin datos personales | |
 | Severidad | |
 
-**Criterio de salida:** no declarar aceptada una versión si falla una prueba de navegación, contenido, persistencia o pronunciación de las Unidades 1 y 2, o si aparece contenido dentro de Unidades 3–6.
+**Criterio de salida:** no declarar aceptada una versión si falla una prueba de navegación, contenido, persistencia o pronunciación de las Unidades 1–3, o si aparece contenido dentro de Unidades 4–6.
+
+
+### Ajuste de separación de tablas (30-11-2026)
+
+- [ ] En los subtemas desarrollados, el espacio inmediatamente anterior a cada tabla se percibe reducido a la mitad (margen superior 3,5 px).
+- [ ] El espacio inmediatamente posterior a cada tabla se percibe reducido a la mitad (margen inferior 6 px).
+- [ ] La separación entre párrafo y tabla, y entre encabezado y tabla, se mantiene compacta sin que el texto se adhiera visualmente a la tabla.
+
+
+## Revisión visual — espaciado y columnas de Teoría (30-11-2026)
+- En Unidad 2, revisar «Artículos y concordancia» y «Artículos y adjetivos»: separación entre introducción, encabezados y tablas; confirmar que los bloques tabulares no dejan huecos mayores que otros subtemas.
+- En «Artículos y adjetivos», comprobar las tres tablas y el espacio antes/después de cada una.
+- En Unidad 3, subtema «Pasado (passato prossimo)», comprobar que las columnas de cada tabla se dimensionan según el contenido, sin reparto igualitario forzado, y que las expresiones largas se ajustan entre palabras sin desbordarse.
+- Verificar en Android en orientación vertical; revisar también escritorio/responsive si se dispone de navegador.
+
+
+## Reinicio del estado al seleccionar secciones
+- [ ] Expandir una unidad en Teoría, cambiar a Estadísticas y volver a Teoría: la jerarquía aparece colapsada.
+- [ ] Seleccionar una vista de idioma en Estadísticas, cambiar a Teoría y volver a Estadísticas: el gráfico vuelve a «Global».
+- [ ] Abrir un subtema y usar su flecha de retorno sin cambiar de sección: se conserva la unidad expandida.

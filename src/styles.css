@@ -296,7 +296,6 @@
 .theory-pronoun-table th{background:#edf2f7;color:#53677e;font-size:11px;text-transform:uppercase;letter-spacing:.5px}
 .theory-pronoun-table td:first-child{width:54%}
 .theory-target-word{font-size:19px;font-weight:800;color:#1e4269}
-.theory-pronoun-table .speak-button{margin-left:5px;vertical-align:middle}
 .theory-footnote{font-size:11px;color:#8491a1;line-height:1.5}
 .theory-example{margin-top:16px;padding:15px;border-radius:13px;background:#eef3f8}
 .theory-example>span{display:block;margin-bottom:8px;font-size:11px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:#70839a}
@@ -1344,8 +1343,6 @@ body:has(#screen-theory.is-theory-detail-open)>.app-shell>.topbar{display:none!i
   #screen-theory .adjective-examples-table th{font-size:12px!important}
   #screen-theory .adjective-examples-table td p{font-size:15px!important;line-height:1.5!important}
 }
-#screen-theory .adjective-vocabulary-table .speak-button,
-#screen-theory .adjective-examples-table .speak-button{margin-left:4px;vertical-align:middle}
 
 
 
@@ -1375,14 +1372,13 @@ body:has(#screen-theory.is-theory-detail-open)>.app-shell>.topbar{display:none!i
 }
 
 
-/* Global standard: every Theory subtopic table uses the same body-text size as Articles and Adjectives. */
+/* Global standard: every Theory subtopic table uses the same body-text size. */
 #screen-theory #theory-description table tbody td,
 #screen-theory #theory-description table tbody td p,
 #screen-theory #theory-description table tbody td li,
 #screen-theory #theory-description table tbody td strong,
 #screen-theory #theory-description table tbody td .theory-target-word,
-#screen-theory #theory-description table tbody td .theory-target-tap,
-#screen-theory #theory-description table tbody td .speak-button{
+#screen-theory #theory-description table tbody td .theory-target-tap{
   font-size:17px!important;
   line-height:1.5!important;
 }
@@ -1392,8 +1388,7 @@ body:has(#screen-theory.is-theory-detail-open)>.app-shell>.topbar{display:none!i
   #screen-theory #theory-description table tbody td li,
   #screen-theory #theory-description table tbody td strong,
   #screen-theory #theory-description table tbody td .theory-target-word,
-  #screen-theory #theory-description table tbody td .theory-target-tap,
-  #screen-theory #theory-description table tbody td .speak-button{
+  #screen-theory #theory-description table tbody td .theory-target-tap{
     font-size:15px!important;
     line-height:1.5!important;
   }
@@ -1438,3 +1433,50 @@ body:has(#screen-theory.is-theory-detail-open)>.app-shell>.topbar{display:none!i
 #screen-theory #theory-description table.country-language-table .theory-variant-separator {
   white-space:normal;
 }
+
+
+/* Canonical Theory layout: every developed subtopic shares an intro and grouped reference sections. */
+#screen-theory #theory-description .theory-subtopic-content{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  width:100%;
+  min-width:0;
+}
+#screen-theory #theory-description .theory-subtopic-intro{
+  margin:0;
+  color:#44566d;
+  font-size:15px;
+  line-height:1.6;
+}
+#screen-theory #theory-description .theory-content-section{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  min-width:0;
+}
+#screen-theory #theory-description .theory-content-section h3{
+  margin:4px 0 0;
+  color:#29425f;
+  font-size:15px;
+  line-height:1.35;
+}
+#screen-theory #theory-description .theory-content-section p{
+  margin:0;
+}
+#screen-theory #theory-description .theory-content-section table{
+  width:100%!important;
+  max-width:100%;
+  table-layout:auto!important;
+  margin:0;
+}
+#screen-theory #theory-description .theory-content-section th,
+#screen-theory #theory-description .theory-content-section td{
+  white-space:normal;
+  overflow-wrap:break-word;
+  word-break:normal;
+  hyphens:none;
+  vertical-align:middle;
+}
+#screen-theory #theory-description .theory-speech-variant{white-space:normal}
+#screen-theory #theory-description .theory-target-tap{cursor:pointer;touch-action:manipulation}

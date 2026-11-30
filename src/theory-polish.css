@@ -1,0 +1,176 @@
+/* Teoría: tipografía uniforme, lectura italiana y controles anclados al viewport. */
+#screen-theory .theory-target-word,
+#screen-theory .theory-speech-variant,
+#screen-theory .theory-variant-separator,
+#screen-theory em,
+#screen-theory strong.theory-target-word {
+  font-size: inherit !important;
+  font-weight: inherit;
+  line-height: inherit;
+}
+#screen-theory .theory-target-word,
+#screen-theory em {
+  font-style: italic;
+}
+#screen-theory .theory-bilingual-table .theory-target-word,
+#screen-theory .theory-bilingual-table em {
+  font-style: normal;
+}
+#screen-theory .theory-slide-content {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  justify-content: flex-start;
+  padding-bottom: calc(56px + env(safe-area-inset-bottom)) !important;
+  scroll-padding-top: 12px;
+  scroll-padding-bottom: 56px;
+}
+#screen-theory .theory-slide-footer {
+  position: fixed;
+  z-index: 45;
+  left: 50%;
+  bottom: calc(76px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  width: min(900px, calc(100% - 28px));
+  margin: 0;
+  padding: 10px 0 8px;
+  background: #f3f5f8;
+  border-top: 1px solid #dfe4ec;
+}
+#screen-theory .theory-detail-inline {
+  padding-bottom: calc(90px + env(safe-area-inset-bottom));
+}
+#screen-theory .theory-detail-sticky-head {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: #f3f5f8;
+}
+@media (max-width: 620px) {
+  #screen-theory .theory-slide-footer {
+    bottom: calc(74px + env(safe-area-inset-bottom));
+    width: calc(100% - 26px);
+  }
+}
+
+/* Fix scroll ownership in the inline lesson detail; keep navigation anchored. */
+#screen-theory .theory-detail-inline{min-height:0;}
+#screen-theory .theory-slide-content{box-sizing:border-box;}
+#screen-theory .theory-detail-inline .theory-slide-content{
+  flex:1 1 auto!important;
+  min-height:0!important;
+  max-height:calc(100dvh - 250px)!important;
+  overflow-y:auto!important;
+  overflow-x:hidden!important;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior-y:contain;
+}
+#screen-theory .theory-target-word,
+#screen-theory .theory-target-tap,
+#screen-theory em,
+#screen-theory strong.theory-target-word{font-weight:750!important;}
+#screen-theory .theory-bilingual-table .theory-target-word,
+#screen-theory .theory-bilingual-table .theory-target-tap,
+#screen-theory .theory-bilingual-table em{font-weight:750!important;font-style:normal!important;}
+@media(max-width:620px){
+  #screen-theory .theory-detail-inline .theory-slide-content{max-height:calc(100dvh - 245px)!important;}
+}
+
+/* Greeting variants wrap naturally while the global content-led sizing rule sets columns. */
+#screen-theory .theory-greetings-table .theory-speech-variant,
+#screen-theory .theory-greetings-table .theory-target-tap{display:inline;white-space:normal;overflow-wrap:normal;}
+
+
+/* 30-11-2026: calibrated typography and table spacing shared by every developed Theory subtopic. */
+#screen-theory #theory-title{font-size:22px!important}
+#screen-theory #theory-description .theory-subtopic-intro{font-size:15px!important}
+#screen-theory #theory-description .theory-content-section h3{
+  margin:4px 0 0!important;
+  font-size:17px!important;
+}
+#screen-theory #theory-description .theory-content-section p,
+#screen-theory #theory-description .theory-content-section li,
+#screen-theory #theory-description .theory-content-section .theory-rule-list,
+#screen-theory #theory-description .theory-content-section .theory-rule-list li{font-size:15px!important}
+/* Halve whitespace around every theory table. */
+#screen-theory #theory-description .theory-content-section table{margin:3.5px 0 6px!important}
+#screen-theory #theory-description .theory-content-section table thead th{
+  padding:8px 10px!important;
+  font-size:14px!important;
+}
+#screen-theory #theory-description .theory-content-section table tbody td,
+#screen-theory #theory-description .theory-content-section table tbody td *{font-size:15px!important}
+#screen-theory #theory-description .theory-content-section table th,
+#screen-theory #theory-description .theory-content-section table td{padding:8px 10px!important}
+
+
+/* 30-11-2026: explicit Theory typography hierarchy and route-level progress. */
+#screen-theory .section-detail-title{font-size:24px!important}
+#screen-theory .theory-route-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  min-width:0;
+  margin:0 0 8px 54px;
+}
+#screen-theory #theory-breadcrumb{
+  flex:1 1 auto;
+  min-width:0;
+  margin:0!important;
+  font-size:12px!important;
+  line-height:1.35;
+}
+#screen-theory #theory-category{font-size:11px!important}
+#screen-theory #theory-title{font-size:22px!important}
+#screen-theory #theory-counter{
+  flex:0 0 auto;
+  margin:0;
+  padding:0!important;
+  font-size:12px!important;
+  line-height:1.35;
+  text-align:right;
+  white-space:nowrap;
+}
+#screen-theory #theory-description .theory-subtopic-intro,
+#screen-theory #theory-description .theory-content-section p,
+#screen-theory #theory-description .theory-content-section li,
+#screen-theory #theory-description .theory-content-section .theory-rule-list,
+#screen-theory #theory-description .theory-content-section .theory-rule-list li,
+#screen-theory #theory-description .theory-content-section table tbody td,
+#screen-theory #theory-description .theory-content-section table tbody td *{font-size:15px!important}
+#screen-theory #theory-description .theory-content-section h3{font-size:17px!important}
+#screen-theory #theory-description .theory-content-section table thead th{font-size:14px!important}
+@media(max-width:620px){
+  #screen-theory .theory-route-row{margin-left:51px;gap:8px}
+}
+
+
+/* 30-11-2026: compactar la separación entre bloques tabulares de Artículos y adjetivos. */
+#screen-theory #theory-description .theory-subtopic-content.theory-compact-table-spacing{
+  gap:8px!important;
+}
+
+/* Past tables use the same content-proportional column sizing as every other table. */
+#screen-theory #theory-description table.theory-past-table th,
+#screen-theory #theory-description table.theory-past-table td{vertical-align:middle;}
+
+
+/* Global content-proportional sizing: intrinsic column needs determine each width.
+   Short labels stay compact; columns with longer phrases receive the remaining space. */
+#screen-theory #theory-description table{
+  display:table;
+  width:100%!important;
+  max-width:100%!important;
+  table-layout:auto!important;
+}
+#screen-theory #theory-description table th,
+#screen-theory #theory-description table td{
+  width:auto!important;
+  min-width:0;
+  white-space:normal!important;
+  overflow-wrap:normal!important;
+  word-break:normal!important;
+  hyphens:none!important;
+  vertical-align:middle;
+}

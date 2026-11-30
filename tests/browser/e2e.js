@@ -23,6 +23,41 @@ async function waitForServer() {
   throw new Error("The application server did not become ready.");
 }
 
+
+async function assertTheoryTypography(page, body) {
+  assert.equal(await page.locator(".section-detail-title").evaluate(el => getComputedStyle(el).fontSize), "24px", "Theory section title should use 24px");
+  assert.equal(await page.locator("#theory-breadcrumb").evaluate(el => getComputedStyle(el).fontSize), "12px", "route should use 12px");
+  assert.equal(await page.locator("#theory-category").evaluate(el => getComputedStyle(el).fontSize), "11px", "category should use 11px");
+  assert.equal(await page.locator("#theory-title").evaluate(el => getComputedStyle(el).fontSize), "22px", "subtopic title should use 22px");
+  assert.equal(await page.locator("#theory-counter").evaluate(el => getComputedStyle(el).fontSize), "12px", "route-level counter should use 12px");
+  assert.ok(await page.locator("#theory-counter").evaluate(el => el.parentElement.classList.contains("theory-route-row")), "subtopic counter should share the route row");
+  assert.ok(await page.locator("#theory-counter").evaluate(el => {
+    const counter=el.getBoundingClientRect(), route=el.parentElement.getBoundingClientRect();
+    return Math.abs(counter.top-route.top)<2 && counter.right<=route.right+1 && counter.right>route.left;
+  }), "counter should be aligned at the far right of the route row");
+  assert.equal(await body.locator(".theory-subtopic-intro").evaluate(el => getComputedStyle(el).fontSize), "15px", "introduction should use the common 15px content size");
+  const headings = await body.locator(".theory-content-section h3").evaluateAll(nodes => nodes.map(el => ({size:getComputedStyle(el).fontSize, margin:getComputedStyle(el).marginTop})));
+  assert.ok(headings.every(item => item.size === "17px" && item.margin === "4px"), "subsection/example headings should use 17px with a 4px top margin; actual: " + JSON.stringify(headings));
+  const proseAndCells = await body.locator(".theory-content-section p, .theory-content-section li, .theory-content-section .theory-rule-list, .theory-content-section table tbody td, .theory-content-section table tbody td *").evaluateAll(nodes => nodes.map(el => getComputedStyle(el).fontSize));
+  assert.ok(proseAndCells.every(size => size === "15px"), "introduction, explanations, rules and table body content should all use the same 15px size");
+  const tables = body.locator(".theory-content-section table");
+  assert.ok(await tables.count() > 0, "developed subtopics should retain reference tables");
+  for (let i=0; i<await tables.count(); i++) {
+    const metrics = await tables.nth(i).evaluate(el => ({
+      top:getComputedStyle(el).marginTop,
+      bottom:getComputedStyle(el).marginBottom,
+      layout:getComputedStyle(el).tableLayout,
+      headers:[...el.querySelectorAll("thead th")].map(cell => [getComputedStyle(cell).fontSize,getComputedStyle(cell).paddingTop,getComputedStyle(cell).paddingRight,getComputedStyle(cell).paddingBottom,getComputedStyle(cell).paddingLeft,getComputedStyle(cell).width]),
+      cells:[...el.querySelectorAll("tbody td")].map(cell => [getComputedStyle(cell).fontSize,getComputedStyle(cell).paddingTop,getComputedStyle(cell).paddingRight,getComputedStyle(cell).paddingBottom,getComputedStyle(cell).paddingLeft,...[...cell.querySelectorAll("*")].map(child=>getComputedStyle(child).fontSize)])
+    }));
+    assert.equal(metrics.top, "3.5px", "table G should have a halved 3.5px top margin");
+    assert.equal(metrics.bottom, "6px", "table G should have a halved 6px bottom margin");
+    assert.equal(metrics.layout, "auto", "every Theory table should size columns from intrinsic content needs");
+    assert.ok(metrics.headers.length > 0 && metrics.headers.every(v => v.slice(0,5).join("|") === "14px|8px|10px|8px|10px"), "table headers G should use 14px and 8px × 10px padding");
+    assert.ok(metrics.cells.every(v => v.slice(0,5).join("|") === "15px|8px|10px|8px|10px" && v.slice(5).every(size => size === "15px")), "table body G should use 15px and 8px × 10px padding");
+  }
+}
+
 try {
   await waitForServer();
   browser = await chromium.launch({ headless: true });
@@ -92,7 +127,13 @@ try {
   for (let i = 0; i < unitOneChecks.length; i++) {
     await unitOneTopics.nth(i).click();
     assert.equal(await page.locator("#theory-title").innerText(), unitOneChecks[i].title, "Unit 1 topic title should match its content");
-    const topicText = await page.locator("#theory-description").innerText();
+    const topicBody = page.locator("#theory-description");
+    const topicText = await topicBody.innerText();
+    assert.equal(await topicBody.locator(".theory-subtopic-content").count(),1,"Unit 1 should use the shared subtopic wrapper");
+    assert.equal(await topicBody.locator(".theory-subtopic-intro").count(),1,"Unit 1 should use the shared introduction block");
+    await assertTheoryTypography(page, topicBody);
+    assert.ok(await topicBody.locator(".theory-content-section").count()>0,"Unit 1 reference content should use shared sections");
+    assert.equal(await topicBody.locator(".speak-button").count(),0,"Unit 1 should not show Play or speaker buttons");
     const allUnitOneTableCells = page.locator("#theory-description table tbody td");
     assert.ok(await allUnitOneTableCells.count() > 0, "each Unit 1 subtopic should render its comparison table");
     assert.ok((await allUnitOneTableCells.evaluateAll(cells => cells.map(cell => getComputedStyle(cell).fontSize))).every(size => size === "15px"), "all Unit 1 subtopic table body cells should use the common 15px mobile size");
@@ -103,6 +144,10 @@ try {
       const greetingCell = page.locator("#theory-description table tbody tr").first().locator("td").first();
       assert.equal(await greetingCell.locator(".theory-speech-variant").count(), 2, "paired greeting variants should share one cell with separate speech controls");
       assert.ok((await greetingCell.innerText()).includes("Buonasera"), "the second greeting variant should remain in the same cell");
+      const greetingTable = page.locator("#theory-description .theory-greetings-table");
+      const columnWidths = await greetingTable.locator("thead th").evaluateAll(nodes=>nodes.map(node=>Math.round(node.getBoundingClientRect().width)));
+      assert.equal(await greetingTable.evaluate(el=>getComputedStyle(el).tableLayout),"auto","greeting columns should follow their content rather than a fixed equal split");
+      assert.equal(await greetingCell.locator(".theory-speech-variant").first().evaluate(el=>getComputedStyle(el).whiteSpace),"normal","Italian greeting phrases should wrap instead of pushing the Spanish column");
     }
     if (i === 1) {
       const nameQuestionCell = page.locator("#theory-description table tbody tr").nth(1).locator("td").first();
@@ -114,16 +159,26 @@ try {
     }
     if (i === 3) {
       assert.ok(topicText.includes("omitir el pronombre sujeto") && topicText.includes("Lei") && topicText.includes("tercera persona singular"), "Unit 1 should explain subject omission and formal Lei agreement");
+      assert.equal(await page.locator("#theory-description .theory-verb-comparison-table tbody tr td:first-child .theory-target-tap").count(),8,"all Unit 1 person labels, including lui and lei separately, should be pronounceable");
       assert.ok(topicText.includes("Sono di Santiago.") && topicText.includes("Sto bene."), "essere and stare should be contextualized with Italian examples");
       const verbHeading = page.locator("#theory-description h3").nth(1);
-      assert.equal(await verbHeading.innerText(), "Verbos «Essere» (ser) y «Stare» (estar)", "Italian terms in subtopic headings should be italicized, quoted and translated");
+      assert.equal(await verbHeading.innerText(), "Verbos Essere (ser) y Stare (estar)", "Italian terms in subtopic headings should be bold-italic and translated without quote marks");
       assert.equal(await verbHeading.locator("em").count(), 2, "Italian terms should be italicized only in the heading");
+      assert.ok(await verbHeading.locator("em").evaluateAll(nodes=>nodes.every(node=>getComputedStyle(node).fontWeight==="750")),"Italian terms in headings must also be bold");
+      assert.ok(!(await verbHeading.innerText()).includes("«") && !(await verbHeading.innerText()).includes("»"),"Italian expressions must not retain angle quote delimiters");
+      const introItalian=page.locator("#theory-description .theory-subtopic-intro .theory-target-word").first();
+      assert.equal(await introItalian.evaluate(el=>getComputedStyle(el).fontStyle),"italic","Italian expressions in prose must be italic");
+      assert.equal(await introItalian.evaluate(el=>getComputedStyle(el).fontWeight),"750","Italian expressions in prose must be bold");
+      const tableItalian=page.locator("#theory-description table .theory-target-word").first();
+      assert.equal(await tableItalian.evaluate(el=>getComputedStyle(el).fontStyle),"normal","Italian expressions in tables must not be italic");
+      assert.equal(await tableItalian.evaluate(el=>getComputedStyle(el).fontWeight),"750","Italian expressions in tables must remain bold");
       const verbTable = page.locator("#theory-description table").nth(1);
       assert.deepEqual((await verbTable.locator("thead th").allInnerTexts()).map(value => value.toLowerCase()), ["persona","essere","stare"], "table headers must remain plain, without italics, quotes or translations");
       assert.equal(await verbTable.locator("thead em").count(), 0, "table headers must not inherit Italian title formatting");
       const verbTableSizes = await verbTable.locator("tbody tr").first().locator("td").evaluateAll(cells => cells.map(cell => getComputedStyle(cell).fontSize));
       assert.equal(new Set(verbTableSizes).size, 1, "all columns in the final verb table should use the same font size");
     }
+    assert.equal(await page.locator("#theory-description .theory-variant-separator").evaluateAll(nodes=>nodes.some(node=>node.textContent.includes("//"))),false,"Unit 1 variants must use a single slash separator");
     const italianTargets = page.locator("#theory-description table tbody td:first-child .theory-target-word");
     assert.ok(await italianTargets.count() > 0, "each Unit 1 topic should expose Italian target expressions in its content tables");
     const italianCellSize = await page.locator("#theory-description table").first().locator("tbody tr").first().locator("td").first().locator(".theory-target-word").first().evaluate(el => getComputedStyle(el).fontSize);
@@ -169,6 +224,11 @@ try {
     const check=unitTwoChecks[i];
     assert.equal(await page.locator("#theory-title").innerText(),check.title,"Unit 2 topic title should match its content");
     const body=page.locator("#theory-description");
+    assert.equal(await body.locator(".theory-subtopic-content").count(),1,"every developed topic should use the shared content wrapper");
+    assert.equal(await body.locator(".theory-subtopic-intro").count(),1,"every developed topic should begin with one concise introduction");
+    await assertTheoryTypography(page, body);
+    assert.ok(await body.locator(".theory-content-section").count()>0,"every developed topic should group its reference material into sections");
+    assert.equal(await body.locator(".speak-button").count(),0,"Theory must not show Play or speaker buttons");
     const allTableCells=body.locator("table tbody td");
     if (await allTableCells.count()) {
       const tableBodySizes=await allTableCells.evaluateAll(cells=>cells.map(cell=>getComputedStyle(cell).fontSize));
@@ -176,9 +236,10 @@ try {
     }
     const bodyText=(await body.innerText()).replace(/\s+/g," ").trim();
     for (const term of check.terms) assert.ok(bodyText.includes(term), "Unit 2 content should include "+term);
+    assert.equal(await body.locator(".theory-variant-separator").evaluateAll(nodes=>nodes.some(node=>node.textContent.includes("//"))),false,"Unit 2 variants must use a single slash separator");
     if (check.heading) {
       const heading=body.locator("h3").filter({hasText:check.heading}).first();
-      assert.ok(await heading.locator("em").count()>0,"Italian headings should use italics and angle quotes");
+      assert.ok(await heading.locator("em").count()>0,"Italian headings should use bold italics without angle quotes");
       assert.ok((await heading.innerText()).includes(" ("),"Italian headings should include Spanish translations");
     }
     const tables=body.locator("table");
@@ -197,11 +258,17 @@ try {
       assert.ok(widths.every(width=>width>0),"table columns should have measurable widths");
     }
     if(i===1) {
+      const articleLayout=await body.locator(".theory-subtopic-content").evaluate(el=>({gap:getComputedStyle(el).gap,margins:[...el.querySelectorAll("table")].map(table=>getComputedStyle(table).margin)}));
+      assert.equal(articleLayout.gap,"8px","article subtopic should use compact, consistent spacing between table sections");
+      assert.ok(articleLayout.margins.every(margin=>margin==="3.5px 0px 6px"),"article tables should retain the common 3.5px/6px outer margins");
       assert.equal(await body.locator(".theory-rule-list").count(),0,"article intro should not be a bullet list");
       assert.equal(await body.locator(".theory-slide-text").count(),2,"article subtopic should explain concordance and plural indefinite forms");
       assert.ok(!(await body.innerText()).includes("…"),"article rules should not end in an unexplained ellipsis");
     }
     if(i===2) {
+      const adjectiveLayout=await body.locator(".theory-subtopic-content").evaluate(el=>({gap:getComputedStyle(el).gap,margins:[...el.querySelectorAll("table")].map(table=>getComputedStyle(table).margin)}));
+      assert.equal(adjectiveLayout.gap,"8px","adjective subtopic should use compact, consistent spacing between table sections");
+      assert.ok(adjectiveLayout.margins.every(margin=>margin==="3.5px 0px 6px"),"adjective tables should retain the common 3.5px/6px outer margins");
       assert.equal(await body.locator(".theory-slide-text").count(),1,"adjectives should retain one introductory paragraph");
       assert.equal(await body.locator(".theory-rule-list").count(),0,"adjective rules should use a simple table, not extended bullets");
       const rules=body.locator(".adjective-rules-table");
@@ -244,14 +311,58 @@ try {
       assert.equal(await countryTargets.count(),1,"Italian country name should remain individually tappable for pronunciation");
       const demonymTargets=firstRow.locator("td").nth(1).locator(".theory-target-tap[role=button]");
       assert.equal(await demonymTargets.count(),2,"slash-separated demonym forms should have independent pronunciation targets");
-      assert.ok((await firstRow.locator("td").nth(1).innerText()).includes("italiano / italiana"),"the original separator should remain visible between separately pronounceable forms");
+      assert.equal(await firstRow.locator("td").nth(1).locator(".theory-variant-separator").first().getAttribute("data-separator"),"/","the original slash separator should remain visible between separately pronounceable forms");
       for(let cellIndex=1;cellIndex<3;cellIndex++) assert.ok(await firstRow.locator("td").nth(cellIndex).locator(".theory-target-tap[role=button]").count()>0,"Italian demonym/language forms should remain individually tappable for pronunciation");
-      assert.equal(await body.locator(".theory-slide-text").count(),0,"country subtopic should not contain an unnecessary closing paragraph");
+      assert.equal(await body.locator(".theory-subtopic-intro").count(),1,"country subtopic should use the shared introduction block");
     }
     if(i===3) { assert.ok(!(await body.innerText()).includes("(formal)"),"translations should not contain parenthetical mini-explanations"); assert.ok((await body.innerText()).includes("Hai / sei") && (await body.innerText()).includes("ha / è"),"age and origin should distinguish informal and formal forms"); }
     await page.locator("#theory-back").click();
   }
-  for (let unitIndex=2;unitIndex<await unitRows.count();unitIndex++) {
+  await unitRows.nth(2).click();
+  const unitThreeTopics=page.locator("#theory-tree .theory-tree-topic");
+  const unitThreeChecks=[
+    {title:"Familia",terms:["la madre","il padre","i genitori","Mia sorella si chiama Anna."]},
+    {title:"Profesiones",terms:["il medico","la medica","lo studente","la studentessa","Sono insegnante."]},
+    {title:"Rutinas y lugares",terms:["svegliarsi","fare colazione","la casa","l’ufficio","Mi sveglio alle sette."]},
+    {title:"Días y fechas",terms:["lunedì","domenica","gennaio","Il mio compleanno è il primo maggio."]},
+    {title:"Presente habitual",terms:["Modelo -are","Modelo -ere","Modelo -ire","parliamo","prendiamo","dormiamo","Lavoro in ufficio."]},
+    {title:"Pasado (passato prossimo)",displayTitle:"Pasado (Passato prossimo (pretérito perfecto compuesto))",terms:["avere","essere","-ato","fatto","Sono arrivata a casa.","Ieri ho studiato italiano."]},
+    {title:"Futuro simple",terms:["futuro semplice","parlerò","prenderai","sar-","Domani lavorerò da casa."]},
+    {title:"Rutinas diarias",terms:["Mi sveglio alle sette.","Faccio colazione e vado al lavoro.","Vado a letto alle dieci e mezza."]},
+    {title:"La hora",terms:["Che ora è?","È l’una.","Sono le due.","e un quarto","meno un quarto","A che ora lavori?"]}
+  ];
+  assert.deepEqual(await unitThreeTopics.locator(".theory-tree-topic-name").allInnerTexts(),unitThreeChecks.map(item=>item.title),"Unit 3 should retain the nine planned subtopics in the specified order");
+  for(let i=0;i<unitThreeChecks.length;i++){
+    await unitThreeTopics.nth(i).click();
+    const check=unitThreeChecks[i];
+    assert.equal(await page.locator("#theory-title").innerText(),check.displayTitle || check.title,"Unit 3 topic title should match its content");
+    const body=page.locator("#theory-description");
+    assert.equal(await body.locator(".theory-subtopic-content").count(),1,"Unit 3 should use the shared content wrapper");
+    assert.equal(await body.locator(".theory-subtopic-intro").count(),1,"Unit 3 should include one concise introduction");
+    await assertTheoryTypography(page, body);
+    assert.ok(await body.locator(".theory-content-section").count()>0,"Unit 3 should group its reference content into sections");
+    assert.ok(await body.locator("table").count()>0,"each Unit 3 topic should include a reference table");
+    assert.equal(await body.locator(".speak-button").count(),0,"no Play or speaker buttons should appear in Unit 3");
+    const content=(await body.innerText()).replace(/\s+/g," ");
+    if(check.title==="Presente habitual") assert.equal(await body.locator(".theory-reference-table tbody tr td:first-child .theory-target-tap").count(),7,"all present-tense person labels should be individually pronounceable");
+    if(check.title==="Pasado (passato prossimo)") {
+      const pastTables=body.locator("table.theory-past-table");
+      assert.equal(await pastTables.count(),3,"past subtopic should mark all three tables for equal column distribution");
+      const pastWidths=await pastTables.evaluateAll(tables=>tables.map(table=>[...table.querySelectorAll("thead th")].map(cell=>cell.getBoundingClientRect().width)));
+      assert.ok(await pastTables.evaluateAll(tables=>tables.every(table=>getComputedStyle(table).tableLayout==="auto")),"all past tables should size columns according to their own content");
+      assert.ok(await pastTables.evaluateAll(tables=>tables.every(table=>table.scrollWidth<=table.clientWidth+1)),"past tables must not overflow their content container");
+      const participleExample=body.locator(".theory-reference-table tbody tr").first().locator("td").nth(2);
+      assert.equal(await participleExample.locator(".theory-target-tap").count(),2,"infinitive and participle separated by an arrow should be independently pronounceable");
+      assert.equal(await participleExample.locator(".theory-variant-separator").first().getAttribute("data-separator"),"→","the original arrow separator should remain visible");
+    }
+    for(const term of check.terms) assert.ok(content.toLocaleLowerCase().includes(term.toLocaleLowerCase()),"Unit 3 content should include "+term+" in "+check.title);
+    assert.equal(await body.locator(".theory-variant-separator").evaluateAll(nodes=>nodes.some(node=>node.textContent.includes("//"))),false,"Unit 3 variants must use a single slash separator");
+    const targets=body.locator(".theory-target-tap[role=button]");
+    assert.ok(await targets.count()>0,"Italian reference terms should be individually tappable");
+    assert.ok(await targets.evaluateAll(nodes=>nodes.every(node=>node.dataset.locale==="it-IT")),"all pronunciation targets must use Italian voice locale");
+    await page.locator("#theory-back").click();
+  }
+  for (let unitIndex=3;unitIndex<await unitRows.count();unitIndex++) {
     await unitRows.nth(unitIndex).click();
     const laterTopics=page.locator("#theory-tree .theory-tree-topic");
     assert.ok(await laterTopics.count()>0,"later units must retain their planned subtopic titles");
@@ -267,6 +378,8 @@ try {
   await unitRows.nth(1).click();
   const topicButton = page.locator("#theory-tree .theory-tree-topic").first();
   await topicButton.click();
+  const lessonScroller=page.locator("#theory-detail .theory-slide-content");
+  assert.ok(parseFloat(await lessonScroller.evaluate(el=>getComputedStyle(el).paddingBottom))>=56 && parseFloat(await lessonScroller.evaluate(el=>getComputedStyle(el).paddingBottom))<=60,"lesson content should reserve about one third of the previous 170px footer gap");
   assert.equal(await page.locator("#theory-detail").isVisible(), true, "Theory topic detail should open");
   assert.equal(await page.locator("#theory-level-list").isVisible(), false, "detail should replace the dropdown stack in-flow");
   assert.equal(await page.locator("#theory-detail").evaluate(el => getComputedStyle(el).position), "static", "detail should not be fullscreen/fixed");
@@ -287,12 +400,13 @@ try {
    assert.equal(await page.locator(".theory-detail-topbar #theory-audio-toggle").count(), 1, "detail header should include audio control");
    assert.equal(await page.locator(".theory-detail-topbar #theory-breadcrumb").count(), 0, "hierarchy breadcrumb should not occupy the detail header");
    assert.ok(await page.locator("#theory-category").evaluate(el => el.parentElement.classList.contains("theory-topic-heading")), "category and title should align left in their own block");
-  assert.ok(await page.locator("#theory-counter").evaluate(el => el.parentElement.classList.contains("theory-topic-title-row")), "subtopic counter should share the title row");
-  assert.equal(await page.locator(".theory-topic-title-row #theory-counter").count(), 1, "counter should appear exactly once beside the subtopic title");
+  assert.ok(await page.locator("#theory-counter").evaluate(el => el.parentElement.classList.contains("theory-route-row")), "subtopic counter should share the route row");
+  assert.equal(await page.locator(".theory-route-row #theory-counter").count(), 1, "counter should appear exactly once at the right of the route");
+  assert.equal(await page.locator(".theory-topic-title-row #theory-counter").count(), 0, "counter should no longer occupy the subtopic-title row");
   assert.match(await page.locator("#theory-tree [data-category=" + '"vocabulary"' + "] .theory-tree-category-icon").innerText().catch(() => ""), /abc/i, "vocabulary icon should expose bilingual letter glyph");
    assert.ok(await page.locator("#theory-tree .theory-tree-category-icon svg").count() > 0, "category rows should use line icons rather than the former text glyphs");
   assert.equal(await page.locator("#theory-detail .back-control").count(), 1, "detail should contain exactly one back arrow");
-  // Unit 2 remains a content skeleton; use a developed Unit 1 topic for pronunciation interaction.
+  // Use a developed Unit 1 topic for pronunciation interaction; Units 1–3 share the same tap-to-speak model.
   await page.locator("#theory-back").click();
   await unitRows.nth(0).click();
   await page.locator("#theory-tree .theory-tree-topic").first().click();
@@ -315,7 +429,25 @@ try {
   await page.locator("#screen-stats").waitFor({ state: "visible" });
   assert.ok(await page.locator("#statistics-content").count() === 1, "Statistics content should remain mounted");
   assert.equal(await page.locator("#screen-stats > .screen-heading").evaluate(el => getComputedStyle(el).position), "sticky", "Statistics section title should remain fixed while scrolling, like other sections");
-  assert.deepEqual(pageErrors, [], "navigation and preserved sections should not produce browser errors");
+  const statsSelect = page.locator("#stats-view-select");
+  const languageOption = await statsSelect.locator("option").nth(1).getAttribute("value");
+  assert.ok(languageOption, "Statistics should expose a language-specific view for the reset test");
+  await statsSelect.selectOption(languageOption);
+  assert.equal(await statsSelect.inputValue(),languageOption,"Statistics should allow selecting a language-specific view");
+  // Re-entering a section must restore its root state, not the previously selected view.
+  await page.locator('.bottom-nav [data-screen="theory"]').click();
+  await page.locator('.bottom-nav [data-screen="stats"]').click();
+  assert.equal(await page.locator("#stats-view-select").inputValue(),"global","reselecting Statistics should restore the global view");
+  // Re-entering Theory must also restore its root state, not the previously expanded hierarchy.
+  await page.locator('.bottom-nav [data-screen="theory"]').click();
+  assert.equal(await page.locator("#theory-tree .theory-unit-row[aria-expanded='true']").count(),0,"reselecting Theory should collapse every unit");
+  await page.locator("#theory-tree .theory-unit-row").nth(1).click();
+  assert.equal(await page.locator("#theory-tree .theory-unit-row[aria-expanded='true']").count(),1,"the selected unit should expand normally");
+  await page.locator('.bottom-nav [data-screen="stats"]').click();
+  await page.locator('.bottom-nav [data-screen="theory"]').click();
+  assert.equal(await page.locator("#theory-level-list").isVisible(),true,"re-entering Theory should show the hierarchy menu");
+  assert.equal(await page.locator("#theory-tree .theory-unit-row[aria-expanded='true']").count(),0,"leaving and returning to Theory should reset its expanded state");
+  assert.deepEqual(pageErrors, [], "navigation and section-state resets should not produce browser errors");
 
   await context.close();
 } finally {

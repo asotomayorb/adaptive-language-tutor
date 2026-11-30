@@ -6,7 +6,9 @@
   <meta name="theme-color" content="#f3f5f8">
   <title>Adaptive Language Tutor</title>
   <link rel="stylesheet" href="./src/styles.css">
+  <link rel="stylesheet" href="./src/theory-polish.css">
   <script type="module" src="./src/app.js"></script>
+  <script type="module" src="./src/theory-polish.js"></script>
 </head>
 <body>
 <section id="welcome-screen" class="welcome-screen hidden">
@@ -67,12 +69,14 @@
           <h1 class="section-detail-title">Teoría</h1>
           <button id="theory-audio-toggle" class="icon-control audio-toggle" type="button" aria-label="Desactivar audio" aria-pressed="true" title="Audio">🔊</button>
         </header>
-        <p id="theory-breadcrumb" class="theory-breadcrumb hidden"></p>
+        <div class="theory-route-row">
+          <p id="theory-breadcrumb" class="theory-breadcrumb hidden"></p>
+          <span id="theory-counter" class="theory-counter hidden" aria-label="Posición del subtema"></span>
+        </div>
         <div class="theory-topic-heading">
           <p id="theory-category" class="eyebrow"></p>
           <div class="theory-topic-title-row">
             <h2 id="theory-title"></h2>
-            <span id="theory-counter" class="theory-counter hidden" aria-label="Posición del subtema"></span>
           </div>
         </div>
       </div>

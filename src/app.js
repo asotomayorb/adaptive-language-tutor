@@ -22,6 +22,9 @@ function updateAudioStatus(status) {
 }
 
 let currentActivitySpeechSegments = [];
+// Shared Theory hierarchy state must exist before navigation handlers can reset it.
+let expandedTheoryUnit = null;
+let theoryHierarchyReady = false;
 function toggleAudio() {
   const enabled = speech.setEnabled(!speech.enabled);
   if (!enabled) {
@@ -134,10 +137,6 @@ function bindTheoryTargetText(root) {
     const spokenText = target.textContent.trim();
     if (!spokenText) return;
     const adjacentSpeaker = target.nextElementSibling?.matches(".speak-button") ? target.nextElementSibling : null;
-    if (spokenText.length > 48) {
-      if (!adjacentSpeaker) target.insertAdjacentHTML("afterend", " " + speakerButton(spokenText, locale));
-      return;
-    }
     adjacentSpeaker?.remove();
     if (target.dataset.theorySpeechBound === "true") return;
     target.dataset.theorySpeechBound = "true";
@@ -1879,7 +1878,21 @@ function showScreen(name) {
   $("session-view").classList.add("hidden");
   $("app-shell").classList.remove("session-active");
   if (name === "theory") {
+    // The first boot call precedes the Theory data declarations; reset only after
+    // the hierarchy has been rendered once and its state is initialized.
+    if (theoryHierarchyReady) {
+      expandedTheoryUnit = null;
+      activeTheoryUnit = null;
+      activeTheoryTopics = [];
+      activeTheoryIndex = 0;
+      populateTheoryUnits();
+      $("theory-description").replaceChildren();
+      $("theory-title").textContent = "";
+      $("theory-category").textContent = "";
+      $("theory-counter").classList.add("hidden");
+    }
     $("theory-detail").classList.add("hidden");
+    $("screen-theory").classList.remove("is-theory-detail-open");
     $("theory-level-list").classList.remove("hidden");
   }
   if (name === "exercises") {
@@ -1895,7 +1908,12 @@ function showScreen(name) {
     $("topic").value = "daily";
   }
   if (name === "route") renderRouteDashboard();
-  if (name === "stats") refreshDashboard();
+  if (name === "stats") {
+    // Statistics is re-opened at its default global view each time.
+    const statsView = $("stats-view-select");
+    if (statsView) statsView.value = "global";
+    refreshDashboard();
+  }
   document.querySelectorAll(".app-screen").forEach(screen => screen.classList.toggle("hidden", screen.id !== "screen-" + name));
   $("app-shell").classList.remove("session-active");
   document.querySelectorAll(".nav-item").forEach(button => {
@@ -2065,30 +2083,62 @@ function formatItalianTheoryTitle(value) {
     "aggettivi":"adjetivos"
   };
   const terms = Object.keys(translations).sort((a,b) => b.length - a.length).join("|");
-  return String(value).replace(new RegExp("(" + terms + ")","gi"), match => {
+  let plainTitle = String(value).replace(/«\s*([^»]+?)\s*»/g, "$1");
+  Object.entries(translations).forEach(([term,translation]) => {
+    plainTitle = plainTitle.replace(new RegExp("(" + term + ")\\s*\\(" + translation + "\\)", "gi"), "$1");
+  });
+  return plainTitle.replace(new RegExp("(" + terms + ")","gi"), match => {
     const translation = translations[match.toLowerCase()];
     const label = match.charAt(0).toUpperCase() + match.slice(1);
-    return '«<em>' + label + '</em>» (' + translation + ')';
+    return '<em class="theory-target-word">' + label + '</em> (' + translation + ')';
+  });
+}
+function formatItalianQuotedExpressions(markup) {
+  const italianExpressions = new Set([
+    "lei", "essere", "stare", "un / una", "dei", "degli", "delle", "primo",
+    "come stai?", "come sta?", "avere", "essere di", "venire da", "hai / sei", "ha / è"
+  ]);
+  return String(markup).replace(/«([^»<>]+)»/g, (whole, expression) => {
+    const normalized = expression.trim().replace(/\s+/g, " ").toLocaleLowerCase("it");
+    if (!italianExpressions.has(normalized)) return whole;
+    return '<em class="theory-target-word">' + escapeHTML(expression.trim()) + '</em>';
   });
 }
 function renderItalianAppliedTopic(category, index, locale) {
   const renderLines = value => String(value).split("<br>").map(part => escapeHTML(part)).join("<br>");
-  const renderSpokenVariants = value => String(value).replace(/<br\s*\/?>/gi, " / ").split(/\s*(\/|–|—|-)\s*/).filter((part, i) => i % 2 === 0).map(part => {
+  const renderSpokenVariants = value => String(value).replace(/<br\s*\/?\s*>/gi, " / ").replace(/\/\s*\/+/g, " / ").replace(/\/+/g, "/").split(/(\s*\/\s*|\s*[–—]\s*|\s+-\s+|\s*→\s*)/).map((part, partIndex) => {
+    if (partIndex % 2 === 1) {
+      const separator = part.trim();
+      return '<span class="theory-variant-separator" data-separator="' + escapeHTML(separator) + '">' + escapeHTML(part) + '</span>';
+    }
     const phrase = part.trim();
     if (!phrase) return "";
-    return '<span class="theory-speech-variant"><strong class="theory-target-word">' + escapeHTML(phrase) + '</strong> ' + speakerButton(phrase, locale) + '</span>';
-  }).filter(Boolean).join('<span class="theory-variant-separator"> / </span>');
+    return '<span class="theory-speech-variant"><strong class="theory-target-word">' + escapeHTML(phrase) + '</strong></span>';
+  }).join("");
   const rows = items => items.map(([term, meaning, note = ""]) =>
     '<tr><td>' + renderSpokenVariants(term) + '</td><td>' + renderLines(meaning) + '</td>' + (note ? '<td>' + escapeHTML(note) + '</td>' : '') + '</tr>'
   ).join("");
+  const bilingualTable = (className, headers, items) =>
+    '<table class="theory-pronoun-table theory-bilingual-table ' + className + '"><thead><tr>' +
+    headers.map(header => '<th>' + escapeHTML(header) + '</th>').join("") +
+    '</tr></thead><tbody>' + items.map(([italian,spanish,note]) =>
+      '<tr><td>' + renderSpokenVariants(italian) + '</td><td>' + escapeHTML(spanish) + '</td>' +
+      (note ? '<td>' + escapeHTML(note) + '</td>' : '') + '</tr>'
+    ).join("") + '</tbody></table>';
+  const examplesTable = items => bilingualTable("theory-examples-table", ["Italiano","Español"], items);
+  const italianTable = (className, headers, items) =>
+    '<table class="theory-pronoun-table theory-bilingual-table ' + className + '"><thead><tr>' +
+    headers.map(header => '<th>' + escapeHTML(header) + '</th>').join("") +
+    '</tr></thead><tbody>' + items.map(row => '<tr>' + row.map(value => '<td>' + renderSpokenVariants(value) + '</td>').join("") + '</tr>').join("") +
+    '</tbody></table>';
   if (category === "Gramática" && index === 0) {
     const pronouns = [["io","yo"],["tu","tú"],["lui / lei","él / ella"],["Lei","usted (formal)"],["noi","nosotros/as"],["voi","ustedes"],["loro","ellos/as"]];
     const verbs = [["io","sono","sto"],["tu","sei","stai"],["lui / lei","è","sta"],["Lei","è","sta"],["noi","siamo","stiamo"],["voi","siete","state"],["loro","sono","stanno"]];
-    return '<p class="theory-slide-text">El italiano suele omitir el pronombre sujeto porque la terminación verbal normalmente indica la persona: <em>Sono cileno</em> (soy chileno). Se usa para dar énfasis o evitar ambigüedad. «Lei» con mayúscula es el tratamiento formal de «usted» y lleva el verbo en tercera persona singular.</p>' +
+    return '<p class="theory-slide-text">El italiano suele omitir el pronombre sujeto porque la terminación verbal normalmente indica la persona: <em>Sono cileno</em> (soy chileno). Se usa para dar énfasis o evitar ambigüedad. «<span class="theory-target-word">Lei</span>» con mayúscula es el tratamiento formal de «usted» y lleva el verbo en tercera persona singular.</p>' +
       '<h3>Pronombres personales</h3><table class="theory-pronoun-table theory-bilingual-table"><thead><tr><th>Italiano</th><th>Español</th></tr></thead><tbody>' +
-      pronouns.map(([term,meaning]) => '<tr><td><strong class="theory-target-word">' + term + '</strong> ' + speakerButton(term,locale) + '</td><td>' + meaning + '</td></tr>').join("") +
+      pronouns.map(([term,meaning]) => '<tr><td>' + renderSpokenVariants(term) + '</td><td>' + meaning + '</td></tr>').join("") +
       '</tbody></table><h3>Verbos essere y stare</h3><p class="theory-slide-text">«<em>Essere</em>» se usa para identidad, origen, profesión y características. «<em>Stare</em>» aparece, entre otros usos, en expresiones de estado o condición como <em>stare bene</em> (estar bien). No equivalen de forma automática al «ser» y «estar» españoles: el verbo depende de la construcción italiana.</p><table class="theory-pronoun-table theory-bilingual-table theory-verb-comparison-table"><thead><tr><th>Persona</th><th>Essere</th><th>Stare</th></tr></thead><tbody>' +
-      verbs.map(([person,essere,stare]) => '<tr><td>' + person + '</td><td>' + renderSpokenVariants(essere) + '</td><td>' + renderSpokenVariants(stare) + '</td></tr>').join("") +
+      verbs.map(([person,essere,stare]) => '<tr><td>' + renderSpokenVariants(person) + '</td><td>' + renderSpokenVariants(essere) + '</td><td>' + renderSpokenVariants(stare) + '</td></tr>').join("") +
       '</tbody></table><p class="theory-slide-text"><em class="theory-target-word">Sono di Santiago.</em> (Soy de Santiago.) · <em class="theory-target-word">Sto bene.</em> (Estoy bien.)</p>';
   }
   if (category === "Gramática" && index === 1) {
@@ -2124,7 +2174,7 @@ function renderItalianAppliedTopic(category, index, locale) {
       '<h3>Formación de adjetivos</h3><table class="theory-pronoun-table theory-bilingual-table adjective-rules-table"><thead><tr><th>Terminación</th><th>Femenino</th><th>Plural</th></tr></thead><tbody>' +
       adjectiveRules.map(([ending,feminine,plural]) => '<tr><td><strong>' + ending + '</strong></td><td>' + feminine + '</td><td>' + plural + '</td></tr>').join("") +
       '</tbody></table><h3>Adjetivos frecuentes</h3><table class="theory-pronoun-table theory-bilingual-table adjective-vocabulary-table"><thead><tr><th>Italiano</th><th>Español</th></tr></thead><tbody>' +
-      adjectives.map(([word,meaning]) => '<tr><td><strong class="theory-target-word">' + word + '</strong> ' + speakerButton(word,locale) + '</td><td>' + meaning + '</td></tr>').join("") +
+      adjectives.map(([word,meaning]) => '<tr><td>' + renderSpokenVariants(word) + '</td><td>' + meaning + '</td></tr>').join("") +
       '</tbody></table><section class="theory-example adjective-example-block"><h3>Ejemplos</h3><table class="theory-pronoun-table theory-bilingual-table adjective-examples-table"><thead><tr><th>Terminación</th><th>Ejemplo aplicado</th></tr></thead><tbody>' +
       examples.map(([ending,phrase,translation]) => '<tr><td><strong>' + ending + '</strong></td><td>' + renderSpokenVariants(phrase) + '<p>' + translation + '</p></td></tr>').join("") +
       '</tbody></table></section>';
@@ -2144,11 +2194,69 @@ function renderItalianAppliedTopic(category, index, locale) {
         ? '<strong class="theory-target-word">' + escapeHTML(part.trim()) + '</strong>'
         : '<span class="theory-variant-separator">' + escapeHTML(part) + '</span>'
       ).join("");
-      return '<td>' + spoken + (asCountry ? ' <span class="theory-translation">(' + escapeHTML(translation) + ')</span>' : '') + '</td>';
+      return '<td>' + renderSpokenVariants(term) + (asCountry ? ' <span class="theory-translation">(' + escapeHTML(translation) + ')</span>' : '') + '</td>';
     };
-    return '<table class="theory-pronoun-table theory-bilingual-table country-language-table"><thead><tr><th>País</th><th>Gentilicio</th><th>Idioma</th></tr></thead><tbody>' +
+    return '<p class="theory-slide-text">Países, gentilicios e idiomas se presentan juntos para comparar las formas habituales. Las variantes de género se pronuncian por separado.</p><table class="theory-pronoun-table theory-bilingual-table country-language-table"><thead><tr><th>País</th><th>Gentilicio</th><th>Idioma</th></tr></thead><tbody>' +
       countries.map(([country,countryEs,nationality,nationalityEs,language,languageEs]) => '<tr>' + cell(country,countryEs,true) + cell(nationality,nationalityEs) + cell(language,languageEs) + '</tr>').join("") +
       '</tbody></table>';
+  }
+  if (category === "Gramática" && index === 3) {
+    const forms = [
+      ["io","parlo","prendo","dormo"],["tu","parli","prendi","dormi"],
+      ["lui / lei","parla","prende","dorme"],["noi","parliamo","prendiamo","dormiamo"],
+      ["voi","parlate","prendete","dormite"],["loro","parlano","prendono","dormono"]
+    ];
+    return '<p class="theory-slide-text">El presente expresa hábitos, rutinas y hechos actuales. Los verbos regulares se agrupan en tres conjugaciones: <em>-are</em>, <em>-ere</em> e <em>-ire</em>. Las terminaciones cambian según la persona.</p>' +
+      '<h3>Terminaciones en presente</h3><table class="theory-pronoun-table theory-bilingual-table theory-reference-table"><thead><tr><th>Persona</th><th>Modelo <em>-are</em></th><th>Modelo <em>-ere</em></th><th>Modelo <em>-ire</em></th></tr></thead><tbody>' +
+      forms.map(([person,a,e,i]) => '<tr><td>' + renderSpokenVariants(person) + '</td><td>' + renderSpokenVariants(a) + '</td><td>' + renderSpokenVariants(e) + '</td><td>' + renderSpokenVariants(i) + '</td></tr>').join("") +
+      '</tbody></table><h3>Verbos frecuentes irregulares</h3>' +
+      bilingualTable("theory-vocabulary-table",["Italiano","Español"],[["essere","ser / estar"],["avere","tener"],["fare","hacer"],["andare","ir"]]) +
+      '<h3>Ejemplos de rutina</h3>' + examplesTable([["Lavoro in ufficio.","Trabajo en una oficina."],["Prendiamo il treno ogni mattina.","Tomamos el tren cada mañana."],["Dormono otto ore.","Duermen ocho horas."]]);
+  }
+  if (category === "Gramática" && index === 4) {
+    return '<p class="theory-slide-text">El <em>passato prossimo</em> expresa acciones terminadas relacionadas con el pasado. Se forma con el presente de <em>avere</em> o <em>essere</em> más el participio pasado.</p>' +
+      '<h3>Formación del participio regular</h3><table class="theory-pronoun-table theory-bilingual-table theory-reference-table theory-past-table theory-past-table-3"><thead><tr><th>Infinitivo</th><th>Participio</th><th>Ejemplo</th></tr></thead><tbody>' +
+      [["-are","-ato","parlare → parlato"],["-ere","-uto","credere → creduto"],["-ire","-ito","dormire → dormito"]].map(([inf,part,ex]) => '<tr><td>' + renderSpokenVariants(inf) + '</td><td>' + renderSpokenVariants(part) + '</td><td>' + renderSpokenVariants(ex) + '</td></tr>').join("") +
+      '</tbody></table><h3>Elección del auxiliar</h3><p class="theory-slide-text"><em>Avere</em> se usa con muchos verbos transitivos; <em>essere</em> aparece con verbos de movimiento, cambio de estado y verbos reflexivos. Con <em>essere</em>, el participio concuerda en género y número con el sujeto.</p>' +
+      italianTable("theory-reference-table theory-past-table theory-past-table-2",["Auxiliar","Ejemplo en italiano"],[["avere","Ho mangiato una pizza."],["essere","Sono arrivata a casa. / Sono arrivato a casa."]]) +
+      '<h3>Participios frecuentes</h3>' + italianTable("theory-reference-table theory-past-table theory-past-table-2",["Infinitivo","Participio"],[["fare","fatto"],["vedere","visto"],["prendere","preso"],["scrivere","scritto"],["leggere","letto"],["essere","stato"]]) +
+      '<h3>Ejemplos</h3>' + examplesTable([["Ieri ho studiato italiano.","Ayer estudié italiano."],["Sabato siamo andati al mercato.","El sábado fuimos al mercado."],["Maria è tornata alle sei.","Maria volvió a las seis."]]);
+  }
+  if (category === "Gramática" && index === 5) {
+    return '<p class="theory-slide-text">El <em>futuro semplice</em> permite hablar de acciones posteriores al momento actual, previsiones y promesas. En conversaciones cotidianas también se usa el presente acompañado de una expresión temporal. En A1 se presenta como introducción; conviene priorizar primero el presente para planes inmediatos.</p>' +
+      '<h3>Terminaciones del futuro</h3><table class="theory-pronoun-table theory-bilingual-table theory-reference-table"><thead><tr><th>Persona</th><th>Modelo -are</th><th>Modelo -ere</th><th>Modelo -ire</th></tr></thead><tbody>' +
+      [["io","parlerò","prenderò","dormirò"],["tu","parlerai","prenderai","dormirai"],["lui / lei","parlerà","prenderà","dormirà"],["noi","parleremo","prenderemo","dormiremo"],["voi","parlerete","prenderete","dormirete"],["loro","parleranno","prenderanno","dormiranno"]].map(row => '<tr>' + row.map(value => '<td>' + renderSpokenVariants(value) + '</td>').join("") + '</tr>').join("") +
+      '</tbody></table><p class="theory-slide-text">En los verbos en <em>-are</em>, la vocal final cambia a <em>-e-</em> antes de añadir las terminaciones. Algunos verbos tienen raíz irregular: <em>essere → sar-</em>, <em>avere → avr-</em>, <em>andare → andr-</em>, <em>fare → far-</em>.</p>' +
+      '<h3>Ejemplos</h3>' + examplesTable([["Domani lavorerò da casa.","Mañana trabajaré desde casa."],["La prossima settimana andremo a Roma.","La próxima semana iremos a Roma."],["Stasera farò una telefonata.","Esta noche haré una llamada."]]);
+  }
+  if (category === "Vocabulario" && index === 1) {
+    return '<p class="theory-slide-text">Nombres de familiares cercanos. Los artículos ayudan a reconocer el género y el plural de cada sustantivo.</p>' +
+      bilingualTable("theory-vocabulary-table",["Italiano","Español"],[["la madre","la madre"],["il padre","el padre"],["i genitori","los padres"],["il fratello","el hermano"],["la sorella","la hermana"],["il figlio / la figlia","el hijo / la hija"],["il marito / la moglie","el marido / la esposa"],["i nonni","los abuelos"]]) +
+      '<h3>Ejemplos</h3>' + examplesTable([["Mia sorella si chiama Anna.","Mi hermana se llama Anna."],["Ho due fratelli.","Tengo dos hermanos."],["I miei genitori abitano in Cile.","Mis padres viven en Chile."]]);
+  }
+  if (category === "Vocabulario" && index === 2) {
+    return '<p class="theory-slide-text">Profesiones frecuentes. En italiano, muchas profesiones cambian de forma según el género; otras mantienen la misma forma y cambian el artículo.</p>' +
+      bilingualTable("theory-vocabulary-table",["Masculino","Femenino","Español"],[["il medico","la medica","médico/a"],["lo studente","la studentessa","estudiante"],["l’insegnante","l’insegnante","docente"],["il cuoco","la cuoca","cocinero/a"],["l’impiegato","l’impiegata","empleado/a"],["l’autista","l’autista","conductor/a"]]) +
+      '<h3>Ejemplos</h3>' + examplesTable([["Sono insegnante.","Soy docente."],["Mio padre è medico.","Mi padre es médico."],["Mia sorella fa la cuoca.","Mi hermana trabaja como cocinera."]]);
+  }
+  if (category === "Vocabulario" && index === 3) {
+    return '<p class="theory-slide-text">Verbos y lugares útiles para describir un día habitual, desde el inicio de la mañana hasta el final de la jornada.</p>' +
+      bilingualTable("theory-vocabulary-table",["Italiano","Español"],[["svegliarsi","despertarse"],["fare colazione","desayunar"],["andare al lavoro","ir al trabajo"],["studiare","estudiar"],["tornare a casa","volver a casa"],["andare a letto","acostarse"],["la casa","la casa"],["l’ufficio","la oficina"],["la scuola","la escuela"],["la palestra","el gimnasio"]]) +
+      '<h3>Ejemplos</h3>' + examplesTable([["Mi sveglio alle sette.","Me despierto a las siete."],["Studio italiano a casa.","Estudio italiano en casa."],["Dopo il lavoro torno a casa.","Después del trabajo vuelvo a la oficina."]]);
+  }
+  if (category === "Vocabulario" && index === 4) {
+    return '<p class="theory-slide-text">Los días de la semana y los meses se escriben con minúscula en italiano. Para expresar una fecha se usa normalmente el artículo y el número; «primo» se emplea para el primer día del mes.</p>' +
+      bilingualTable("theory-vocabulary-table",["Italiano","Español"],[["lunedì","lunes"],["martedì","martes"],["mercoledì","miércoles"],["giovedì","jueves"],["venerdì","viernes"],["sabato","sábado"],["domenica","domingo"],["gennaio / febbraio / marzo / aprile","enero / febrero / marzo / abril"],["maggio / giugno / luglio / agosto","mayo / junio / julio / agosto"],["settembre / ottobre / novembre / dicembre","septiembre / octubre / noviembre / diciembre"]]) +
+      '<h3>Ejemplos de fecha</h3>' + examplesTable([["Oggi è lunedì.","Hoy es lunes."],["Il mio compleanno è il primo maggio.","Mi cumpleaños es el primero de mayo."],["Parto il ventidue giugno.","Salgo el veintidós de junio."]]);
+  }
+  if (category === "Expresiones" && index === 4) {
+    return '<p class="theory-slide-text">Frases sencillas para contar una rutina y ordenar las actividades del día. Los verbos aparecen en presente.</p>' +
+      '<h3>Rutina diaria</h3>' + examplesTable([["Mi sveglio alle sette.","Me despierto a las siete."],["Faccio colazione e vado al lavoro.","Desayuno y voy al trabajo."],["Studio italiano nel pomeriggio.","Estudio italiano por la tarde."],["Torno a casa alle sei.","Vuelvo a casa a las seis."],["Vado a letto alle dieci e mezza.","Me acuesto a las diez y media."]]);
+  }
+  if (category === "Expresiones" && index === 5) {
+    return '<p class="theory-slide-text">Para preguntar la hora se usa <em>Che ora è?</em> o <em>Che ore sono?</em>. La hora va precedida por el artículo en singular o plural según corresponda.</p>' +
+      bilingualTable("theory-vocabulary-table",["Italiano","Español"],[["È l’una.","Es la una."],["Sono le due.","Son las dos."],["Sono le dodici.","Son las doce."],["È mezzogiorno.","Es mediodía."],["È mezzanotte.","Es medianoche."]]) +
+      '<h3>Minutos y horarios</h3>' + examplesTable([["Sono le tre e un quarto.","Son las tres y cuarto."],["Sono le quattro e mezza.","Son las cuatro y media."],["Sono le cinque meno un quarto.","Son las cinco menos cuarto."],["Il treno parte alle otto.","El tren sale a las ocho."],["A che ora lavori?","¿A qué hora trabajas?"]]);
   }
   if (category === "Expresiones" && index >= 0 && index <= 3) {
     const expressions = [
@@ -2163,7 +2271,7 @@ function renderItalianAppliedTopic(category, index, locale) {
       "Pregunta por el estado de alguien y responde. «Come stai?» y «Come sta?» expresan el mismo mensaje en trato informal y formal.",
       "Para la edad se usa «avere» (tener). El origen puede expresarse con «essere di» (ser de) o «venire da» (venir de). «Hai / sei» se usa en trato informal; «ha / è» corresponde al tratamiento formal «Lei»."
     ];
-    return '<p class="theory-slide-text">' + introductions[index] + '</p><table class="theory-pronoun-table theory-bilingual-table"><thead><tr><th>Italiano</th><th>Español</th></tr></thead><tbody>' + rows(expressions[index]) + '</tbody></table>';
+    return '<p class="theory-slide-text">' + introductions[index] + '</p><table class="theory-pronoun-table theory-bilingual-table' + (index === 0 ? ' theory-greetings-table' : '') + '"><thead><tr><th>Italiano</th><th>Español</th></tr></thead><tbody>' + rows(expressions[index]) + '</tbody></table>';
   }
   return null;
 }
@@ -2184,19 +2292,55 @@ function openTheoryTopic(index) {
   activeTheoryCategory = theoryCategoryLabels[categoryKey] || categoryKey || "";
   const locale = getSelectedCatalog()?.locale || "it-IT";
   let detailMarkup = "";
-  if (activeTheoryUnit < 2) {
+  if (activeTheoryUnit < 3) {
     detailMarkup = renderItalianAppliedTopic(activeTheoryCategory, sourceIndex, locale) ||
       (body ? '<p class="theory-slide-text">' + escapeHTML(body) + '</p>' : "");
   }
+  detailMarkup = formatItalianQuotedExpressions(detailMarkup);
   detailMarkup = detailMarkup.replace(/<h3>([\s\S]*?)<\/h3>/g, (_, heading) => '<h3>' + formatItalianTheoryTitle(heading) + '</h3>');
   $("theory-title").innerHTML = formatItalianTheoryTitle(title);
   const categoryIcon = theoryCategoryIcons[activeTheoryTopics[activeTheoryIndex]?.[3]] || "";
   $("theory-category").innerHTML = '<span class="theory-category-icon" aria-hidden="true">' + categoryIcon + '</span><span>' + escapeHTML(activeTheoryCategory) + '</span>';
   $("theory-breadcrumb").textContent = "A1 · Principiante > " + (theoryUnits[activeTheoryUnit]?.title || "");
   $("theory-breadcrumb").classList.remove("hidden");
-  $("theory-description").innerHTML = detailMarkup;
+  const normalizedContent = document.createElement("div");
+  normalizedContent.className = "theory-subtopic-content";
+  normalizedContent.innerHTML = detailMarkup;
+  if (normalizedContent.querySelector(".article-concordance-table, .adjective-rules-table, .adjective-vocabulary-table, .adjective-examples-table")) {
+    normalizedContent.classList.add("theory-compact-table-spacing");
+  }
+  const originalNodes = [...normalizedContent.childNodes];
+  normalizedContent.replaceChildren();
+  let section = null;
+  originalNodes.forEach(node => {
+    if (node.nodeType === Node.ELEMENT_NODE && node.matches("p.theory-slide-text") && !normalizedContent.querySelector(".theory-subtopic-intro") && !section) {
+      node.classList.add("theory-subtopic-intro");
+      normalizedContent.append(node);
+      return;
+    }
+    if (node.nodeType === Node.ELEMENT_NODE && node.matches("h3")) {
+      section = document.createElement("section");
+      section.className = "theory-content-section";
+      normalizedContent.append(section);
+      section.append(node);
+      return;
+    }
+    if (node.nodeType === Node.ELEMENT_NODE && node.matches("table, .theory-example")) {
+      if (!section) {
+        section = document.createElement("section");
+        section.className = "theory-content-section";
+        normalizedContent.append(section);
+      }
+      section.append(node);
+      return;
+    }
+    (section || normalizedContent).append(node);
+  });
+  normalizedContent.querySelectorAll("em").forEach(element => element.classList.add("theory-target-word"));
+  $("theory-description").replaceChildren(normalizedContent);
   bindSpeakerButtons($("theory-description"));
   bindTheoryTargetText($("theory-description"));
+  bindTheoryTargetText($("theory-title"));
   speech.stop();
   $("theory-counter").textContent = (activeTheoryIndex + 1) + "/" + activeTheoryTopics.length;
   $("theory-counter").classList.remove("hidden");
@@ -2207,7 +2351,7 @@ function openTheoryTopic(index) {
   $("theory-next").disabled = activeTheoryIndex === activeTheoryTopics.length - 1;
 }
 
-let expandedTheoryUnit = null;
+
 
 function populateTheoryTopics(unitIndex) {
   activeTheoryUnit = Number(unitIndex);
@@ -2260,6 +2404,7 @@ function populateTheoryUnits() {
         populateTheoryTopics(expandedTheoryUnit);
       }
       populateTheoryUnits();
+theoryHierarchyReady = true;
     });
   });
 
