@@ -23,6 +23,30 @@ async function waitForServer() {
   throw new Error("The application server did not become ready.");
 }
 
+
+async function assertTheoryTypography(page, body) {
+  assert.equal(await page.locator("#theory-title").evaluate(el => getComputedStyle(el).fontSize), "22px", "subtopic title K should use 22px");
+  assert.equal(await body.locator(".theory-subtopic-intro").evaluate(el => getComputedStyle(el).fontSize), "15px", "introduction D should use 15px");
+  const headings = await body.locator(".theory-content-section h3").evaluateAll(nodes => nodes.map(el => ({size:getComputedStyle(el).fontSize, margin:getComputedStyle(el).marginTop})));
+  assert.ok(headings.length > 0 && headings.every(item => item.size === "17px" && item.margin === "4px"), "section/example headings E/H should use 17px with a 4px top margin");
+  const prose = await body.locator(".theory-content-section p, .theory-content-section li").evaluateAll(nodes => nodes.map(el => getComputedStyle(el).fontSize));
+  assert.ok(prose.every(size => size === "15px"), "rule/explanation text F should use 15px");
+  const tables = body.locator(".theory-content-section table");
+  assert.ok(await tables.count() > 0, "developed subtopics should retain reference tables");
+  for (let i=0; i<await tables.count(); i++) {
+    const metrics = await tables.nth(i).evaluate(el => ({
+      top:getComputedStyle(el).marginTop,
+      bottom:getComputedStyle(el).marginBottom,
+      headers:[...el.querySelectorAll("thead th")].map(cell => [getComputedStyle(cell).fontSize,getComputedStyle(cell).paddingTop,getComputedStyle(cell).paddingRight,getComputedStyle(cell).paddingBottom,getComputedStyle(cell).paddingLeft]),
+      cells:[...el.querySelectorAll("tbody td")].map(cell => [getComputedStyle(cell).fontSize,getComputedStyle(cell).paddingTop,getComputedStyle(cell).paddingRight,getComputedStyle(cell).paddingBottom,getComputedStyle(cell).paddingLeft,...[...cell.querySelectorAll("*")].map(child=>getComputedStyle(child).fontSize)])
+    }));
+    assert.equal(metrics.top, "7px", "table G should have a 7px top margin");
+    assert.equal(metrics.bottom, "12px", "table G should have a 12px bottom margin");
+    assert.ok(metrics.headers.length > 0 && metrics.headers.every(v => v.join("|") === "14px|8px|10px|8px|10px"), "table headers G should use 14px and 8px × 10px padding");
+    assert.ok(metrics.cells.every(v => v.slice(0,5).join("|") === "15px|8px|10px|8px|10px" && v.slice(5).every(size => size === "15px")), "table body G should use 15px and 8px × 10px padding");
+  }
+}
+
 try {
   await waitForServer();
   browser = await chromium.launch({ headless: true });
@@ -96,6 +120,7 @@ try {
     const topicText = await topicBody.innerText();
     assert.equal(await topicBody.locator(".theory-subtopic-content").count(),1,"Unit 1 should use the shared subtopic wrapper");
     assert.equal(await topicBody.locator(".theory-subtopic-intro").count(),1,"Unit 1 should use the shared introduction block");
+    await assertTheoryTypography(page, topicBody);
     assert.ok(await topicBody.locator(".theory-content-section").count()>0,"Unit 1 reference content should use shared sections");
     assert.equal(await topicBody.locator(".speak-button").count(),0,"Unit 1 should not show Play or speaker buttons");
     const allUnitOneTableCells = page.locator("#theory-description table tbody td");
@@ -190,6 +215,7 @@ try {
     const body=page.locator("#theory-description");
     assert.equal(await body.locator(".theory-subtopic-content").count(),1,"every developed topic should use the shared content wrapper");
     assert.equal(await body.locator(".theory-subtopic-intro").count(),1,"every developed topic should begin with one concise introduction");
+    await assertTheoryTypography(page, body);
     assert.ok(await body.locator(".theory-content-section").count()>0,"every developed topic should group its reference material into sections");
     assert.equal(await body.locator(".speak-button").count(),0,"Theory must not show Play or speaker buttons");
     const allTableCells=body.locator("table tbody td");
@@ -296,6 +322,7 @@ try {
     const body=page.locator("#theory-description");
     assert.equal(await body.locator(".theory-subtopic-content").count(),1,"Unit 3 should use the shared content wrapper");
     assert.equal(await body.locator(".theory-subtopic-intro").count(),1,"Unit 3 should include one concise introduction");
+    await assertTheoryTypography(page, body);
     assert.ok(await body.locator(".theory-content-section").count()>0,"Unit 3 should group its reference content into sections");
     assert.ok(await body.locator("table").count()>0,"each Unit 3 topic should include a reference table");
     assert.equal(await body.locator(".speak-button").count(),0,"no Play or speaker buttons should appear in Unit 3");

@@ -105,7 +105,7 @@ La navegación vigente es:
 ### Tablas y ejemplos
 
 - Las tablas deben ser sencillas, de ancho exterior coherente dentro del subtema, y con columnas proporcionadas al contenido. No imponer anchos idénticos si perjudican la lectura.
-- El cuerpo de texto de las tablas debe mantener el tamaño uniforme establecido para Teoría: 17 px en escritorio y 15 px en móvil. Los encabezados conservan jerarquía propia.
+- Calibración visual común para todos los subtemas desarrollados (Unidades 1–3): título del subtema K **22 px**; introducción D **15 px**; títulos de sección y ejemplos E/H **17 px** con margen superior de **4 px**; texto de explicación/regla y cuerpo de tablas F/G **15 px**; encabezados de tablas G **14 px**; padding de celdas G **8 px vertical y 10 px horizontal**; margen de tablas G **7 px superior y 12 px inferior**. Los mismos valores se aplican en móvil y escritorio, sin una escala tipográfica distinta por viewport.
 - No dividir palabras en puntos arbitrarios ni usar separación silábica automática. El texto debe saltar entre palabras; evitar desbordamiento y desplazamiento horizontal de la página.
 - Las tablas pueden desplazarse dentro de su propio contenedor solo cuando sea necesario y sin comprimir el texto hasta volverlo ilegible.
 - Priorizar encabezados breves y columnas que reflejen las categorías relevantes. Usar tablas compactas frente a párrafos o listas extensas cuando la comparación sea más clara.
@@ -188,7 +188,7 @@ Estos módulos permanecen temporalmente inaccesibles desde la navegación y en e
 
 - **26-11-2026:** se fija el par español (`es-CL`) → italiano (`it-IT`) como único alcance activo. Las versiones anteriores de otros idiomas se descartan; si se amplía el producto, se reconstruirá desde el modelo italiano.
 - **26-11-2026:** el usuario confirma que Render Preview funciona correctamente.
-- **26-11-2026:** el cuerpo de texto de las tablas de Teoría usa 17 px en escritorio y 15 px en móvil; encabezados con jerarquía propia y palabras sin cortes arbitrarios.
+- **30-11-2026:** se sustituye la escala tipográfica anterior por la calibración común K 22 px, D 15 px, E/H 17 px, F/G 15 px, encabezados G 14 px, padding G 8 × 10 px y márgenes G 7/12 px.
 - **26-11-2026:** tablas y ejemplos deben tener columnas proporcionadas al contenido, encabezados breves, reglas antes de tablas y TTS individual por variante italiana.
 - **26-11-2026:** se confirma conservar `recovery/intermediate-theory-content` como rama destinada a guardar checkpoints; no eliminarla ni usarla para desarrollo cotidiano o despliegue. Rama activa: `feature/mobile-bottom-navigation`; Render canónico asociado a esta rama.
 - **21-11-2026:** la app abre en Teoría; Ruta y Entrenamiento están temporalmente bloqueados; Italiano es la única opción de idioma habilitada.

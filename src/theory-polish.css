@@ -82,3 +82,25 @@
 #screen-theory .theory-greetings-table td{width:50%;min-width:0;overflow-wrap:anywhere;word-break:normal;vertical-align:top;}
 #screen-theory .theory-greetings-table .theory-speech-variant{display:inline;white-space:normal;overflow-wrap:anywhere;}
 #screen-theory .theory-greetings-table .theory-target-tap{white-space:normal;overflow-wrap:anywhere;}
+
+
+/* 30-11-2026: calibrated typography and table spacing shared by every developed Theory subtopic. */
+#screen-theory #theory-title{font-size:22px!important}
+#screen-theory #theory-description .theory-subtopic-intro{font-size:15px!important}
+#screen-theory #theory-description .theory-content-section h3{
+  margin:4px 0 0!important;
+  font-size:17px!important;
+}
+#screen-theory #theory-description .theory-content-section p,
+#screen-theory #theory-description .theory-content-section li,
+#screen-theory #theory-description .theory-content-section .theory-rule-list,
+#screen-theory #theory-description .theory-content-section .theory-rule-list li{font-size:15px!important}
+#screen-theory #theory-description .theory-content-section table{margin:7px 0 12px!important}
+#screen-theory #theory-description .theory-content-section table thead th{
+  padding:8px 10px!important;
+  font-size:14px!important;
+}
+#screen-theory #theory-description .theory-content-section table tbody td,
+#screen-theory #theory-description .theory-content-section table tbody td *{font-size:15px!important}
+#screen-theory #theory-description .theory-content-section table th,
+#screen-theory #theory-description .theory-content-section table td{padding:8px 10px!important}

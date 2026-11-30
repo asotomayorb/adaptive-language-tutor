@@ -22,7 +22,8 @@
 - [ ] Unidades 1 y 2 conservan sus ocho subtemas y contenido aprobado sin regresiones.
 - [ ] Unidad 3 presenta sus nueve subtemas desarrollados: Familia, Profesiones, Rutinas y lugares, Días y fechas, Presente habitual, Pasado (passato prossimo), Futuro simple, Rutinas diarias y La hora.
 - [ ] Todos los subtemas desarrollados usan la misma estructura: introducción breve, bloques de referencia agrupados y ejemplos aplicados cuando corresponda.
-- [ ] Las tablas mantienen tamaño de texto de 15 px en móvil y 17 px en escritorio.
+- [ ] Todos los subtemas desarrollados aplican la calibración K 22 px, D 15 px, E/H 17 px, F/G 15 px y encabezados G 14 px, tanto en móvil como en escritorio.
+- [ ] Las tablas usan padding 8 px vertical × 10 px horizontal y márgenes 7 px superior / 12 px inferior.
 - [ ] Las columnas se adaptan al contenido; el texto salta entre palabras, no se parte arbitrariamente y no provoca scroll horizontal de página.
 - [ ] Los encabezados, columnas, traducciones y ejemplos mantienen la jerarquía definida en PRODUCT_SPEC.md.
 - [ ] Todo fragmento italiano es pronunciable al tocar el propio texto y utiliza locale `it-IT`; no aparecen botones Play ni iconos de altavoz en Teoría. En prosa y títulos las expresiones italianas están en negrita y cursiva sin comillas angulares; en tablas, en negrita sin cursiva.

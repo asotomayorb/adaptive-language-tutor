@@ -119,3 +119,12 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 - Archivos de código y pruebas: `src/theory-polish.css`, `src/app.js`, `tests/browser/e2e.js`. El E2E verifica el ancho de columnas y el margen actualizado; aún no hay resultado de ejecución.
 - Commit de código/pruebas: `c3b171e064b0b5950956c32fb063c80ab1ecfa1d`. El editor temporal de tamaños de texto no se ha añadido; se evaluó como factible y se propone mantenerlo separado de la interfaz de estudiante, con controles en px para título, párrafos y tablas.
 - Estado: [PENDIENTE: sincronizar Render y validar visualmente en Android; decidir si se implementa el editor temporal].
+
+
+## 12. Calibración tipográfica común de Teoría (30-11-2026)
+
+- Instrucción: aplicar en todos los subtemas desarrollados de todas las unidades los tamaños K 22 px, D 15 px, E/H 17 px, F/G 15 px, encabezados G 14 px, padding G 8 × 10 px y márgenes G 7/12 px.
+- Alcance de contenido: Unidades 1–3 tienen 17 subtemas desarrollados; Unidades 4–6 mantienen sus cuerpos vacíos y reciben únicamente la regla CSS global para cuando se desarrollen.
+- Archivos: src/theory-polish.css, tests/browser/e2e.js, PRODUCT_SPEC.md, HUMAN_TEST_PLAN.md, PROJECT_STATUS.md y README.md.
+- Validación/deploy: pendiente al crear este registro.
+- Estado: [PENDIENTE: ejecutar pruebas automatizadas, confirmar Render LIVE y revisar visualmente la presentación].
