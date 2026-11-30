@@ -203,4 +203,4 @@ Estos módulos permanecen temporalmente inaccesibles desde la navegación y en e
 
 ### Estado de navegación por sección
 
-- Cada vez que se selecciona una sección desde la navegación principal, se muestra su estado inicial. En Teoría, esto significa volver al menú de jerarquía con todas las unidades colapsadas y sin un subtema abierto. El retorno desde el detalle de un subtema al menú, sin salir de Teoría, conserva la unidad expandida para mantener el contexto inmediato.
+- Cada vez que se selecciona una sección desde la navegación principal, se muestra su estado inicial. En Teoría, esto significa volver al menú de jerarquía con todas las unidades colapsadas y sin un subtema abierto. En Estadísticas, se restablece el selector del gráfico a «Global». El retorno desde el detalle de un subtema al menú, sin salir de Teoría, conserva la unidad expandida para mantener el contexto inmediato.

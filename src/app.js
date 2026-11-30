@@ -1908,7 +1908,12 @@ function showScreen(name) {
     $("topic").value = "daily";
   }
   if (name === "route") renderRouteDashboard();
-  if (name === "stats") refreshDashboard();
+  if (name === "stats") {
+    // Statistics is re-opened at its default global view each time.
+    const statsView = $("stats-view-select");
+    if (statsView) statsView.value = "global";
+    refreshDashboard();
+  }
   document.querySelectorAll(".app-screen").forEach(screen => screen.classList.toggle("hidden", screen.id !== "screen-" + name));
   $("app-shell").classList.remove("session-active");
   document.querySelectorAll(".nav-item").forEach(button => {

@@ -429,7 +429,16 @@ try {
   await page.locator("#screen-stats").waitFor({ state: "visible" });
   assert.ok(await page.locator("#statistics-content").count() === 1, "Statistics content should remain mounted");
   assert.equal(await page.locator("#screen-stats > .screen-heading").evaluate(el => getComputedStyle(el).position), "sticky", "Statistics section title should remain fixed while scrolling, like other sections");
-  // Re-entering a section must restore its root state, not the previously expanded hierarchy.
+  const statsSelect = page.locator("#stats-view-select");
+  const languageOption = await statsSelect.locator("option").nth(1).getAttribute("value");
+  assert.ok(languageOption, "Statistics should expose a language-specific view for the reset test");
+  await statsSelect.selectOption(languageOption);
+  assert.equal(await statsSelect.inputValue(),languageOption,"Statistics should allow selecting a language-specific view");
+  // Re-entering a section must restore its root state, not the previously selected view.
+  await page.locator('.bottom-nav [data-screen="theory"]').click();
+  await page.locator('.bottom-nav [data-screen="stats"]').click();
+  assert.equal(await page.locator("#stats-view-select").inputValue(),"global","reselecting Statistics should restore the global view");
+  // Re-entering Theory must also restore its root state, not the previously expanded hierarchy.
   await page.locator('.bottom-nav [data-screen="theory"]').click();
   assert.equal(await page.locator("#theory-tree .theory-unit-row[aria-expanded='true']").count(),0,"reselecting Theory should collapse every unit");
   await page.locator("#theory-tree .theory-unit-row").nth(1).click();

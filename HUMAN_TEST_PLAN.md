@@ -90,4 +90,5 @@
 
 ## Reinicio del estado al seleccionar secciones
 - [ ] Expandir una unidad en Teoría, cambiar a Estadísticas y volver a Teoría: la jerarquía aparece colapsada.
+- [ ] Seleccionar una vista de idioma en Estadísticas, cambiar a Teoría y volver a Estadísticas: el gráfico vuelve a «Global».
 - [ ] Abrir un subtema y usar su flecha de retorno sin cambiar de sección: se conserva la unidad expandida.
