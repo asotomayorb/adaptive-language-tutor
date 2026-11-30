@@ -95,3 +95,10 @@
 - [ ] Expandir una unidad en Teoría, cambiar a Estadísticas y volver a Teoría: la jerarquía aparece colapsada.
 - [ ] Seleccionar una vista de idioma en Estadísticas, cambiar a Teoría y volver a Estadísticas: el gráfico vuelve a «Global».
 - [ ] Abrir un subtema y usar su flecha de retorno sin cambiar de sección: se conserva la unidad expandida.
+
+## Tablas responsive y posición de títulos (30-11-2026)
+- [ ] En «Futuro simple», la columna final permanece dentro del ancho de pantalla; los encabezados pueden ocupar varias líneas y las expresiones largas no fuerzan scroll horizontal.
+- [ ] Repetir la comprobación en todas las tablas de los subtemas desarrollados de Unidades 1–3: layout automático, texto ajustado y sin desbordamiento horizontal.
+- [ ] Al alternar entre Teoría y Estadísticas, el título principal permanece en la misma coordenada vertical y ocupa la misma franja de 42 px.
+- [ ] La cabecera «Teoría» del detalle del subtema conserva la misma línea superior.
+- [ ] Verificar también en Android, orientación vertical, con el área segura del dispositivo.
