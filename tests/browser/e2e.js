@@ -391,12 +391,44 @@ try {
       await feminineTarget.click();
       assert.deepEqual(await page.evaluate(()=>window.__spoken.at(-1)),{text:"la medica",lang:"it-IT"},"tapping the feminine profession should pronounce exactly that form in Italian");
     }
+    if(check.title==="Futuro simple") {
+      const futureTable=body.locator("table.theory-future-table");
+      assert.equal(await futureTable.count(),1,"future subtopic should expose a specifically sized four-column reference table");
+      const futureMetrics=await futureTable.evaluate(table=>({
+        layout:getComputedStyle(table).tableLayout,
+        width:table.getBoundingClientRect().width,
+        parentWidth:table.parentElement.getBoundingClientRect().width,
+        columns:[...table.querySelectorAll("thead th")].map(cell=>cell.getBoundingClientRect().width),
+        overflow:table.scrollWidth>table.clientWidth+1
+      }));
+      assert.equal(futureMetrics.layout,"auto","future columns should remain content-responsive");
+      assert.ok(futureMetrics.width<=futureMetrics.parentWidth+1 && !futureMetrics.overflow,"future table must fit its content column");
+      assert.ok(futureMetrics.columns[0]<futureMetrics.columns[1],"future person column should be narrower than the conjugation columns");
+      const readingArea=page.locator("#screen-theory .theory-detail-inline .theory-slide-content");
+      const geometry=await readingArea.evaluate(area=>{
+        area.scrollTop=area.scrollHeight;
+        const last=area.querySelector("#theory-description").lastElementChild;
+        const footer=document.querySelector("#screen-theory .theory-slide-footer");
+        return {
+          areaBottom:area.getBoundingClientRect().bottom,
+          footerTop:footer.getBoundingClientRect().top,
+          lastBottom:last.getBoundingClientRect().bottom,
+          scrollPadding:getComputedStyle(area).scrollPaddingBottom
+        };
+      });
+      assert.ok(geometry.scrollPadding.includes("132px"),"future reading area should reserve bottom scroll space for navigation");
+      assert.ok(geometry.lastBottom<=geometry.areaBottom+1,"last future text must be reachable inside the scrollable reading area");
+      assert.ok(geometry.areaBottom<=geometry.footerTop+1,"reading area must end before the fixed Previous/Next controls");
+    }
     if(check.title==="Pasado (passato prossimo)") {
       const pastTables=body.locator("table.theory-past-table");
-      assert.equal(await pastTables.count(),3,"past subtopic should mark all three tables for equal column distribution");
-      const pastWidths=await pastTables.evaluateAll(tables=>tables.map(table=>[...table.querySelectorAll("thead th")].map(cell=>cell.getBoundingClientRect().width)));
-      assert.ok(await pastTables.evaluateAll(tables=>tables.every(table=>getComputedStyle(table).tableLayout==="auto")),"all past tables should size columns according to their own content");
+      assert.equal(await pastTables.count(),3,"past subtopic should mark all three tables for content-proportional column sizing");
+      assert.ok(await pastTables.evaluateAll(tables=>tables.every(table=>getComputedStyle(table).tableLayout==="auto")),"all past tables should retain automatic column sizing");
       assert.ok(await pastTables.evaluateAll(tables=>tables.every(table=>table.scrollWidth<=table.clientWidth+1)),"past tables must not overflow their content container");
+      const pastColumnWidths=await pastTables.evaluateAll(tables=>tables.map(table=>[...table.querySelectorAll("thead th")].map(cell=>cell.getBoundingClientRect().width)));
+      assert.ok(pastColumnWidths[0][2]>pastColumnWidths[0][0] && pastColumnWidths[0][2]>pastColumnWidths[0][1],"past formation table should give the longer example column more width");
+      assert.ok(pastColumnWidths[1][1]>pastColumnWidths[1][0],"past auxiliary table should give the example column more width");
+      assert.ok(Math.abs(pastColumnWidths[2][0]-pastColumnWidths[2][1])<4,"past participle table should distribute its two comparable columns evenly");
       const participleExample=body.locator(".theory-reference-table tbody tr").first().locator("td").nth(2);
       assert.equal(await participleExample.locator(".theory-target-tap").count(),2,"infinitive and participle separated by an arrow should be independently pronounceable");
       assert.equal(await participleExample.locator(".theory-variant-separator").first().getAttribute("data-separator"),"→","the original arrow separator should remain visible");
