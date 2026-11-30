@@ -46,12 +46,14 @@ async function assertTheoryTypography(page, body) {
     const metrics = await tables.nth(i).evaluate(el => ({
       top:getComputedStyle(el).marginTop,
       bottom:getComputedStyle(el).marginBottom,
-      headers:[...el.querySelectorAll("thead th")].map(cell => [getComputedStyle(cell).fontSize,getComputedStyle(cell).paddingTop,getComputedStyle(cell).paddingRight,getComputedStyle(cell).paddingBottom,getComputedStyle(cell).paddingLeft]),
+      layout:getComputedStyle(el).tableLayout,
+      headers:[...el.querySelectorAll("thead th")].map(cell => [getComputedStyle(cell).fontSize,getComputedStyle(cell).paddingTop,getComputedStyle(cell).paddingRight,getComputedStyle(cell).paddingBottom,getComputedStyle(cell).paddingLeft,getComputedStyle(cell).width]),
       cells:[...el.querySelectorAll("tbody td")].map(cell => [getComputedStyle(cell).fontSize,getComputedStyle(cell).paddingTop,getComputedStyle(cell).paddingRight,getComputedStyle(cell).paddingBottom,getComputedStyle(cell).paddingLeft,...[...cell.querySelectorAll("*")].map(child=>getComputedStyle(child).fontSize)])
     }));
     assert.equal(metrics.top, "3.5px", "table G should have a halved 3.5px top margin");
     assert.equal(metrics.bottom, "6px", "table G should have a halved 6px bottom margin");
-    assert.ok(metrics.headers.length > 0 && metrics.headers.every(v => v.join("|") === "14px|8px|10px|8px|10px"), "table headers G should use 14px and 8px × 10px padding");
+    assert.equal(metrics.layout, "auto", "every Theory table should size columns from intrinsic content needs");
+    assert.ok(metrics.headers.length > 0 && metrics.headers.every(v => v.slice(0,5).join("|") === "14px|8px|10px|8px|10px"), "table headers G should use 14px and 8px × 10px padding");
     assert.ok(metrics.cells.every(v => v.slice(0,5).join("|") === "15px|8px|10px|8px|10px" && v.slice(5).every(size => size === "15px")), "table body G should use 15px and 8px × 10px padding");
   }
 }
@@ -144,7 +146,7 @@ try {
       assert.ok((await greetingCell.innerText()).includes("Buonasera"), "the second greeting variant should remain in the same cell");
       const greetingTable = page.locator("#theory-description .theory-greetings-table");
       const columnWidths = await greetingTable.locator("thead th").evaluateAll(nodes=>nodes.map(node=>Math.round(node.getBoundingClientRect().width)));
-      assert.ok(Math.abs(columnWidths[0]-columnWidths[1])<=2,"greeting columns should have balanced widths");
+      assert.equal(await greetingTable.evaluate(el=>getComputedStyle(el).tableLayout),"auto","greeting columns should follow their content rather than a fixed equal split");
       assert.equal(await greetingCell.locator(".theory-speech-variant").first().evaluate(el=>getComputedStyle(el).whiteSpace),"normal","Italian greeting phrases should wrap instead of pushing the Spanish column");
     }
     if (i === 1) {
@@ -347,8 +349,7 @@ try {
       const pastTables=body.locator("table.theory-past-table");
       assert.equal(await pastTables.count(),3,"past subtopic should mark all three tables for equal column distribution");
       const pastWidths=await pastTables.evaluateAll(tables=>tables.map(table=>[...table.querySelectorAll("thead th")].map(cell=>cell.getBoundingClientRect().width)));
-      assert.ok(pastWidths[0].every(width=>Math.abs(width-pastWidths[0][0])<2),"three-column participle table should distribute its width equally");
-      assert.ok(pastWidths.slice(1).every(widths=>Math.abs(widths[0]-widths[1])<2),"two-column auxiliary and irregular participle tables should distribute their width equally");
+      assert.ok(await pastTables.evaluateAll(tables=>tables.every(table=>getComputedStyle(table).tableLayout==="auto")),"all past tables should size columns according to their own content");
       assert.ok(await pastTables.evaluateAll(tables=>tables.every(table=>table.scrollWidth<=table.clientWidth+1)),"past tables must not overflow their content container");
       const participleExample=body.locator(".theory-reference-table tbody tr").first().locator("td").nth(2);
       assert.equal(await participleExample.locator(".theory-target-tap").count(),2,"infinitive and participle separated by an arrow should be independently pronounceable");
@@ -428,7 +429,16 @@ try {
   await page.locator("#screen-stats").waitFor({ state: "visible" });
   assert.ok(await page.locator("#statistics-content").count() === 1, "Statistics content should remain mounted");
   assert.equal(await page.locator("#screen-stats > .screen-heading").evaluate(el => getComputedStyle(el).position), "sticky", "Statistics section title should remain fixed while scrolling, like other sections");
-  assert.deepEqual(pageErrors, [], "navigation and preserved sections should not produce browser errors");
+  // Re-entering a section must restore its root state, not the previously expanded hierarchy.
+  await page.locator('.bottom-nav [data-screen="theory"]').click();
+  assert.equal(await page.locator("#theory-tree .theory-unit-row[aria-expanded='true']").count(),0,"reselecting Theory should collapse every unit");
+  await page.locator("#theory-tree .theory-unit-row").nth(1).click();
+  assert.equal(await page.locator("#theory-tree .theory-unit-row[aria-expanded='true']").count(),1,"the selected unit should expand normally");
+  await page.locator('.bottom-nav [data-screen="stats"]').click();
+  await page.locator('.bottom-nav [data-screen="theory"]').click();
+  assert.equal(await page.locator("#theory-level-list").isVisible(),true,"re-entering Theory should show the hierarchy menu");
+  assert.equal(await page.locator("#theory-tree .theory-unit-row[aria-expanded='true']").count(),0,"leaving and returning to Theory should reset its expanded state");
+  assert.deepEqual(pageErrors, [], "navigation and section-state resets should not produce browser errors");
 
   await context.close();
 } finally {

@@ -168,3 +168,13 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 - Mantener legibilidad y ajuste de línea entre palabras; evitar cortes incómodos y desbordamiento. Usar anchos iguales solo cuando el contenido sea comparable o haya una razón pedagógica/visual.
 - Checkpoint solicitado: `checkpoint/past-table-column-balance-2026-11-30`, basado en el estado visual confirmado del commit `3b40d5ddc332e52877d087acffea34c1067cdd69`.
 - Esta actualización define el criterio general; todavía no aplica una recalibración automática a todas las tablas. Estado: [COMPLETADO: regla documentada; implementación global pendiente de una tarea posterior].
+
+
+## 14. Columnas proporcionales y reinicio de sección (30-11-2026)
+
+- Instrucción: aplicar el dimensionamiento proporcional al contenido a todas las tablas y reiniciar el estado interno de una sección cada vez que se vuelva a seleccionar desde la navegación principal.
+- Implementación: todas las tablas de Teoría usan algoritmo de layout automático del navegador, ancho exterior común y anchos intrínsecos por columna; se eliminan las distribuciones fijas 50/50 y 33/33/33, así como porcentajes específicos que anulaban la regla general. Se conservan ajuste de línea entre palabras, tipografía, padding y márgenes. En Teoría, seleccionar la sección reinicia la jerarquía a todas las unidades colapsadas y limpia el detalle; volver desde un subtema sin cambiar de sección conserva la unidad abierta.
+- Archivos de implementación/pruebas: src/app.js, src/theory-polish.css, tests/browser/e2e.js. Documentación: PRODUCT_SPEC.md, HUMAN_TEST_PLAN.md, PROJECT_STATUS.md y README.md.
+- Validación: pendiente de ejecutar CI, Browser E2E y comprobar el comportamiento visual real de columnas en Android. No declarar pruebas aprobadas antes de recibir sus resultados.
+- Render: la rama está conectada a Preview con auto-deploy; confirmar el deploy LIVE y su commit tras actualizar la rama. Sin cambios previstos de variables o comandos de build.
+- Estado: [PENDIENTE: ejecutar validación automatizada, confirmar Render LIVE y completar revisión visual Android].

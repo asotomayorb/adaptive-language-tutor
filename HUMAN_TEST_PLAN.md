@@ -15,6 +15,7 @@
 - [ ] La bandera visible es 🇮🇹 y el alcance se identifica como Español → Italiano.
 - [ ] No aparecen selectores de idioma personalizado ni catálogos de otras lenguas.
 - [ ] La navegación inferior mantiene las secciones y estados establecidos en PRODUCT_SPEC.md.
+- [ ] Al salir de Teoría y volver a seleccionarla, se muestra la jerarquía con todas las unidades colapsadas; volver desde el detalle de un subtema sin cambiar de sección conserva la unidad expandida.
 - [ ] Al cambiar de pantalla o volver desde un detalle, se conserva la navegación prevista y se detiene el audio anterior.
 
 ## 3. Teoría — Unidades 1 a 3
@@ -26,7 +27,7 @@
 - [ ] El contador de posición (por ejemplo, 3/4) aparece al extremo derecho de la misma fila que la ruta Etapa > Unidad; no aparece junto al título del subtema.
 - [ ] Introducciones, párrafos explicativos, reglas y contenido de celdas mantienen exactamente 15 px; solo los encabezados de tabla usan un tamaño diferente.
 - [ ] Las tablas usan padding 8 px vertical × 10 px horizontal y márgenes 7 px superior / 12 px inferior.
-- [ ] Las columnas se adaptan al contenido; el texto salta entre palabras, no se parte arbitrariamente y no provoca scroll horizontal de página.
+- [ ] Todas las tablas dimensionan automáticamente sus columnas según el contenido: etiquetas/palabras cortas ocupan solo el ancho necesario y las columnas con frases reciben más espacio; solo se igualan si el contenido es comparable o hay una razón pedagógica. El texto salta entre palabras, no se parte arbitrariamente y no provoca scroll horizontal de página.
 - [ ] Los encabezados, columnas, traducciones y ejemplos mantienen la jerarquía definida en PRODUCT_SPEC.md.
 - [ ] Todo fragmento italiano es pronunciable al tocar el propio texto y utiliza locale `it-IT`; no aparecen botones Play ni iconos de altavoz en Teoría. En prosa y títulos las expresiones italianas están en negrita y cursiva sin comillas angulares; en tablas, en negrita sin cursiva.
 - [ ] En formas separadas por /, guion o raya, cada variante se pronuncia por separado y se ve un solo separador «/» (nunca «//»); guiones y rayas originales se conservan.
@@ -85,3 +86,8 @@
 - En «Artículos y adjetivos», comprobar las tres tablas y el espacio antes/después de cada una.
 - En Unidad 3, subtema «Pasado (passato prossimo)», comprobar que las columnas de cada tabla se reparten equitativamente y que las expresiones largas se ajustan entre palabras sin desbordar ni comprimir las columnas derechas.
 - Verificar en Android en orientación vertical; revisar también escritorio/responsive si se dispone de navegador.
+
+
+## Reinicio del estado al seleccionar secciones
+- [ ] Expandir una unidad en Teoría, cambiar a Estadísticas y volver a Teoría: la jerarquía aparece colapsada.
+- [ ] Abrir un subtema y usar su flecha de retorno sin cambiar de sección: se conserva la unidad expandida.

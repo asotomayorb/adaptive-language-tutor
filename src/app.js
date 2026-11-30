@@ -1875,8 +1875,19 @@ function showScreen(name) {
   $("session-view").classList.add("hidden");
   $("app-shell").classList.remove("session-active");
   if (name === "theory") {
+    // Selecting the section always starts at its root, with every unit collapsed.
+    expandedTheoryUnit = null;
+    activeTheoryUnit = null;
+    activeTheoryTopics = [];
+    activeTheoryIndex = 0;
+    populateTheoryUnits();
     $("theory-detail").classList.add("hidden");
+    $("screen-theory").classList.remove("is-theory-detail-open");
     $("theory-level-list").classList.remove("hidden");
+    $("theory-description").replaceChildren();
+    $("theory-title").textContent = "";
+    $("theory-category").textContent = "";
+    $("theory-counter").classList.add("hidden");
   }
   if (name === "exercises") {
     $("exercise-choice-panel").classList.remove("hidden");
