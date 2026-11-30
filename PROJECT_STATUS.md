@@ -157,5 +157,6 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 - Solicitud: revisar los espacios del subtema Artículos y adjetivos y equilibrar las columnas de las tablas del subtema Pasado.
 - Implementación: los subtemas Artículos y concordancia y Artículos y adjetivos usan una separación vertical compacta de 8 px entre bloques tabulares; se conservan los márgenes comunes de tabla (3,5 px superior / 6 px inferior). Las tres tablas de Pasado distribuyen el ancho de forma equitativa: 33,33 % para la tabla de tres columnas y 50/50 para las dos tablas de dos columnas.
 - Archivos de código/pruebas: `src/app.js`, `src/theory-polish.css`, `tests/browser/e2e.js`; documentación: `PRODUCT_SPEC.md`, `HUMAN_TEST_PLAN.md`, `PROJECT_STATUS.md` y `README.md`.
-- Validación y Render: pendiente.
-- Estado: [PENDIENTE: ejecutar CI/E2E, publicar Preview y revisar visualmente en Android].
+- Validación: se verificó sintaxis JavaScript de `src/app.js` y `tests/browser/e2e.js` mediante compilación estática en el entorno de trabajo. No se ejecutaron `npm run check`, `npm test` ni Browser E2E: no hay runner local con acceso a GitHub/dependencias en esta sesión ni herramienta disponible para despachar los workflows del repositorio. No atribuirles resultado.
+- Render Preview LIVE: deploy `dep-dc6r9c61egvs73d6arv0`, commit `13f3b36bf039b2b5b67543148ee617382f3a8796`; build `npm install` y arranque `npm start` confirmados. Sin cambios de variables ni comandos de build.
+- Estado: [PENDIENTE: ejecutar CI/E2E y revisión visual humana en Android; implementación y despliegue completados].
