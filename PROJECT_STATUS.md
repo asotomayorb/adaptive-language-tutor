@@ -184,8 +184,14 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 
 ## 30-11-2026 — Auditoría global de tablas y títulos de sección
 - Checkpoint previo fijado por solicitud del usuario en `recovery/intermediate-theory-content`: `edb3b29d1d461e89d2e13c72a19a27932a0780ea`, con el HEAD validado anterior como segundo padre.
-- Solicitud actual: verificar el ancho automático de todas las tablas; unificar formato del título de Teoría entre jerarquía y detalle y hacerlo idéntico al de Estadísticas; reforzar identificación y TTS de las formas femeninas de Profesiones; retirar negrita del texto no italiano en las celdas.
-- Implementación en curso: estilos comunes de título de sección (24 px, peso 800, color #172b4d, centrado y mismo interlineado/espaciado); todas las tablas de Teoría con layout automático; texto de cuerpo de celda regular y términos italianos en negrita; sufijos/adjetivos italianos marcados como objetivos de pronunciación. E2E amplía la auditoría a todas las tablas renderizadas y prueba «la medica» con voz it-IT.
-- Archivos previstos: `src/app.js`, `src/styles.css`, `src/theory-polish.css`, `tests/browser/e2e.js`, `PRODUCT_SPEC.md`, `HUMAN_TEST_PLAN.md`, `PROJECT_STATUS.md` y `README.md`.
-- Validación y Render: pendientes hasta completar CI/E2E y confirmar deploy LIVE.
-- Estado: [PENDIENTE: validar tablas, títulos y TTS; desplegar y verificar Render].
+- Solicitud: verificar el ancho automático de todas las tablas; unificar formato del título de Teoría entre jerarquía y detalle y hacerlo idéntico al de Estadísticas; reforzar identificación y TTS de las formas femeninas de Profesiones; retirar negrita del texto no italiano en las celdas.
+- Implementación: se retiraron reglas heredadas de layout fijo y porcentajes de columnas; no queda ninguna declaración `table-layout: fixed` en los CSS activos de Teoría. Todas las tablas se renderizan con `table-layout: auto`, ancho exterior 100 % y columnas intrínsecas al contenido.
+- Títulos: Teoría en jerarquía, Teoría en detalle y Estadísticas comparten 24 px, peso 800, color `#172b4d`, interlineado 1.15, letter-spacing -0.4 px y alineación centrada.
+- Celdas: el texto español, notas y explicaciones usa peso regular 400; los objetivos italianos de pronunciación conservan peso 750. Las terminaciones italianas de tablas de adjetivos también se marcan como objetivos TTS.
+- Profesiones: se sustituyó el generador bilingüe incorrecto por uno específico. Las columnas Masculino y Femenino son ambas italiano pronunciable por separado; la columna Español queda como texto regular. E2E confirma que tocar `la medica` pronuncia exactamente esa forma con locale `it-IT`.
+- Archivos: `src/app.js`, `src/styles.css`, `src/theory-polish.css`, `tests/browser/e2e.js`, `PRODUCT_SPEC.md`, `HUMAN_TEST_PLAN.md`, `PROJECT_STATUS.md` y `README.md`.
+- Commits de implementación: `dc61ffac70911a5e6afa43e0f57dc02fbb6285f4` (layout y títulos), `6036a8626d4d2060f9a07bb6bf981d6546c91636` (peso de objetivos italianos) y `e719737e2ee169f9cb86fd99afd7179d0cc81fb5` (TTS de profesiones femeninas).
+- CI Tests: aprobados en el HEAD de código `e719737e2ee169f9cb86fd99afd7179d0cc81fb5`, ejecución [46502035075](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/46502035075); incluye `npm run check` y `npm test`.
+- Browser E2E: aprobado para el mismo HEAD, ejecución [46502034958](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/46502034958). Recorre las tablas de los 17 subtemas desarrollados de Unidades 1–3 y verifica layout automático, formato de títulos, pesos tipográficos y pronunciación de `la medica`.
+- Render Preview LIVE: deploy `dep-dc6tdst9fdbs7398v2f0`, commit desplegado `e719737e2ee169f9cb86fd99afd7179d0cc81fb5`; build y actualización finalizaron correctamente. No se modificaron variables ni comandos de build.
+- Estado: [COMPLETADO: implementación, CI/E2E y Render LIVE; revisión visual humana en Android pendiente].
