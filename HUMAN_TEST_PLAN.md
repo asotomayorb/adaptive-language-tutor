@@ -111,3 +111,10 @@
 - [ ] Las expresiones italianas pronunciables se distinguen con #B66A32, tanto en párrafos como en tablas, y mantienen TTS it-IT.
 - [ ] Cambiar a «Estándar» restaura la apariencia anterior; la elección activa persiste después de recargar.
 - [ ] Repetir en Android vertical y escritorio, incluyendo jerarquía, detalle de subtema y Estadísticas.
+
+
+## Ajuste responsive — Pasado/Futuro y navegación inferior (30-11-2026)
+- [ ] En «Pasado (passato prossimo)», revisar las tres tablas: formación del participio con más espacio para Ejemplo; elección del auxiliar con más espacio para el ejemplo italiano; participios frecuentes con columnas equilibradas.
+- [ ] En «Futuro simple», comprobar que Persona sea más estrecha que las tres columnas de conjugación y que la tabla completa permanezca dentro del ancho disponible.
+- [ ] Desplazarse hasta el final de «Futuro simple»: el último párrafo y el bloque de ejemplos deben poder leerse completos sin quedar detrás de «Anterior» o «Siguiente».
+- [ ] Comprobar el desplazamiento con Android en orientación vertical, incluyendo el área segura inferior y distintos tamaños de pantalla.
