@@ -206,3 +206,8 @@ Estos módulos permanecen temporalmente inaccesibles desde la navegación y en e
 ### Estado de navegación por sección
 
 - Cada vez que se selecciona una sección desde la navegación principal, se muestra su estado inicial. En Teoría, esto significa volver al menú de jerarquía con todas las unidades colapsadas y sin un subtema abierto. En Estadísticas, se restablece el selector del gráfico a «Global». El retorno desde el detalle de un subtema al menú, sin salir de Teoría, conserva la unidad expandida para mantener el contexto inmediato.
+
+### Tablas y títulos de sección — regla responsive (30-11-2026)
+- Todas las tablas dentro de subtemas desarrollados mantienen layout automático y ancho máximo del contenedor.
+- Encabezados y celdas permiten ajuste de línea; si una palabra o expresión indivisible impide encajar una tabla estrecha, se permite un salto de emergencia antes de provocar desbordamiento horizontal. No se introduce scroll horizontal de página ni se fuerza un reparto igualitario de columnas.
+- Los títulos principales de todas las secciones comparten una franja superior de 42 px, centrada y sticky, con el mismo desplazamiento vertical respecto al viewport y al área segura del dispositivo. La cabecera «Teoría» del detalle conserva esa misma línea.
