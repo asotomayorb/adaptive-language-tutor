@@ -84,7 +84,7 @@
 ## Revisión visual — espaciado y columnas de Teoría (30-11-2026)
 - En Unidad 2, revisar «Artículos y concordancia» y «Artículos y adjetivos»: separación entre introducción, encabezados y tablas; confirmar que los bloques tabulares no dejan huecos mayores que otros subtemas.
 - En «Artículos y adjetivos», comprobar las tres tablas y el espacio antes/después de cada una.
-- En Unidad 3, subtema «Pasado (passato prossimo)», comprobar que las columnas de cada tabla se reparten equitativamente y que las expresiones largas se ajustan entre palabras sin desbordar ni comprimir las columnas derechas.
+- En Unidad 3, subtema «Pasado (passato prossimo)», comprobar que las columnas de cada tabla se dimensionan según el contenido, sin reparto igualitario forzado, y que las expresiones largas se ajustan entre palabras sin desbordarse.
 - Verificar en Android en orientación vertical; revisar también escritorio/responsive si se dispone de navegador.
 
 
