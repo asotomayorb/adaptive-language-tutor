@@ -445,6 +445,12 @@ try {
    assert.equal(await page.locator(".theory-detail-topbar #theory-back").count(), 1, "back arrow should sit in the left slot of the top row");
    assert.equal(await page.locator(".theory-detail-topbar .section-detail-title").innerText(), "Teoría", "detail header should identify the section");
    assert.equal(await page.locator(".theory-detail-topbar #theory-audio-toggle").count(), 1, "detail header should include audio control");
+    assert.equal(await page.locator("#appearance-select-detail").isVisible(), true, "appearance selector should remain available in topic detail");
+    assert.equal(await page.locator("#appearance-select-detail").inputValue(), "verde", "detail selector should reflect the active palette");
+    await page.locator("#appearance-select-detail").selectOption("default");
+    assert.equal(await page.locator("body").getAttribute("data-color-theme"), "default", "detail selector should switch back to standard palette");
+    await page.locator("#appearance-select-detail").selectOption("verde");
+    assert.equal(await page.locator("body").getAttribute("data-color-theme"), "verde", "detail selector should activate green palette");
    assert.equal(await page.locator(".theory-detail-topbar #theory-breadcrumb").count(), 0, "hierarchy breadcrumb should not occupy the detail header");
    assert.ok(await page.locator("#theory-category").evaluate(el => el.parentElement.classList.contains("theory-topic-heading")), "category and title should align left in their own block");
   assert.ok(await page.locator("#theory-counter").evaluate(el => el.parentElement.classList.contains("theory-route-row")), "subtopic counter should share the route row");
