@@ -204,3 +204,12 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 - Validación: `npm run check` + `npm test` aprobados para `f2e90cc7ca725ed706594cd0b762bf8423e0c9d2` ([46513890752](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/46513890752)); Browser E2E aprobado para el mismo HEAD ([46513890837](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/46513890837)). El E2E recorre todos los subtemas desarrollados y comprueba que las tablas no excedan su contenedor y que Teoría/Estadísticas compartan coordenada vertical y altura del título.
 - Render: el servicio informa auto-deploy habilitado, pero no registra un deploy para el nuevo commit; último LIVE confirmado `e719737e2ee169f9cb86fd99afd7179d0cc81fb5` (`dep-dc6tdst9fdbs7398v2f0`). No se modificaron variables ni comandos de build.
 - Estado: [PENDIENTE: confirmar sincronización Render LIVE y realizar revisión visual humana Android].
+
+
+## 30-11-2026 — Reglas globales de tablas y apariencia alternativa
+- Solicitud: aplicar a todos los subtemas las reglas acordadas de tablas y añadir una apariencia alternativa seleccionable con seis colores semánticos.
+- Tablas: se refuerza en src/theory-polish.css un único contrato para todos los bloques de referencia de Teoría, actuales y futuros: table-layout: auto, ancho 100 %, columnas intrínsecas al contenido, padding 8 × 10 px, encabezados 14 px, cuerpo 15 px, márgenes 3,5/6 px, ajuste de texto y sin overflow. Se conserva el resaltado en negrita solo para objetivos italianos.
+- Apariencia: se añade selector global «Apariencia» con «Estándar» y «Verde». La nueva paleta usa Título #245F59, Subtema #39877A, Fondo #EAF3F0, Italiano #B66A32, Activo #DCECE7 y Texto #263B38. La elección se persiste en almacenamiento local; no modifica variables de entorno ni comandos de build.
+- Archivos de código: index.html, src/app.js, src/styles.css, src/theory-polish.css, tests/browser/e2e.js. Documentación: PRODUCT_SPEC.md, HUMAN_TEST_PLAN.md, PROJECT_STATUS.md y README.md.
+- Estado de implementación: cambios de código publicados en la rama feature/mobile-bottom-navigation; CI/E2E y sincronización Render pendientes de comprobar en esta revisión. Revisión humana Android pendiente.
+- Estado: [PENDIENTE: validar CI/E2E, verificar Render LIVE y revisar la apariencia en Android].
