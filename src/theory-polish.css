@@ -147,3 +147,34 @@
 @media(max-width:620px){
   #screen-theory .theory-route-row{margin-left:51px;gap:8px}
 }
+
+
+/* 30-11-2026: compactar la separación entre bloques tabulares de Artículos y adjetivos. */
+#screen-theory #theory-description .theory-subtopic-content.theory-compact-table-spacing{
+  gap:8px!important;
+}
+
+/* Pasado: repartir de forma equitativa el ancho entre las columnas de cada tabla. */
+#screen-theory #theory-description table.theory-past-table{
+  display:table;
+  width:100%!important;
+  max-width:100%!important;
+  table-layout:fixed!important;
+}
+#screen-theory #theory-description table.theory-past-table-3 th,
+#screen-theory #theory-description table.theory-past-table-3 td{
+  width:33.3333%!important;
+}
+#screen-theory #theory-description table.theory-past-table-2 th,
+#screen-theory #theory-description table.theory-past-table-2 td{
+  width:50%!important;
+}
+#screen-theory #theory-description table.theory-past-table th,
+#screen-theory #theory-description table.theory-past-table td{
+  min-width:0;
+  white-space:normal!important;
+  overflow-wrap:normal!important;
+  word-break:normal!important;
+  hyphens:none!important;
+  vertical-align:middle;
+}
