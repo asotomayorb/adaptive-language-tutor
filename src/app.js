@@ -1960,6 +1960,20 @@ function closeSessionAndReturn() {
   showScreen(returnScreen);
 }
 
+const appearanceSelect = $("appearance-select");
+const colorThemeStorageKey = "adaptive-language-tutor.color-theme";
+function applyColorTheme(theme, persist = false) {
+  const selectedTheme = theme === "verde" ? "verde" : "default";
+  document.body.dataset.colorTheme = selectedTheme;
+  if (appearanceSelect) appearanceSelect.value = selectedTheme;
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", selectedTheme === "verde" ? "#EAF3F0" : "#f3f5f8");
+  if (persist) {
+    try { localStorage.setItem(colorThemeStorageKey, selectedTheme); } catch {}
+  }
+}
+applyColorTheme(localStorage.getItem(colorThemeStorageKey));
+appearanceSelect?.addEventListener("change", () => applyColorTheme(appearanceSelect.value, true));
+
  $("nav-language-button")?.addEventListener("click", () => $("language-picker").showModal());
 document.querySelectorAll("[data-screen]").forEach(button => button.addEventListener("click", () => showScreen(button.dataset.screen)));
 document.querySelectorAll("[data-mode]").forEach(button => button.addEventListener("click", () => {
@@ -2396,8 +2410,8 @@ function populateTheoryUnits() {
     return '<section class="theory-tree-unit' + (expanded ? ' is-expanded' : '') + '">' +
       '<button class="theory-unit-row" type="button" data-unit-index="' + unitIndex +
       '" aria-expanded="' + String(expanded) + '">' +
-      '<span class="theory-unit-number" style="color:#263e59!important;-webkit-text-fill-color:#263e59">' + (unitIndex + 1) + '.</span>' +
-      '<span class="theory-unit-name" style="color:#315b85!important;-webkit-text-fill-color:#315b85">' + escapeHTML(unit.title) + '</span>' +
+      '<span class="theory-unit-number" style="color:var(--unit-number-color,#263e59)!important;-webkit-text-fill-color:var(--unit-number-color,#263e59)">' + (unitIndex + 1) + '.</span>' +
+      '<span class="theory-unit-name" style="color:var(--unit-name-color,#315b85)!important;-webkit-text-fill-color:var(--unit-name-color,#315b85)">' + escapeHTML(unit.title) + '</span>' +
       '<span class="theory-unit-chevron" aria-hidden="true">' + (expanded ? '⌄' : '›') + '</span>' +
       '</button>' +
       (expanded ? '<div class="theory-tree-branches">' + branches + '</div>' : '') +
