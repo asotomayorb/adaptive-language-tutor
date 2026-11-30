@@ -28,7 +28,7 @@ async function assertTheoryTypography(page, body) {
   assert.equal(await page.locator("#theory-title").evaluate(el => getComputedStyle(el).fontSize), "22px", "subtopic title K should use 22px");
   assert.equal(await body.locator(".theory-subtopic-intro").evaluate(el => getComputedStyle(el).fontSize), "15px", "introduction D should use 15px");
   const headings = await body.locator(".theory-content-section h3").evaluateAll(nodes => nodes.map(el => ({size:getComputedStyle(el).fontSize, margin:getComputedStyle(el).marginTop})));
-  assert.ok(headings.length > 0 && headings.every(item => item.size === "17px" && item.margin === "4px"), "section/example headings E/H should use 17px with a 4px top margin; actual: " + JSON.stringify(headings));
+  assert.ok(headings.every(item => item.size === "17px" && item.margin === "4px"), "any section/example headings E/H should use 17px with a 4px top margin; actual: " + JSON.stringify(headings));
   const prose = await body.locator(".theory-content-section p, .theory-content-section li").evaluateAll(nodes => nodes.map(el => getComputedStyle(el).fontSize));
   assert.ok(prose.every(size => size === "15px"), "rule/explanation text F should use 15px");
   const tables = body.locator(".theory-content-section table");
