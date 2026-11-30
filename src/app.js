@@ -2193,11 +2193,11 @@ function renderItalianAppliedTopic(category, index, locale) {
   }
   if (category === "Gramática" && index === 4) {
     return '<p class="theory-slide-text">El <em>passato prossimo</em> expresa acciones terminadas relacionadas con el pasado. Se forma con el presente de <em>avere</em> o <em>essere</em> más el participio pasado.</p>' +
-      '<h3>Formación del participio regular</h3><table class="theory-pronoun-table theory-bilingual-table theory-reference-table"><thead><tr><th>Infinitivo</th><th>Participio</th><th>Ejemplo</th></tr></thead><tbody>' +
+      '<h3>Formación del participio regular</h3><table class="theory-pronoun-table theory-bilingual-table theory-reference-table theory-past-table theory-past-table-3"><thead><tr><th>Infinitivo</th><th>Participio</th><th>Ejemplo</th></tr></thead><tbody>' +
       [["-are","-ato","parlare → parlato"],["-ere","-uto","credere → creduto"],["-ire","-ito","dormire → dormito"]].map(([inf,part,ex]) => '<tr><td>' + renderSpokenVariants(inf) + '</td><td>' + renderSpokenVariants(part) + '</td><td>' + renderSpokenVariants(ex) + '</td></tr>').join("") +
       '</tbody></table><h3>Elección del auxiliar</h3><p class="theory-slide-text"><em>Avere</em> se usa con muchos verbos transitivos; <em>essere</em> aparece con verbos de movimiento, cambio de estado y verbos reflexivos. Con <em>essere</em>, el participio concuerda en género y número con el sujeto.</p>' +
-      italianTable("theory-reference-table",["Auxiliar","Ejemplo en italiano"],[["avere","Ho mangiato una pizza."],["essere","Sono arrivata a casa. / Sono arrivato a casa."]]) +
-      '<h3>Participios frecuentes</h3>' + italianTable("theory-reference-table",["Infinitivo","Participio"],[["fare","fatto"],["vedere","visto"],["prendere","preso"],["scrivere","scritto"],["leggere","letto"],["essere","stato"]]) +
+      italianTable("theory-reference-table theory-past-table theory-past-table-2",["Auxiliar","Ejemplo en italiano"],[["avere","Ho mangiato una pizza."],["essere","Sono arrivata a casa. / Sono arrivato a casa."]]) +
+      '<h3>Participios frecuentes</h3>' + italianTable("theory-reference-table theory-past-table theory-past-table-2",["Infinitivo","Participio"],[["fare","fatto"],["vedere","visto"],["prendere","preso"],["scrivere","scritto"],["leggere","letto"],["essere","stato"]]) +
       '<h3>Ejemplos</h3>' + examplesTable([["Ieri ho studiato italiano.","Ayer estudié italiano."],["Sabato siamo andati al mercato.","El sábado fuimos al mercado."],["Maria è tornata alle sei.","Maria volvió a las seis."]]);
   }
   if (category === "Gramática" && index === 5) {
@@ -2284,6 +2284,9 @@ function openTheoryTopic(index) {
   const normalizedContent = document.createElement("div");
   normalizedContent.className = "theory-subtopic-content";
   normalizedContent.innerHTML = detailMarkup;
+  if (normalizedContent.querySelector(".article-concordance-table, .adjective-rules-table, .adjective-vocabulary-table, .adjective-examples-table")) {
+    normalizedContent.classList.add("theory-compact-table-spacing");
+  }
   const originalNodes = [...normalizedContent.childNodes];
   normalizedContent.replaceChildren();
   let section = null;
