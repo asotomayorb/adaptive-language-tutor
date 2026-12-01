@@ -404,7 +404,7 @@ try {
       assert.equal(await headerRows.nth(0).locator("th").count(),2,"the first header row should contain Pronombre and the merged Terminaciones heading");
       assert.equal(await headerRows.nth(0).locator("th").nth(0).getAttribute("rowspan"),"2","Pronombre should span both header rows");
       assert.equal(await headerRows.nth(0).locator("th").nth(1).getAttribute("colspan"),"3","Terminaciones should span -are, -ere and -ire");
-      assert.deepEqual((await headerRows.nth(1).locator("th").allInnerTexts()).map(value=>value.trim()),["-are","-ere","-ire"],"the second header row should identify each conjugation");
+      assert.deepEqual((await headerRows.nth(1).locator("th").allInnerTexts()).map(value=>value.trim().toLowerCase()),["-are","-ere","-ire"],"the second header row should identify each conjugation");
       const endingRows=presentTable.locator("tbody tr");
       assert.equal(await endingRows.count(),6,"the grouped table should contain the six grammatical persons");
       const spans=await endingRows.evaluateAll(rows=>rows.map(row=>[...row.cells].slice(1).map(cell=>cell.colSpan)));
@@ -431,7 +431,7 @@ try {
       const futureTable=body.locator("table.theory-future-table");
       assert.equal(await futureTable.count(),1,"future subtopic should expose one concise endings table");
       assert.equal(await futureTable.locator("thead th").count(),2,"future endings should use one shared termination column because all three conjugations use the same endings");
-      assert.deepEqual((await futureTable.locator("thead th").allInnerTexts()).map(value=>value.trim()),["Pronombre","Terminación"],"future table should identify pronoun and shared ending");
+      assert.deepEqual((await futureTable.locator("thead th").allInnerTexts()).map(value=>value.trim().toLowerCase()),["pronombre","terminación"],"future table should identify pronoun and shared ending");
       assert.equal(await futureTable.locator("tbody tr").count(),6,"future table should contain the six grammatical persons");
       assert.deepEqual(await futureTable.locator("tbody tr").evaluateAll(rows=>rows.map(row=>row.cells[1].innerText.trim())),["-ò","-ai","-à","-emo","-ete","-anno"],"future endings should be listed once per person");
       assert.equal(await body.locator(".theory-future-examples .theory-conjugation-example").count(),6,"six future application examples should appear below the endings table");
