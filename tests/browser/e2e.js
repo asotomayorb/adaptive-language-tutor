@@ -75,8 +75,8 @@ async function assertTheoryTypography(page, body) {
     assert.equal(metrics.bottom, "6px", "table G should have a halved 6px bottom margin");
     assert.equal(metrics.layout, "auto", "every Theory table should size columns from intrinsic content needs");
     assert.ok(metrics.scroller.width <= metrics.containerRight - metrics.scroller.left + 1, "table scroller must remain inside the fixed reading viewport");
-    assert.ok(metrics.scrollerScrollWidth >= metrics.scrollWidth - 1, "table scroller must expose the full intrinsic table width");
-    assert.equal(await tables.nth(i).evaluate(el=>el.parentElement.classList.contains("theory-table-scroll")),true,"every Theory table must have its own horizontal scroller");
+    assert.ok(metrics.scrollerScrollWidth >= metrics.scrollWidth - 1, "table scroller must expose the table width only when intrinsic unbreakable words exceed the viewport");
+    assert.equal(await tables.nth(i).evaluate(el=>el.parentElement.classList.contains("theory-table-scroll")),true,"every Theory table must have its own overflow container; it should scroll only when its unbreakable words cannot fit");
     const expectedHorizontalPadding="4px";
     assert.ok(metrics.headers.length > 0 && metrics.headers.every(v => v[0]==="14px" && v[1]==="8px" && v[2]===expectedHorizontalPadding && v[3]==="8px" && v[4]===expectedHorizontalPadding), "table headers should retain 8px vertical padding and 4px horizontal padding");
     const invalidCells=metrics.cells.filter(cell => cell.fontSize!=="15px" || cell.fontWeight!=="400" || cell.padding.join("|")!==`8px|${expectedHorizontalPadding}|8px|${expectedHorizontalPadding}` || cell.children.some(child=>child.fontSize!=="15px" || child.fontWeight!==(child.isItalian?"750":"400")));
@@ -408,12 +408,14 @@ try {
         parentWidth:table.parentElement.parentElement.getBoundingClientRect().width,
         scrollerWidth:table.parentElement.clientWidth,
         scrollerScrollWidth:table.parentElement.scrollWidth,
+        minWidth:getComputedStyle(table).minWidth,
         columns:[...table.querySelectorAll("thead th")].map(cell=>cell.getBoundingClientRect().width),
         overflow:table.parentElement.scrollWidth>table.parentElement.clientWidth+1
       }));
       assert.equal(futureMetrics.layout,"auto","future columns should size proportionally to their content");
       assert.ok(futureMetrics.scrollerWidth<=futureMetrics.parentWidth+1,"future table scroller must stay within the fixed content column");
-      assert.ok(futureMetrics.width>=futureMetrics.scrollerWidth-1,"future table must retain its intrinsic width instead of compressing columns");
+      assert.equal(futureMetrics.minWidth,"min-content","future table may exceed the viewport only when intrinsic unbreakable-word widths require it");
+      assert.ok(futureMetrics.width<=futureMetrics.scrollerWidth+1 || futureMetrics.scrollerScrollWidth>futureMetrics.scrollerWidth+1,"future table should fit normally and overflow only when its min-content width requires scrolling");
       assert.ok(futureMetrics.columns[0]<futureMetrics.columns[1],"future person column should be narrower than the conjugation columns");
       const headerCells=await futureTable.locator("thead th").evaluateAll(cells=>cells.map(cell=>({
         text:cell.innerText.trim(),
