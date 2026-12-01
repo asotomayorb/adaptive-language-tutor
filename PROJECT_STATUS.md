@@ -328,3 +328,12 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 - Se añadió comprobación E2E de las cuatro manchas y sus colores. No se modifican variables ni configuración de build.
 - Validación automatizada, Browser E2E y deploy LIVE pendientes en esta rama; revisión visual Android pendiente.
 - Estado: [PENDIENTE: ejecutar npm run check, npm test y Browser E2E; confirmar Preview Render y revisar visualmente en Android].
+
+
+## 15. Geometría estable de cabecera en detalle de Teoría (01-12-2026)
+- Reporte: al seleccionar un subtema, el título «Teoría» y el icono de paleta se desplazaban ligeramente respecto de su posición esperada.
+- Diagnóstico: la cabecera del detalle combinaba una cuadrícula de cuatro columnas con reglas responsive heredadas; el título se centraba en el espacio restante y no en el viewport.
+- Corrección: cabecera de 48 px con título centrado respecto del viewport; botón Volver anclado a la izquierda y paleta/audio anclados en slots fijos a la derecha. Se conserva la paleta SVG multicolor.
+- E2E ampliado para comprobar altura fija, centrado del título y alineación vertical de paleta/audio.
+- Preview Render no refleja todavía la rama de checkpoint: el servicio sigue desplegando `feature/mobile-bottom-navigation`. PR #9 está divergido respecto de su base y reporta estado `dirty`; no se integra ni publica hasta resolver esa divergencia y validar pruebas.
+- Estado: [PENDIENTE: resolver divergencia del PR, ejecutar npm run check, npm test y Browser E2E; publicar en Render y revisar visualmente en Android].
