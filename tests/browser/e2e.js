@@ -108,6 +108,8 @@ try {
   const appearanceToggle = page.locator("#appearance-toggle");
   assert.equal(await appearanceToggle.count(), 1, "the global header should expose a palette icon");
   assert.equal(await appearanceToggle.isVisible(), true, "the global palette icon should be visible");
+  assert.equal(await appearanceToggle.locator("svg.palette-icon .paint-dot").count(), 4, "the painter palette icon should show four colored paint dabs");
+  assert.deepEqual(await appearanceToggle.locator("svg.palette-icon .paint-dot").evaluateAll(nodes=>nodes.map(node=>getComputedStyle(node).fill)), ["rgb(232, 93, 85)","rgb(242, 201, 76)","rgb(76, 159, 232)","rgb(88, 185, 135)"], "palette paint dabs should use distinct vivid colors");
   await appearanceToggle.click();
   assert.equal(await page.locator("#color-theme-picker").isVisible(), true, "the global palette icon should open the color chooser");
   assert.equal(await page.locator('[data-color-theme-choice="default"]').getAttribute("aria-pressed"), "true", "the standard palette should be selected by default");
