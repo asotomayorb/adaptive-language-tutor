@@ -477,3 +477,74 @@
   overflow-wrap:break-word!important;
   word-break:normal!important;
 }
+
+
+/* 01-12-2026: never split words in Theory tables; scroll the table itself when its
+   intrinsic, content-proportional width exceeds the reading viewport. */
+#screen-theory #theory-description{
+  min-width:0!important;
+  max-width:100%!important;
+  overflow-x:clip!important;
+}
+#screen-theory #theory-description .theory-table-scroll{
+  display:block!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+  overscroll-behavior-x:contain;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:thin;
+  touch-action:pan-x pan-y;
+}
+#screen-theory #theory-description .theory-table-scroll>table{
+  display:table!important;
+  width:max-content!important;
+  min-width:100%!important;
+  max-width:none!important;
+  table-layout:auto!important;
+}
+#screen-theory #theory-description .theory-table-scroll>table th,
+#screen-theory #theory-description .theory-table-scroll>table td{
+  box-sizing:border-box!important;
+  width:auto!important;
+  min-width:0!important;
+  max-width:none!important;
+  white-space:normal!important;
+  overflow-wrap:normal!important;
+  word-break:normal!important;
+  hyphens:none!important;
+  text-overflow:clip!important;
+  overflow:visible!important;
+  padding:8px 4px!important;
+}
+#screen-theory #theory-description .theory-table-scroll>table th *,
+#screen-theory #theory-description .theory-table-scroll>table td *{
+  white-space:normal!important;
+  overflow-wrap:normal!important;
+  word-break:normal!important;
+  hyphens:none!important;
+}
+#screen-theory #theory-description .theory-table-scroll>table thead th{
+  font-size:14px!important;
+  line-height:1.3!important;
+}
+#screen-theory #theory-description .theory-table-scroll>table tbody td,
+#screen-theory #theory-description .theory-table-scroll>table tbody td *{
+  font-size:15px!important;
+  line-height:1.4!important;
+}
+#screen-theory #theory-description table.theory-past-table-3 th,
+#screen-theory #theory-description table.theory-past-table-3 td,
+#screen-theory #theory-description table.theory-past-auxiliary-table th,
+#screen-theory #theory-description table.theory-past-auxiliary-table td,
+#screen-theory #theory-description table.theory-past-participles-table th,
+#screen-theory #theory-description table.theory-past-participles-table td,
+#screen-theory #theory-description table.theory-future-table th,
+#screen-theory #theory-description table.theory-future-table td{
+  width:auto!important;
+  padding-left:4px!important;
+  padding-right:4px!important;
+}
