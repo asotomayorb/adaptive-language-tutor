@@ -30,8 +30,9 @@ Aplicación móvil-first para aprender italiano desde el español mediante teor�
 ## 3. Estado y entorno de trabajo
 
 - Repositorio: https://github.com/asotomayorb/adaptive-language-tutor
-- Rama activa de desarrollo: feature/mobile-bottom-navigation.
-- Rama de checkpoints que debe conservarse: [recovery/intermediate-theory-content](https://github.com/asotomayorb/adaptive-language-tutor/tree/recovery/intermediate-theory-content). No es rama de desarrollo ni fuente directa de Render.
+- **Única rama activa de desarrollo:** `feature/mobile-bottom-navigation`. Todo cambio nuevo se trabaja directamente aquí.
+- **Única rama de respaldo vigente para esta línea de trabajo:** `checkpoint/palette-and-table-refinement-2026-12-01`. Se conserva como respaldo; no se crean ramas adicionales para iteraciones, PRs o tareas pequeñas.
+- Las ramas `checkpoint/*` y `recovery/*` antiguas se consideran referencias históricas; no se usan como ramas activas ni se eliminan sin autorización.
 - Preview Render: https://adaptive-language-tutor-preview-5b3d.onrender.com/
 - Servicio Render: adaptive-language-tutor-preview-5b3d, workspace confirmado **My Workspace** (`tea-dbus0u5g1s2s73coteeg`). Verificar el deploy LIVE y su commit antes de afirmar que el preview contiene un cambio.
 - El proyecto original de Replit permanece intacto; no modificarlo ni sincronizarlo sin autorización expresa.
@@ -180,3 +181,6 @@ La app queda en http://localhost:3000; desarrollo: npm run dev. El smoke test di
 
 
 - **01-12-2026 — Solicitud: checkpoint, icono de paleta y proporciones de tablas:** se creó el checkpoint `checkpoint/palette-and-table-refinement-2026-12-01` desde `feature/mobile-bottom-navigation`, preservando el estado previo. Cambios solicitados para la siguiente iteración: sustituir el SVG actual por una paleta más colorida con manchas de pintura; ajustar la tabla de edad/procedencia para equilibrar filas/celdas de distinta altura y reducir el espacio libre a la derecha en la segunda tabla de `passato prossimo`. Se revisó el README y se recuperó el estado previo: Browser E2E sigue pendiente por una aserción de padding horizontal de encabezados; Render Preview LIVE conocido `dep-dc744d15efls73f6rudg` (`d5b5b1e6...`), con validación táctil Android pendiente. En esta iteración no se modificó código ni se ejecutaron pruebas ni deploy; los archivos de implementación quedan intactos. **Estado: [PENDIENTE: implementar los tres ajustes, corregir/ejecutar E2E, publicar y verificar Render LIVE y revisión visual Android].**
+
+
+- **01-12-2026 — Disciplina de ramas:** por indicación del usuario se establece una sola rama de trabajo (`feature/mobile-bottom-navigation`) y una sola rama de respaldo vigente (`checkpoint/palette-and-table-refinement-2026-12-01`). No crear ramas de trabajo adicionales ni PRs para iteraciones ordinarias. Las ramas antiguas checkpoint/recovery se conservan como histórico. El PR borrador #9 queda cerrado como flujo de integración; su rama se mantiene únicamente como respaldo temporal de los cambios de paleta/tablas/cabecera aún pendientes de trasladar y validar en la rama activa. Estado: [PENDIENTE: trasladar esos cambios a feature/mobile-bottom-navigation, ejecutar las pruebas y confirmar Render LIVE].
