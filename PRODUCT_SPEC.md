@@ -218,3 +218,6 @@ Estos módulos permanecen temporalmente inaccesibles desde la navegación y en e
 - El icono de selección de tema representa una paleta de pintor con cuatro manchas de pintura diferenciadas por color; conserva su posición y comportamiento.
 - En «Edad y procedencia», las dos columnas ocupan el mismo ancho disponible, las frases largas se envuelven por espacios y las celdas se alinean desde arriba.
 - En la tabla de elección del auxiliar de «Passato prossimo», la columna «Auxiliar» ocupa aproximadamente el 23 % y la columna del ejemplo el 77 %, aprovechando el ancho completo sin cambiar la regla global de ajuste de frases antes del scroll.
+
+
+- **Cabecera de detalle de Teoría:** al seleccionar o cambiar de subtema, el título de sección debe permanecer centrado respecto del viewport; Volver queda anclado a la izquierda y paleta/audio conservan posiciones fijas en el extremo derecho dentro de una fila de 48 px. La transición de jerarquía a detalle no debe producir desplazamientos de los controles.
