@@ -212,3 +212,12 @@ Estos módulos permanecen temporalmente inaccesibles desde la navegación y en e
 - Todas las tablas mantienen columnas automáticas y proporcionales; las frases se envuelven en renglones adicionales dentro del viewport.
 - Ninguna palabra se divide ni se guiona. El scroll horizontal propio solo se activa si palabras indivisibles no caben en el ancho mínimo disponible; no es el comportamiento predeterminado. La pantalla permanece fija.
 - Los títulos principales de todas las secciones comparten una franja superior de 42 px, centrada y sticky, con el mismo desplazamiento vertical respecto al viewport y al área segura del dispositivo. La cabecera «Teoría» del detalle conserva esa misma línea.
+
+
+### Tablas personales y paleta de color (01-12-2026)
+- El icono de selección de tema representa una paleta de pintor con cuatro manchas de pintura diferenciadas por color; conserva su posición y comportamiento.
+- En «Edad y procedencia», las dos columnas ocupan el mismo ancho disponible, las frases largas se envuelven por espacios y las celdas se alinean desde arriba.
+- En la tabla de elección del auxiliar de «Passato prossimo», la columna «Auxiliar» ocupa aproximadamente el 23 % y la columna del ejemplo el 77 %, aprovechando el ancho completo sin cambiar la regla global de ajuste de frases antes del scroll.
+
+
+- **Cabecera de detalle de Teoría:** al seleccionar o cambiar de subtema, el título de sección debe permanecer centrado respecto del viewport; Volver queda anclado a la izquierda y paleta/audio conservan posiciones fijas en el extremo derecho dentro de una fila de 48 px. La transición de jerarquía a detalle no debe producir desplazamientos de los controles.

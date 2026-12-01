@@ -595,3 +595,29 @@
   word-break:normal!important;
   hyphens:none!important;
 }
+
+
+/* Proportionate layouts for the personal-origin and auxiliary passato prossimo tables. */
+#screen-theory #theory-description .theory-table-scroll>table.theory-age-origin-table{
+  width:100%!important;
+  min-width:100%!important;
+  table-layout:fixed!important;
+}
+#screen-theory #theory-description .theory-table-scroll>table.theory-age-origin-table th,
+#screen-theory #theory-description .theory-table-scroll>table.theory-age-origin-table td{
+  width:50%!important;
+  vertical-align:top!important;
+}
+#screen-theory #theory-description .theory-table-scroll>table.theory-past-auxiliary-table{
+  width:100%!important;
+  min-width:100%!important;
+  table-layout:fixed!important;
+}
+#screen-theory #theory-description .theory-table-scroll>table.theory-past-auxiliary-table th:first-child,
+#screen-theory #theory-description .theory-table-scroll>table.theory-past-auxiliary-table td:first-child{
+  width:23%!important;
+}
+#screen-theory #theory-description .theory-table-scroll>table.theory-past-auxiliary-table th:nth-child(2),
+#screen-theory #theory-description .theory-table-scroll>table.theory-past-auxiliary-table td:nth-child(2){
+  width:77%!important;
+}
