@@ -22,7 +22,7 @@
   <header class="topbar">
     <div class="topbar-spacer"></div>
     <div class="header-actions">
-      <label class="appearance-picker" for="appearance-select"><span>Apariencia</span><select id="appearance-select" aria-label="Seleccionar combinación de colores"><option value="default">Estándar</option><option value="verde">Verde</option></select></label>
+      <button id="appearance-toggle" class="icon-control appearance-toggle" type="button" aria-label="Cambiar combinación de colores" title="Cambiar colores"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 1 0 0 18h1.2a2.3 2.3 0 0 0 1.5-4.1 1.4 1.4 0 0 1 .9-2.5H18a3 3 0 0 0 3-3c0-4.6-4-8.4-9-8.4Z"/><circle cx="7.5" cy="10" r="1"/><circle cx="10" cy="6.8" r="1"/><circle cx="15" cy="7.5" r="1"/><circle cx="17.5" cy="11" r="1"/></svg></button>
       <button id="audio-toggle" class="icon-control audio-toggle" type="button" aria-pressed="true" aria-label="Desactivar audio" title="Audio activado">🔊</button>
     </div>
   </header>
@@ -68,6 +68,7 @@
         <header class="theory-detail-topbar section-detail-header">
           <button id="theory-back" class="icon-control back-control" type="button" aria-label="Volver a la selección de temas" title="Volver">←</button>
           <h1 class="section-detail-title">Teoría</h1>
+          <button id="appearance-toggle-detail" class="icon-control appearance-toggle" type="button" aria-label="Cambiar combinación de colores" title="Cambiar colores"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 1 0 0 18h1.2a2.3 2.3 0 0 0 1.5-4.1 1.4 1.4 0 0 1 .9-2.5H18a3 3 0 0 0 3-3c0-4.6-4-8.4-9-8.4Z"/><circle cx="7.5" cy="10" r="1"/><circle cx="10" cy="6.8" r="1"/><circle cx="15" cy="7.5" r="1"/><circle cx="17.5" cy="11" r="1"/></svg></button>
           <button id="theory-audio-toggle" class="icon-control audio-toggle" type="button" aria-label="Desactivar audio" aria-pressed="true" title="Audio">🔊</button>
         </header>
         <div class="theory-route-row">
@@ -79,13 +80,21 @@
           <div class="theory-topic-title-row">
             <h2 id="theory-title"></h2>
           </div>
-          <label class="appearance-picker appearance-picker-detail" for="appearance-select-detail"><span>Color</span><select id="appearance-select-detail" aria-label="Seleccionar combinación de colores"><option value="default">Estándar</option><option value="verde">Verde</option></select></label>
+
         </div>
       </div>
       <div class="theory-slide-content"><div id="theory-description"></div></div>
       <footer class="theory-slide-footer"><button id="theory-prev" class="secondary" type="button">← Anterior</button><button id="theory-next" class="primary" type="button">Siguiente →</button></footer>
     </section>
   </section>
+
+  <dialog id="color-theme-picker" class="color-theme-dialog" aria-labelledby="color-theme-title">
+    <div class="color-theme-dialog-head"><h2 id="color-theme-title">Combinación de colores</h2><button id="color-theme-close" class="icon-control" type="button" aria-label="Cerrar">×</button></div>
+    <div class="color-theme-options">
+      <button type="button" data-color-theme-choice="default"><span class="theme-swatch theme-swatch-standard"></span><span>Estándar</span><span class="theme-choice-check" aria-hidden="true">✓</span></button>
+      <button type="button" data-color-theme-choice="verde"><span class="theme-swatch theme-swatch-green"></span><span>Verde</span><span class="theme-choice-check" aria-hidden="true">✓</span></button>
+    </div>
+  </dialog>
 
   <section id="screen-stats" class="app-screen hidden">
     <div class="screen-heading"><h1>Estadísticas</h1></div>
