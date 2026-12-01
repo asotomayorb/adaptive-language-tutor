@@ -1547,3 +1547,14 @@ body[data-color-theme="verde"] .theory-content-section p,
 body[data-color-theme="verde"] .theory-content-section li,
 body[data-color-theme="verde"] .theory-subtopic-intro,
 body[data-color-theme="verde"] .theory-tree-topic{color:#263B38!important}
+
+
+/* Multicolor painter palette icon: retain the compact header control dimensions. */
+.appearance-toggle svg.palette-icon{overflow:visible;stroke-width:1.15}
+.appearance-toggle svg.palette-icon .palette-board{fill:#f4d49a;stroke:#80552e;stroke-width:1.25}
+.appearance-toggle svg.palette-icon .paint-dot{stroke:#fff;stroke-width:.55}
+.appearance-toggle svg.palette-icon .paint-red{fill:#e85d55}
+.appearance-toggle svg.palette-icon .paint-yellow{fill:#f2c94c}
+.appearance-toggle svg.palette-icon .paint-blue{fill:#4c9fe8}
+.appearance-toggle svg.palette-icon .paint-green{fill:#58b987}
+.appearance-toggle svg.palette-icon .palette-highlight{fill:none;stroke:#a36b3c;stroke-width:1.05;stroke-linecap:round}
