@@ -456,3 +456,24 @@
   word-break:normal!important;
   hyphens:none!important;
 }
+
+/* Past/Future: reclaim horizontal room without changing intrinsic column proportions.
+   Prefer word-boundary wrapping; emergency breaks are reserved for unbreakable tokens. */
+#screen-theory #theory-description table.theory-past-table th,
+#screen-theory #theory-description table.theory-past-table td,
+#screen-theory #theory-description table.theory-future-table th,
+#screen-theory #theory-description table.theory-future-table td{
+  padding-left:4px!important;
+  padding-right:4px!important;
+  overflow-wrap:break-word!important;
+  word-break:normal!important;
+}
+#screen-theory #theory-description table.theory-past-table td .theory-target-word,
+#screen-theory #theory-description table.theory-past-table td .theory-target-tap,
+#screen-theory #theory-description table.theory-past-table td .theory-speech-variant,
+#screen-theory #theory-description table.theory-future-table td .theory-target-word,
+#screen-theory #theory-description table.theory-future-table td .theory-target-tap,
+#screen-theory #theory-description table.theory-future-table td .theory-speech-variant{
+  overflow-wrap:break-word!important;
+  word-break:normal!important;
+}
