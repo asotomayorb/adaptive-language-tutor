@@ -513,7 +513,8 @@ try {
    assert.equal(await page.locator(".theory-detail-topbar .section-detail-title").innerText(), "Teoría", "detail header should identify the section");
    assert.equal(await page.locator(".theory-detail-topbar #theory-audio-toggle").count(), 1, "detail header should include audio control");
     assert.equal(await page.locator(".theory-detail-topbar #appearance-toggle-detail").count(), 1, "detail header should place the palette icon before audio");
-    assert.ok(await page.locator(".theory-detail-topbar #appearance-toggle-detail").evaluate((el,audio)=>el.compareDocumentPosition(audio)&Node.DOCUMENT_POSITION_FOLLOWING,await page.locator(".theory-detail-topbar #theory-audio-toggle").elementHandle()),"palette icon should be immediately to the left of audio");
+    const paletteAudioPositions=await page.locator(".theory-detail-topbar").evaluate(el=>{const palette=el.querySelector("#appearance-toggle-detail").getBoundingClientRect();const audio=el.querySelector("#theory-audio-toggle").getBoundingClientRect();return {paletteRight:palette.right,audioLeft:audio.left,paletteTop:palette.top,audioTop:audio.top};});
+    assert.ok(paletteAudioPositions.paletteRight<=paletteAudioPositions.audioLeft && Math.abs(paletteAudioPositions.paletteTop-paletteAudioPositions.audioTop)<2,"palette icon should be visibly positioned immediately to the left of audio without overlap");
     assert.equal(await page.locator("#appearance-toggle-detail").isVisible(), true, "palette icon should remain available in topic detail");
     await page.locator("#appearance-toggle-detail").click();
     assert.equal(await page.locator("#color-theme-picker").isVisible(), true, "palette icon should open the color chooser");

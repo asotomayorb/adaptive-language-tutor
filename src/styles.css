@@ -624,7 +624,7 @@
 .bottom-nav .nav-icon{font-size:23px;line-height:1;}
 .bottom-nav .nav-language{justify-self:center;width:54px;height:54px;min-width:0;margin:0;padding:0;}
 @media(max-width:380px){.bottom-nav .nav-icon{font-size:21px}.bottom-nav .nav-language{width:48px;height:48px}}
-.topbar{position:relative;min-height:42px;display:flex;align-items:center;justify-content:flex-end;padding:0;margin:0;border:0}
+.topbar{position:relative;z-index:50;min-height:42px;display:flex;align-items:center;justify-content:flex-end;padding:0;margin:0;border:0}
 .topbar-spacer{display:none}
 .screen-heading{height:42px;margin-top:-42px;padding:0;display:flex;align-items:center;justify-content:flex-start;text-align:left;pointer-events:none}
 .screen-heading h1{width:auto;margin:0;font-size:30px;line-height:1.15;letter-spacing:-.8px;text-align:left;pointer-events:auto}
@@ -865,7 +865,7 @@
 }
 #screen-theory .theory-detail-topbar{
   display:grid;
-  grid-template-columns:42px minmax(0,1fr) 42px;
+  grid-template-columns:42px minmax(0,1fr) 38px 38px;
   align-items:center;
   min-height:44px;
   margin:0!important;
@@ -882,7 +882,8 @@
   line-height:1.2;
   font-weight:750;
 }
-#screen-theory .theory-detail-topbar .audio-toggle{grid-column:3;grid-row:1;justify-self:end}
+#screen-theory .theory-detail-topbar .appearance-toggle{grid-column:3;grid-row:1;justify-self:end}
+#screen-theory .theory-detail-topbar .audio-toggle{grid-column:4;grid-row:1;justify-self:end}
 #screen-theory .theory-detail-sticky-head>#theory-breadcrumb{
   display:block;
   margin:0!important;

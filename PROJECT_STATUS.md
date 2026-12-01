@@ -312,3 +312,9 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 - Corrección: E2E usa ahora el icono global y el diálogo para comprobar selección inicial, cambio a Verde, persistencia tras recarga y retorno a Estándar; la prueba de cabecera de Teoría verifica icono a la izquierda de audio y selección desde detalle.
 - Estado actual: [PENDIENTE: ejecutar Browser E2E corregido, esperar auto-deploy Render (autoDeploy=yes, trigger=commit), verificar commit LIVE y revisión Android].
 - No se modifican variables ni configuración de build.
+
+
+## 13. Ajuste de capas y cuadrícula de iconos de cabecera (01-12-2026)
+- E2E corregido identificó una segunda incidencia: el encabezado sticky de Teoría (z-index 40) se superponía al encabezado global y bloqueaba el toque del icono de paleta. Además, la cabecera de detalle reservaba tres columnas, sin un slot independiente para la paleta.
+- CSS corregido: encabezado global elevado a z-index 50; detalle de Teoría con cuatro columnas explícitas para volver, título, paleta y audio, en ese orden. Se ajusta E2E para comprobar posición física sin solapamiento.
+- Estado: [PENDIENTE: Browser E2E final, deploy Render LIVE del HEAD y revisión táctil Android].

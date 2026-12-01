@@ -163,3 +163,6 @@
 - En encabezado global, comprobar que el icono de paleta está visible y abre el diálogo «Combinación de colores».
 - Cambiar Estándar ↔ Verde; confirmar que el tema se aplica inmediatamente y se conserva al recargar.
 - En el detalle de Teoría, confirmar que la paleta queda inmediatamente a la izquierda del audio y que ambos controles abren/actúan de forma independiente.
+
+
+- En Android, comprobar que el encabezado global permite tocar la paleta sin que el título de sección se superponga; en el detalle de Teoría verificar que paleta y audio tienen espacios separados, sin solaparse.
