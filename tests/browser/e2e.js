@@ -71,7 +71,7 @@ async function assertTheoryTypography(page, body) {
     assert.equal(metrics.top, "3.5px", "table G should have a halved 3.5px top margin");
     assert.equal(metrics.bottom, "6px", "table G should have a halved 6px bottom margin");
     assert.equal(metrics.layout, "auto", "every Theory table should size columns from intrinsic content needs");
-    assert.ok(metrics.scrollWidth <= metrics.clientWidth + 1, "every Theory table must fit its own viewport without horizontal overflow");
+    assert.ok(metrics.scrollWidth <= metrics.clientWidth + 1, "every Theory table must fit its own viewport without horizontal overflow: " + JSON.stringify({index:i,className:await tables.nth(i).getAttribute("class"),text:(await tables.nth(i).innerText()).slice(0,260),clientWidth:metrics.clientWidth,scrollWidth:metrics.scrollWidth,headers:metrics.headers}));
     assert.ok(metrics.right <= metrics.containerRight + 1, "every Theory table must stay inside its content column");
     assert.ok(metrics.headers.length > 0 && metrics.headers.every(v => v.slice(0,5).join("|") === "14px|8px|10px|8px|10px"), "table headers G should use 14px and 8px × 10px padding");
     const invalidCells=metrics.cells.filter(cell => cell.fontSize!=="15px" || cell.fontWeight!=="400" || cell.padding.join("|")!=="8px|10px|8px|10px" || cell.children.some(child=>child.fontSize!=="15px" || child.fontWeight!==(child.isItalian?"750":"400")));
