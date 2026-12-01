@@ -1558,3 +1558,61 @@ body[data-color-theme="verde"] .theory-tree-topic{color:#263B38!important}
 .appearance-toggle svg.palette-icon .paint-blue{fill:#4c9fe8}
 .appearance-toggle svg.palette-icon .paint-green{fill:#58b987}
 .appearance-toggle svg.palette-icon .palette-highlight{fill:none;stroke:#a36b3c;stroke-width:1.05;stroke-linecap:round}
+
+
+/* Stable detail header geometry: center the section title on the viewport and
+   anchor the palette/audio controls to fixed right-side slots. */
+#screen-theory.is-theory-detail-open .theory-detail-topbar{
+  position:relative!important;
+  display:block!important;
+  width:100%;
+  height:48px!important;
+  min-height:48px!important;
+  box-sizing:border-box;
+}
+#screen-theory.is-theory-detail-open .theory-detail-topbar .back-control{
+  position:absolute!important;
+  left:0!important;
+  top:50%!important;
+  transform:translateY(-50%)!important;
+  width:38px!important;
+  height:38px!important;
+  margin:0!important;
+}
+#screen-theory.is-theory-detail-open .theory-detail-topbar .section-detail-title{
+  position:absolute!important;
+  left:50%!important;
+  top:50%!important;
+  transform:translate(-50%,-50%)!important;
+  width:max-content;
+  max-width:calc(100% - 160px);
+  margin:0!important;
+  text-align:center!important;
+  white-space:nowrap;
+}
+#screen-theory.is-theory-detail-open .theory-detail-topbar #appearance-toggle-detail{
+  position:absolute!important;
+  right:42px!important;
+  top:50%!important;
+  transform:translateY(-50%)!important;
+  display:grid!important;
+  place-items:center;
+  width:38px!important;
+  height:38px!important;
+  margin:0!important;
+}
+#screen-theory.is-theory-detail-open .theory-detail-topbar #theory-audio-toggle{
+  position:absolute!important;
+  right:0!important;
+  top:50%!important;
+  transform:translateY(-50%)!important;
+  display:grid!important;
+  place-items:center;
+  width:38px!important;
+  height:38px!important;
+  margin:0!important;
+}
+#screen-theory.is-theory-detail-open .theory-detail-topbar .appearance-toggle svg.palette-icon{
+  width:22px!important;
+  height:22px!important;
+}
