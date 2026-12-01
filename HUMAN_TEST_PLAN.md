@@ -27,7 +27,7 @@
 - [ ] Los títulos de sección se ven idénticos en tamaño, peso, color, interlineado, espaciado y alineación: Teoría en la jerarquía, Teoría dentro del subtema y Estadísticas.
 - [ ] El contador de posición (por ejemplo, 3/4) aparece al extremo derecho de la misma fila que la ruta Etapa > Unidad; no aparece junto al título del subtema.
 - [ ] Introducciones, párrafos explicativos, reglas y contenido de celdas mantienen exactamente 15 px; solo los encabezados de tabla usan un tamaño diferente.
-- [ ] Las tablas usan padding 8 px vertical × 10 px horizontal y márgenes 3,5 px superior / 6 px inferior.
+- [ ] Las tablas usan padding 8 px vertical × 4 px horizontal y márgenes 3,5 px superior / 6 px inferior.
 - [ ] Todas las tablas de Teoría usan columnas automáticas y proporcionales al contenido, padding horizontal de 4 px y vertical de 8 px. Ninguna palabra se divide. Si la tabla no cabe, solo ella se desplaza horizontalmente; el viewport permanece fijo y el texto completo se puede leer.
 - [ ] Los encabezados, columnas, traducciones y ejemplos mantienen la jerarquía definida en PRODUCT_SPEC.md.
 - [ ] En Profesiones, las formas de la columna Femenino (por ejemplo, «la medica», «la studentessa») están identificadas visualmente como italiano, se pueden tocar y pronuncian cada forma por separado con locale `it-IT`.
@@ -87,7 +87,7 @@
 ## Revisión visual — espaciado y columnas de Teoría (30-11-2026)
 - En Unidad 2, revisar «Artículos y concordancia» y «Artículos y adjetivos»: separación entre introducción, encabezados y tablas; confirmar que los bloques tabulares no dejan huecos mayores que otros subtemas.
 - En «Artículos y adjetivos», comprobar las tres tablas y el espacio antes/después de cada una.
-- En Unidad 3, subtema «Pasado (passato prossimo)», comprobar que las columnas de cada tabla se dimensionan según el contenido, sin reparto igualitario forzado, y que las expresiones largas se ajustan entre palabras sin desbordarse.
+- En Unidad 3, subtema «Pasado (passato prossimo)», comprobar que las columnas se dimensionan según el contenido, que ninguna palabra se parte y que la tabla se desliza horizontalmente si no cabe.
 - Verificar en Android en orientación vertical; revisar también escritorio/responsive si se dispone de navegador.
 
 
