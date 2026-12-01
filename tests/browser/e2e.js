@@ -73,7 +73,8 @@ async function assertTheoryTypography(page, body) {
     }));
     assert.equal(metrics.top, "3.5px", "table G should have a halved 3.5px top margin");
     assert.equal(metrics.bottom, "6px", "table G should have a halved 6px bottom margin");
-    assert.equal(metrics.layout, "auto", "every Theory table should size columns from intrinsic content needs");
+    const usesExplicitFixedLayout = ["theory-age-origin-table","theory-past-auxiliary-table"].some(className => metrics.className.split(/\\s+/).includes(className));
+    assert.equal(metrics.layout, usesExplicitFixedLayout ? "fixed" : "auto", "only the explicitly balanced age/origin and auxiliary tables may use fixed layout; all others size columns from intrinsic content needs");
     assert.ok(metrics.scroller.width <= metrics.containerRight - metrics.scroller.left + 1, "table scroller must remain inside the fixed reading viewport");
     assert.ok(metrics.scrollerScrollWidth >= metrics.scrollWidth - 1, "table scroller must expose the table width only when intrinsic unbreakable words exceed the viewport");
     assert.equal(await tables.nth(i).evaluate(el=>el.parentElement.classList.contains("theory-table-scroll")),true,"every Theory table must have its own overflow container; it should scroll only when its unbreakable words cannot fit");
