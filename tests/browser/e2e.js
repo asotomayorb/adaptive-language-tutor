@@ -73,7 +73,9 @@ async function assertTheoryTypography(page, body) {
     assert.equal(metrics.layout, "auto", "every Theory table should size columns from intrinsic content needs");
     assert.ok(metrics.scrollWidth <= metrics.clientWidth + 1, "every Theory table must fit its own viewport without horizontal overflow: " + JSON.stringify({index:i,className:await tables.nth(i).getAttribute("class"),text:(await tables.nth(i).innerText()).slice(0,260),clientWidth:metrics.clientWidth,scrollWidth:metrics.scrollWidth,headers:metrics.headers}));
     assert.ok(metrics.right <= metrics.containerRight + 1, "every Theory table must stay inside its content column");
-    const compactHorizontalPadding=/theory-(past|future)-table/.test(metrics.className);\n    const expectedHorizontalPadding=compactHorizontalPadding?"4px":"10px";\n    assert.ok(metrics.headers.length > 0 && metrics.headers.every(v => v[0]==="14px" && v[1]==="8px" && v[2]===expectedHorizontalPadding && v[3]==="8px" && v[4]===expectedHorizontalPadding), "table headers should retain 8px vertical padding and use content-appropriate horizontal padding");
+    const compactHorizontalPadding=/theory-(past|future)-table/.test(metrics.className);
+    const expectedHorizontalPadding=compactHorizontalPadding?"4px":"10px";
+    assert.ok(metrics.headers.length > 0 && metrics.headers.every(v => v[0]==="14px" && v[1]==="8px" && v[2]===expectedHorizontalPadding && v[3]==="8px" && v[4]===expectedHorizontalPadding), "table headers should retain 8px vertical padding and use content-appropriate horizontal padding");
     const invalidCells=metrics.cells.filter(cell => cell.fontSize!=="15px" || cell.fontWeight!=="400" || cell.padding.join("|")!==`8px|${expectedHorizontalPadding}|8px|${expectedHorizontalPadding}` || cell.children.some(child=>child.fontSize!=="15px" || child.fontWeight!==(child.isItalian?"750":"400")));
     assert.equal(invalidCells.length,0,"table body typography/padding mismatch: "+JSON.stringify(invalidCells));
   }
