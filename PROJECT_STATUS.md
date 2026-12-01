@@ -285,5 +285,5 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 - Implementación: wrapper desplazable individual para cada tabla, ancho intrínseco automático y proporcional, 4 px de padding horizontal y 8 px vertical; overflow-wrap normal, word-break normal, hyphens none, sin porcentajes de columnas. El scroll horizontal queda contenido en cada tabla.
 - Alcance: todas las tablas presentes y futuras de Teoría; revisión de Unidades 1–3 (17 subtemas desarrollados). Unidades 4–6 heredarán el contrato CSS al incorporar contenido.
 - Archivos: src/theory-polish.css, src/theory-polish.js, tests/browser/e2e.js, PRODUCT_SPEC.md, HUMAN_TEST_PLAN.md y README.md.
-- Validación: pendiente de CI/Browser E2E y deploy LIVE; prueba visual Android pendiente.
-- Estado: [PENDIENTE: validar automatización y publicación; después revisión visual humana Android].
+- Validación: Render Preview LIVE en deploy dep-dc73l5uq1p3s73dt38a0 para el commit 637e7e14b40d9bc605ff4b2c7e8eafffc685d51e; build y deploy correctos. No hay estado CI/Browser E2E verificable para el HEAD actual. Prueba visual Android pendiente. Sin cambios de variables ni configuración de build.
+- Estado: [PENDIENTE: validar CI/Browser E2E y revisión visual humana Android].
