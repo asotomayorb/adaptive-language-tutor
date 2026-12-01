@@ -28,7 +28,7 @@
 - [ ] El contador de posición (por ejemplo, 3/4) aparece al extremo derecho de la misma fila que la ruta Etapa > Unidad; no aparece junto al título del subtema.
 - [ ] Introducciones, párrafos explicativos, reglas y contenido de celdas mantienen exactamente 15 px; solo los encabezados de tabla usan un tamaño diferente.
 - [ ] Las tablas usan padding 8 px vertical × 10 px horizontal y márgenes 3,5 px superior / 6 px inferior.
-- [ ] Todas las tablas, incluidas las de conjugación, vocabulario, artículos, adjetivos, profesiones y pasado, usan `table-layout: auto` y dimensionan automáticamente sus columnas según el contenido: etiquetas/palabras cortas ocupan solo el ancho necesario y las columnas con frases reciben más espacio; solo se igualan si el contenido es comparable o hay una razón pedagógica. El texto salta entre palabras, no se parte arbitrariamente y no provoca scroll horizontal de página.
+- [ ] Todas las tablas de Teoría usan columnas automáticas y proporcionales al contenido, padding horizontal de 4 px y vertical de 8 px. Ninguna palabra se divide. Si la tabla no cabe, solo ella se desplaza horizontalmente; el viewport permanece fijo y el texto completo se puede leer.
 - [ ] Los encabezados, columnas, traducciones y ejemplos mantienen la jerarquía definida en PRODUCT_SPEC.md.
 - [ ] En Profesiones, las formas de la columna Femenino (por ejemplo, «la medica», «la studentessa») están identificadas visualmente como italiano, se pueden tocar y pronuncian cada forma por separado con locale `it-IT`.
 - [ ] El texto español y las notas dentro de las celdas tienen peso regular; solo el italiano pronunciable aparece en negrita.
@@ -97,8 +97,8 @@
 - [ ] Abrir un subtema y usar su flecha de retorno sin cambiar de sección: se conserva la unidad expandida.
 
 ## Tablas responsive y posición de títulos (30-11-2026)
-- [ ] En «Futuro simple», la columna final permanece dentro del ancho de pantalla; los encabezados pueden ocupar varias líneas y las expresiones largas no fuerzan scroll horizontal.
-- [ ] Repetir la comprobación en todas las tablas de los subtemas desarrollados de Unidades 1–3: layout automático, texto ajustado y sin desbordamiento horizontal.
+- [ ] En «Futuro simple», la tabla conserva su ancho intrínseco y se puede deslizar horizontalmente hasta la última columna cuando sea necesario; ninguna palabra se divide.
+- [ ] Repetir la comprobación en todas las tablas de los subtemas desarrollados de Unidades 1–3: layout automático, palabras completas, scroll horizontal propio solo cuando sea necesario y viewport fijo.
 - [ ] Al alternar entre Teoría y Estadísticas, el título principal permanece en la misma coordenada vertical y ocupa la misma franja de 42 px.
 - [ ] La cabecera «Teoría» del detalle del subtema conserva la misma línea superior.
 - [ ] Verificar también en Android, orientación vertical, con el área segura del dispositivo.
@@ -139,6 +139,13 @@
 
 ## Padding horizontal y ajuste de palabras en Pasado/Futuro (01-12-2026)
 - [ ] Confirmar que las tres tablas de Pasado y la tabla de Futuro mantienen columnas proporcionales según el contenido con padding horizontal de 4 px por lado y 8 px vertical.
-- [ ] Comprobar que las palabras de las celdas se ajustan en espacios y no se parten arbitrariamente; solo los tokens indivisibles pueden usar salto de emergencia.
-- [ ] Verificar que encabezados permanecen legibles y que ninguna tabla genera desplazamiento horizontal.
+- [ ] Comprobar que ninguna palabra se parte, ni siquiera en tokens indivisibles; si no cabe, la tabla completa se desliza horizontalmente dentro de su propio contenedor.
+- [ ] Verificar que encabezados y celdas permanecen íntegros, que el desplazamiento horizontal ocurre solo dentro de la tabla y que la pantalla no se desplaza lateralmente.
 - [ ] Revisar Android vertical y escritorio; confirmar que el texto final de Futuro no queda detrás de Anterior/Siguiente.
+
+
+## Regla global de tablas sin división de palabras (01-12-2026)
+- [ ] Revisar todos los subtemas desarrollados de Unidades 1–3, no solo Pasado/Futuro: ninguna palabra se corta ni se guiona.
+- [ ] Cada tabla mantiene su ancho intrínseco y distribución proporcional; padding horizontal 4 px, vertical 8 px.
+- [ ] Cuando sea necesario, la tabla se desliza horizontalmente dentro de su propio contenedor hasta mostrar la última columna; el viewport de la aplicación permanece fijo.
+- [ ] Confirmar que el scroll horizontal no se propaga a la página ni interfiere con el scroll vertical del contenido.
