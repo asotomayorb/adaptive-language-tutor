@@ -344,3 +344,12 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 - Cambio: se reemplaza la proporción 23/77 por 30/70, con la primera columna reservada al auxiliar y la segunda al ejemplo; ambas celdas se alinean arriba. La regla global de tablas no cambia.
 - E2E: se verifica que solo esta tabla use layout fijo y que sus columnas queden dentro de tolerancia 28–32 % / 68–72 %; las otras tablas de Passato mantienen layout automático.
 - Estado: [PENDIENTE: validar pruebas automatizadas, confirmar Render LIVE y revisar visualmente en Android].
+
+
+## 16. Presente habitual — tabla de terminaciones agrupadas (01-12-2026)
+- Cambio aprobado e implementado en la rama activa: la tabla de Presente habitual pasa de tres columnas con conjugaciones completas a una tabla de terminaciones con encabezado agrupado y celdas combinadas reales para las terminaciones compartidas.
+- Se añaden seis ejemplos aplicados bajo la tabla, con fragmentos italianos individualmente pronunciables, y una nota breve para distinguir el patrón `dormire` de los verbos en `-ire` que añaden `-isc-`.
+- Estética: tarjetas compactas de ejemplos en la paleta clásica/Estándar; se conservan colores coherentes al activar Verde.
+- Archivos de implementación: `src/app.js`, `src/theory-polish.css`, `tests/browser/e2e.js`. Documentación: `PRODUCT_SPEC.md`, `HUMAN_TEST_PLAN.md` y `PROJECT_STATUS.md`; README se actualizará al cierre de la iteración.
+- Validación automatizada, despliegue Render LIVE y revisión visual Android pendientes; no se declara el cambio validado hasta comprobar esos resultados. Sin cambios en variables ni comandos de build.
+- Estado: [PENDIENTE: ejecutar npm run check, npm test y Browser E2E; confirmar Render LIVE y revisar visualmente en Android].

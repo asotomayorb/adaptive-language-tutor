@@ -643,3 +643,67 @@
 #screen-theory #theory-description .theory-table-scroll>table.theory-past-auxiliary-table td{
   vertical-align:top!important;
 }
+
+
+/* Presente habitual: grouped endings and applied examples, styled for the classic palette. */
+#screen-theory #theory-description .theory-table-scroll>table.theory-present-endings-table{
+  width:100%!important;min-width:100%!important;table-layout:fixed!important;
+  border-collapse:separate!important;border-spacing:0!important;
+}
+#screen-theory #theory-description table.theory-present-endings-table thead th{
+  text-align:center!important;vertical-align:middle!important;
+}
+#screen-theory #theory-description table.theory-present-endings-table thead tr:first-child th{
+  font-weight:800!important;letter-spacing:.02em;
+}
+#screen-theory #theory-description table.theory-present-endings-table tbody td{
+  text-align:center!important;vertical-align:middle!important;
+}
+#screen-theory #theory-description table.theory-present-endings-table tbody td:first-child{
+  text-align:left!important;font-weight:650!important;
+}
+#screen-theory #theory-description table.theory-present-endings-table tbody td[colspan]{
+  font-weight:750!important;
+}
+#screen-theory #theory-description .theory-conjugation-example-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:2px 0 8px;
+}
+#screen-theory #theory-description .theory-conjugation-example{
+  display:flex;align-items:center;min-width:0;min-height:42px;
+  padding:9px 11px;border:1px solid #dce4ee;border-left:3px solid #6684a8;
+  border-radius:10px;background:#fff;color:#25364d;line-height:1.4;
+}
+#screen-theory #theory-description .theory-conjugation-example .theory-target-word{
+  font-weight:750!important;
+}
+#screen-theory #theory-description .theory-conjugation-note{
+  margin:8px 0 0!important;padding:9px 11px;border-radius:9px;
+  background:#f3f6fa;color:#53657a;line-height:1.5;
+}
+body[data-color-theme="default"] #screen-theory #theory-description table.theory-present-endings-table thead th{
+  background:#eaf0f7!important;color:#203b5b!important;
+}
+body[data-color-theme="default"] #screen-theory #theory-description table.theory-present-endings-table tbody td[colspan]{
+  background:#f2f6fb!important;
+}
+body[data-color-theme="default"] #screen-theory #theory-description .theory-conjugation-example{
+  border-color:#dce4ee;border-left-color:#6684a8;background:#fff;color:#25364d;
+}
+body[data-color-theme="default"] #screen-theory #theory-description .theory-conjugation-note{
+  background:#f3f6fa;color:#53657a;
+}
+body[data-color-theme="verde"] #screen-theory #theory-description table.theory-present-endings-table thead th{
+  background:#DCECE7!important;color:#245F59!important;
+}
+body[data-color-theme="verde"] #screen-theory #theory-description table.theory-present-endings-table tbody td[colspan]{
+  background:#EAF3F0!important;
+}
+body[data-color-theme="verde"] #screen-theory #theory-description .theory-conjugation-example{
+  border-color:#DCECE7;border-left-color:#39877A;background:#fff;color:#263B38;
+}
+body[data-color-theme="verde"] #screen-theory #theory-description .theory-conjugation-note{
+  background:#EAF3F0;color:#263B38;
+}
+@media(max-width:360px){
+  #screen-theory #theory-description .theory-conjugation-example-grid{grid-template-columns:1fr}
+}

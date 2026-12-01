@@ -2229,15 +2229,30 @@ function renderItalianAppliedTopic(category, index, locale) {
       '</tbody></table>';
   }
   if (category === "Gramática" && index === 3) {
-    const forms = [
-      ["io","parlo","prendo","dormo"],["tu","parli","prendi","dormi"],
-      ["lui / lei","parla","prende","dorme"],["noi","parliamo","prendiamo","dormiamo"],
-      ["voi","parlate","prendete","dormite"],["loro","parlano","prendono","dormono"]
+    const presentRows = [
+      '<tr><th rowspan="2">Pronombre</th><th colspan="3">Terminaciones</th></tr>' +
+        '<tr><th>-are</th><th>-ere</th><th>-ire</th></tr>',
+      '<tr><td>' + renderSpokenVariants("io") + '</td><td colspan="3">' + renderSpokenVariants("-o") + '</td></tr>',
+      '<tr><td>' + renderSpokenVariants("tu") + '</td><td colspan="3">' + renderSpokenVariants("-i") + '</td></tr>',
+      '<tr><td>' + renderSpokenVariants("lui / lei") + '</td><td>' + renderSpokenVariants("-a") + '</td><td colspan="2">' + renderSpokenVariants("-e") + '</td></tr>',
+      '<tr><td>' + renderSpokenVariants("noi") + '</td><td colspan="3">' + renderSpokenVariants("-iamo") + '</td></tr>',
+      '<tr><td>' + renderSpokenVariants("voi") + '</td><td>' + renderSpokenVariants("-ate") + '</td><td>' + renderSpokenVariants("-ete") + '</td><td>' + renderSpokenVariants("-ite") + '</td></tr>',
+      '<tr><td>' + renderSpokenVariants("loro") + '</td><td>' + renderSpokenVariants("-ano") + '</td><td colspan="2">' + renderSpokenVariants("-ono") + '</td></tr>'
     ];
-    return '<p class="theory-slide-text">El presente expresa hábitos, rutinas y hechos actuales. Los verbos regulares se agrupan en tres conjugaciones: <em>-are</em>, <em>-ere</em> e <em>-ire</em>. Las terminaciones cambian según la persona.</p>' +
-      '<h3>Terminaciones en presente</h3><table class="theory-pronoun-table theory-bilingual-table theory-reference-table"><thead><tr><th>Persona</th><th>Modelo <em>-are</em></th><th>Modelo <em>-ere</em></th><th>Modelo <em>-ire</em></th></tr></thead><tbody>' +
-      forms.map(([person,a,e,i]) => '<tr><td>' + renderSpokenVariants(person) + '</td><td>' + renderSpokenVariants(a) + '</td><td>' + renderSpokenVariants(e) + '</td><td>' + renderSpokenVariants(i) + '</td></tr>').join("") +
-      '</tbody></table><h3>Verbos frecuentes irregulares</h3>' +
+    const appliedExamples = [
+      "parlare → io parlo",
+      "prendere → tu prendi",
+      "dormire → lui / lei dorme",
+      "parlare → noi parliamo",
+      "prendere → voi prendete",
+      "dormire → loro dormono"
+    ];
+    return '<p class="theory-slide-text">El presente expresa hábitos, rutinas y hechos actuales. Los verbos regulares se agrupan en tres conjugaciones: <em>-are</em>, <em>-ere</em> e <em>-ire</em>. Muchas terminaciones coinciden entre las tres; las diferencias se concentran en algunas personas.</p>' +
+      '<h3>Terminaciones en presente</h3><table class="theory-pronoun-table theory-bilingual-table theory-reference-table theory-present-endings-table"><thead>' + presentRows.slice(0,2).join("") + '</thead><tbody>' + presentRows.slice(2).join("") + '</tbody></table>' +
+      '<section class="theory-example theory-conjugation-examples"><h3>Ejemplos de aplicación</h3><div class="theory-conjugation-example-grid">' +
+      appliedExamples.map(example => '<div class="theory-conjugation-example">' + renderSpokenVariants(example) + '</div>').join("") +
+      '</div><p class="theory-conjugation-note">El modelo de <em>-ire</em> mostrado corresponde a verbos como ' + renderSpokenVariants("dormire") + '. Otros, como ' + renderSpokenVariants("finire") + ', incorporan <em>-isc-</em> en algunas personas (por ejemplo, ' + renderSpokenVariants("finisco") + ').</p></section>' +
+      '<h3>Verbos frecuentes irregulares</h3>' +
       bilingualTable("theory-vocabulary-table",["Italiano","Español"],[["essere","ser / estar"],["avere","tener"],["fare","hacer"],["andare","ir"]]) +
       '<h3>Ejemplos de rutina</h3>' + examplesTable([["Lavoro in ufficio.","Trabajo en una oficina."],["Prendiamo il treno ogni mattina.","Tomamos el tren cada mañana."],["Dormono otto ore.","Duermen ocho horas."]]);
   }

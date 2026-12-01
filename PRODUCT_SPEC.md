@@ -227,3 +227,11 @@ Estos módulos permanecen temporalmente inaccesibles desde la navegación y en e
 - La tabla ocupa el ancho disponible con dos columnas equilibradas funcionalmente: «Auxiliar» 30 % y «Ejemplo en italiano» 70 %.
 - El texto de ambas celdas se alinea arriba; los ejemplos largos se ajustan en renglones adicionales dentro de la celda.
 - Esta proporción es específica de esta tabla y no modifica la regla general de columnas automáticas y proporcionales del resto de Teoría.
+
+
+### Presente habitual — tabla de terminaciones agrupadas (01-12-2026)
+- La tabla de verbos regulares presenta un encabezado «Terminaciones» que agrupa las columnas `-are`, `-ere` y `-ire`; «Pronombre» ocupa las dos filas de encabezado.
+- Las terminaciones idénticas se representan mediante celdas HTML realmente combinadas: `-o`, `-i` y `-iamo` abarcan las tres conjugaciones; `-e` y `-ono` abarcan `-ere/-ire`. Las formas diferentes permanecen separadas.
+- Debajo se muestran seis ejemplos de aplicación infinitivo → pronombre + forma conjugada, con pronunciación táctil individual de cada fragmento italiano.
+- El modelo `-ire` de la tabla es el tipo `dormire`; se aclara por separado que algunos verbos, como `finire`, incorporan `-isc-` en determinadas personas.
+- La presentación usa tarjetas compactas y el estilo clásico/Estándar de la aplicación, manteniendo compatibilidad cromática con Verde.

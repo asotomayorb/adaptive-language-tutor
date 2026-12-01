@@ -395,7 +395,26 @@ try {
     assert.ok(await body.locator("table").count()>0,"each Unit 3 topic should include a reference table");
     assert.equal(await body.locator(".speak-button").count(),0,"no Play or speaker buttons should appear in Unit 3");
     const content=(await body.innerText()).replace(/\s+/g," ");
-    if(check.title==="Presente habitual") assert.equal(await body.locator(".theory-reference-table tbody tr td:first-child .theory-target-tap").count(),7,"all present-tense person labels should be individually pronounceable");
+    if(check.title==="Presente habitual") {
+      const presentTable=body.locator("table.theory-present-endings-table");
+      assert.equal(await presentTable.count(),1,"present habitual should show one grouped endings table");
+      const headerRows=presentTable.locator("thead tr");
+      assert.equal(await headerRows.count(),2,"the endings table should use a grouped two-row header");
+      assert.equal(await headerRows.nth(0).locator("th").count(),2,"the first header row should contain Pronombre and the merged Terminaciones heading");
+      assert.equal(await headerRows.nth(0).locator("th").nth(0).getAttribute("rowspan"),"2","Pronombre should span both header rows");
+      assert.equal(await headerRows.nth(0).locator("th").nth(1).getAttribute("colspan"),"3","Terminaciones should span -are, -ere and -ire");
+      assert.deepEqual((await headerRows.nth(1).locator("th").allInnerTexts()).map(value=>value.trim()),["-are","-ere","-ire"],"the second header row should identify each conjugation");
+      const endingRows=presentTable.locator("tbody tr");
+      assert.equal(await endingRows.count(),6,"the grouped table should contain the six grammatical persons");
+      const spans=await endingRows.evaluateAll(rows=>rows.map(row=>[...row.cells].slice(1).map(cell=>cell.colSpan)));
+      assert.deepEqual(spans,[[3],[3],[1,2],[3],[1,1,1],[1,2]],"identical endings should use real merged cells");
+      assert.equal(await presentTable.locator("tbody tr td:first-child .theory-target-tap").count(),7,"all person labels, including both forms of lui/lei, should remain individually pronounceable");
+      const applied=body.locator(".theory-conjugation-example");
+      assert.equal(await applied.count(),6,"six applied examples should appear below the endings table");
+      assert.ok((await body.locator(".theory-conjugation-examples").innerText()).includes("parlare → io parlo"),"examples should demonstrate infinitive-to-conjugated-form application");
+      assert.equal(await body.locator(".theory-conjugation-example .theory-target-tap").count(),19,"each Italian example fragment should remain independently pronounceable");
+      assert.ok((await body.locator(".theory-conjugation-note").innerText()).includes("-isc-"),"the -ire -isc- variant should be distinguished from the dormire pattern");
+    }
     if(check.title==="Profesiones") {
       const feminineTable=body.locator("table.theory-vocabulary-table").first();
       const feminineTarget=feminineTable.locator("tbody tr").first().locator("td").nth(1).locator(".theory-target-word");

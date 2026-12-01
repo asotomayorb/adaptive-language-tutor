@@ -186,3 +186,13 @@
 - [ ] Confirmar que «Auxiliar» ocupa aproximadamente el 30 % y «Ejemplo en italiano» el 70 % del ancho de la tabla.
 - [ ] Confirmar que las dos celdas comienzan alineadas arriba y que ejemplos largos usan renglones adicionales sin desbordar.
 - [ ] Revisar en Android vertical que la proporción se percibe equilibrada y no activa scroll horizontal innecesario.
+
+
+## Presente habitual — terminaciones agrupadas (01-12-2026)
+- [ ] En apariencia clásica/Estándar, confirmar que «Terminaciones» agrupa visualmente `-are`, `-ere` y `-ire`, y que «Pronombre» ocupa las dos filas del encabezado.
+- [ ] Comprobar que las celdas compartidas están realmente combinadas: `-o`, `-i`, `-iamo` (tres columnas), `-e` y `-ono` (dos columnas).
+- [ ] Verificar que las terminaciones distintas (`-a`, `-ate`, `-ete`, `-ite`, `-ano`) conservan celdas independientes.
+- [ ] Confirmar que los seis ejemplos aparecen debajo en tarjetas compactas de dos columnas, sin recorte ni scroll horizontal innecesario.
+- [ ] Tocar infinitivos, pronombres y formas conjugadas de los ejemplos; cada fragmento italiano debe pronunciarse individualmente con voz it-IT.
+- [ ] Confirmar que la nota de verbos `-ire` diferencia el modelo `dormire` de los verbos que incorporan `-isc-`.
+- [ ] Repetir en Android vertical y escritorio; comprobar que la disposición se mantiene legible en la paleta clásica y en Verde.
