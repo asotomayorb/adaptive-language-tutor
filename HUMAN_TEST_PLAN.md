@@ -125,3 +125,10 @@
 - [ ] Revisar todas las celdas de Pasado y Futuro: sin letras cortadas, texto superior ni inferior oculto.
 - [ ] Desplazarse hasta el final de Futuro simple y comprobar que el último texto queda por encima de Anterior/Siguiente.
 - [ ] Repetir en Android vertical y en pantalla de escritorio; verificar también otras tablas de Teoría para evitar regresiones globales.
+
+
+## Ajuste de columnas proporcionales y espacio final (01-12-2026)
+- [ ] En todas las tablas de Teoría, comprobar que las columnas se distribuyen según el contenido: etiquetas cortas ocupan menos espacio y frases largas reciben más ancho.
+- [ ] En Pasado y Futuro, confirmar que no se aplican porcentajes fijos por columna, que los encabezados se leen completos y que el texto se ajusta entre palabras.
+- [ ] Comprobar que el espacio después del último contenido es aproximadamente 45 px, más el área segura inferior del dispositivo, y que Anterior/Siguiente no cubren el texto.
+- [ ] Repetir en Android vertical y escritorio; validar especialmente el final de Futuro simple.

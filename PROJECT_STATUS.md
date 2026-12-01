@@ -247,3 +247,14 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 - Render: deploy `dep-dc711tvlot8c73ce150g` para el commit indicado; estado observado durante el registro: `build_in_progress`. No se declara LIVE hasta verificar finalización.
 - CI: no se encontraron estados/checks publicados para este commit. Validación visual Android pendiente.
 - Estado: [PENDIENTE: confirmar Render LIVE y revisión visual humana de tablas Pasado/Futuro en Android].
+
+
+## 01-12-2026 — Recuperación de columnas proporcionales y espacio final compacto
+- Solicitud: recuperar la distribución de columnas según el contenido (etiquetas breves con menos ancho y frases largas con más espacio) y reducir el espacio final de lectura a una cuarta parte del actual.
+- Implementación: se restablece `table-layout: auto` para todas las tablas de Teoría, se eliminan los anchos porcentuales específicos de Pasado/Futuro mediante una regla final común y se usa ajuste de línea entre palabras (`overflow-wrap: break-word`, `word-break: normal`). Se restaura el contrato tipográfico compartido: encabezados 14 px, cuerpo 15 px, padding 8 × 10 px. El espacio final del detalle pasa de 180 px a 45 px, más el inset seguro del dispositivo.
+- Archivos de código/pruebas: `src/theory-polish.css`, `tests/browser/e2e.js`. Se adaptan las pruebas para comprobar layout intrínseco, ausencia de clipping y gap de 45 px, sin exigir una columna fija predeterminada.
+- Commits: implementación/layout `e76e70ab212ef89004c8eeacd6a08067c160d1a6`; tipografía común `e341b7e911fbb123c98596d47da333122afbe8a7`; criterios E2E `de875ee5501bf5866c71ffab3e076182481090bf`.
+- Validación: `npm run check` y `npm test` aprobados para `e341b7e` y `de875ee` (workflow [46557413241](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/46557413241) en el HEAD `de875ee`). Browser E2E del commit `e341b7e` detectó una expectativa obsoleta de columna de demónimo; se reemplazó por una comprobación de layout automático y no se fuerza un ancho por columna. El nuevo Browser E2E [46557413131](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/46557413131) seguía en ejecución al registrar esta entrada.
+- Render Preview LIVE: deploy `dep-dc72ij17lnhs73bhg2e0`, commit de aplicación `e341b7e911fbb123c98596d47da333122afbe8a7`. No se modificaron variables, comandos ni configuración de build.
+- Validación visual humana Android pendiente.
+- Estado: [PENDIENTE: completar Browser E2E y confirmar visualmente en Android la distribución proporcional de columnas y el espacio final reducido].
