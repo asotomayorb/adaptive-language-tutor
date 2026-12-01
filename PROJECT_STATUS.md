@@ -317,4 +317,5 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 ## 13. Ajuste de capas y cuadrícula de iconos de cabecera (01-12-2026)
 - E2E corregido identificó una segunda incidencia: el encabezado sticky de Teoría (z-index 40) se superponía al encabezado global y bloqueaba el toque del icono de paleta. Además, la cabecera de detalle reservaba tres columnas, sin un slot independiente para la paleta.
 - CSS corregido: encabezado global elevado a z-index 50; detalle de Teoría con cuatro columnas explícitas para volver, título, paleta y audio, en ese orden. Se ajusta E2E para comprobar posición física sin solapamiento.
-- Estado: [PENDIENTE: Browser E2E final, deploy Render LIVE del HEAD y revisión táctil Android].
+- Render Preview LIVE confirmado: deploy `dep-dc744d15efls73f6rudg`, commit `d5b5b1e6c2400d578d249d1bd8a993a5f4c35e35`. Tests aprobados para el mismo HEAD. Browser E2E falla en la aserción de padding horizontal de encabezados de tablas (espera 4 px), antes de completar la validación del detalle; las comprobaciones globales de selector/persistencia pasan. La validación física de posición de paleta/audio y la revisión táctil Android siguen pendientes.
+- Estado: [PENDIENTE: resolver aserción E2E de padding, completar E2E y revisión táctil Android].
