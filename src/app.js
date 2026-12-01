@@ -1960,22 +1960,33 @@ function closeSessionAndReturn() {
   showScreen(returnScreen);
 }
 
-const appearanceSelect = $("appearance-select");
-const appearanceSelectDetail = $("appearance-select-detail");
+const colorThemePicker = $("color-theme-picker");
 const colorThemeStorageKey = "adaptive-language-tutor.color-theme";
 function applyColorTheme(theme, persist = false) {
   const selectedTheme = theme === "verde" ? "verde" : "default";
   document.body.dataset.colorTheme = selectedTheme;
-  if (appearanceSelect) appearanceSelect.value = selectedTheme;
-  if (appearanceSelectDetail) appearanceSelectDetail.value = selectedTheme;
+  document.querySelectorAll("[data-color-theme-choice]").forEach(button => {
+    button.classList.toggle("selected", button.dataset.colorThemeChoice === selectedTheme);
+    button.setAttribute("aria-pressed", String(button.dataset.colorThemeChoice === selectedTheme));
+  });
   document.querySelector('meta[name="theme-color"]')?.setAttribute("content", selectedTheme === "verde" ? "#EAF3F0" : "#f3f5f8");
   if (persist) {
     try { localStorage.setItem(colorThemeStorageKey, selectedTheme); } catch {}
   }
 }
 applyColorTheme(localStorage.getItem(colorThemeStorageKey));
-appearanceSelect?.addEventListener("change", () => applyColorTheme(appearanceSelect.value, true));
-appearanceSelectDetail?.addEventListener("change", () => applyColorTheme(appearanceSelectDetail.value, true));
+function openColorThemePicker() {
+  if (colorThemePicker && !colorThemePicker.open) colorThemePicker.showModal();
+}
+$("appearance-toggle")?.addEventListener("click", openColorThemePicker);
+$("appearance-toggle-detail")?.addEventListener("click", openColorThemePicker);
+$("color-theme-close")?.addEventListener("click", () => colorThemePicker?.close());
+document.querySelectorAll("[data-color-theme-choice]").forEach(button => {
+  button.addEventListener("click", () => {
+    applyColorTheme(button.dataset.colorThemeChoice, true);
+    colorThemePicker?.close();
+  });
+});
 
  $("nav-language-button")?.addEventListener("click", () => $("language-picker").showModal());
 document.querySelectorAll("[data-screen]").forEach(button => button.addEventListener("click", () => showScreen(button.dataset.screen)));
