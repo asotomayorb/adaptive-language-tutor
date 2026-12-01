@@ -173,3 +173,10 @@
 - [ ] En «Edad y procedencia», Italiano/Español se distribuyen en dos columnas equilibradas; las frases se envuelven por espacios, sin saltos manuales innecesarios ni palabras partidas, y el texto de cada fila comienza alineado arriba.
 - [ ] En la segunda tabla de «Passato prossimo» («Elección del auxiliar»), la columna Auxiliar es compacta (aprox. 23 %) y el ejemplo utiliza el espacio restante (aprox. 77 %), sin margen vacío excesivo a la derecha.
 - [ ] Las otras tablas y subtemas mantienen la regla global: frases se envuelven dentro del viewport; scroll horizontal solo para palabras/etiquetas indivisibles que no caben.
+
+
+## Cabecera de Teoría al entrar a un subtema
+- [ ] Confirmar que el título «Teoría» permanece exactamente centrado en pantalla al abrir y cambiar entre subtemas.
+- [ ] Confirmar que el icono de paleta conserva su posición fija a la izquierda del audio, sin desplazamiento horizontal o vertical.
+- [ ] Confirmar que Volver permanece anclado al extremo izquierdo y que ningún control se solapa en anchos móviles.
+- [ ] Verificar que la paleta de pintor muestra claramente sus cuatro manchas de color en el Preview publicado.
