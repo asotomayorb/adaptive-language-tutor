@@ -296,3 +296,11 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 - Archivos de código: `src/theory-polish.css`, `tests/browser/e2e.js`. Documentación: `PRODUCT_SPEC.md`, `HUMAN_TEST_PLAN.md`, `PROJECT_STATUS.md` y `README.md`.
 - Validación: pendiente CI/Browser E2E y Render LIVE; revisión visual Android pendiente. Sin cambios de variables ni configuración de build.
 - Estado: [PENDIENTE: validar pruebas, publicación y revisión visual Android].
+
+
+## 11. Selector de color como icono (01-12-2026)
+- Solicitud: sustituir el selector de texto «Apariencia/Color» por un icono de paleta en la esquina superior derecha, inmediatamente a la izquierda del control de audio.
+- Implementación: icono SVG de paleta en el encabezado global y en la cabecera del detalle de Teoría; ambos abren un diálogo compacto con «Estándar» y «Verde». Se mantiene persistencia local y sincronización del tema.
+- Pruebas E2E actualizadas para comprobar presencia/orden del icono y cambio de ambas paletas. Pendiente ejecutar CI/Browser E2E y confirmar Render LIVE; revisión visual Android pendiente.
+- Archivos: index.html, src/app.js, src/styles.css, tests/browser/e2e.js, PRODUCT_SPEC.md, PROJECT_STATUS.md y README.md.
+- Estado: [PENDIENTE: validación automatizada, deploy LIVE y revisión visual Android].
