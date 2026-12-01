@@ -278,3 +278,12 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 - Render deploy `dep-dc73dul6e07s73dkeph0` en `update_in_progress`; no se declara LIVE todavía. No se modificaron variables ni configuración de build.
 - Validación visual humana Android pendiente.
 - Estado: [PENDIENTE: confirmar E2E, deploy LIVE y legibilidad de Pasado/Futuro en Android].
+
+
+## 9. Regla global de tablas sin división de palabras (01-12-2026)
+- Solicitud: revisar todos los subtemas y garantizar que ninguna palabra se corte por ningún motivo. Reducir el padding horizontal a 4 px por lado y, si la tabla no cabe, permitir desplazamiento horizontal de la tabla completa manteniendo fijo el viewport de la aplicación.
+- Implementación: wrapper desplazable individual para cada tabla, ancho intrínseco automático y proporcional, 4 px de padding horizontal y 8 px vertical; overflow-wrap normal, word-break normal, hyphens none, sin porcentajes de columnas. El scroll horizontal queda contenido en cada tabla.
+- Alcance: todas las tablas presentes y futuras de Teoría; revisión de Unidades 1–3 (17 subtemas desarrollados). Unidades 4–6 heredarán el contrato CSS al incorporar contenido.
+- Archivos: src/theory-polish.css, src/theory-polish.js, tests/browser/e2e.js, PRODUCT_SPEC.md, HUMAN_TEST_PLAN.md y README.md.
+- Validación: pendiente de CI/Browser E2E y deploy LIVE; prueba visual Android pendiente.
+- Estado: [PENDIENTE: validar automatización y publicación; después revisión visual humana Android].
