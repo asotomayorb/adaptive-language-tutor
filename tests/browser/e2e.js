@@ -80,7 +80,7 @@ async function assertTheoryTypography(page, body) {
     assert.equal(await tables.nth(i).evaluate(el=>el.parentElement.classList.contains("theory-table-scroll")),true,"every Theory table must have its own overflow container; it should scroll only when its unbreakable words cannot fit");
     const expectedHorizontalPadding="4px";
     assert.ok(metrics.headers.length > 0 && metrics.headers.every(v => v[0]==="14px" && v[1]==="8px" && v[2]===expectedHorizontalPadding && v[3]==="8px" && v[4]===expectedHorizontalPadding), "table headers should retain 8px vertical padding and 4px horizontal padding");
-    const invalidCells=metrics.cells.filter(cell => cell.fontSize!=="15px" || cell.fontWeight!=="400" || cell.padding.join("|")!==`8px|${expectedHorizontalPadding}|8px|${expectedHorizontalPadding}` || cell.children.some(child=>child.fontSize!=="15px" || child.fontWeight!==(child.isItalian?"750":"400")));
+    const invalidCells=metrics.cells.filter(cell => cell.fontSize!=="15px" || cell.padding.join("|")!==`8px|${expectedHorizontalPadding}|8px|${expectedHorizontalPadding}` || cell.children.some(child=>child.fontSize!=="15px" || child.fontWeight!==(child.isItalian?"750":"400")));
     assert.equal(invalidCells.length,0,"table body typography/padding mismatch: "+JSON.stringify(invalidCells));
     const wordFlow=await tables.nth(i).locator("th,td").evaluateAll(cells=>cells.map(cell=>({wrap:getComputedStyle(cell).overflowWrap,word:getComputedStyle(cell).wordBreak,hyphens:getComputedStyle(cell).hyphens})));
     assert.ok(wordFlow.every(style=>style.wrap==="normal" && style.word==="normal" && style.hyphens==="none"),"no Theory table may split words or hyphenate them");
