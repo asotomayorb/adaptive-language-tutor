@@ -707,3 +707,10 @@ body[data-color-theme="verde"] #screen-theory #theory-description .theory-conjug
 @media(max-width:360px){
   #screen-theory #theory-description .theory-conjugation-example-grid{grid-template-columns:1fr}
 }
+
+
+/* Final precedence: preserve the shared 4px table-cell padding against legacy header selectors. */
+#screen-theory #theory-description .theory-table-scroll>table thead th,
+#screen-theory #theory-description .theory-table-scroll>table tbody td{
+  padding:8px 4px!important;
+}
