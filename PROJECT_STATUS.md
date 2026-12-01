@@ -304,3 +304,11 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 - Pruebas E2E actualizadas para comprobar presencia/orden del icono y cambio de ambas paletas. Pendiente ejecutar CI/Browser E2E y confirmar Render LIVE; revisión visual Android pendiente.
 - Archivos: index.html, src/app.js, src/styles.css, tests/browser/e2e.js, PRODUCT_SPEC.md, PROJECT_STATUS.md y README.md.
 - Estado: [PENDIENTE: validación automatizada, deploy LIVE y revisión visual Android].
+
+
+## 12. Corrección de E2E del icono de paleta y sincronización Preview (01-12-2026)
+- Reporte: el usuario indicó que Preview no reflejaba el icono de paleta.
+- Diagnóstico comprobado: Render seguía LIVE en el commit anterior `4cea67be4d157ab67be229f6a4f8c744e7644eaa`; el HEAD de GitHub ya contenía el cambio `998fb05d787137ee661ab7e991d2fa0219b26bf7`, pero no había deploy asociado. La prueba Browser E2E del HEAD falló porque conservaba cuatro referencias al selector eliminado `#appearance-select` (línea 109, timeout 30 s).
+- Corrección: E2E usa ahora el icono global y el diálogo para comprobar selección inicial, cambio a Verde, persistencia tras recarga y retorno a Estándar; la prueba de cabecera de Teoría verifica icono a la izquierda de audio y selección desde detalle.
+- Estado actual: [PENDIENTE: ejecutar Browser E2E corregido, esperar auto-deploy Render (autoDeploy=yes, trigger=commit), verificar commit LIVE y revisión Android].
+- No se modifican variables ni configuración de build.
