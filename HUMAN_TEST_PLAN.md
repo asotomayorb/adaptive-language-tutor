@@ -118,3 +118,10 @@
 - [ ] En «Futuro simple», comprobar que Persona sea más estrecha que las tres columnas de conjugación y que la tabla completa permanezca dentro del ancho disponible.
 - [ ] Desplazarse hasta el final de «Futuro simple»: el último párrafo y el bloque de ejemplos deben poder leerse completos sin quedar detrás de «Anterior» o «Siguiente».
 - [ ] Comprobar el desplazamiento con Android en orientación vertical, incluyendo el área segura inferior y distintos tamaños de pantalla.
+
+
+## Corrección de recorte — tablas y lectura de Teoría (01-12-2026)
+- [ ] Confirmar que encabezados de tablas Pasado/Futuro muestran palabras completas, con saltos solo entre palabras.
+- [ ] Revisar todas las celdas de Pasado y Futuro: sin letras cortadas, texto superior ni inferior oculto.
+- [ ] Desplazarse hasta el final de Futuro simple y comprobar que el último texto queda por encima de Anterior/Siguiente.
+- [ ] Repetir en Android vertical y en pantalla de escritorio; verificar también otras tablas de Teoría para evitar regresiones globales.
