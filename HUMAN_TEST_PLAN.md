@@ -132,3 +132,6 @@
 - [ ] En Pasado y Futuro, confirmar que no se aplican porcentajes fijos por columna, que los encabezados se leen completos y que el texto se ajusta entre palabras.
 - [ ] Comprobar que el espacio después del último contenido es aproximadamente 45 px, más el área segura inferior del dispositivo, y que Anterior/Siguiente no cubren el texto.
 - [ ] Repetir en Android vertical y escritorio; validar especialmente el final de Futuro simple.
+
+
+- [ ] Comprobar que los objetivos italianos largos dentro de celdas se ajustan primero en espacios y solo usan salto de emergencia cuando no caben; nunca deben desbordar la tabla ni provocar que se corten encabezados.

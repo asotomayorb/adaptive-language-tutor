@@ -258,3 +258,12 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 - Render Preview LIVE: deploy `dep-dc72ij17lnhs73bhg2e0`, commit de aplicación `e341b7e911fbb123c98596d47da333122afbe8a7`. No se modificaron variables, comandos ni configuración de build.
 - Validación visual humana Android pendiente.
 - Estado: [PENDIENTE: completar Browser E2E y confirmar visualmente en Android la distribución proporcional de columnas y el espacio final reducido].
+
+
+## 01-12-2026 — Estado final de ajuste proporcional de tablas
+- Seguimiento de implementación: se conservó `table-layout: auto` y el ancho intrínseco proporcional. Los encabezados mantienen saltos entre palabras; el contenido de celdas y los objetivos de pronunciación permiten saltos de emergencia únicamente cuando el ancho móvil lo exige, con `word-break: normal`. Se corrigió la regla de padding para que 8 × 10 px se aplique a la celda y no a cada elemento inline interno.
+- Commits de implementación: `e76e70ab212ef89004c8eeacd6a08067c160d1a6`, `e341b7e911fbb123c98596d47da333122afbe8a7`, `99d4ed1eff425be952af41ce66a69f4a7f263295`, `bb46136081f5c1bcc48a990cd1e0bbc66e319ab9`, `000c8154d885bf77a30d28f705f991657fcd8e01`; ajuste de pruebas: `de875ee5501bf5866c71ffab3e076182481090bf`.
+- CI Tests (`npm run check` + `npm test`) aprobado para el HEAD de código `000c8154`, workflow [46557913683](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/46557913683). Browser E2E [46557913663](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/46557913663) continúa en ejecución en el paso de instalación/ejecución de Chromium; no se declara aprobado. Dos ejecuciones E2E anteriores detectaron aserciones desactualizadas o desbordamiento; se corrigieron las expectativas y el CSS, pero falta el resultado final de la última ejecución.
+- Render Preview LIVE: deploy `dep-dc72l0q9lscs739q8ihg`, commit `000c8154d885bf77a30d28f705f991657fcd8e01`. Build y deploy correctos. Sin cambios en variables ni configuración de build.
+- Validación visual humana Android pendiente.
+- Estado: [PENDIENTE: resultado Browser E2E y revisión visual Android de proporciones, legibilidad y espacio inferior].
