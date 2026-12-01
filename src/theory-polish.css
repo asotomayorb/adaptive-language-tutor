@@ -420,9 +420,14 @@
   font-size:14px!important;
   line-height:1.3!important;
 }
-#screen-theory #theory-description .theory-content-section table tbody td,
-#screen-theory #theory-description .theory-content-section table tbody td *{
+#screen-theory #theory-description .theory-content-section table tbody td{
   padding:8px 10px!important;
+  font-size:15px!important;
+  line-height:1.4!important;
+  font-weight:400!important;
+}
+#screen-theory #theory-description .theory-content-section table tbody td *{
+  padding:0!important;
   font-size:15px!important;
   line-height:1.4!important;
   font-weight:400!important;
