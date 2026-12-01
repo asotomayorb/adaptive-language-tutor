@@ -319,3 +319,12 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 - CSS corregido: encabezado global elevado a z-index 50; detalle de Teoría con cuatro columnas explícitas para volver, título, paleta y audio, en ese orden. Se ajusta E2E para comprobar posición física sin solapamiento.
 - Render Preview LIVE confirmado: deploy `dep-dc744d15efls73f6rudg`, commit `d5b5b1e6c2400d578d249d1bd8a993a5f4c35e35`. Tests aprobados para el mismo HEAD. Browser E2E falla en la aserción de padding horizontal de encabezados de tablas (espera 4 px), antes de completar la validación del detalle; las comprobaciones globales de selector/persistencia pasan. La validación física de posición de paleta/audio y la revisión táctil Android siguen pendientes.
 - Estado: [PENDIENTE: resolver aserción E2E de padding, completar E2E y revisión táctil Android].
+
+
+## 14. Icono de paleta y ajuste de tablas personales/Pasado (01-12-2026)
+- Se reemplazó el SVG monocromático por una paleta de pintor con base cálida y cuatro manchas de pintura (rojo, amarillo, azul y verde), en encabezado global y detalle de Teoría.
+- «Edad y procedencia»: se eliminaron saltos manuales en las preguntas informales/formales, se añadió selector específico y se equilibraron las dos columnas al 50 %, con alineación vertical superior.
+- Segunda tabla de «Passato prossimo» («Elección del auxiliar»): ancho completo, distribución 23 % / 77 % para reducir el margen derecho y dar al ejemplo el espacio disponible.
+- Se añadió comprobación E2E de las cuatro manchas y sus colores. No se modifican variables ni configuración de build.
+- Validación automatizada, Browser E2E y deploy LIVE pendientes en esta rama; revisión visual Android pendiente.
+- Estado: [PENDIENTE: ejecutar npm run check, npm test y Browser E2E; confirmar Preview Render y revisar visualmente en Android].
