@@ -43,10 +43,12 @@ function normalizeTheoryText(root) {
 
 if (theoryRoot) {
   const observer = new MutationObserver(() => {
+    ensureTheoryTableScrollers(theoryRoot);
     normalizeTheoryText(theoryRoot);
     if (theoryScroller) theoryScroller.scrollTop = 0;
   });
   observer.observe(theoryRoot, { childList: true, subtree: true, characterData: true });
+  ensureTheoryTableScrollers(theoryRoot);
   normalizeTheoryText(theoryRoot);
 }
 document.querySelectorAll("#theory-prev, #theory-next").forEach(button => {
