@@ -30,8 +30,8 @@ Aplicación móvil-first para aprender italiano desde el español mediante teor�
 ## 3. Estado y entorno de trabajo
 
 - Repositorio: https://github.com/asotomayorb/adaptive-language-tutor
-- **Única rama activa de desarrollo:** `feature/mobile-bottom-navigation`. Todo cambio nuevo se trabaja directamente aquí.
-- **Única rama de respaldo vigente para esta línea de trabajo:** `checkpoint/palette-and-table-refinement-2026-12-01`. Se conserva como respaldo; no se crean ramas adicionales para iteraciones, PRs o tareas pequeñas.
+- **Rama funcional activa:** `feature/mobile-bottom-navigation`. Todo cambio nuevo se trabaja directamente aquí.
+- **Checkpoint vigente:** el punto de respaldo aprobado antes de una iteración. Actualmente está conservado mediante la referencia técnica `checkpoint/palette-and-table-refinement-2026-12-01`; esa referencia almacena el checkpoint, pero no es una rama funcional ni una línea paralela de desarrollo. No se crean ramas de trabajo adicionales para iteraciones, PRs o tareas pequeñas.
 - Las ramas `checkpoint/*` y `recovery/*` antiguas se consideran referencias históricas; no se usan como ramas activas ni se eliminan sin autorización.
 - Preview Render: https://adaptive-language-tutor-preview-5b3d.onrender.com/
 - Servicio Render: adaptive-language-tutor-preview-5b3d, workspace confirmado **My Workspace** (`tea-dbus0u5g1s2s73coteeg`). Verificar el deploy LIVE y su commit antes de afirmar que el preview contiene un cambio.
@@ -89,7 +89,7 @@ La app queda en http://localhost:3000; desarrollo: npm run dev. El smoke test di
 5. Vincular cada resultado de prueba al HEAD exacto; un build correcto no equivale a validación funcional.
 6. Verificar Render LIVE y su commit antes de afirmar que el preview está actualizado.
 7. Solicitar prueba humana solo cuando la versión publicada corresponda al cambio validado; E2E no sustituye la revisión visual, táctil y auditiva en Android.
-8. Registrar checkpoints aprobados en la rama recovery/intermediate-theory-content y documentar claramente su referencia. No sobrescribir ni eliminar checkpoints existentes.
+8. Un checkpoint es una instantánea/punto de respaldo de un estado concreto, no una rama funcional. Registrar su commit y conservarlo mediante la referencia técnica de respaldo correspondiente; la única rama funcional sigue siendo `feature/mobile-bottom-navigation`. No sobrescribir ni eliminar checkpoints existentes.
 9. No asignar una versión numerada a cada iteración: registrar hitos con commit, resultados CI y deploy. Reservar versiones semánticas/tags para releases identificables.
 
 ## 7. Historial de documentación
@@ -214,3 +214,6 @@ La app queda en http://localhost:3000; desarrollo: npm run dev. El smoke test di
 - Archivos de aplicación modificados en esta intervención: ninguno. Único archivo actualizado: `README.md`. Sin cambios de variables, comandos ni configuración de build.
 - La inspección visual final en Android y la confirmación del usuario de que ve los cambios siguen pendientes; el acceso HTTP externo desde este entorno no pudo verificarse por una limitación de resolución DNS. La salud del deploy sí quedó confirmada por estado LIVE, evento de despliegue exitoso y logs de arranque.
 - **Estado: [COMPLETADO: Preview sincronizado con el HEAD de la rama activa y deploy LIVE; revisión visual humana Android pendiente].**
+
+
+- **01-12-2026 — Aclaración conceptual de ramas y checkpoints:** por corrección del usuario, se explicita que `feature/mobile-bottom-navigation` es la única rama funcional activa. «Checkpoint» significa el punto/instantánea de respaldo de un estado concreto; la referencia `checkpoint/palette-and-table-refinement-2026-12-01` es solo el mecanismo técnico que conserva ese punto, no una rama funcional alternativa. No se modificó código, pruebas ni configuración de Render. **Estado: [COMPLETADO: terminología y protocolo documental aclarados].**
