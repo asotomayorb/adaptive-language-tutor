@@ -157,3 +157,9 @@
 - [ ] Verificar que el scroll horizontal aparece únicamente cuando una o más palabras/etiquetas indivisibles no caben completas ni con 4 px de padding horizontal.
 - [ ] Confirmar que ninguna palabra se divide o guiona y que el scroll, si aparece, queda contenido en la tabla afectada.
 - [ ] Repetir en Android vertical y escritorio, incluyendo subtemas de vocabulario, gramática, conjugación y ejemplos.
+
+
+## Selector de color por icono (01-12-2026)
+- En encabezado global, comprobar que el icono de paleta está visible y abre el diálogo «Combinación de colores».
+- Cambiar Estándar ↔ Verde; confirmar que el tema se aplica inmediatamente y se conserva al recargar.
+- En el detalle de Teoría, confirmar que la paleta queda inmediatamente a la izquierda del audio y que ambos controles abren/actúan de forma independiente.
