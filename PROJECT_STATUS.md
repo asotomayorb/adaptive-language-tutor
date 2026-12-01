@@ -287,3 +287,12 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 - Archivos: src/theory-polish.css, src/theory-polish.js, tests/browser/e2e.js, PRODUCT_SPEC.md, HUMAN_TEST_PLAN.md y README.md.
 - Validación: Render Preview LIVE en deploy dep-dc73l5uq1p3s73dt38a0 para el commit 637e7e14b40d9bc605ff4b2c7e8eafffc685d51e; build y deploy correctos. No hay estado CI/Browser E2E verificable para el HEAD actual. Prueba visual Android pendiente. Sin cambios de variables ni configuración de build.
 - Estado: [PENDIENTE: validar CI/Browser E2E y revisión visual humana Android].
+
+
+## 10. Prioridad de ajuste de frases antes del scroll horizontal (01-12-2026)
+- Corrección solicitada: se aclara que el scroll horizontal no es la respuesta a frases largas. Las frases deben ocupar renglones adicionales dentro del viewport y las columnas deben repartirse proporcionalmente; scroll solo si palabras/etiquetas indivisibles no caben completas ni con padding horizontal de 4 px.
+- Implementación: tablas con `width:100%`, `min-width:min-content`, `table-layout:auto`, padding 4 × 8 px, `overflow-wrap:normal`, `word-break:normal`, `hyphens:none`; cada tabla mantiene su wrapper `overflow-x:auto` como fallback de desbordamiento intrínseco.
+- Alcance: regla CSS global para todos los subtemas de Teoría (Unidades 1–3 desarrolladas y contenido futuro). Actualizados PRODUCT_SPEC.md y HUMAN_TEST_PLAN.md; E2E verifica min-content y ajuste antes del scroll.
+- Archivos de código: `src/theory-polish.css`, `tests/browser/e2e.js`. Documentación: `PRODUCT_SPEC.md`, `HUMAN_TEST_PLAN.md`, `PROJECT_STATUS.md` y `README.md`.
+- Validación: pendiente CI/Browser E2E y Render LIVE; revisión visual Android pendiente. Sin cambios de variables ni configuración de build.
+- Estado: [PENDIENTE: validar pruebas, publicación y revisión visual Android].
