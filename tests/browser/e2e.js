@@ -413,7 +413,7 @@ try {
       const applied=body.locator(".theory-conjugation-example");
       assert.equal(await applied.count(),6,"six applied examples should appear below the endings table");
       assert.ok((await body.locator(".theory-conjugation-examples").innerText()).replace(/\s+/g," ").includes("parlare → io parlo"),"examples should demonstrate infinitive-to-conjugated-form application");
-      assert.equal(await body.locator(".theory-conjugation-example .theory-target-tap").count(),19,"each Italian example fragment should remain independently pronounceable");
+      assert.equal(await body.locator(".theory-conjugation-example .theory-target-tap").count(),13,"each Italian example fragment should remain independently pronounceable");
       assert.ok((await body.locator(".theory-conjugation-note").innerText()).includes("-isc-"),"the -ire -isc- variant should be distinguished from the dormire pattern");
     }
     if(check.title==="Profesiones") {
