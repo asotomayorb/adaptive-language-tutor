@@ -412,7 +412,7 @@ try {
       assert.equal(await presentTable.locator("tbody tr td:first-child .theory-target-tap").count(),7,"all person labels, including both forms of lui/lei, should remain individually pronounceable");
       const applied=body.locator(".theory-conjugation-example");
       assert.equal(await applied.count(),6,"six applied examples should appear below the endings table");
-      assert.ok((await body.locator(".theory-conjugation-examples").innerText()).replace(/\\s+/g," ").includes("parlare → io parlo"),"examples should demonstrate infinitive-to-conjugated-form application");
+      assert.ok((await body.locator(".theory-conjugation-examples").innerText()).replace(/\s+/g," ").includes("parlare → io parlo"),"examples should demonstrate infinitive-to-conjugated-form application");
       assert.equal(await body.locator(".theory-conjugation-example .theory-target-tap").count(),19,"each Italian example fragment should remain independently pronounceable");
       assert.ok((await body.locator(".theory-conjugation-note").innerText()).includes("-isc-"),"the -ire -isc- variant should be distinguished from the dormire pattern");
     }
@@ -435,7 +435,7 @@ try {
       assert.equal(await futureTable.locator("tbody tr").count(),6,"future table should contain the six grammatical persons");
       assert.deepEqual(await futureTable.locator("tbody tr").evaluateAll(rows=>rows.map(row=>row.cells[1].innerText.trim())),["-ò","-ai","-à","-emo","-ete","-anno"],"future endings should be listed once per person");
       assert.equal(await body.locator(".theory-future-examples .theory-conjugation-example").count(),6,"six future application examples should appear below the endings table");
-      assert.ok((await body.locator(".theory-future-examples").innerText()).replace(/\\s+/g," ").includes("parlare → io parlerò"),"future examples should show the infinitive-to-conjugated-form transformation");
+      assert.ok((await body.locator(".theory-future-examples").innerText()).replace(/\s+/g," ").includes("parlare → io parlerò"),"future examples should show the infinitive-to-conjugated-form transformation");
       assert.ok((await body.locator(".theory-future-examples .theory-conjugation-note").innerText()).includes("parlare → parler-"),"future note should explain the -are stem vowel change");
       const futureMetrics=await futureTable.evaluate(table=>({
         layout:getComputedStyle(table).tableLayout,
