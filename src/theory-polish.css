@@ -548,3 +548,25 @@
   padding-left:4px!important;
   padding-right:4px!important;
 }
+
+/* Explicitly outrank legacy per-column widths and emergency word-break rules. */
+#screen-theory #theory-description .theory-table-scroll>table.theory-past-table-3 th:nth-child(n),
+#screen-theory #theory-description .theory-table-scroll>table.theory-past-table-3 td:nth-child(n),
+#screen-theory #theory-description .theory-table-scroll>table.theory-past-auxiliary-table th:nth-child(n),
+#screen-theory #theory-description .theory-table-scroll>table.theory-past-auxiliary-table td:nth-child(n),
+#screen-theory #theory-description .theory-table-scroll>table.theory-past-participles-table th:nth-child(n),
+#screen-theory #theory-description .theory-table-scroll>table.theory-past-participles-table td:nth-child(n),
+#screen-theory #theory-description .theory-table-scroll>table.theory-future-table th:nth-child(n),
+#screen-theory #theory-description .theory-table-scroll>table.theory-future-table td:nth-child(n){
+  width:auto!important;
+}
+#screen-theory #theory-description .theory-table-scroll>table td .theory-target-word,
+#screen-theory #theory-description .theory-table-scroll>table td .theory-target-tap,
+#screen-theory #theory-description .theory-table-scroll>table td .theory-speech-variant,
+#screen-theory #theory-description .theory-table-scroll>table th .theory-target-word,
+#screen-theory #theory-description .theory-table-scroll>table th .theory-target-tap,
+#screen-theory #theory-description .theory-table-scroll>table th .theory-speech-variant{
+  overflow-wrap:normal!important;
+  word-break:normal!important;
+  hyphens:none!important;
+}
