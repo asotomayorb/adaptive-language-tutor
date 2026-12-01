@@ -139,7 +139,7 @@ Unidad 1 debe permanecer intacta durante cambios limitados a Unidad 2. Las Unida
 
 ## 6. Estética general
 
-- La paleta predeterminada se conserva como «Estándar». Se ofrece una segunda apariencia seleccionable, «Verde», mediante el selector global «Apariencia» del encabezado; la selección se conserva al recargar.
+- La paleta predeterminada se conserva como «Estándar». Se ofrece una segunda apariencia seleccionable, «Verde», mediante un icono de paleta situado arriba a la derecha, inmediatamente a la izquierda del icono de audio tanto en el encabezado global como en el detalle de Teoría. Al tocarlo se abre un selector compacto; la selección se conserva al recargar.
 - Apariencia «Verde»: título **#245F59**; subtema **#39877A**; fondo **#EAF3F0**; italiano pronunciable **#B66A32**; estado activo **#DCECE7**; texto general **#263B38**. Aplicar los colores por función en la jerarquía, detalle, navegación y contenido sin alterar la estructura, tipografía ni reglas de tablas.
 - Mobile-first, limpia, clara y minimalista. Evitar desplazamiento horizontal de página.
 - Fondo claro, tipografía común y tamaños legibles; no copiar el tema oscuro de capturas de referencia.
