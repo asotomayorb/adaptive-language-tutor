@@ -2230,8 +2230,8 @@ function renderItalianAppliedTopic(category, index, locale) {
   }
   if (category === "Gramática" && index === 3) {
     const presentRows = [
-      '<tr><th rowspan="2">Pronombre</th><th colspan="3">Terminaciones</th></tr>' +
-        '<tr><th>-are</th><th>-ere</th><th>-ire</th></tr>',
+      '<tr><th rowspan="2">Pronombre</th><th colspan="3">Terminaciones</th></tr>',
+      '<tr><th>-are</th><th>-ere</th><th>-ire</th></tr>',
       '<tr><td>' + renderSpokenVariants("io") + '</td><td colspan="3">' + renderSpokenVariants("-o") + '</td></tr>',
       '<tr><td>' + renderSpokenVariants("tu") + '</td><td colspan="3">' + renderSpokenVariants("-i") + '</td></tr>',
       '<tr><td>' + renderSpokenVariants("lui / lei") + '</td><td>' + renderSpokenVariants("-a") + '</td><td colspan="2">' + renderSpokenVariants("-e") + '</td></tr>',
