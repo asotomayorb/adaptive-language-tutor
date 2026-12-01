@@ -97,8 +97,8 @@
 - [ ] Abrir un subtema y usar su flecha de retorno sin cambiar de sección: se conserva la unidad expandida.
 
 ## Tablas responsive y posición de títulos (30-11-2026)
-- [ ] En «Futuro simple», la tabla conserva su ancho intrínseco y se puede deslizar horizontalmente hasta la última columna cuando sea necesario; ninguna palabra se divide.
-- [ ] Repetir la comprobación en todas las tablas de los subtemas desarrollados de Unidades 1–3: layout automático, palabras completas, scroll horizontal propio solo cuando sea necesario y viewport fijo.
+- [ ] En «Futuro simple», las frases se ajustan en renglones adicionales y las columnas se distribuyen proporcionalmente; deslizar la tabla solo si una palabra indivisible no cabe; ninguna palabra se divide.
+- [ ] Repetir la comprobación en todas las tablas de los subtemas desarrollados de Unidades 1–3: frases envueltas en renglones, columnas proporcionales, palabras completas y scroll horizontal solo para desbordamiento de palabras indivisibles; viewport fijo.
 - [ ] Al alternar entre Teoría y Estadísticas, el título principal permanece en la misma coordenada vertical y ocupa la misma franja de 42 px.
 - [ ] La cabecera «Teoría» del detalle del subtema conserva la misma línea superior.
 - [ ] Verificar también en Android, orientación vertical, con el área segura del dispositivo.
@@ -146,6 +146,14 @@
 
 ## Regla global de tablas sin división de palabras (01-12-2026)
 - [ ] Revisar todos los subtemas desarrollados de Unidades 1–3, no solo Pasado/Futuro: ninguna palabra se corta ni se guiona.
-- [ ] Cada tabla mantiene su ancho intrínseco y distribución proporcional; padding horizontal 4 px, vertical 8 px.
-- [ ] Cuando sea necesario, la tabla se desliza horizontalmente dentro de su propio contenedor hasta mostrar la última columna; el viewport de la aplicación permanece fijo.
+- [ ] Cada tabla usa primero el ancho disponible: columnas proporcionales y frases envueltas en renglones; padding horizontal 4 px, vertical 8 px.
+- [ ] Confirmar que una tabla sin palabras indivisibles demasiado largas no activa scroll horizontal. Solo activarlo si el ancho mínimo de palabras completas supera el viewport; el viewport permanece fijo.
 - [ ] Confirmar que el scroll horizontal no se propaga a la página ni interfiere con el scroll vertical del contenido.
+
+
+## Corrección de prioridad: ajuste de frases antes del scroll (01-12-2026)
+- [ ] En todas las tablas de todos los subtemas de Unidades 1–3, confirmar que las frases se envuelven en renglones adicionales y las columnas se reparten proporcionalmente dentro del ancho disponible.
+- [ ] Verificar que tablas con frases largas, pero palabras individuales que sí caben, no muestran desplazamiento horizontal.
+- [ ] Verificar que el scroll horizontal aparece únicamente cuando una o más palabras/etiquetas indivisibles no caben completas ni con 4 px de padding horizontal.
+- [ ] Confirmar que ninguna palabra se divide o guiona y que el scroll, si aparece, queda contenido en la tabla afectada.
+- [ ] Repetir en Android vertical y escritorio, incluyendo subtemas de vocabulario, gramática, conjugación y ejemplos.
