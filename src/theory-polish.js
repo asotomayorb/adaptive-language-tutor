@@ -2,6 +2,20 @@
 const theoryRoot = document.querySelector("#theory-description");
 const theoryScroller = document.querySelector("#screen-theory .theory-slide-content");
 
+function ensureTheoryTableScrollers(root) {
+  if (!root) return;
+  root.querySelectorAll("table").forEach(table => {
+    if (table.parentElement?.classList.contains("theory-table-scroll")) return;
+    const scroller = document.createElement("div");
+    scroller.className = "theory-table-scroll";
+    scroller.setAttribute("role", "region");
+    scroller.setAttribute("aria-label", "Tabla; desplaza horizontalmente para ver todas las columnas");
+    scroller.setAttribute("tabindex", "0");
+    table.parentNode.insertBefore(scroller, table);
+    scroller.appendChild(table);
+  });
+}
+
 function normalizeTheoryText(root) {
   if (!root) return;
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
