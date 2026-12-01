@@ -166,3 +166,10 @@
 
 
 - En Android, comprobar que el encabezado global permite tocar la paleta sin que el título de sección se superponga; en el detalle de Teoría verificar que paleta y audio tienen espacios separados, sin solaparse.
+
+
+## Paleta multicolor y proporciones específicas de tablas (01-12-2026)
+- [ ] El icono de paleta muestra cuatro manchas de pintura claramente diferenciadas (rojo, amarillo, azul y verde) en encabezado global y detalle de Teoría.
+- [ ] En «Edad y procedencia», Italiano/Español se distribuyen en dos columnas equilibradas; las frases se envuelven por espacios, sin saltos manuales innecesarios ni palabras partidas, y el texto de cada fila comienza alineado arriba.
+- [ ] En la segunda tabla de «Passato prossimo» («Elección del auxiliar»), la columna Auxiliar es compacta (aprox. 23 %) y el ejemplo utiliza el espacio restante (aprox. 77 %), sin margen vacío excesivo a la derecha.
+- [ ] Las otras tablas y subtemas mantienen la regla global: frases se envuelven dentro del viewport; scroll horizontal solo para palabras/etiquetas indivisibles que no caben.
