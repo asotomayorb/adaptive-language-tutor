@@ -203,3 +203,14 @@ La app queda en http://localhost:3000; desarrollo: npm run dev. El smoke test di
 - Validación: `npm run check`, `npm test` y Browser E2E aprobados en `dc1da78`. E2E: https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/46639616521. Tests: https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/46639616551.
 - Render: autoDeploy está habilitado, pero no se registró un despliegue nuevo después de los commits; el último deploy LIVE continúa en `30f429a`. No se modificaron variables ni comandos de build. La revisión visual en Android también queda pendiente.
 - Estado: [PENDIENTE: sincronizar Render Preview y completar revisión visual Android].
+
+
+## 01-12-2026 — Sincronización de Preview tras reporte de versión sin cambios
+- Solicitud del usuario: continuar el trabajo de Lang porque el Preview seguía sin reflejar los últimos cambios.
+- Diagnóstico: el servicio canónico `adaptive-language-tutor-preview-5b3d` estaba conectado correctamente a `feature/mobile-bottom-navigation`, pero su último deploy LIVE era `30f429a81a23af9d850a4d511610baa1ef491f53`, mientras la rama tenía 17 commits posteriores. El servicio secundario `adaptive-language-tutor-rebuild-preview` apunta a `rebuild/functional-baseline` y permanece como respaldo histórico; no se modificó.
+- Se verificó que el HEAD de la rama activa era `c158848edb0b0cbba7a1e6848f12405ca76dbc72`; los workflows GitHub Actions `Tests` y `Browser E2E` finalizaron con conclusión `success` para ese commit.
+- Acción: se lanzó un deploy de la última versión de la rama activa en el servicio canónico. Deploy Render `dep-dc7bov15efls73fsoo70`, commit `c158848edb0b0cbba7a1e6848f12405ca76dbc72`; build `npm install` aprobado, proceso `npm start` iniciado y escuchando en `0.0.0.0:10000`; Render confirmó estado `live` y URL principal disponible.
+- URL Preview: https://adaptive-language-tutor-preview-5b3d.onrender.com
+- Archivos de aplicación modificados en esta intervención: ninguno. Único archivo actualizado: `README.md`. Sin cambios de variables, comandos ni configuración de build.
+- La inspección visual final en Android y la confirmación del usuario de que ve los cambios siguen pendientes; el acceso HTTP externo desde este entorno no pudo verificarse por una limitación de resolución DNS. La salud del deploy sí quedó confirmada por estado LIVE, evento de despliegue exitoso y logs de arranque.
+- **Estado: [COMPLETADO: Preview sincronizado con el HEAD de la rama activa y deploy LIVE; revisión visual humana Android pendiente].**
