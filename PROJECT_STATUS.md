@@ -236,3 +236,14 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 - Render Preview: LIVE en deploy dep-dc70r559el5s739tj7ig, commit 06015d7bcd1a79992d3b36151249f8273d3e5577. Build npm install y arranque npm start correctos; servicio informa LIVE. No se modificaron variables de entorno ni comandos/configuración de build.
 - CI/E2E: se agregaron aserciones específicas, pero el estado de checks de GitHub no devolvió resultados verificables para este commit; no se declara la suite aprobada.
 - Estado: [COMPLETADO: corrección publicada y Render LIVE; ejecución E2E automatizada y revisión visual humana Android pendientes].
+
+
+## 01-12-2026 — Reversión de recortes en tablas y lectura de Teoría
+- Incidencia: el ajuste anterior provocó cortes de palabras en encabezados y recorte del contenido superior/inferior. Se identifica como regresión el uso de `overflow-wrap:anywhere`, anchos porcentuales agresivos y altura máxima calculada para el área de lectura.
+- Corrección: los encabezados y celdas vuelven a ajustar líneas en límites de palabra (`overflow-wrap: break-word`, `word-break: normal`); se ajustan tipografía y padding de encabezados para móvil. Las tablas Pasado/Futuro conservan columnas predecibles sin dividir palabras normales.
+- Lectura: se elimina la altura máxima artificial y el scroll interno limitado. El contenido vuelve al flujo normal del documento y se añade espacio final real para que los controles fijos no cubran el último bloque.
+- Archivos de código: `src/theory-polish.css`, `tests/browser/e2e.js`. Se añadieron verificaciones para texto íntegro en encabezados y flujo de lectura sin max-height.
+- Commit de código/pruebas: `d42919caca3bcff7675d1f7dcfb6047080b245e5`.
+- Render: deploy `dep-dc711tvlot8c73ce150g` para el commit indicado; estado observado durante el registro: `build_in_progress`. No se declara LIVE hasta verificar finalización.
+- CI: no se encontraron estados/checks publicados para este commit. Validación visual Android pendiente.
+- Estado: [PENDIENTE: confirmar Render LIVE y revisión visual humana de tablas Pasado/Futuro en Android].
