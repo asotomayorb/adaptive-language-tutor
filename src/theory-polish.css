@@ -570,3 +570,28 @@
   word-break:normal!important;
   hyphens:none!important;
 }
+
+/* 01-12-2026 correction: prefer wrapping phrases inside a viewport-sized table.
+   Horizontal scrolling is only a fallback for intrinsic min-content overflow
+   (unbreakable words/labels), never the default width of a table. */
+#screen-theory #theory-description .theory-table-scroll>table{
+  width:100%!important;
+  min-width:min-content!important;
+  max-width:none!important;
+  table-layout:auto!important;
+}
+#screen-theory #theory-description .theory-table-scroll>table th,
+#screen-theory #theory-description .theory-table-scroll>table td{
+  padding:8px 4px!important;
+  white-space:normal!important;
+  overflow-wrap:normal!important;
+  word-break:normal!important;
+  hyphens:none!important;
+}
+#screen-theory #theory-description .theory-table-scroll>table th *,
+#screen-theory #theory-description .theory-table-scroll>table td *{
+  white-space:normal!important;
+  overflow-wrap:normal!important;
+  word-break:normal!important;
+  hyphens:none!important;
+}
