@@ -377,7 +377,7 @@ try {
     {title:"Profesiones",terms:["il medico","la medica","lo studente","la studentessa","Sono insegnante."]},
     {title:"Rutinas y lugares",terms:["svegliarsi","fare colazione","la casa","l’ufficio","Mi sveglio alle sette."]},
     {title:"Días y fechas",terms:["lunedì","domenica","gennaio","Il mio compleanno è il primo maggio."]},
-    {title:"Presente habitual",terms:["Terminaciones","-are","-ere","-ire","-o","-i","-iamo","parlare → io parlo","parliamo","prendiamo","dormiamo","Lavoro in ufficio."]},
+    {title:"Presente habitual",terms:["Terminaciones","-are","-ere","-ire","-o","-i","-iamo","-ate","-ete","-ite","-a","-e","-ano","-ono","parlare → io parlo","parlo","prendi","parliamo","dorme","Lavoro in ufficio."]},
     {title:"Pasado (passato prossimo)",displayTitle:"Pasado (Passato prossimo (pretérito perfecto compuesto))",terms:["avere","essere","-ato","fatto","Sono arrivata a casa.","Ieri ho studiato italiano."]},
     {title:"Futuro simple",terms:["futuro semplice","Terminación","-ò","-ai","-à","-emo","-ete","-anno","parlare → io parlerò","parlerò","prenderai","sar-","Domani lavorerò da casa."]},
     {title:"Rutinas diarias",terms:["Mi sveglio alle sette.","Faccio colazione e vado al lavoro.","Vado a letto alle dieci e mezza."]},
