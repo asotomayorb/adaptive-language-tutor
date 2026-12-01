@@ -446,3 +446,13 @@
   overflow-wrap:anywhere!important;
   word-break:normal!important;
 }
+
+/* Pronunciation spans must participate in the same responsive wrapping as their table cells. */
+#screen-theory #theory-description .theory-content-section table td .theory-target-word,
+#screen-theory #theory-description .theory-content-section table td .theory-target-tap,
+#screen-theory #theory-description .theory-content-section table td .theory-speech-variant{
+  white-space:normal!important;
+  overflow-wrap:anywhere!important;
+  word-break:normal!important;
+  hyphens:none!important;
+}
