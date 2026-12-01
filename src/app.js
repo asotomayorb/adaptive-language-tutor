@@ -2302,7 +2302,7 @@ function renderItalianAppliedTopic(category, index, locale) {
       [["Buongiorno /<br>Buonasera","Buenos días /<br>buenas tardes-noches"],["Ciao","Hola / chao"],["Arrivederci /<br>A presto","Adiós /<br>hasta pronto"]],
       [["Mi chiamo… /<br>Sono…","Me llamo… /<br>soy…"],["Come ti chiami? /<br>Come si chiama?","¿Cómo te llamas? /<br>¿Cómo se llama? (formal)"],["Piacere!","¡Mucho gusto!"]],
       [["Come stai? /<br>Come sta?","¿Cómo estás? /<br>¿Cómo está? (formal)"],["Sto bene, grazie.","Estoy bien, gracias."],["Così così.","Más o menos."],["Non c'è male.","No está mal."],["E tu? /<br>E Lei?","¿Y tú? /<br>¿Y usted?"]],
-      [["Quanti anni hai? /<br>Quanti anni ha?","¿Cuántos años tienes? /<br>¿Cuántos años tiene?"],["Ho vent’anni.","Tengo veinte años."],["Di dove sei? /<br>Di dov’è?","¿De dónde eres? /<br>¿De dónde es?"],["Sono del Cile.","Soy de Chile."],["Vengo dal Cile.","Vengo de Chile."],["Sono cileno/a.","Soy chileno/a."]]
+      [["Quanti anni hai? / Quanti anni ha?","¿Cuántos años tienes? / ¿Cuántos años tiene?"],["Ho vent’anni.","Tengo veinte años."],["Di dove sei? / Di dov’è?","¿De dónde eres? / ¿De dónde es?"],["Sono del Cile.","Soy de Chile."],["Vengo dal Cile.","Vengo de Chile."],["Sono cileno/a.","Soy chileno/a."]]
     ];
     const introductions = [
       "Saluda y despídete según el momento y la cercanía.",
@@ -2310,7 +2310,7 @@ function renderItalianAppliedTopic(category, index, locale) {
       "Pregunta por el estado de alguien y responde. «Come stai?» y «Come sta?» expresan el mismo mensaje en trato informal y formal.",
       "Para la edad se usa «avere» (tener). El origen puede expresarse con «essere di» (ser de) o «venire da» (venir de). «Hai / sei» se usa en trato informal; «ha / è» corresponde al tratamiento formal «Lei»."
     ];
-    return '<p class="theory-slide-text">' + introductions[index] + '</p><table class="theory-pronoun-table theory-bilingual-table' + (index === 0 ? ' theory-greetings-table' : '') + '"><thead><tr><th>Italiano</th><th>Español</th></tr></thead><tbody>' + rows(expressions[index]) + '</tbody></table>';
+    return '<p class="theory-slide-text">' + introductions[index] + '</p><table class="theory-pronoun-table theory-bilingual-table' + (index === 0 ? ' theory-greetings-table' : '') + (index === 3 ? ' theory-age-origin-table' : '') + '"><thead><tr><th>Italiano</th><th>Español</th></tr></thead><tbody>' + rows(expressions[index]) + '</tbody></table>';
   }
   return null;
 }
