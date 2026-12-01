@@ -337,3 +337,10 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 - E2E ampliado para comprobar altura fija, centrado del título y alineación vertical de paleta/audio.
 - Preview Render no refleja todavía la rama de checkpoint: el servicio sigue desplegando `feature/mobile-bottom-navigation`. PR #9 está divergido respecto de su base y reporta estado `dirty`; no se integra ni publica hasta resolver esa divergencia y validar pruebas.
 - Estado: [PENDIENTE: resolver divergencia del PR, ejecutar npm run check, npm test y Browser E2E; publicar en Render y revisar visualmente en Android].
+
+
+## 01-12-2026 — Reequilibrio de la segunda tabla de Passato prossimo
+- Solicitud: corregir la distribución desproporcionada de las celdas en la tabla «Elección del auxiliar».
+- Cambio: se reemplaza la proporción 23/77 por 30/70, con la primera columna reservada al auxiliar y la segunda al ejemplo; ambas celdas se alinean arriba. La regla global de tablas no cambia.
+- E2E: se verifica que solo esta tabla use layout fijo y que sus columnas queden dentro de tolerancia 28–32 % / 68–72 %; las otras tablas de Passato mantienen layout automático.
+- Estado: [PENDIENTE: validar pruebas automatizadas, confirmar Render LIVE y revisar visualmente en Android].

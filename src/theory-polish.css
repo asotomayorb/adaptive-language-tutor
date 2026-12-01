@@ -621,3 +621,25 @@
 #screen-theory #theory-description .theory-table-scroll>table.theory-past-auxiliary-table td:nth-child(2){
   width:77%!important;
 }
+
+
+/* 01-12-2026: rebalance the second Passato prossimo table (auxiliary choice).
+   Give the short auxiliary label enough room while keeping the example dominant. */
+#screen-theory #theory-description .theory-table-scroll>table.theory-past-auxiliary-table{
+  width:100%!important;
+  min-width:100%!important;
+  max-width:100%!important;
+  table-layout:fixed!important;
+}
+#screen-theory #theory-description .theory-table-scroll>table.theory-past-auxiliary-table th:first-child,
+#screen-theory #theory-description .theory-table-scroll>table.theory-past-auxiliary-table td:first-child{
+  width:30%!important;
+}
+#screen-theory #theory-description .theory-table-scroll>table.theory-past-auxiliary-table th:nth-child(2),
+#screen-theory #theory-description .theory-table-scroll>table.theory-past-auxiliary-table td:nth-child(2){
+  width:70%!important;
+}
+#screen-theory #theory-description .theory-table-scroll>table.theory-past-auxiliary-table th,
+#screen-theory #theory-description .theory-table-scroll>table.theory-past-auxiliary-table td{
+  vertical-align:top!important;
+}

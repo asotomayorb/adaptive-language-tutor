@@ -459,7 +459,7 @@ try {
     }
     if(check.title==="Pasado (passato prossimo)") {
       const pastTables=body.locator("table.theory-past-table");
-      assert.equal(await pastTables.count(),3,"past subtopic should mark all three tables for content-proportional column sizing");
+      assert.equal(await pastTables.count(),3,"past subtopic should expose all three tables for their dedicated layout checks");
       assert.ok(await pastTables.evaluateAll(tables=>tables.every(table=>getComputedStyle(table).tableLayout==="auto")),"all past tables should retain automatic column sizing");
       assert.ok(await pastTables.evaluateAll(tables=>tables.every(table=>table.parentElement.classList.contains("theory-table-scroll") && table.parentElement.scrollWidth>=table.scrollWidth-1)),"past tables must expose their complete intrinsic width through an independent horizontal scroller");
       const pastColumnWidths=await pastTables.evaluateAll(tables=>tables.map(table=>[...table.querySelectorAll("thead th")].map(cell=>cell.getBoundingClientRect().width)));

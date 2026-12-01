@@ -180,3 +180,9 @@
 - [ ] Confirmar que el icono de paleta conserva su posición fija a la izquierda del audio, sin desplazamiento horizontal o vertical.
 - [ ] Confirmar que Volver permanece anclado al extremo izquierdo y que ningún control se solapa en anchos móviles.
 - [ ] Verificar que la paleta de pintor muestra claramente sus cuatro manchas de color en el Preview publicado.
+
+
+## Reequilibrio de la segunda tabla de Passato prossimo (01-12-2026)
+- [ ] Confirmar que «Auxiliar» ocupa aproximadamente el 30 % y «Ejemplo en italiano» el 70 % del ancho de la tabla.
+- [ ] Confirmar que las dos celdas comienzan alineadas arriba y que ejemplos largos usan renglones adicionales sin desbordar.
+- [ ] Revisar en Android vertical que la proporción se percibe equilibrada y no activa scroll horizontal innecesario.

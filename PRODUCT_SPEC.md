@@ -221,3 +221,9 @@ Estos módulos permanecen temporalmente inaccesibles desde la navegación y en e
 
 
 - **Cabecera de detalle de Teoría:** al seleccionar o cambiar de subtema, el título de sección debe permanecer centrado respecto del viewport; Volver queda anclado a la izquierda y paleta/audio conservan posiciones fijas en el extremo derecho dentro de una fila de 48 px. La transición de jerarquía a detalle no debe producir desplazamientos de los controles.
+
+
+### Segunda tabla de Passato prossimo — elección del auxiliar (01-12-2026)
+- La tabla ocupa el ancho disponible con dos columnas equilibradas funcionalmente: «Auxiliar» 30 % y «Ejemplo en italiano» 70 %.
+- El texto de ambas celdas se alinea arriba; los ejemplos largos se ajustan en renglones adicionales dentro de la celda.
+- Esta proporción es específica de esta tabla y no modifica la regla general de columnas automáticas y proporcionales del resto de Teoría.
