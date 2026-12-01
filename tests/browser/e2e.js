@@ -401,24 +401,40 @@ try {
         columns:[...table.querySelectorAll("thead th")].map(cell=>cell.getBoundingClientRect().width),
         overflow:table.scrollWidth>table.clientWidth+1
       }));
-      assert.equal(futureMetrics.layout,"auto","future columns should remain content-responsive");
+      assert.equal(futureMetrics.layout,"fixed","future table should use predictable columns that wrap at word boundaries");
       assert.ok(futureMetrics.width<=futureMetrics.parentWidth+1 && !futureMetrics.overflow,"future table must fit its content column");
       assert.ok(futureMetrics.columns[0]<futureMetrics.columns[1],"future person column should be narrower than the conjugation columns");
+      const headerCells=await futureTable.locator("thead th").evaluateAll(cells=>cells.map(cell=>({
+        text:cell.innerText.trim(),
+        width:cell.getBoundingClientRect().width,
+        scrollWidth:cell.scrollWidth,
+        clientWidth:cell.clientWidth,
+        overflowWrap:getComputedStyle(cell).overflowWrap,
+        wordBreak:getComputedStyle(cell).wordBreak
+      })));
+      assert.ok(headerCells.every(cell=>cell.width>0 && cell.scrollWidth<=cell.clientWidth+1),"future table headings must remain fully visible without clipped text");
+      assert.ok(headerCells.every(cell=>cell.overflowWrap==="break-word" && cell.wordBreak==="normal"),"table headings should wrap words, not split them character by character");
       const readingArea=page.locator("#screen-theory .theory-detail-inline .theory-slide-content");
       const geometry=await readingArea.evaluate(area=>{
-        area.scrollTop=area.scrollHeight;
         const last=area.querySelector("#theory-description").lastElementChild;
+        const detail=area.closest(".theory-detail-inline");
         const footer=document.querySelector("#screen-theory .theory-slide-footer");
         return {
-          areaBottom:area.getBoundingClientRect().bottom,
-          footerTop:footer.getBoundingClientRect().top,
+          maxHeight:getComputedStyle(area).maxHeight,
+          overflow:getComputedStyle(area).overflowY,
+          detailPaddingBottom:getComputedStyle(detail).paddingBottom,
           lastBottom:last.getBoundingClientRect().bottom,
-          scrollPadding:getComputedStyle(area).scrollPaddingBottom
+          detailBottom:detail.getBoundingClientRect().bottom,
+          footerTop:footer.getBoundingClientRect().top
         };
       });
-      assert.ok(geometry.scrollPadding.includes("132px"),"future reading area should reserve bottom scroll space for navigation");
-      assert.ok(geometry.lastBottom<=geometry.areaBottom+1,"last future text must be reachable inside the scrollable reading area");
-      assert.ok(geometry.areaBottom<=geometry.footerTop+1,"reading area must end before the fixed Previous/Next controls");
+      assert.equal(geometry.maxHeight,"none","lesson content must not be clipped by a guessed viewport max-height");
+      assert.equal(geometry.overflow,"visible","the lesson should remain in normal document flow");
+      assert.ok(parseFloat(geometry.detailPaddingBottom)>=180,"lesson detail should provide enough real trailing space to scroll past fixed navigation");
+      const pastTables=body.locator("table.theory-past-table");
+      const pastHeaders=await pastTables.locator("thead th").evaluateAll(cells=>cells.map(cell=>({text:cell.innerText.trim(),scrollWidth:cell.scrollWidth,clientWidth:cell.clientWidth})));
+      assert.ok(pastHeaders.every(cell=>cell.text.length>0 && cell.scrollWidth<=cell.clientWidth+1),"Past table headings must not be clipped");
+
     }
     if(check.title==="Pasado (passato prossimo)") {
       const pastTables=body.locator("table.theory-past-table");
