@@ -135,3 +135,10 @@
 
 
 - [ ] Comprobar que los objetivos italianos largos dentro de celdas se ajustan primero en espacios y solo usan salto de emergencia cuando no caben; nunca deben desbordar la tabla ni provocar que se corten encabezados.
+
+
+## Padding horizontal y ajuste de palabras en Pasado/Futuro (01-12-2026)
+- [ ] Confirmar que las tres tablas de Pasado y la tabla de Futuro mantienen columnas proporcionales según el contenido con padding horizontal de 4 px por lado y 8 px vertical.
+- [ ] Comprobar que las palabras de las celdas se ajustan en espacios y no se parten arbitrariamente; solo los tokens indivisibles pueden usar salto de emergencia.
+- [ ] Verificar que encabezados permanecen legibles y que ninguna tabla genera desplazamiento horizontal.
+- [ ] Revisar Android vertical y escritorio; confirmar que el texto final de Futuro no queda detrás de Anterior/Siguiente.

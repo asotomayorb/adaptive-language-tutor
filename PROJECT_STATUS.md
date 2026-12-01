@@ -267,3 +267,14 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 - Render Preview LIVE: deploy `dep-dc72l0q9lscs739q8ihg`, commit `000c8154d885bf77a30d28f705f991657fcd8e01`. Build y deploy correctos. Sin cambios en variables ni configuración de build.
 - Validación visual humana Android pendiente.
 - Estado: [PENDIENTE: resultado Browser E2E y revisión visual Android de proporciones, legibilidad y espacio inferior].
+
+
+## 01-12-2026 — Ajuste de padding y saltos de palabra en Pasado/Futuro
+- Solicitud: corregir palabras partidas en el contenido de tablas Pasado y Futuro, reduciendo el padding horizontal sin perder columnas proporcionales.
+- Cambio: padding horizontal de 10 px a 4 px por lado (vertical permanece en 8 px) solo en tablas Pasado/Futuro; `table-layout:auto` se mantiene. Se cambia `overflow-wrap:anywhere` a `break-word` para celdas y objetivos italianos de estas tablas, priorizando saltos entre palabras y usando salto de emergencia solo para tokens no divisibles.
+- Archivos: `src/theory-polish.css`, `tests/browser/e2e.js`.
+- Commit: `a2c7cee8db7d18d8f03a3634d16816d8ba5d8ba3`.
+- CI Tests aprobado [46564616346](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/46564616346). Browser E2E [46564616082](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/46564616082) en ejecución al registrar.
+- Render deploy `dep-dc73dul6e07s73dkeph0` en `update_in_progress`; no se declara LIVE todavía. No se modificaron variables ni configuración de build.
+- Validación visual humana Android pendiente.
+- Estado: [PENDIENTE: confirmar E2E, deploy LIVE y legibilidad de Pasado/Futuro en Android].
