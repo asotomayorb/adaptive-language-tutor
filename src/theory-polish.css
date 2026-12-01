@@ -431,3 +431,13 @@
 #screen-theory #theory-description .theory-content-section table tbody td .theory-target-tap{
   font-weight:750!important;
 }
+
+/* Keep headings whole; allow emergency wrapping only inside cell content when needed to fit mobile width. */
+#screen-theory #theory-description .theory-content-section table th{
+  overflow-wrap:break-word!important;
+  word-break:normal!important;
+}
+#screen-theory #theory-description .theory-content-section table td{
+  overflow-wrap:anywhere!important;
+  word-break:normal!important;
+}
