@@ -235,3 +235,10 @@ Estos módulos permanecen temporalmente inaccesibles desde la navegación y en e
 - Debajo se muestran seis ejemplos de aplicación infinitivo → pronombre + forma conjugada, con pronunciación táctil individual de cada fragmento italiano.
 - El modelo `-ire` de la tabla es el tipo `dormire`; se aclara por separado que algunos verbos, como `finire`, incorporan `-isc-` en determinadas personas.
 - La presentación usa tarjetas compactas y el estilo clásico/Estándar de la aplicación, manteniendo compatibilidad cromática con Verde.
+
+
+### Futuro simple — terminaciones compartidas (01-12-2026)
+- La tabla muestra una única columna «Terminación» porque las seis terminaciones del futuro simple son iguales para `-are`, `-ere` y `-ire`.
+- Seis ejemplos inferiores muestran cómo se aplica cada terminación a distintas raíces. Una nota explica que se elimina la `-e` final del infinitivo y que `-are` cambia su `-a-` por `-e-` antes de añadir la terminación.
+- Se conserva aparte la lista de raíces irregulares y los ejemplos de uso contextual.
+- La estética usa las mismas tarjetas compactas de aplicación de Presente habitual y respeta las paletas Estándar y Verde.

@@ -196,3 +196,11 @@
 - [ ] Tocar infinitivos, pronombres y formas conjugadas de los ejemplos; cada fragmento italiano debe pronunciarse individualmente con voz it-IT.
 - [ ] Confirmar que la nota de verbos `-ire` diferencia el modelo `dormire` de los verbos que incorporan `-isc-`.
 - [ ] Repetir en Android vertical y escritorio; comprobar que la disposición se mantiene legible en la paleta clásica y en Verde.
+
+
+## Futuro simple — terminaciones compartidas (01-12-2026)
+- [ ] Confirmar que la tabla muestra una sola columna «Terminación», ya que las formas son idénticas para -are, -ere e -ire.
+- [ ] Comprobar las seis terminaciones (-ò, -ai, -à, -emo, -ete, -anno) y su correspondencia con los pronombres.
+- [ ] Verificar seis ejemplos de aplicación debajo de la tabla, en tarjetas con el mismo estilo que Presente habitual.
+- [ ] Confirmar la explicación de la raíz: se elimina la -e final y -are cambia -a- por -e- (parlare → parler-).
+- [ ] Revisar pronunciación táctil individual y legibilidad en Android vertical, escritorio y paleta clásica/Estándar.

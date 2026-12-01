@@ -714,3 +714,27 @@ body[data-color-theme="verde"] #screen-theory #theory-description .theory-conjug
 #screen-theory #theory-description .theory-table-scroll>table tbody td{
   padding:8px 4px!important;
 }
+
+
+/* Future simple uses one shared ending column for all three conjugations. */
+#screen-theory #theory-description .theory-table-scroll>table.theory-future-endings-table{
+  width:100%!important;min-width:min-content!important;max-width:100%!important;table-layout:auto!important;
+}
+#screen-theory #theory-description .theory-table-scroll>table.theory-future-endings-table th:nth-child(n),
+#screen-theory #theory-description .theory-table-scroll>table.theory-future-endings-table td:nth-child(n){
+  width:auto!important;
+}
+#screen-theory #theory-description table.theory-future-endings-table tbody td:first-child{text-align:left!important}
+#screen-theory #theory-description table.theory-future-endings-table tbody td:last-child{text-align:center!important;font-weight:750!important}
+body[data-color-theme="default"] #screen-theory #theory-description table.theory-future-endings-table thead th{
+  background:#eaf0f7!important;color:#203b5b!important;
+}
+body[data-color-theme="default"] #screen-theory #theory-description table.theory-future-endings-table tbody td:last-child{
+  background:#f2f6fb!important;
+}
+body[data-color-theme="verde"] #screen-theory #theory-description table.theory-future-endings-table thead th{
+  background:#DCECE7!important;color:#245F59!important;
+}
+body[data-color-theme="verde"] #screen-theory #theory-description table.theory-future-endings-table tbody td:last-child{
+  background:#EAF3F0!important;
+}

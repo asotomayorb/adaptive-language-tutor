@@ -353,3 +353,11 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 - Archivos de implementación: `src/app.js`, `src/theory-polish.css`, `tests/browser/e2e.js`. Documentación: `PRODUCT_SPEC.md`, `HUMAN_TEST_PLAN.md` y `PROJECT_STATUS.md`; README se actualizará al cierre de la iteración.
 - Validación automatizada, despliegue Render LIVE y revisión visual Android pendientes; no se declara el cambio validado hasta comprobar esos resultados. Sin cambios en variables ni comandos de build.
 - Estado: [PENDIENTE: ejecutar npm run check, npm test y Browser E2E; confirmar Render LIVE y revisar visualmente en Android].
+
+
+## 17. Futuro simple — terminaciones compartidas (01-12-2026)
+- La tabla de Futuro simple se simplifica de tres columnas de conjugaciones completas a una única columna de terminaciones compartidas por -are, -ere e -ire.
+- Se añaden seis ejemplos de aplicación debajo, una explicación de la transformación de la raíz (incluido el cambio -are → -er-) y se conserva la nota de raíces irregulares junto a los ejemplos contextuales.
+- Comparte las tarjetas y paleta clásica/Estándar de Presente habitual; se mantiene compatibilidad con Verde.
+- Archivos: `src/app.js`, `src/theory-polish.css`, `tests/browser/e2e.js`, `PRODUCT_SPEC.md`, `HUMAN_TEST_PLAN.md`, `PROJECT_STATUS.md`. README se actualizará al cierre.
+- Estado: [PENDIENTE: validar npm run check, npm test, Browser E2E, Render LIVE y revisión visual Android].

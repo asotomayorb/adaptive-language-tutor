@@ -379,7 +379,7 @@ try {
     {title:"Días y fechas",terms:["lunedì","domenica","gennaio","Il mio compleanno è il primo maggio."]},
     {title:"Presente habitual",terms:["Terminaciones","-are","-ere","-ire","-o","-i","-iamo","parlare → io parlo","parliamo","prendiamo","dormiamo","Lavoro in ufficio."]},
     {title:"Pasado (passato prossimo)",displayTitle:"Pasado (Passato prossimo (pretérito perfecto compuesto))",terms:["avere","essere","-ato","fatto","Sono arrivata a casa.","Ieri ho studiato italiano."]},
-    {title:"Futuro simple",terms:["futuro semplice","parlerò","prenderai","sar-","Domani lavorerò da casa."]},
+    {title:"Futuro simple",terms:["futuro semplice","Terminación","-ò","-ai","-à","-emo","-ete","-anno","parlare → io parlerò","parlerò","prenderai","sar-","Domani lavorerò da casa."]},
     {title:"Rutinas diarias",terms:["Mi sveglio alle sette.","Faccio colazione e vado al lavoro.","Vado a letto alle dieci e mezza."]},
     {title:"La hora",terms:["Che ora è?","È l’una.","Sono le due.","e un quarto","meno un quarto","A che ora lavori?"]}
   ];
@@ -429,7 +429,14 @@ try {
     }
     if(check.title==="Futuro simple") {
       const futureTable=body.locator("table.theory-future-table");
-      assert.equal(await futureTable.count(),1,"future subtopic should expose a specifically sized four-column reference table");
+      assert.equal(await futureTable.count(),1,"future subtopic should expose one concise endings table");
+      assert.equal(await futureTable.locator("thead th").count(),2,"future endings should use one shared termination column because all three conjugations use the same endings");
+      assert.deepEqual((await futureTable.locator("thead th").allInnerTexts()).map(value=>value.trim()),["Pronombre","Terminación"],"future table should identify pronoun and shared ending");
+      assert.equal(await futureTable.locator("tbody tr").count(),6,"future table should contain the six grammatical persons");
+      assert.deepEqual(await futureTable.locator("tbody tr").evaluateAll(rows=>rows.map(row=>row.cells[1].innerText.trim())),["-ò","-ai","-à","-emo","-ete","-anno"],"future endings should be listed once per person");
+      assert.equal(await body.locator(".theory-future-examples .theory-conjugation-example").count(),6,"six future application examples should appear below the endings table");
+      assert.ok((await body.locator(".theory-future-examples").innerText()).includes("parlare → io parlerò"),"future examples should show the infinitive-to-conjugated-form transformation");
+      assert.ok((await body.locator(".theory-future-examples .theory-conjugation-note").innerText()).includes("parlare → parler-"),"future note should explain the -are stem vowel change");
       const futureMetrics=await futureTable.evaluate(table=>({
         layout:getComputedStyle(table).tableLayout,
         width:table.getBoundingClientRect().width,
@@ -444,7 +451,7 @@ try {
       assert.ok(futureMetrics.scrollerWidth<=futureMetrics.parentWidth+1,"future table scroller must stay within the fixed content column");
       assert.equal(futureMetrics.minWidth,"min-content","future table may exceed the viewport only when intrinsic unbreakable-word widths require it");
       assert.ok(futureMetrics.width<=futureMetrics.scrollerWidth+1 || futureMetrics.scrollerScrollWidth>futureMetrics.scrollerWidth+1,"future table should fit normally and overflow only when its min-content width requires scrolling");
-      assert.ok(futureMetrics.columns[0]<futureMetrics.columns[1],"future person column should be narrower than the conjugation columns");
+      assert.ok(futureMetrics.columns[0]<futureMetrics.columns[1],"future pronoun column should remain narrower than the shared ending column");
       const headerCells=await futureTable.locator("thead th").evaluateAll(cells=>cells.map(cell=>({
         text:cell.innerText.trim(),
         width:cell.getBoundingClientRect().width,
