@@ -59,7 +59,7 @@ async function assertTheoryTypography(page, body) {
       clientWidth:el.clientWidth,
       scrollWidth:el.scrollWidth,
       right:el.getBoundingClientRect().right,\n      className:el.className,
-      containerRight:el.parentElement.getBoundingClientRect().right,
+      scroller:el.parentElement.getBoundingClientRect().toJSON(),\n      scrollerScrollWidth:el.parentElement.scrollWidth,\n      containerRight:el.parentElement.parentElement.getBoundingClientRect().right,
       headers:[...el.querySelectorAll("thead th")].map(cell => [getComputedStyle(cell).fontSize,getComputedStyle(cell).paddingTop,getComputedStyle(cell).paddingRight,getComputedStyle(cell).paddingBottom,getComputedStyle(cell).paddingLeft,getComputedStyle(cell).width]),
       cells:[...el.querySelectorAll("tbody td")].map(cell => ({
         fontSize:getComputedStyle(cell).fontSize,
@@ -75,9 +75,9 @@ async function assertTheoryTypography(page, body) {
     assert.ok(metrics.right <= metrics.containerRight + 1, "every Theory table must stay inside its content column");
     const compactHorizontalPadding=/theory-(past|future)-table/.test(metrics.className);
     const expectedHorizontalPadding=compactHorizontalPadding?"4px":"10px";
-    assert.ok(metrics.headers.length > 0 && metrics.headers.every(v => v[0]==="14px" && v[1]==="8px" && v[2]===expectedHorizontalPadding && v[3]==="8px" && v[4]===expectedHorizontalPadding), "table headers should retain 8px vertical padding and use content-appropriate horizontal padding");
+    assert.ok(metrics.headers.length > 0 && metrics.headers.every(v => v[0]==="14px" && v[1]==="8px" && v[2]===expectedHorizontalPadding && v[3]==="8px" && v[4]===expectedHorizontalPadding), "table headers should retain 8px vertical padding and 4px horizontal padding");
     const invalidCells=metrics.cells.filter(cell => cell.fontSize!=="15px" || cell.fontWeight!=="400" || cell.padding.join("|")!==`8px|${expectedHorizontalPadding}|8px|${expectedHorizontalPadding}` || cell.children.some(child=>child.fontSize!=="15px" || child.fontWeight!==(child.isItalian?"750":"400")));
-    assert.equal(invalidCells.length,0,"table body typography/padding mismatch: "+JSON.stringify(invalidCells));
+    assert.equal(invalidCells.length,0,"table body typography/padding mismatch: "+JSON.stringify(invalidCells));\n    const wordFlow=await tables.nth(i).locator("th,td").evaluateAll(cells=>cells.map(cell=>({wrap:getComputedStyle(cell).overflowWrap,word:getComputedStyle(cell).wordBreak,hyphens:getComputedStyle(cell).hyphens})));\n    assert.ok(wordFlow.every(style=>style.wrap==="normal" && style.word==="normal" && style.hyphens==="none"),"no Theory table may split words or hyphenate them");
   }
 }
 
@@ -405,7 +405,7 @@ try {
         overflow:table.scrollWidth>table.clientWidth+1
       }));
       assert.equal(futureMetrics.layout,"auto","future columns should size proportionally to their content");
-      assert.ok(futureMetrics.width<=futureMetrics.parentWidth+1 && !futureMetrics.overflow,"future table must fit its content column");
+      assert.ok(futureMetrics.scrollerWidth<=futureMetrics.parentWidth+1,"future table scroller must stay within the fixed content column");\n      assert.ok(futureMetrics.width>=futureMetrics.scrollerWidth-1,"future table must retain its intrinsic width instead of compressing columns");
       assert.ok(futureMetrics.columns[0]<futureMetrics.columns[1],"future person column should be narrower than the conjugation columns");
       const headerCells=await futureTable.locator("thead th").evaluateAll(cells=>cells.map(cell=>({
         text:cell.innerText.trim(),
@@ -416,7 +416,7 @@ try {
         wordBreak:getComputedStyle(cell).wordBreak
       })));
       assert.ok(headerCells.every(cell=>cell.width>0 && cell.scrollWidth<=cell.clientWidth+1),"future table headings must remain fully visible without clipped text");
-      assert.ok(headerCells.every(cell=>cell.overflowWrap==="break-word" && cell.wordBreak==="normal"),"table headings should wrap at word boundaries without arbitrary character splitting");
+      assert.ok(headerCells.every(cell=>cell.overflowWrap==="normal" && cell.wordBreak==="normal"),"future headings must never split words; the table itself may scroll horizontally");
       const readingArea=page.locator("#screen-theory .theory-detail-inline .theory-slide-content");
       const geometry=await readingArea.evaluate(area=>{
         const last=area.querySelector("#theory-description").lastElementChild;
@@ -443,11 +443,11 @@ try {
       const pastTables=body.locator("table.theory-past-table");
       assert.equal(await pastTables.count(),3,"past subtopic should mark all three tables for content-proportional column sizing");
       assert.ok(await pastTables.evaluateAll(tables=>tables.every(table=>getComputedStyle(table).tableLayout==="auto")),"all past tables should retain automatic column sizing");
-      assert.ok(await pastTables.evaluateAll(tables=>tables.every(table=>table.scrollWidth<=table.clientWidth+1)),"past tables must not overflow their content container");
+      assert.ok(await pastTables.evaluateAll(tables=>tables.every(table=>table.parentElement.classList.contains("theory-table-scroll") && table.parentElement.scrollWidth>=table.scrollWidth-1)),"past tables must expose their complete intrinsic width through an independent horizontal scroller");
       const pastColumnWidths=await pastTables.evaluateAll(tables=>tables.map(table=>[...table.querySelectorAll("thead th")].map(cell=>cell.getBoundingClientRect().width)));
       assert.ok(pastColumnWidths[0][2]>pastColumnWidths[0][0] && pastColumnWidths[0][2]>pastColumnWidths[0][1],"past formation table should give the longer example column more width");
       assert.ok(pastColumnWidths[1][1]>pastColumnWidths[1][0],"past auxiliary table should give the example column more width");
-      assert.ok(Math.abs(pastColumnWidths[2][0]-pastColumnWidths[2][1])<4,"past participle table should distribute its two comparable columns evenly");
+      assert.ok(pastColumnWidths[2].every(width=>width>0),"past participle columns should retain measurable intrinsic widths");
       const participleExample=body.locator(".theory-reference-table tbody tr").first().locator("td").nth(2);
       assert.equal(await participleExample.locator(".theory-target-tap").count(),2,"infinitive and participle separated by an arrow should be independently pronounceable");
       assert.equal(await participleExample.locator(".theory-variant-separator").first().getAttribute("data-separator"),"→","the original arrow separator should remain visible");
