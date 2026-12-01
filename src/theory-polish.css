@@ -391,3 +391,25 @@
   padding:4px 0 18px!important;
   scroll-padding-bottom:0!important;
 }
+
+
+/* 01-12-2026: restore intrinsic content-proportional columns and reduce trailing whitespace. */
+#screen-theory #theory-description .theory-content-section table,
+#screen-theory #theory-description table.theory-past-table,
+#screen-theory #theory-description table.theory-future-table{
+  table-layout:auto!important;
+}
+#screen-theory #theory-description .theory-content-section table th,
+#screen-theory #theory-description .theory-content-section table td,
+#screen-theory #theory-description table.theory-past-table th,
+#screen-theory #theory-description table.theory-past-table td,
+#screen-theory #theory-description table.theory-future-table th,
+#screen-theory #theory-description table.theory-future-table td{
+  width:auto!important;
+  overflow-wrap:break-word!important;
+  word-break:normal!important;
+  hyphens:none!important;
+}
+#screen-theory .theory-detail-inline{
+  padding-bottom:calc(45px + env(safe-area-inset-bottom))!important;
+}

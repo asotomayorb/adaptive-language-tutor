@@ -401,7 +401,7 @@ try {
         columns:[...table.querySelectorAll("thead th")].map(cell=>cell.getBoundingClientRect().width),
         overflow:table.scrollWidth>table.clientWidth+1
       }));
-      assert.equal(futureMetrics.layout,"fixed","future table should use predictable columns that wrap at word boundaries");
+      assert.equal(futureMetrics.layout,"auto","future columns should size proportionally to their content");
       assert.ok(futureMetrics.width<=futureMetrics.parentWidth+1 && !futureMetrics.overflow,"future table must fit its content column");
       assert.ok(futureMetrics.columns[0]<futureMetrics.columns[1],"future person column should be narrower than the conjugation columns");
       const headerCells=await futureTable.locator("thead th").evaluateAll(cells=>cells.map(cell=>({
@@ -413,7 +413,7 @@ try {
         wordBreak:getComputedStyle(cell).wordBreak
       })));
       assert.ok(headerCells.every(cell=>cell.width>0 && cell.scrollWidth<=cell.clientWidth+1),"future table headings must remain fully visible without clipped text");
-      assert.ok(headerCells.every(cell=>cell.overflowWrap==="break-word" && cell.wordBreak==="normal"),"table headings should wrap words, not split them character by character");
+      assert.ok(headerCells.every(cell=>cell.overflowWrap==="break-word" && cell.wordBreak==="normal"),"table headings should wrap at word boundaries without arbitrary character splitting");
       const readingArea=page.locator("#screen-theory .theory-detail-inline .theory-slide-content");
       const geometry=await readingArea.evaluate(area=>{
         const last=area.querySelector("#theory-description").lastElementChild;
@@ -430,7 +430,7 @@ try {
       });
       assert.equal(geometry.maxHeight,"none","lesson content must not be clipped by a guessed viewport max-height");
       assert.equal(geometry.overflow,"visible","the lesson should remain in normal document flow");
-      assert.ok(parseFloat(geometry.detailPaddingBottom)>=180,"lesson detail should provide enough real trailing space to scroll past fixed navigation");
+      assert.ok(parseFloat(geometry.detailPaddingBottom)>=45 && parseFloat(geometry.detailPaddingBottom)<=50,"lesson detail should reserve a compact 45px trailing gap, plus any device safe-area inset");
       const pastTables=body.locator("table.theory-past-table");
       const pastHeaders=await pastTables.locator("thead th").evaluateAll(cells=>cells.map(cell=>({text:cell.innerText.trim(),scrollWidth:cell.scrollWidth,clientWidth:cell.clientWidth})));
       assert.ok(pastHeaders.every(cell=>cell.text.length>0 && cell.scrollWidth<=cell.clientWidth+1),"Past table headings must not be clipped");
@@ -473,7 +473,7 @@ try {
   const topicButton = page.locator("#theory-tree .theory-tree-topic").first();
   await topicButton.click();
   const lessonScroller=page.locator("#theory-detail .theory-slide-content");
-  assert.ok(parseFloat(await lessonScroller.evaluate(el=>getComputedStyle(el).paddingBottom))>=56 && parseFloat(await lessonScroller.evaluate(el=>getComputedStyle(el).paddingBottom))<=60,"lesson content should reserve about one third of the previous 170px footer gap");
+  assert.ok(parseFloat(await lessonScroller.evaluate(el=>getComputedStyle(el).paddingBottom))>=16 && parseFloat(await lessonScroller.evaluate(el=>getComputedStyle(el).paddingBottom))<=20,"lesson content should retain only its compact 18px inner padding");
   assert.equal(await page.locator("#theory-detail").isVisible(), true, "Theory topic detail should open");
   assert.equal(await page.locator("#theory-level-list").isVisible(), false, "detail should replace the dropdown stack in-flow");
   assert.equal(await page.locator("#theory-detail").evaluate(el => getComputedStyle(el).position), "static", "detail should not be fullscreen/fixed");
