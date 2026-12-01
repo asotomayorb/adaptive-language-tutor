@@ -343,7 +343,8 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 - Solicitud: corregir la distribución desproporcionada de las celdas en la tabla «Elección del auxiliar».
 - Cambio: se reemplaza la proporción 23/77 por 30/70, con la primera columna reservada al auxiliar y la segunda al ejemplo; ambas celdas se alinean arriba. La regla global de tablas no cambia.
 - E2E: se verifica que solo esta tabla use layout fijo y que sus columnas queden dentro de tolerancia 28–32 % / 68–72 %; las otras tablas de Passato mantienen layout automático.
-- Estado: [PENDIENTE: validar pruebas automatizadas, confirmar Render LIVE y revisar visualmente en Android].
+- Validación: `npm run check`, `npm test` y Browser E2E aprobados en el commit `dc1da78`; Render no ha registrado un deploy nuevo y la revisión visual Android sigue pendiente.
+- Estado: [PENDIENTE: publicar en Render y completar revisión visual Android].
 
 
 ## 16. Presente habitual — tabla de terminaciones agrupadas (01-12-2026)
@@ -351,8 +352,8 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 - Se añaden seis ejemplos aplicados bajo la tabla, con fragmentos italianos individualmente pronunciables, y una nota breve para distinguir el patrón `dormire` de los verbos en `-ire` que añaden `-isc-`.
 - Estética: tarjetas compactas de ejemplos en la paleta clásica/Estándar; se conservan colores coherentes al activar Verde.
 - Archivos de implementación: `src/app.js`, `src/theory-polish.css`, `tests/browser/e2e.js`. Documentación: `PRODUCT_SPEC.md`, `HUMAN_TEST_PLAN.md` y `PROJECT_STATUS.md`; README se actualizará al cierre de la iteración.
-- Validación automatizada, despliegue Render LIVE y revisión visual Android pendientes; no se declara el cambio validado hasta comprobar esos resultados. Sin cambios en variables ni comandos de build.
-- Estado: [PENDIENTE: ejecutar npm run check, npm test y Browser E2E; confirmar Render LIVE y revisar visualmente en Android].
+- Validación automatizada aprobada: `npm run check`, `npm test` y Browser E2E pasan en el commit `dc1da78`. Render no ha registrado un deploy nuevo; revisión visual Android pendiente. Sin cambios en variables ni comandos de build.
+- Estado: [PENDIENTE: publicar en Render y completar revisión visual Android].
 
 
 ## 17. Futuro simple — terminaciones compartidas (01-12-2026)
@@ -360,4 +361,5 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 - Se añaden seis ejemplos de aplicación debajo, una explicación de la transformación de la raíz (incluido el cambio -are → -er-) y se conserva la nota de raíces irregulares junto a los ejemplos contextuales.
 - Comparte las tarjetas y paleta clásica/Estándar de Presente habitual; se mantiene compatibilidad con Verde.
 - Archivos: `src/app.js`, `src/theory-polish.css`, `tests/browser/e2e.js`, `PRODUCT_SPEC.md`, `HUMAN_TEST_PLAN.md`, `PROJECT_STATUS.md`. README se actualizará al cierre.
-- Estado: [PENDIENTE: validar npm run check, npm test, Browser E2E, Render LIVE y revisión visual Android].
+- Validación: `npm run check`, `npm test` y Browser E2E aprobados en el commit `dc1da78` (GitHub Actions: Tests `46639616551`, Browser E2E `46639616521`). Render sigue en el deploy anterior (`30f429a`); la revisión visual Android queda pendiente. Sin cambios en variables ni comandos de build.
+- Estado: [PENDIENTE: publicar en Render y completar revisión visual Android].
