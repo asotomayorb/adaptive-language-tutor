@@ -496,7 +496,7 @@ try {
     if(check.title==="Pasado (passato prossimo)") {
       const pastTables=body.locator("table.theory-past-table");
       assert.equal(await pastTables.count(),3,"past subtopic should expose all three tables for their dedicated layout checks");
-      assert.deepEqual(await pastTables.evaluateAll(tables=>tables.map(table=>getComputedStyle(table).tableLayout)),["auto","fixed","auto"],"only the auxiliary-selection table should use its explicit fixed 30/70 layout; the other past tables remain content-proportional");
+      assert.deepEqual(await pastTables.evaluateAll(tables=>tables.map(table=>getComputedStyle(table).tableLayout)),["auto","auto","auto"],"all Passato prossimo tables should distribute columns automatically from intrinsic content needs");
       assert.ok(await pastTables.evaluateAll(tables=>tables.every(table=>table.parentElement.classList.contains("theory-table-scroll") && table.parentElement.scrollWidth>=table.scrollWidth-1)),"past tables must expose their complete intrinsic width through an independent horizontal scroller");
       const pastColumnWidths=await pastTables.evaluateAll(tables=>tables.map(table=>[...table.querySelectorAll("thead th")].map(cell=>cell.getBoundingClientRect().width)));
       assert.ok(pastColumnWidths[0][2]>pastColumnWidths[0][0] && pastColumnWidths[0][2]>pastColumnWidths[0][1],"past formation table should give the longer example column more width");
