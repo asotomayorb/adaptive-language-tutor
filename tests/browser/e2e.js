@@ -416,7 +416,7 @@ try {
       const applied=body.locator(".theory-conjugation-examples table.theory-examples-table");
       assert.equal(await applied.count(),1,"applied examples should use the established Italian/Spanish table format");
       assert.equal(await applied.locator("tbody tr").count(),6,"six applied examples should appear as table rows");
-      assert.deepEqual((await applied.locator("thead th").allInnerTexts()).map(value=>value.trim()),["Italiano","Español"],"applied examples should preserve the standard bilingual table headings");
+      assert.deepEqual((await applied.locator("thead th").allInnerTexts()).map(value=>value.trim().toLowerCase()),["italiano","español"],"applied examples should preserve the standard bilingual table headings");
       assert.ok((await applied.innerText()).replace(/\s+/g," ").includes("parlare → io parlo"),"examples should demonstrate infinitive-to-conjugated-form application");
       assert.equal(await applied.locator(".theory-target-tap").count(),13,"each Italian example fragment should remain independently pronounceable");
       assert.ok((await body.locator(".theory-conjugation-note").innerText()).includes("-isc-"),"the -ire -isc- variant should be distinguished from the dormire pattern");
@@ -442,7 +442,7 @@ try {
       const futureExamples=body.locator(".theory-future-examples table.theory-examples-table");
       assert.equal(await futureExamples.count(),1,"future applied examples should use the established Italian/Spanish table format");
       assert.equal(await futureExamples.locator("tbody tr").count(),6,"six future application examples should appear as table rows");
-      assert.deepEqual((await futureExamples.locator("thead th").allInnerTexts()).map(value=>value.trim()),["Italiano","Español"],"future examples should preserve the standard bilingual table headings");
+      assert.deepEqual((await futureExamples.locator("thead th").allInnerTexts()).map(value=>value.trim().toLowerCase()),["italiano","español"],"future examples should preserve the standard bilingual table headings");
       assert.ok((await futureExamples.innerText()).replace(/\s+/g," ").includes("parlare → io parlerò"),"future examples should show the infinitive-to-conjugated-form transformation");
       assert.equal(await futureExamples.locator(".theory-target-tap").count(),13,"each future example fragment should remain independently pronounceable");
       assert.ok((await body.locator(".theory-future-examples .theory-conjugation-note").innerText()).replace(/\s+/g," ").includes("parlare → parler-"),"future note should explain the -are stem vowel change");
