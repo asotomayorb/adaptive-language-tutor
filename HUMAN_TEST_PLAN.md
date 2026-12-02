@@ -204,3 +204,14 @@
 - [ ] Verificar seis ejemplos de aplicación debajo de la tabla, en tarjetas con el mismo estilo que Presente habitual.
 - [ ] Confirmar la explicación de la raíz: se elimina la -e final y -are cambia -a- por -e- (parlare → parler-).
 - [ ] Revisar pronunciación táctil individual y legibilidad en Android vertical, escritorio y paleta clásica/Estándar.
+
+
+## Regla estricta global de tablas y ejemplos de conjugación (02-12-2026)
+- [ ] Revisar varias tablas de Teoría, incluidas Edad y procedencia y Passato prossimo: ninguna palabra se corta, se guiona ni se sale de su celda.
+- [ ] Confirmar que las columnas usan distribución automática proporcional al contenido de toda la tabla y que el conjunto minimiza los renglones; no hay porcentajes fijos ni layout fijo.
+- [ ] Confirmar que las frases se ajustan solo entre palabras y que el scroll horizontal aparece únicamente cuando una palabra/etiqueta indivisible no cabe completa dentro del viewport.
+- [ ] Cuando sea necesario, el scroll queda dentro del contenedor de esa tabla; la página y la pantalla no se desplazan horizontalmente.
+- [ ] Verificar padding de 4 px horizontal y 8 px vertical, márgenes de 3,5 px superior y 6 px inferior.
+- [ ] En Presente habitual, los seis ejemplos de aplicación aparecen en una tabla Italiano / Español, no en tarjetas; tocar cada forma italiana y comprobar pronunciación it-IT.
+- [ ] En Futuro simple, los seis ejemplos de aplicación aparecen en la misma tabla Italiano / Español; comprobar traducciones, pronunciación y ausencia de cortes/desbordamiento.
+- [ ] Repetir en Android vertical y escritorio, en paleta Estándar y Verde.

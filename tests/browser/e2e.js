@@ -56,6 +56,8 @@ async function assertTheoryTypography(page, body) {
       top:getComputedStyle(el).marginTop,
       bottom:getComputedStyle(el).marginBottom,
       layout:getComputedStyle(el).tableLayout,
+      scrollerOverflowX:getComputedStyle(el.parentElement).overflowX,
+      cellWrapping:[...el.querySelectorAll("th,td")].map(cell=>({overflowWrap:getComputedStyle(cell).overflowWrap,wordBreak:getComputedStyle(cell).wordBreak,hyphens:getComputedStyle(cell).hyphens})),
       clientWidth:el.clientWidth,
       scrollWidth:el.scrollWidth,
       right:el.getBoundingClientRect().right,
@@ -73,8 +75,9 @@ async function assertTheoryTypography(page, body) {
     }));
     assert.equal(metrics.top, "3.5px", "table G should have a halved 3.5px top margin");
     assert.equal(metrics.bottom, "6px", "table G should have a halved 6px bottom margin");
-    const usesExplicitFixedLayout = ["theory-age-origin-table","theory-past-auxiliary-table"].some(className => metrics.className.split(/\s+/).includes(className));
-    assert.equal(metrics.layout, usesExplicitFixedLayout ? "fixed" : "auto", "only the explicitly balanced age/origin and auxiliary tables may use fixed layout; all others size columns from intrinsic content needs");
+    assert.equal(metrics.layout, "auto", "every Theory table must distribute columns from intrinsic content needs; fixed percentage layouts are not allowed");
+    assert.equal(metrics.scrollerOverflowX, "auto", "each table gets its own horizontal scroll fallback");
+    assert.ok(metrics.cellWrapping.every(cell=>cell.overflowWrap==="normal" && cell.wordBreak==="normal" && cell.hyphens==="none"), "no table cell may split or hyphenate a word");
     assert.ok(metrics.scroller.width <= metrics.containerRight - metrics.scroller.left + 1, "table scroller must remain inside the fixed reading viewport");
     assert.ok(metrics.scrollerScrollWidth >= metrics.scrollWidth - 1, "table scroller must expose the table width only when intrinsic unbreakable words exceed the viewport");
     assert.equal(await tables.nth(i).evaluate(el=>el.parentElement.classList.contains("theory-table-scroll")),true,"every Theory table must have its own overflow container; it should scroll only when its unbreakable words cannot fit");
@@ -410,10 +413,12 @@ try {
       const spans=await endingRows.evaluateAll(rows=>rows.map(row=>[...row.cells].slice(1).map(cell=>cell.colSpan)));
       assert.deepEqual(spans,[[3],[3],[1,2],[3],[1,1,1],[1,2]],"identical endings should use real merged cells");
       assert.equal(await presentTable.locator("tbody tr td:first-child .theory-target-tap").count(),7,"all person labels, including both forms of lui/lei, should remain individually pronounceable");
-      const applied=body.locator(".theory-conjugation-example");
-      assert.equal(await applied.count(),6,"six applied examples should appear below the endings table");
-      assert.ok((await body.locator(".theory-conjugation-examples").innerText()).replace(/\s+/g," ").includes("parlare → io parlo"),"examples should demonstrate infinitive-to-conjugated-form application");
-      assert.equal(await body.locator(".theory-conjugation-example .theory-target-tap").count(),13,"each Italian example fragment should remain independently pronounceable");
+      const applied=body.locator(".theory-conjugation-examples table.theory-examples-table");
+      assert.equal(await applied.count(),1,"applied examples should use the established Italian/Spanish table format");
+      assert.equal(await applied.locator("tbody tr").count(),6,"six applied examples should appear as table rows");
+      assert.deepEqual((await applied.locator("thead th").allInnerTexts()).map(value=>value.trim()),["Italiano","Español"],"applied examples should preserve the standard bilingual table headings");
+      assert.ok((await applied.innerText()).replace(/\s+/g," ").includes("parlare → io parlo"),"examples should demonstrate infinitive-to-conjugated-form application");
+      assert.equal(await applied.locator(".theory-target-tap").count(),13,"each Italian example fragment should remain independently pronounceable");
       assert.ok((await body.locator(".theory-conjugation-note").innerText()).includes("-isc-"),"the -ire -isc- variant should be distinguished from the dormire pattern");
     }
     if(check.title==="Profesiones") {
@@ -434,8 +439,12 @@ try {
       assert.deepEqual((await futureTable.locator("thead th").allInnerTexts()).map(value=>value.trim().toLowerCase()),["pronombre","terminación"],"future table should identify pronoun and shared ending");
       assert.equal(await futureTable.locator("tbody tr").count(),6,"future table should contain the six grammatical persons");
       assert.deepEqual(await futureTable.locator("tbody tr").evaluateAll(rows=>rows.map(row=>row.cells[1].innerText.trim())),["-ò","-ai","-à","-emo","-ete","-anno"],"future endings should be listed once per person");
-      assert.equal(await body.locator(".theory-future-examples .theory-conjugation-example").count(),6,"six future application examples should appear below the endings table");
-      assert.ok((await body.locator(".theory-future-examples").innerText()).replace(/\s+/g," ").includes("parlare → io parlerò"),"future examples should show the infinitive-to-conjugated-form transformation");
+      const futureExamples=body.locator(".theory-future-examples table.theory-examples-table");
+      assert.equal(await futureExamples.count(),1,"future applied examples should use the established Italian/Spanish table format");
+      assert.equal(await futureExamples.locator("tbody tr").count(),6,"six future application examples should appear as table rows");
+      assert.deepEqual((await futureExamples.locator("thead th").allInnerTexts()).map(value=>value.trim()),["Italiano","Español"],"future examples should preserve the standard bilingual table headings");
+      assert.ok((await futureExamples.innerText()).replace(/\s+/g," ").includes("parlare → io parlerò"),"future examples should show the infinitive-to-conjugated-form transformation");
+      assert.equal(await futureExamples.locator(".theory-target-tap").count(),13,"each future example fragment should remain independently pronounceable");
       assert.ok((await body.locator(".theory-future-examples .theory-conjugation-note").innerText()).replace(/\s+/g," ").includes("parlare → parler-"),"future note should explain the -are stem vowel change");
       const futureMetrics=await futureTable.evaluate(table=>({
         layout:getComputedStyle(table).tableLayout,

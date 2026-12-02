@@ -2240,18 +2240,17 @@ function renderItalianAppliedTopic(category, index, locale) {
       '<tr><td>' + renderSpokenVariants("loro") + '</td><td>' + renderSpokenVariants("-ano") + '</td><td colspan="2">' + renderSpokenVariants("-ono") + '</td></tr>'
     ];
     const appliedExamples = [
-      "parlare → io parlo",
-      "prendere → tu prendi",
-      "dormire → lui / lei dorme",
-      "parlare → noi parliamo",
-      "prendere → voi prendete",
-      "dormire → loro dormono"
+      ["parlare → io parlo","Yo hablo."],
+      ["prendere → tu prendi","Tú tomas."],
+      ["dormire → lui / lei dorme","Él / ella duerme."],
+      ["parlare → noi parliamo","Nosotros hablamos."],
+      ["prendere → voi prendete","Ustedes toman."],
+      ["dormire → loro dormono","Ellos duermen."]
     ];
     return '<p class="theory-slide-text">El presente expresa hábitos, rutinas y hechos actuales. Los verbos regulares se agrupan en tres conjugaciones: <em>-are</em>, <em>-ere</em> e <em>-ire</em>. Muchas terminaciones coinciden entre las tres; las diferencias se concentran en algunas personas.</p>' +
       '<h3>Terminaciones en presente</h3><table class="theory-pronoun-table theory-bilingual-table theory-reference-table theory-present-endings-table"><thead>' + presentRows.slice(0,2).join("") + '</thead><tbody>' + presentRows.slice(2).join("") + '</tbody></table>' +
-      '<section class="theory-example theory-conjugation-examples"><h3>Ejemplos de aplicación</h3><div class="theory-conjugation-example-grid">' +
-      appliedExamples.map(example => '<div class="theory-conjugation-example">' + renderSpokenVariants(example) + '</div>').join("") +
-      '</div><p class="theory-conjugation-note">El modelo de <em>-ire</em> mostrado corresponde a verbos como ' + renderSpokenVariants("dormire") + '. Otros, como ' + renderSpokenVariants("finire") + ', incorporan <em>-isc-</em> en algunas personas (por ejemplo, ' + renderSpokenVariants("finisco") + ').</p></section>' +
+      '<section class="theory-example theory-conjugation-examples"><h3>Ejemplos de aplicación</h3>' + examplesTable(appliedExamples) +
+      '<p class="theory-conjugation-note">El modelo de <em>-ire</em> mostrado corresponde a verbos como ' + renderSpokenVariants("dormire") + '. Otros, como ' + renderSpokenVariants("finire") + ', incorporan <em>-isc-</em> en algunas personas (por ejemplo, ' + renderSpokenVariants("finisco") + ').</p></section>' +
       '<h3>Verbos frecuentes irregulares</h3>' +
       bilingualTable("theory-vocabulary-table",["Italiano","Español"],[["essere","ser / estar"],["avere","tener"],["fare","hacer"],["andare","ir"]]) +
       '<h3>Ejemplos de rutina</h3>' + examplesTable([["Lavoro in ufficio.","Trabajo en una oficina."],["Prendiamo il treno ogni mattina.","Tomamos el tren cada mañana."],["Dormono otto ore.","Duermen ocho horas."]]);
@@ -2268,19 +2267,18 @@ function renderItalianAppliedTopic(category, index, locale) {
   if (category === "Gramática" && index === 5) {
     const futureEndings = [["io","-ò"],["tu","-ai"],["lui / lei","-à"],["noi","-emo"],["voi","-ete"],["loro","-anno"]];
     const futureExamples = [
-      "parlare → io parlerò",
-      "prendere → tu prenderai",
-      "dormire → lui / lei dormirà",
-      "parlare → noi parleremo",
-      "prendere → voi prenderete",
-      "dormire → loro dormiranno"
+      ["parlare → io parlerò","Yo hablaré."],
+      ["prendere → tu prenderai","Tú tomarás."],
+      ["dormire → lui / lei dormirà","Él / ella dormirá."],
+      ["parlare → noi parleremo","Nosotros hablaremos."],
+      ["prendere → voi prenderete","Ustedes tomarán."],
+      ["dormire → loro dormiranno","Ellos dormirán."]
     ];
     return '<p class="theory-slide-text">El <em>futuro semplice</em> permite hablar de acciones posteriores al momento actual, previsiones y promesas. En conversaciones cotidianas también se usa el presente acompañado de una expresión temporal. En A1 se presenta como introducción; conviene priorizar primero el presente para planes inmediatos.</p>' +
       '<h3>Terminaciones del futuro</h3><table class="theory-pronoun-table theory-bilingual-table theory-reference-table theory-future-table theory-future-endings-table"><thead><tr><th>Pronombre</th><th>Terminación</th></tr></thead><tbody>' +
       futureEndings.map(([person,ending]) => '<tr><td>' + renderSpokenVariants(person) + '</td><td>' + renderSpokenVariants(ending) + '</td></tr>').join("") +
-      '</tbody></table><section class="theory-example theory-conjugation-examples theory-future-examples"><h3>Ejemplos de aplicación</h3><div class="theory-conjugation-example-grid">' +
-      futureExamples.map(example => '<div class="theory-conjugation-example">' + renderSpokenVariants(example) + '</div>').join("") +
-      '</div><p class="theory-conjugation-note">En futuro se elimina la <em>-e</em> final del infinitivo; en los verbos en <em>-are</em>, la <em>-a-</em> cambia a <em>-e-</em>: ' + renderSpokenVariants("parlare → parler-") + '. La misma serie de terminaciones se usa con las tres conjugaciones.</p></section>' +
+      '</tbody></table><section class="theory-example theory-conjugation-examples theory-future-examples"><h3>Ejemplos de aplicación</h3>' + examplesTable(futureExamples) +
+      '<p class="theory-conjugation-note">En futuro se elimina la <em>-e</em> final del infinitivo; en los verbos en <em>-are</em>, la <em>-a-</em> cambia a <em>-e-</em>: ' + renderSpokenVariants("parlare → parler-") + '. La misma serie de terminaciones se usa con las tres conjugaciones.</p></section>' +
       '<p class="theory-slide-text">Algunos verbos tienen raíz irregular: <em>essere → sar-</em>, <em>avere → avr-</em>, <em>andare → andr-</em>, <em>fare → far-</em>.</p>' +
       '<h3>Ejemplos</h3>' + examplesTable([["Domani lavorerò da casa.","Mañana trabajaré desde casa."],["La prossima settimana andremo a Roma.","La próxima semana iremos a Roma."],["Stasera farò una telefonata.","Esta noche haré una llamada."]]);
   }

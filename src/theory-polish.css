@@ -738,3 +738,42 @@ body[data-color-theme="verde"] #screen-theory #theory-description table.theory-f
 body[data-color-theme="verde"] #screen-theory #theory-description table.theory-future-endings-table tbody td:last-child{
   background:#EAF3F0!important;
 }
+
+
+/* Strict global table contract (02-12-2026): indivisible words; proportional content-led columns. */
+#screen-theory #theory-description .theory-table-scroll{
+  display:block!important;box-sizing:border-box!important;width:100%!important;
+  max-width:100%!important;min-width:0!important;overflow-x:auto!important;
+  overflow-y:hidden!important;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;
+}
+#screen-theory #theory-description .theory-table-scroll>table{
+  display:table!important;width:100%!important;min-width:min-content!important;
+  max-width:none!important;table-layout:auto!important;
+}
+#screen-theory #theory-description .theory-table-scroll>table th,
+#screen-theory #theory-description .theory-table-scroll>table td{
+  box-sizing:border-box!important;width:auto!important;min-width:0!important;max-width:none!important;
+  white-space:normal!important;overflow-wrap:normal!important;word-break:normal!important;
+  hyphens:none!important;text-overflow:clip!important;overflow:visible!important;padding:8px 4px!important;
+}
+#screen-theory #theory-description .theory-table-scroll>table th *,
+#screen-theory #theory-description .theory-table-scroll>table td *{
+  white-space:normal!important;overflow-wrap:normal!important;word-break:normal!important;hyphens:none!important;
+}
+/* Content-driven auto layout replaces legacy fixed percentage exceptions. */
+#screen-theory #theory-description .theory-table-scroll>table.theory-age-origin-table,
+#screen-theory #theory-description .theory-table-scroll>table.theory-past-auxiliary-table{
+  width:100%!important;min-width:min-content!important;max-width:none!important;table-layout:auto!important;
+}
+#screen-theory #theory-description .theory-table-scroll>table.theory-age-origin-table th:nth-child(n),
+#screen-theory #theory-description .theory-table-scroll>table.theory-age-origin-table td:nth-child(n),
+#screen-theory #theory-description .theory-table-scroll>table.theory-past-auxiliary-table th:nth-child(n),
+#screen-theory #theory-description .theory-table-scroll>table.theory-past-auxiliary-table td:nth-child(n){width:auto!important;}
+#screen-theory #theory-description .theory-table-scroll>table.theory-present-endings-table,
+#screen-theory #theory-description .theory-table-scroll>table.theory-future-endings-table{
+  width:100%!important;min-width:min-content!important;max-width:none!important;table-layout:auto!important;
+}
+/* Applied conjugations use the established bilingual table presentation, not cards. */
+#screen-theory #theory-description .theory-conjugation-examples .theory-examples-table{
+  width:100%!important;table-layout:auto!important;
+}
