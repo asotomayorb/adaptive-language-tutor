@@ -217,3 +217,17 @@ La app queda en http://localhost:3000; desarrollo: npm run dev. El smoke test di
 
 
 - **01-12-2026 — Aclaración conceptual de ramas y checkpoints:** por corrección del usuario, se explicita que `feature/mobile-bottom-navigation` es la única rama funcional activa. «Checkpoint» significa el punto/instantánea de respaldo de un estado concreto; la referencia `checkpoint/palette-and-table-refinement-2026-12-01` es solo el mecanismo técnico que conserva ese punto, no una rama funcional alternativa. No se modificó código, pruebas ni configuración de Render. **Estado: [COMPLETADO: terminología y protocolo documental aclarados].**
+
+
+## 02-12-2026 — Checkpoint y regla estricta global de tablas
+- Solicitud: guardar un Checkpoint antes de editar; establecer una regla estricta para las tablas de Teoría (palabras completas, sin cortes ni desbordamientos, distribución proporcional por contenido para reducir el total de renglones y scroll lateral solo como último recurso); restaurar el formato tabular previo de ejemplos de Presente habitual y Futuro; publicar en Render y presentar alternativas visuales de tablas de terminaciones.
+- Checkpoint guardado antes de la implementación: commit `89b57aa7696b0e9be8feffc8ae5fe9e0d86e7851` en la referencia técnica `checkpoint/palette-and-table-refinement-2026-12-01`. La rama funcional sigue siendo únicamente `feature/mobile-bottom-navigation`.
+- Implementación: `src/theory-polish.css` establece contenedor horizontal propio por tabla, `table-layout: auto`, ancho mínimo intrínseco, celdas sin `overflow-wrap` de emergencia ni guionado y padding 4 px horizontal / 8 px vertical. Se eliminan las excepciones de layout fijo y porcentajes 50/50 y 30/70: las columnas se distribuyen según el contenido de toda la tabla; el scroll se activa solo cuando una palabra indivisible supera el viewport.
+- Presente habitual y Futuro: los seis ejemplos aplicados de cada subtema vuelven al formato tabular bilingüe Italiano / Español, con traducciones y pronunciación táctil individual. Se mantienen las tablas de terminaciones y sus celdas combinadas.
+- Archivos de implementación: `src/app.js`, `src/theory-polish.css`, `tests/browser/e2e.js`, `PRODUCT_SPEC.md`, `HUMAN_TEST_PLAN.md`, `PROJECT_STATUS.md` y este `README.md`.
+- Commits: implementación `5adcb1c`; registro operativo `9381e90`; ajustes de aserciones E2E `4251a22` y `efe8b31`.
+- Validación final para `efe8b31`: Tests (incluye `npm run check` y `npm test`) aprobado: [46923770473](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/46923770473). Browser E2E aprobado: [46923770689](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/46923770689).
+- Render Preview LIVE: deploy `dep-dc848017lnhs738rc7q0`, commit `efe8b31a77fb841db13f7c4cc5abac457c270ce7`. Build `npm install` y arranque `npm start` correctos. Sin cambios de variables ni comandos/configuración de build.
+- Preview: https://adaptive-language-tutor-preview-5b3d.onrender.com
+- La revisión visual y táctil humana en Android queda pendiente; E2E no la sustituye.
+- **Estado: [COMPLETADO: checkpoint guardado, regla global aplicada, ejemplos tabulares restaurados, Tests/E2E aprobados y Render LIVE; revisión visual Android pendiente].**

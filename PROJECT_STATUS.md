@@ -372,5 +372,7 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 - E2E actualizado para comprobar layout automático global, reglas anti-corte/anti-guionado, contenedor de scroll y formato tabular de los ejemplos.
 - Archivos de implementación y especificación: src/app.js, src/theory-polish.css, tests/browser/e2e.js, PRODUCT_SPEC.md, HUMAN_TEST_PLAN.md.
 - Commit de implementación: 5adcb1c9b502fe07a6a85ec55029a86abb3de0e0.
-- Estado al registrar: GitHub Actions y Render aún no muestran ejecución/deploy para este commit; pendiente confirmar CI y Preview LIVE. No se modificaron variables ni comandos de build.
-- Estado: [PENDIENTE: confirmar pruebas automatizadas y sincronización Render].
+- Validación final para el HEAD efe8b31: Tests (npm run check y npm test) aprobados en [46923770473](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/46923770473); Browser E2E aprobado en [46923770689](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/46923770689). Las primeras ejecuciones detectaron aserciones desactualizadas sobre mayúsculas de encabezados y layout fijo 30/70; ambas se corrigieron y la ejecución final quedó aprobada.
+- Render Preview LIVE: deploy dep-dc848017lnhs738rc7q0, commit efe8b31a77fb841db13f7c4cc5abac457c270ce7. Build npm install y arranque npm start correctos. No se modificaron variables ni configuración de build.
+- Revisión visual y táctil humana en Android pendiente.
+- Estado: [COMPLETADO: regla aplicada, ejemplos tabulares restaurados, Tests/E2E aprobados y Render LIVE; revisión visual Android pendiente].
