@@ -363,3 +363,14 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 - Archivos: `src/app.js`, `src/theory-polish.css`, `tests/browser/e2e.js`, `PRODUCT_SPEC.md`, `HUMAN_TEST_PLAN.md`, `PROJECT_STATUS.md`. README se actualizará al cierre.
 - Validación: `npm run check`, `npm test` y Browser E2E aprobados en el commit `dc1da78` (GitHub Actions: Tests `46639616551`, Browser E2E `46639616521`). Render sigue en el deploy anterior (`30f429a`); la revisión visual Android queda pendiente. Sin cambios en variables ni comandos de build.
 - Estado: [PENDIENTE: publicar en Render y completar revisión visual Android].
+
+
+## 02-12-2026 — Regla estricta global de tablas y ejemplos de conjugación
+- Checkpoint previo guardado en checkpoint/palette-and-table-refinement-2026-12-01, commit 89b57aa7696b0e9be8feffc8ae5fe9e0d86e7851; se conserva el punto de respaldo anterior en su historial.
+- Implementación en feature/mobile-bottom-navigation: tablas con table-layout: auto, ancho intrínseco mínimo, columnas proporcionadas por el contenido global, palabras indivisibles y scroll horizontal solo dentro del contenedor de cada tabla cuando el mínimo intrínseco supera el viewport. Se retiran los layouts fijos 50/50 y 30/70 de las tablas Edad/procedencia y Auxiliar.
+- Los ejemplos de aplicación de Presente habitual y Futuro vuelven al formato tabular bilingüe Italiano / Español, con seis filas, traducciones y pronunciación táctil individual.
+- E2E actualizado para comprobar layout automático global, reglas anti-corte/anti-guionado, contenedor de scroll y formato tabular de los ejemplos.
+- Archivos de implementación y especificación: src/app.js, src/theory-polish.css, tests/browser/e2e.js, PRODUCT_SPEC.md, HUMAN_TEST_PLAN.md.
+- Commit de implementación: 5adcb1c9b502fe07a6a85ec55029a86abb3de0e0.
+- Estado al registrar: GitHub Actions y Render aún no muestran ejecución/deploy para este commit; pendiente confirmar CI y Preview LIVE. No se modificaron variables ni comandos de build.
+- Estado: [PENDIENTE: confirmar pruebas automatizadas y sincronización Render].
