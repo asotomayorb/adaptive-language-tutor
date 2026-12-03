@@ -135,7 +135,10 @@ try {
   assert.deepEqual(await appearanceToggle.locator("svg.palette-icon .paint-dot").evaluateAll(nodes=>nodes.map(node=>getComputedStyle(node).fill)), ["rgb(232, 93, 85)","rgb(242, 201, 76)","rgb(76, 159, 232)","rgb(88, 185, 135)"], "palette paint dabs should use distinct vivid colors");
   await appearanceToggle.click();
   assert.equal(await page.locator("#color-theme-picker").isVisible(), true, "the global palette icon should open the color chooser");
-  assert.equal(await page.locator('[data-color-theme-choice="default"]').getAttribute("aria-pressed"), "true", "the standard palette should be selected by default");
+  assert.equal(await page.locator('[data-color-theme-choice="por-defecto"]').getAttribute("aria-pressed"), "true", "Por defecto should be selected for new users");
+  assert.equal(await page.locator("body").getAttribute("data-color-theme"), "por-defecto", "new users should start with the monochrome blue palette");
+  assert.equal(await page.locator("body").evaluate(el => getComputedStyle(el).backgroundColor), "rgb(243, 246, 250)", "Por defecto should use a cool blue-tinted background");
+  assert.equal(await page.locator("#screen-theory > .screen-heading h1").evaluate(el => getComputedStyle(el).color), "rgb(36, 71, 106)", "Por defecto should use deep blue for section titles");
   await page.locator('[data-color-theme-choice="verde"]').click();
   assert.equal(await page.locator("body").getAttribute("data-color-theme"), "verde", "the alternate palette should activate from the color chooser");
   assert.equal(await page.locator("body").evaluate(el => getComputedStyle(el).backgroundColor), "rgb(234, 243, 240)", "the alternate palette should apply the requested page background");
@@ -198,9 +201,9 @@ try {
   const bookCategoryIcon=page.locator("#theory-tree .theory-category-icon--grammar svg");
   const chatCategoryIcon=page.locator("#theory-tree .theory-category-icon--expressions svg");
   assert.ok(await bookCategoryIcon.count()>0,"grammar topics should use the book illustration");
-  assert.equal(await bookCategoryIcon.first().evaluate(el=>getComputedStyle(el).stroke),"rgb(47, 110, 158)","the book illustration should have its own blue color");
+  assert.equal(await bookCategoryIcon.first().evaluate(el=>getComputedStyle(el).stroke),"rgb(198, 40, 40)","the book illustration should be red");
   assert.ok(await chatCategoryIcon.count()>0,"expression topics should use the speech-bubble illustration");
-  assert.equal(await chatCategoryIcon.first().evaluate(el=>getComputedStyle(el).stroke),"rgb(138, 90, 181)","speech bubbles should have a distinct purple color");
+  assert.equal(await chatCategoryIcon.first().evaluate(el=>getComputedStyle(el).stroke),"rgb(121, 85, 72)","speech bubbles should be coffee brown");
   assert.equal(await page.locator("#theory-tree .theory-tree-topic").first().locator(".theory-tree-topic-name").innerText(), "Saludos y despedidas", "Unit 1 should begin with its greeting topic");
   assert.equal(await page.locator("#theory-tree .theory-tree-topic .theory-unit-number").count(), 0, "topics must not receive unit numbering");
   assert.equal(await page.locator("#theory-tree .theory-tree-connector").count(), 0, "topics must not retain duplicate branch connectors");
