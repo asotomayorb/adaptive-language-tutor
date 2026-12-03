@@ -208,6 +208,8 @@ try {
   assert.equal(await page.locator("#theory-tree .theory-tree-topic .theory-unit-number").count(), 0, "topics must not receive unit numbering");
   assert.equal(await page.locator("#theory-tree .theory-tree-connector").count(), 0, "topics must not retain duplicate branch connectors");
   assert.equal(await page.locator("#theory-tree .theory-tree-marker").evaluateAll(nodes => nodes.every(el => getComputedStyle(el).display === "none")), true, "topic bullets should be removed while category glyphs remain");
+  const abcLetters=page.locator("#theory-tree .theory-category-icon--vocabulary .abc-letter");
+  if(await abcLetters.count()===3) assert.deepEqual(await abcLetters.evaluateAll(nodes=>nodes.map(el=>getComputedStyle(el).color)),["rgb(47, 110, 158)","rgb(217, 119, 54)","rgb(46, 139, 101)"],"ABC letters should retain their three distinct blue, orange and green colors");
   const unitOneTopics = page.locator("#theory-tree .theory-tree-topic");
   assert.equal(await unitOneTopics.count(), 4, "Unit 1 should contain exactly four focused topics");
   const unitOneChecks = [
@@ -229,6 +231,9 @@ try {
     await assertExampleTableScheme(topicBody);
     assert.ok(await topicBody.locator(".theory-content-section").count()>0,"Unit 1 reference content should use shared sections");
     assert.equal(await topicBody.locator(".speak-button").count(),0,"Unit 1 should not show Play or speaker buttons");
+    const detailCategoryIcon=page.locator("#theory-category .theory-category-icon");
+    if(i<3) assert.equal(await detailCategoryIcon.locator(".category-icon-chat").evaluate(el=>getComputedStyle(el).stroke),"rgb(121, 85, 72)","expression chat icon should stay coffee brown in topic detail");
+    if(i===3) assert.equal(await detailCategoryIcon.locator(".category-icon-book").evaluate(el=>getComputedStyle(el).stroke),"rgb(198, 40, 40)","grammar book icon should stay red in topic detail");
     const allUnitOneTableCells = page.locator("#theory-description table tbody td");
     assert.ok(await allUnitOneTableCells.count() > 0, "each Unit 1 topic should render its comparison table");
     assert.ok((await allUnitOneTableCells.evaluateAll(cells => cells.map(cell => getComputedStyle(cell).fontSize))).every(size => size === "15px"), "all Unit 1 topic table body cells should use the common 15px mobile size");
@@ -673,8 +678,11 @@ try {
     assert.equal(await page.locator("#appearance-toggle-detail").isVisible(), true, "palette icon should remain available in topic detail");
     await page.locator("#appearance-toggle-detail").click();
     assert.equal(await page.locator("#color-theme-picker").isVisible(), true, "palette icon should open the color chooser");
-    await page.locator('[data-color-theme-choice="default"]').click();
-    assert.equal(await page.locator("body").getAttribute("data-color-theme"), "default", "color chooser should switch back to standard palette");
+    await page.locator('[data-color-theme-choice="por-defecto"]').click();
+    assert.equal(await page.locator("body").getAttribute("data-color-theme"), "por-defecto", "color chooser should switch to Por defecto");
+    const blueHeaderCells=page.locator("#theory-description table thead th");
+    assert.equal(await blueHeaderCells.first().evaluate(el=>getComputedStyle(el).backgroundImage.includes("linear-gradient")),true,"the first header cell should use the light blue gradient");
+    assert.equal(await blueHeaderCells.nth(1).evaluate(el=>getComputedStyle(el).backgroundImage.includes("linear-gradient")),true,"the next header cell should use a deeper blue gradient");
     await page.locator("#appearance-toggle-detail").click();
     await page.locator('[data-color-theme-choice="verde"]').click();
     assert.equal(await page.locator("body").getAttribute("data-color-theme"), "verde", "color chooser should activate green palette");
@@ -685,6 +693,9 @@ try {
   assert.equal(await page.locator(".theory-route-row #theory-counter").count(), 1, "counter should appear exactly once at the right of the route");
   assert.equal(await page.locator(".theory-topic-title-row #theory-counter").count(), 0, "counter should no longer occupy the topic-title row");
   assert.match(await page.locator("#theory-tree [data-category=" + '"vocabulary"' + "] .theory-tree-category-icon").innerText().catch(() => ""), /abc/i, "vocabulary icon should expose bilingual letter glyph");
+  const vocabularyIconLetters=page.locator("#theory-category .theory-category-icon--vocabulary .abc-letter");
+  assert.equal(await vocabularyIconLetters.count(),3,"vocabulary detail icon should show all three ABC letters");
+  assert.deepEqual(await vocabularyIconLetters.evaluateAll(nodes=>nodes.map(el=>getComputedStyle(el).color)),["rgb(47, 110, 158)","rgb(217, 119, 54)","rgb(46, 139, 101)"],"ABC detail letters should use blue, orange and green respectively");
    assert.ok(await page.locator("#theory-tree .theory-tree-category-icon svg").count() > 0, "category rows should use line icons rather than the former text glyphs");
   assert.equal(await page.locator("#theory-detail .back-control").count(), 1, "detail should contain exactly one back arrow");
   // Use a developed Unit 1 topic for pronunciation interaction; Units 1–3 share the same tap-to-speak model.
