@@ -777,3 +777,12 @@ body[data-color-theme="verde"] #screen-theory #theory-description table.theory-f
 #screen-theory #theory-description .theory-conjugation-examples .theory-examples-table{
   width:100%!important;table-layout:auto!important;
 }
+
+
+/* Option A — one shared palette; fine vertical separators distinguish -are / -ere / -ire. */
+#screen-theory #theory-description table.theory-present-endings-table .theory-ending-separator{
+  border-left:2px solid #b9c5d3!important;
+}
+#screen-theory #theory-description table.theory-present-endings-table thead .theory-ending-separator{
+  border-left-color:#aebdce!important;
+}
