@@ -440,6 +440,7 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 - Expresiones: las tablas de Saludos y despedidas, Decir el nombre, Cómo estás y Edad y procedencia reciben la clase compartida `theory-examples-table`, por lo que usan el esquema visual 1.
 - La hora: se fusionaron las cinco expresiones básicas y los cinco ejemplos contextualizados en una sola tabla bilingüe de diez filas, bajo «Ejemplos».
 - Archivos de implementación: `src/app.js`, `tests/browser/e2e.js`. Documentación: `PRODUCT_SPEC.md`, `HUMAN_TEST_PLAN.md` y este `PROJECT_STATUS.md`; README se actualizará al cierre.
-- Validación automatizada y publicación: pendientes de ejecutar para el HEAD de esta iteración.
-- No se prevén cambios en dependencias, variables de entorno ni comandos de build/start (`npm install` / `npm start`).
-- Estado: [PENDIENTE: ejecutar Tests y Browser E2E, confirmar Render LIVE y solicitar revisión visual/táctil en Android].
+- Validación final para el HEAD de código/pruebas `701443f53a0ed57c3745dc31bd580582e013edbc`: Tests aprobados ([47114335046](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47114335046)); Browser E2E aprobado ([47114335006](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47114335006)).
+- Render Preview LIVE: deploy `dep-dc8moad510gc739dkjv0`, commit `701443f53a0ed57c3745dc31bd580582e013edbc`. El README/documentación posterior se sincroniza automáticamente; no modifica la interfaz.
+- No se modificaron dependencias, variables de entorno ni comandos de build/start (`npm install` / `npm start`).
+- Estado: [COMPLETADO: implementación, Tests y Browser E2E aprobados y Preview LIVE; revisión visual/táctil humana en Android pendiente].
