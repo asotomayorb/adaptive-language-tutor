@@ -433,3 +433,13 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 - Render Preview LIVE: deploy `dep-dc8mfdumjdvc73balh0g`, commit `7161bc9100dca78ff48ab42c1873c925c74886f1`, que incluye los cambios de interfaz del commit `436d475a5501d71c83bab1074745b32227901cd1`. El último commit posterior `3fdd0d2` ajusta solo una aserción de prueba, sin modificar la interfaz.
 - No se modificaron dependencias, variables de entorno ni comandos de build/start (`npm install` / `npm start`).
 - **Estado: [COMPLETADO: Tests, Browser E2E y cambios de interfaz LIVE en Preview; revisión visual Android pendiente].**
+
+
+## 03-12-2026 — Passato prossimo y formato común de expresiones
+- Passato prossimo: la explicación sobre la elección de `avere` o `essere` se trasladó a la introducción. La tabla comparativa de auxiliares se incorporó a «Ejemplos» y se combinó con tres ejemplos contextuales en una tabla Uso / Italiano / Español de cinco filas.
+- Expresiones: las tablas de Saludos y despedidas, Decir el nombre, Cómo estás y Edad y procedencia reciben la clase compartida `theory-examples-table`, por lo que usan el esquema visual 1.
+- La hora: se fusionaron las cinco expresiones básicas y los cinco ejemplos contextualizados en una sola tabla bilingüe de diez filas, bajo «Ejemplos».
+- Archivos de implementación: `src/app.js`, `tests/browser/e2e.js`. Documentación: `PRODUCT_SPEC.md`, `HUMAN_TEST_PLAN.md` y este `PROJECT_STATUS.md`; README se actualizará al cierre.
+- Validación automatizada y publicación: pendientes de ejecutar para el HEAD de esta iteración.
+- No se prevén cambios en dependencias, variables de entorno ni comandos de build/start (`npm install` / `npm start`).
+- Estado: [PENDIENTE: ejecutar Tests y Browser E2E, confirmar Render LIVE y solicitar revisión visual/táctil en Android].
