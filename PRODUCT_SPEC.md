@@ -235,11 +235,16 @@ Estos módulos permanecen temporalmente inaccesibles desde la navegación y en e
 - Las terminaciones idénticas se representan mediante celdas HTML realmente combinadas: `-o`, `-i` y `-iamo` abarcan las tres conjugaciones; `-e` y `-ono` abarcan `-ere/-ire`. Las formas diferentes permanecen separadas.
 - Debajo se muestran seis ejemplos de aplicación infinitivo → pronombre + forma conjugada, con pronunciación táctil individual de cada fragmento italiano.
 - El modelo `-ire` de la tabla es el tipo `dormire`; se aclara por separado que algunos verbos, como `finire`, incorporan `-isc-` en determinadas personas.
-- La presentación usa tarjetas compactas y el estilo clásico/Estándar de la aplicación, manteniendo compatibilidad cromática con Verde.
+- La tabla de terminaciones conserva el estilo clásico/Estándar. Opción A añade separadores verticales discretos entre las columnas `-are`, `-ere` y `-ire`, sin cambiar sus fondos ni deshacer las celdas combinadas.
 
 
 ### Futuro simple — terminaciones compartidas (01-12-2026)
 - La tabla muestra una única columna «Terminación» porque las seis terminaciones del futuro simple son iguales para `-are`, `-ere` y `-ire`.
-- Seis ejemplos inferiores muestran cómo se aplica cada terminación a distintas raíces. Una nota explica que se elimina la `-e` final del infinitivo y que `-are` cambia su `-a-` por `-e-` antes de añadir la terminación.
+- Seis ejemplos inferiores muestran cómo se aplica cada terminación a distintas raíces, en una tabla bilingüe Italiano / Español con pronunciación táctil individual. Una nota explica que se elimina la `-e` final del infinitivo y que `-are` cambia su `-a-` por `-e-` antes de añadir la terminación.
 - Se conserva aparte la lista de raíces irregulares y los ejemplos de uso contextual.
-- La estética usa las mismas tarjetas compactas de aplicación de Presente habitual y respeta las paletas Estándar y Verde.
+- Futuro mantiene el formato tabular y el estilo visual vigente sin cambios; cualquier futura distinción estética se limitará a las tablas de ejemplos cuando se apruebe un esquema.
+
+
+### Distinción visual entre tablas de referencia y tablas de ejemplos (02-12-2026)
+- Las tablas normales de referencia conservan su presentación actual sin cambios.
+- Las tablas de ejemplos siguen siendo tablas bilingües, no tarjetas. Su diferenciación visual se encuentra en revisión: se presentaron tres tratamientos posibles (acento lateral y bandas suaves; encabezado reforzado; separadores horizontales más marcados). No aplicar ninguno hasta que el usuario elija.
