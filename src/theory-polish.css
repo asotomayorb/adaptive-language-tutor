@@ -779,20 +779,11 @@ body[data-color-theme="verde"] #screen-theory #theory-description table.theory-f
 }
 
 
-/* Option A — one shared palette; fine vertical separators distinguish -are / -ere / -ire. */
-#screen-theory #theory-description table.theory-present-endings-table .theory-ending-separator{
-  border-left:2px solid #b9c5d3!important;
-}
-#screen-theory #theory-description table.theory-present-endings-table thead .theory-ending-separator{
-  border-left-color:#aebdce!important;
-}
-
-
-/* Visible Option A: stronger column dividers on the distinct present-tense endings. */
+/* Presente habitual: una única línea vertical fina, sin sombra ni doble borde. */
 #screen-theory #theory-description .theory-table-scroll>table.theory-present-endings-table th.theory-ending-separator,
 #screen-theory #theory-description .theory-table-scroll>table.theory-present-endings-table td.theory-ending-separator{
-  border-left:3px solid #71869f!important;
-  box-shadow:inset 2px 0 0 rgba(113,134,159,.22)!important;
+  border-left:1px solid #aebdce!important;
+  box-shadow:none!important;
 }
 
 /* Example scheme 1 — apply consistently to every examplesTable() and custom example table.
@@ -842,4 +833,26 @@ body[data-color-theme] #screen-theory #theory-description .theory-table-scroll>t
   overflow-wrap:normal!important;
   word-break:normal!important;
   hyphens:none!important;
+}
+
+
+/* Keep all table body copy at the same 15px scale as explanatory paragraphs. */
+#screen-theory #theory-description .theory-content-section p,
+#screen-theory #theory-description .theory-content-section li,
+#screen-theory #theory-description .theory-content-section table tbody td,
+#screen-theory #theory-description .theory-content-section table tbody td *{
+  font-size:15px!important;
+}
+
+/* Conjugation explanations are ordinary paragraphs, not shaded callouts. */
+#screen-theory #theory-description .theory-conjugation-note{
+  margin:4px 0 8px!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  color:inherit!important;
+  font-size:15px!important;
+  line-height:inherit!important;
 }
