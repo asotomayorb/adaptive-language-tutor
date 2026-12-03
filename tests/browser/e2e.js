@@ -37,7 +37,7 @@ async function assertExampleTableScheme(body) {
     assert.equal(metrics.width,"4px","every example table in every subtopic should use the Option 1 left accent");
     assert.equal(metrics.style,"solid","example accent should be a solid edge");
     assert.notEqual(metrics.color,"rgba(0, 0, 0, 0)","example accent should remain visible");
-    if(metrics.even) assert.equal(metrics.even,"rgb(244, 247, 251)","example tables should use a subtle alternating row tint");
+    if(metrics.even) assert.equal(metrics.even,"rgb(255, 248, 240)","example tables should use a subtle alternating row tint");
   }
 }
 
@@ -99,7 +99,7 @@ async function assertTheoryTypography(page, body) {
     assert.equal(await tables.nth(i).evaluate(el=>el.parentElement.classList.contains("theory-table-scroll")),true,"every Theory table must have its own overflow container; it should scroll only when its unbreakable words cannot fit");
     const expectedHorizontalPadding="8px";
     assert.ok(metrics.headers.length > 0 && metrics.headers.every(v => v[0]==="14px" && v[1]==="8px" && v[2]===expectedHorizontalPadding && v[3]==="8px" && v[4]===expectedHorizontalPadding), "table headers should use 8px padding on every side");
-    assert.ok(metrics.headers.every(v => v[6]==="rgb(223, 230, 239)" && v[7]==="rgb(32, 59, 91)"), "every table header should use the same slightly darker background and common text color");
+    assert.ok(metrics.headers.every(v => v[6]==="rgb(241, 225, 210)" && v[7]==="rgb(112, 66, 31)"), "every table header should use the same slightly darker background and common text color");
     const invalidCells=metrics.cells.filter(cell => cell.fontSize!=="15px" || cell.padding.join("|")!==`8px|${expectedHorizontalPadding}|8px|${expectedHorizontalPadding}` || cell.children.some(child=>child.fontSize!=="15px" || child.fontWeight!==(child.isItalian?"750":"400")));
     assert.equal(invalidCells.length,0,"table body typography/padding mismatch: "+JSON.stringify(invalidCells));
     const wordFlow=await tables.nth(i).locator("th,td").evaluateAll(cells=>cells.map(cell=>({wrap:getComputedStyle(cell).overflowWrap,word:getComputedStyle(cell).wordBreak,hyphens:getComputedStyle(cell).hyphens})));
@@ -142,7 +142,10 @@ try {
   assert.equal(await page.locator("body").getAttribute("data-color-theme"), "verde", "the selected palette should persist after reload");
   await page.locator("#appearance-toggle").click();
   await page.locator('[data-color-theme-choice="default"]').click();
-  assert.equal(await page.locator("body").getAttribute("data-color-theme"), "default", "the standard palette should remain selectable");
+  assert.equal(await page.locator("body").getAttribute("data-color-theme"), "default", "the Naranjo palette should remain selectable");
+  assert.equal(await page.locator("body").evaluate(el => getComputedStyle(el).backgroundColor), "rgb(251, 247, 242)", "the default Naranjo palette should apply the warm page background");
+  assert.equal(await page.locator("#screen-theory > .screen-heading h1").evaluate(el => getComputedStyle(el).color), "rgb(168, 92, 36)", "the default Naranjo palette should apply the orange section-title color");
+  assert.equal(await page.locator(".brand-mark").evaluate(el => getComputedStyle(el).backgroundColor), "rgb(168, 92, 36)", "the Naranjo palette should extend to the app brand mark");
   await page.locator("#appearance-toggle").click();
   await page.locator('[data-color-theme-choice="verde"]').click();
   assert.deepEqual(pageErrors, [], "the app should initialize without uncaught browser errors");
