@@ -438,6 +438,14 @@ try {
       assert.equal(separatorMetrics.width,"3px","present endings separators should be visibly stronger than the former subtle line");
       assert.equal(separatorMetrics.style,"solid","present endings separators should render as solid cell borders");
       assert.notEqual(separatorMetrics.color,"rgba(0, 0, 0, 0)","present endings separators should have a visible color");
+      const endingBackgrounds=await presentTable.locator("tbody td:not(:first-child)").evaluateAll(cells=>[...new Set(cells.map(cell=>getComputedStyle(cell).backgroundColor))]);
+      assert.equal(endingBackgrounds.length,1,"all present-tense ending cells should share one background");
+      const presentHeader=await presentTable.locator("thead th").first().evaluate(el=>({size:getComputedStyle(el).fontSize,weight:getComputedStyle(el).fontWeight,spacing:getComputedStyle(el).letterSpacing,transform:getComputedStyle(el).textTransform}));
+      const commonHeader=await body.locator("table.theory-pronoun-table:not(.theory-present-endings-table) thead th").first().evaluate(el=>({size:getComputedStyle(el).fontSize,weight:getComputedStyle(el).fontWeight,spacing:getComputedStyle(el).letterSpacing,transform:getComputedStyle(el).textTransform}));
+      assert.deepEqual(presentHeader,commonHeader,"present header typography should match the other tables");
+      assert.equal(await body.locator(".theory-conjugation-examples").evaluate(el=>getComputedStyle(el).backgroundColor),"rgba(0, 0, 0, 0)","examples should not sit inside a tinted card");
+      assert.equal(await body.locator(".theory-conjugation-examples").evaluate(el=>getComputedStyle(el).padding),"0px","examples wrapper should not add card padding");
+
 
       const separatorStyle=await presentTable.locator(".theory-ending-separator").first().evaluate(el=>getComputedStyle(el).borderLeftWidth);
       assert.equal(separatorStyle,"3px","Option A should use a clearly visible vertical separator");
