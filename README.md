@@ -203,3 +203,9 @@ Un checkpoint es un punto de respaldo concreto, no una rama de trabajo. La refer
 - Archivos modificados: `src/theory-polish.css`, `README.md`.
 - Render: la rama `feature/mobile-bottom-navigation` tiene auto-deploy habilitado; el cambio CSS genera despliegue automático. Sin cambios de variables de entorno, dependencias ni comandos build/start.
 - Estado: **[PENDIENTE: validar CI y despliegue, y realizar revisión visual/táctil en Android]**.
+
+## 03-12-2026 — Aplicación efectiva de Por defecto (encabezados sólidos)
+- Incidencia reportada: la paleta Por defecto seguía mostrando encabezados con gradiente pese al cambio CSS anterior.
+- Corrección: selector reforzado sobre todas las tablas de Teoría; se fuerza `background-color:#BFD4EA`, `background-image:none` y texto `#17365A`. Se añadió versión a la URL de `theory-polish.css` para invalidar caché del navegador. E2E ahora exige fondo sólido uniforme, sin imagen de gradiente, y texto azul oscuro.
+- Archivos modificados: `src/theory-polish.css`, `index.html`, `tests/browser/e2e.js`, `README.md`.
+- Estado: **[PENDIENTE: CI y despliegue Render; confirmar visualmente en Android tras recargar la app]**.
