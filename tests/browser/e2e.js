@@ -24,6 +24,23 @@ async function waitForServer() {
 }
 
 
+async function assertExampleTableScheme(body) {
+  const tables=body.locator("table.theory-examples-table, table.adjective-examples-table");
+  for(let i=0;i<await tables.count();i++){
+    const table=tables.nth(i);
+    const metrics=await table.evaluate(el=>({
+      width:getComputedStyle(el).borderLeftWidth,
+      style:getComputedStyle(el).borderLeftStyle,
+      color:getComputedStyle(el).borderLeftColor,
+      even:el.querySelector("tbody tr:nth-child(even) td")?getComputedStyle(el.querySelector("tbody tr:nth-child(even) td")).backgroundColor:null
+    }));
+    assert.equal(metrics.width,"4px","every example table in every subtopic should use the Option 1 left accent");
+    assert.equal(metrics.style,"solid","example accent should be a solid edge");
+    assert.notEqual(metrics.color,"rgba(0, 0, 0, 0)","example accent should remain visible");
+    if(metrics.even) assert.equal(metrics.even,"rgb(244, 247, 251)","example tables should use a subtle alternating row tint");
+  }
+}
+
 async function assertTheoryTypography(page, body) {
   const sectionTitleStyle = el => {
     const style=getComputedStyle(el);
@@ -186,6 +203,7 @@ try {
     assert.equal(await topicBody.locator(".theory-subtopic-content").count(),1,"Unit 1 should use the shared subtopic wrapper");
     assert.equal(await topicBody.locator(".theory-subtopic-intro").count(),1,"Unit 1 should use the shared introduction block");
     await assertTheoryTypography(page, topicBody);
+    await assertExampleTableScheme(topicBody);
     assert.ok(await topicBody.locator(".theory-content-section").count()>0,"Unit 1 reference content should use shared sections");
     assert.equal(await topicBody.locator(".speak-button").count(),0,"Unit 1 should not show Play or speaker buttons");
     const allUnitOneTableCells = page.locator("#theory-description table tbody td");
@@ -281,6 +299,7 @@ try {
     assert.equal(await body.locator(".theory-subtopic-content").count(),1,"every developed topic should use the shared content wrapper");
     assert.equal(await body.locator(".theory-subtopic-intro").count(),1,"every developed topic should begin with one concise introduction");
     await assertTheoryTypography(page, body);
+    await assertExampleTableScheme(body);
     assert.ok(await body.locator(".theory-content-section").count()>0,"every developed topic should group its reference material into sections");
     assert.equal(await body.locator(".speak-button").count(),0,"Theory must not show Play or speaker buttons");
     const allTableCells=body.locator("table tbody td");
@@ -395,19 +414,11 @@ try {
     assert.equal(await body.locator(".theory-subtopic-content").count(),1,"Unit 3 should use the shared content wrapper");
     assert.equal(await body.locator(".theory-subtopic-intro").count(),1,"Unit 3 should include one concise introduction");
     await assertTheoryTypography(page, body);
+    await assertExampleTableScheme(body);
     assert.ok(await body.locator(".theory-content-section").count()>0,"Unit 3 should group its reference content into sections");
     assert.ok(await body.locator("table").count()>0,"each Unit 3 topic should include a reference table");
     assert.equal(await body.locator(".speak-button").count(),0,"no Play or speaker buttons should appear in Unit 3");
     const content=(await body.innerText()).replace(/\s+/g," ");
-    const exampleTables=body.locator("table.theory-examples-table, table.adjective-examples-table");
-    for(let exampleIndex=0;exampleIndex<await exampleTables.count();exampleIndex++){
-      const exampleTable=exampleTables.nth(exampleIndex);
-      const accent=await exampleTable.evaluate(el=>({width:getComputedStyle(el).borderLeftWidth,style:getComputedStyle(el).borderLeftStyle,color:getComputedStyle(el).borderLeftColor,even:el.querySelector("tbody tr:nth-child(even) td")?getComputedStyle(el.querySelector("tbody tr:nth-child(even) td")).backgroundColor:null}));
-      assert.equal(accent.width,"4px","every example table should use the Option 1 left accent");
-      assert.equal(accent.style,"solid","example accent should be a solid edge");
-      assert.notEqual(accent.color,"rgba(0, 0, 0, 0)","example accent should remain visible");
-      if(accent.even) assert.equal(accent.even,"rgb(244, 247, 251)","example tables should use a subtle alternating row tint");
-    }
 
     if(check.title==="Presente habitual") {
       const presentTable=body.locator("table.theory-present-endings-table");
