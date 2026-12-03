@@ -243,3 +243,16 @@ La app queda en http://localhost:3000; desarrollo: npm run dev. El smoke test di
 - Tests aprobados: [47000900006](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47000900006). Browser E2E aprobado: [47000899901](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47000899901).
 - Render Preview aún no tiene deploy del HEAD `75fc7f1`; el último LIVE confirmado es `efe8b31` / `dep-dc848017lnhs738rc7q0`. Auto-deploy figura habilitado, pero no ha aparecido un nuevo deploy. No se cambiaron variables ni configuración de build.
 - **Estado: [PENDIENTE: sincronización Render, elección del esquema de ejemplos y revisión visual Android].**
+
+
+## 03-12-2026 — Refuerzo visual de terminaciones y esquema 1 global de ejemplos
+- Solicitud: corregir que no se visualizaba la opción A de la tabla de terminaciones y aplicar el esquema 1 a todos los ejemplos de todos los subtemas.
+- Checkpoint previo: `bcf153e53a022e8d07a3941585152ec9ce8a920b`, en la referencia técnica existente `checkpoint/palette-and-table-refinement-2026-12-01`; preserva el HEAD funcional previo `570f1080b6bfb68e7e8573f89a6b826141d1b8d5`. No se creó otra rama.
+- Presente habitual: separadores de 3 px, sólidos y claramente visibles entre las terminaciones diferenciadas. Las celdas combinadas siguen unificadas.
+- Todos los ejemplos: acento lateral de 4 px y alternancia muy suave de filas en las tablas de ejemplos compartidas, incluida la tabla especial de adjetivos. Las tablas normales de referencia y la tabla de terminaciones de Futuro no cambian.
+- Archivos: `src/app.js`, `src/theory-polish.css`, `tests/browser/e2e.js`, `PRODUCT_SPEC.md`, `HUMAN_TEST_PLAN.md`, `PROJECT_STATUS.md` y este `README.md`.
+- Commits de código/pruebas: `a4227ae`, `ead5d55`, `afd89c7`, `1e852ba`. Documentación: `2453d9d`, `47e3086`.
+- Tests aprobados: [47044351255](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47044351255). Browser E2E aprobado: [47044351287](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47044351287).
+- Render Preview está configurado con auto-deploy, pero no había iniciado un deploy del HEAD `1e852ba` al verificarlo. El último LIVE confirmado continúa en `efe8b31a` / `dep-dc848017lnhs738rc7q0`. Sin cambios de variables o build.
+- Revisión visual Android pendiente.
+- **Estado: [PENDIENTE: sincronización Render y verificación visual final en Preview/Android].**
