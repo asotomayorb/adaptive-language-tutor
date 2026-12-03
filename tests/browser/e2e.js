@@ -412,6 +412,10 @@ try {
       assert.equal(await endingRows.count(),6,"the grouped table should contain the six grammatical persons");
       const spans=await endingRows.evaluateAll(rows=>rows.map(row=>[...row.cells].slice(1).map(cell=>cell.colSpan)));
       assert.deepEqual(spans,[[3],[3],[1,2],[3],[1,1,1],[1,2]],"identical endings should use real merged cells");
+      assert.equal(await presentTable.locator(".theory-ending-separator").count(),7,"Option A should separate distinct conjugation columns without splitting merged shared endings");
+      const separatorStyle=await presentTable.locator(".theory-ending-separator").first().evaluate(el=>getComputedStyle(el).borderLeftWidth);
+      assert.equal(separatorStyle,"2px","Option A should use a clear but restrained vertical separator");
+
       assert.equal(await presentTable.locator("tbody tr td:first-child .theory-target-tap").count(),7,"all person labels, including both forms of lui/lei, should remain individually pronounceable");
       const applied=body.locator(".theory-conjugation-examples table.theory-examples-table");
       assert.equal(await applied.count(),1,"applied examples should use the established Italian/Spanish table format");
