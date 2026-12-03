@@ -456,7 +456,7 @@ try {
       assert.equal(await applied.locator("tbody tr").count(),9,"the present examples table should combine conjugation and routine examples");
       assert.deepEqual((await applied.locator("thead th").allInnerTexts()).map(value=>value.trim().toLowerCase()),["italiano","español"],"applied examples should preserve the standard bilingual table headings");
       assert.ok((await applied.innerText()).replace(/\s+/g," ").includes("parlare → io parlo"),"examples should demonstrate infinitive-to-conjugated-form application");
-      assert.equal(await applied.locator(".theory-target-tap").count(),13,"each Italian example fragment should remain independently pronounceable");
+      assert.equal(await applied.locator(".theory-target-tap").count(),16,"each Italian example fragment should remain independently pronounceable across all nine rows");
       assert.ok((await body.locator(".theory-subtopic-intro").innerText()).includes("-isc-"),"the -ire -isc- variant should be explained in the introductory paragraph");
        assert.equal(await body.locator(".theory-conjugation-note").count(),0,"the present-tense explanation should not remain in a special footnote callout");
     }
@@ -505,7 +505,7 @@ try {
       assert.equal(await futureExamples.locator("tbody tr").count(),9,"the future table should combine conjugation and contextual examples");
       assert.deepEqual((await futureExamples.locator("thead th").allInnerTexts()).map(value=>value.trim().toLowerCase()),["italiano","español"],"future examples should preserve the standard bilingual table headings");
       assert.ok((await futureExamples.innerText()).replace(/\s+/g," ").includes("parlare → io parlerò"),"future examples should show the infinitive-to-conjugated-form transformation");
-      assert.equal(await futureExamples.locator(".theory-target-tap").count(),13,"each future example fragment should remain independently pronounceable");
+      assert.equal(await futureExamples.locator(".theory-target-tap").count(),16,"each future example fragment should remain independently pronounceable across all nine rows");
       assert.ok((await body.locator(".theory-subtopic-intro").innerText()).replace(/\s+/g," ").includes("parlare → parler-"),"future stem formation should be explained in the introductory paragraph");
        assert.equal(await body.locator(".theory-conjugation-note").count(),0,"the future explanation should not remain in a special footnote callout");
       const futureMetrics=await futureTable.evaluate(table=>({
