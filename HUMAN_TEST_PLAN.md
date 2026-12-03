@@ -440,3 +440,12 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 - [ ] Revisar las introducciones de todos los subtemas desarrollados: lectura breve, ordenada y sin comentarios de currículo o nivel.
 - [ ] Futuro simple: confirmar que se explica la formación de la raíz y terminaciones sin la mención «En A1».
 - [ ] Comprobar que las reglas necesarias (terminaciones, elección del auxiliar y concordancia) siguen presentes y se entienden.
+
+
+## Revisión transversal de Teoría y paleta Naranjo (03-12-2026)
+- Recorrer los 18 subtemas desarrollados de Unidades 1–3 y confirmar en cada uno: una introducción, secciones de referencia agrupadas, títulos internos uniformes, ejemplos bajo el título «Ejemplos» cuando correspondan y ausencia de contenedores/estilos excepcionales.
+- Confirmar la jerarquía común: título de sección 24 px, título de subtema 22 px, títulos internos 17 px, introducciones/reglas/listas/celdas 15 px y encabezados de tablas 14 px.
+- Revisar que las tablas distribuyan columnas según el contenido, no corten palabras, mantengan padding de 8 px y usen scroll horizontal solo como último recurso.
+- Revisar todas las tablas de ejemplos: acento lateral naranjo de 4 px y alternancia suave de filas; tablas de referencia sin ese acento.
+- Confirmar que Naranjo es la paleta inicial y colorea cabeceras, jerarquía, navegación, acciones e italiano pronunciable. Cambiar a Verde, recargar y comprobar persistencia; volver a Naranjo.
+- Verificar que los controles de paleta permanezcan en la misma posición respecto del audio tanto en la cabecera general como en el detalle.
