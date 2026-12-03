@@ -3,6 +3,19 @@
 ## Estado actual verificado (03-12-2026)
 - Rama funcional única: `feature/mobile-bottom-navigation`.
 - Checkpoint anterior conservado: `checkpoint/palette-and-table-refinement-2026-12-01`, commit `c496af6985659b9e301e430064fd5d8590d5329d`.
+- Jerarquía de Teoría: **Nivel → Unidad → Tema**; la ruta muestra el nivel y la unidad numerada al comienzo del segmento de unidad.
+- Paletas disponibles: Naranjo (inicial), Verde y Azul (recuperada como tercera opción); la selección persiste al recargar.
+- Iconos de categorías: ABC multicolor (a azul, b naranja, c verde), libro azul y globos violetas, en árbol y detalle.
+- Contenido: Unidades 1–3 desarrolladas; Unidades 4–6 conservan títulos y jerarquía, sin cuerpos didácticos.
+- Tests aprobados [47149510358](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47149510358) y Browser E2E aprobado [47149508690](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47149508690) para el commit de código `b6fb97771a5a8c71b12bad780301d9d331a15634`. El commit posterior `344f04f` actualiza solo documentación; sus workflows se ejecutan nuevamente.
+- Render Preview: interfaz de paletas, jerarquía e iconos LIVE en deploy `dep-dc8pdqa80fic73cakgm0`, commit `b6fb97771a5a8c71b12bad780301d9d331a15634`. El despliegue del commit documental más reciente está en curso.
+- Sin cambios de dependencias, variables de entorno ni comandos build/start.
+- Pendiente: revisión visual y táctil humana en Android de las tres paletas, iconos y ruta compacta.
+
+
+## Estado actual verificado (03-12-2026)
+- Rama funcional única: `feature/mobile-bottom-navigation`.
+- Checkpoint anterior conservado: `checkpoint/palette-and-table-refinement-2026-12-01`, commit `c496af6985659b9e301e430064fd5d8590d5329d`.
 - Teoría: jerarquía **Nivel → Unidad → Tema**; el detalle muestra la ruta con la unidad numerada al inicio.
 - Apariencias disponibles: Naranjo (inicial), Verde y Azul (recuperada como tercera opción). Las tres selecciones persisten al recargar.
 - Categorías: ABC multicolor (a azul, b naranja, c verde), libro azul y globos de diálogo violetas; colores aplicados en árbol y detalle.
@@ -75,14 +88,11 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 - `.replit`: configuración de compatibilidad con el proyecto original. No controla el despliegue Render; no modificar el proyecto original Replit.
 - `render.yaml`: conservar hasta verificar si existe una asociación Blueprint. No usarlo para crear o modificar infraestructura sin revisar el plan de Render.
 
-## 4. Ramas
+## 4. Ramas y checkpoints
 
-- **Activa:** `feature/mobile-bottom-navigation` (fuente del Preview Render).
-- **Checkpoint obligatorio:** `recovery/intermediate-theory-content`, último checkpoint `d14fbdd8cb1daace8a31a321cfe445b32447139f`. Conserva el checkpoint anterior `59c87d6a…` y el estado auditado como segundo padre. No borrar ni usar como rama cotidiana.
-- **Dependencia PR #2 y base PR #3:** `feature/ai-tutor-pedagogy`; mantener mientras los PR permanezcan abiertos.
-- **PR #8:** `feature/unit-2-clarity-refinement`; mantener mientras siga abierto.
-- **Preview separado:** `rebuild/functional-baseline`; conservar mientras siga existiendo ese servicio.
-- Ramas históricas candidatas a limpieza posterior: `feature/openai-tutor-pedagogy`, `integration/unit-2-polish`, `integration/unit-2-polish-v2`. No se eliminan en esta acción.
+- **Rama funcional única:** `feature/mobile-bottom-navigation`; es la fuente del Preview Render. Aplicar los cambios cotidianos aquí.
+- **Checkpoint conservado:** referencia `checkpoint/palette-and-table-refinement-2026-12-01`, commit `c496af6985659b9e301e430064fd5d8590d5329d`. No mover ni borrar sin autorización expresa.
+- Las demás ramas enumeradas en el historial son referencias históricas; no usarlas para trabajo nuevo ni crear ramas adicionales.
 
 ## 5. Render y validación
 
