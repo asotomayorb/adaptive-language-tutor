@@ -231,3 +231,15 @@ La app queda en http://localhost:3000; desarrollo: npm run dev. El smoke test di
 - Preview: https://adaptive-language-tutor-preview-5b3d.onrender.com
 - La revisión visual y táctil humana en Android queda pendiente; E2E no la sustituye.
 - **Estado: [COMPLETADO: checkpoint guardado, regla global aplicada, ejemplos tabulares restaurados, Tests/E2E aprobados y Render LIVE; revisión visual Android pendiente].**
+
+
+## 02-12-2026 — Checkpoint y opción A para terminaciones
+- Solicitud: guardar checkpoint, aplicar opción A a la tabla de terminaciones, mantener Futuro sin cambios y presentar por chat esquemas visuales para distinguir tablas de ejemplos de la tabla normal de referencia.
+- Checkpoint previo a cambios: `ffe4e02153e9782674ad292144da9cf15ff6fbe4`, en la referencia existente `checkpoint/palette-and-table-refinement-2026-12-01`; conserva el HEAD funcional previo `d1838a155ff4255a4b1da48299221036701342d4`. No se creó ninguna rama.
+- Presente habitual: opción A aplicada con separadores verticales discretos de 2 px; el mismo fondo y color se mantienen, y las celdas combinadas siguen intactas. Futuro no se modificó.
+- Las tablas de ejemplos permanecen en formato bilingüe Italiano / Español. Se mostraron tres alternativas visuales en la conversación; ninguna se aplicó, a la espera de elección. La tabla normal de referencia queda sin cambios.
+- Archivos: `src/app.js`, `src/theory-polish.css`, `tests/browser/e2e.js`, `PRODUCT_SPEC.md`, `HUMAN_TEST_PLAN.md`, `PROJECT_STATUS.md` y este `README.md`.
+- Commits de código/pruebas: `e0f86ee`, `9dfa540`, `97c8e0d`, `75fc7f1`.
+- Tests aprobados: [47000900006](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47000900006). Browser E2E aprobado: [47000899901](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47000899901).
+- Render Preview aún no tiene deploy del HEAD `75fc7f1`; el último LIVE confirmado es `efe8b31` / `dep-dc848017lnhs738rc7q0`. Auto-deploy figura habilitado, pero no ha aparecido un nuevo deploy. No se cambiaron variables ni configuración de build.
+- **Estado: [PENDIENTE: sincronización Render, elección del esquema de ejemplos y revisión visual Android].**
