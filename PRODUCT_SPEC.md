@@ -254,3 +254,8 @@ Estos módulos permanecen temporalmente inaccesibles desde la navegación y en e
 - Todas las tablas generadas por el helper compartido de ejemplos (theory-examples-table) usan acento lateral azul grisáceo de 4 px y alternancia muy suave de filas. La tabla de ejemplos de adjetivos se incorpora también a la clase compartida.
 - La tabla normal de referencia mantiene el estilo existente. Las tablas de terminaciones, incluida la del Futuro, no reciben el acento ni la alternancia de ejemplos.
 - En Presente habitual, la opción A se refuerza con separadores verticales sólidos de 3 px entre las terminaciones diferenciadas; no se colorean las columnas ni se dividen las celdas combinadas.
+
+### Ajuste visual de tablas de ejemplos y terminaciones (03-12-2026)
+- La tabla de terminaciones del Presente habitual conserva separadores verticales entre conjugaciones, pero todas las celdas de terminaciones comparten un único fondo. Los encabezados usan la misma tipografía, tamaño, peso y transformación que las demás tablas de referencia.
+- Los bloques semánticos de ejemplos de conjugación (Presente y Futuro) no deben renderizarse como tarjetas exteriores: el título, la nota y la tabla permanecen en el flujo normal; el esquema visual 1 se aplica directamente a la tabla.
+- La sección de ejemplos de adjetivos tampoco añade una tarjeta exterior alrededor de su tabla.
