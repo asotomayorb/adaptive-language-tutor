@@ -1723,3 +1723,33 @@ body[data-color-theme="azul"] .stats-accuracy-dot{stroke:#315b85;fill:#315b85}
 body[data-color-theme="azul"] .color-theme-options>button.selected{border-color:#347fc5;background:#eaf2fa}
 body[data-color-theme="azul"] .color-theme-options>button.selected .theme-choice-check{color:#315b85}
 .theme-swatch-blue{background:linear-gradient(135deg,#f3f5f8 50%,#315b85 50%)}
+
+/* Paleta Por defecto: azul monocolor con jerarquía tonal y tablas coordinadas. */
+body[data-color-theme="por-defecto"]{background:#F3F6FA!important;color:#1D3048!important;--unit-number-color:#24476A;--unit-name-color:#315F8C}
+body[data-color-theme="por-defecto"] #app-shell,body[data-color-theme="por-defecto"] .app-screen{color:#1D3048!important}
+body[data-color-theme="por-defecto"] .topbar{border-bottom-color:#D8E2EF}
+body[data-color-theme="por-defecto"] .brand-mark,body[data-color-theme="por-defecto"] .primary,body[data-color-theme="por-defecto"] .welcome-start{background:#24476A!important;color:#fff!important}
+body[data-color-theme="por-defecto"] .eyebrow,body[data-color-theme="por-defecto"] .app-screen>.screen-heading h1,body[data-color-theme="por-defecto"] #screen-theory .section-detail-title,body[data-color-theme="por-defecto"] #screen-theory #theory-title,body[data-color-theme="por-defecto"] .summary-title{color:#24476A!important}
+body[data-color-theme="por-defecto"] .nav-language{background:linear-gradient(145deg,#6688AD,#24476A)!important;box-shadow:0 7px 18px #24476A30}
+body[data-color-theme="por-defecto"] .nav-item.active{background:#DCE8F5!important;color:#24476A!important}
+body[data-color-theme="por-defecto"] #screen-theory #theory-level-heading{background:#24476A!important;color:#fff!important}
+body[data-color-theme="por-defecto"] #screen-theory .theory-tree-unit.is-expanded .theory-unit-row{background:#DCE8F5!important;color:#24476A!important}
+body[data-color-theme="por-defecto"] #screen-theory .theory-unit-number,body[data-color-theme="por-defecto"] #screen-theory .theory-unit-chevron{color:#24476A!important;-webkit-text-fill-color:#24476A!important}
+body[data-color-theme="por-defecto"] #screen-theory .theory-unit-name,body[data-color-theme="por-defecto"] #screen-theory .theory-tree-topic-name,body[data-color-theme="por-defecto"] #screen-theory #theory-category,body[data-color-theme="por-defecto"] #screen-theory .theory-content-section h3{color:#315F8C!important;-webkit-text-fill-color:#315F8C!important}
+body[data-color-theme="por-defecto"] #screen-theory .theory-tree-unit{border-left-color:#C6D7E9}
+body[data-color-theme="por-defecto"] #screen-theory .theory-tree-unit.is-expanded{border-left-color:#6688AD}
+body[data-color-theme="por-defecto"] #screen-theory .theory-tree-topic{color:#263E59!important}
+body[data-color-theme="por-defecto"] #screen-theory .theory-tree-topic:hover{background:#E8F0F8!important}
+body[data-color-theme="por-defecto"] #screen-theory .theory-category-icon{color:#315F8C!important}
+body[data-color-theme="por-defecto"] #screen-theory .theory-target-word,body[data-color-theme="por-defecto"] #screen-theory .theory-target-tap,body[data-color-theme="por-defecto"] #screen-theory .theory-speech-variant{color:#286DA9!important;-webkit-text-fill-color:#286DA9!important}
+body[data-color-theme="por-defecto"] #screen-theory .theory-detail-sticky-head,body[data-color-theme="por-defecto"] #screen-theory .theory-slide-footer{background:#F3F6FA!important}
+body[data-color-theme="por-defecto"] #screen-theory .theory-slide-footer{border-top-color:#D8E2EF!important}
+body[data-color-theme="por-defecto"] .panel,body[data-color-theme="por-defecto"] .choice-card,body[data-color-theme="por-defecto"] .stat-card{border-color:#D8E2EF}
+body[data-color-theme="por-defecto"] .secondary{background:#DCE8F5!important;color:#24476A!important}
+body[data-color-theme="por-defecto"] .icon-control:focus-visible,body[data-color-theme="por-defecto"] .nav-item:focus-visible,body[data-color-theme="por-defecto"] .theory-tree-topic:focus-visible,body[data-color-theme="por-defecto"] .theory-unit-row:focus-visible{outline-color:#6688AD!important}
+body[data-color-theme="por-defecto"] .progress-track div,body[data-color-theme="por-defecto"] .progress-bar-column i,body[data-color-theme="por-defecto"] .stats-horizontal-track span{background:#6688AD}
+body[data-color-theme="por-defecto"] .stats-question-line,body[data-color-theme="por-defecto"] .stats-question-dot{stroke:#6688AD;fill:#6688AD}
+body[data-color-theme="por-defecto"] .stats-accuracy-line,body[data-color-theme="por-defecto"] .stats-accuracy-dot{stroke:#24476A;fill:#24476A}
+body[data-color-theme="por-defecto"] .color-theme-options>button.selected{border-color:#6688AD;background:#E8F0F8}
+body[data-color-theme="por-defecto"] .color-theme-options>button.selected .theme-choice-check{color:#24476A}
+.theme-swatch-default-blue{background:linear-gradient(135deg,#F3F6FA 50%,#24476A 50%)}
