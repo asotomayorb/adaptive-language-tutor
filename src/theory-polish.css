@@ -904,12 +904,7 @@ body[data-color-theme="por-defecto"] #screen-theory #theory-description .theory-
 body[data-color-theme="por-defecto"] #screen-theory #theory-description .theory-table-scroll>table.theory-examples-table tbody tr:nth-child(odd) td,body[data-color-theme="por-defecto"] #screen-theory #theory-description .theory-table-scroll>table.adjective-examples-table tbody tr:nth-child(odd) td,body[data-color-theme="por-defecto"] #screen-theory #theory-description .theory-example .theory-table-scroll>table tbody tr:nth-child(odd) td{background:#FFFFFF!important}
 
 
-/* Por defecto: cabeceras de tabla en gradiente monocolor azul claro-oscuro. */
-body[data-color-theme="por-defecto"] #screen-theory #theory-description .theory-content-section table thead tr{background:linear-gradient(90deg,#EAF2FA 0%,#D8E6F3 48%,#BFD3E8 100%)!important}
-body[data-color-theme="por-defecto"] #screen-theory #theory-description .theory-content-section table thead th{background:transparent!important;color:#24476A!important}
-body[data-color-theme="por-defecto"] #screen-theory #theory-description .theory-content-section table thead th:first-child{background:linear-gradient(180deg,#EDF4FB 0%,#D5E4F2 100%)!important}
-body[data-color-theme="por-defecto"] #screen-theory #theory-description .theory-content-section table thead th:nth-child(2){background:linear-gradient(180deg,#DCE9F5 0%,#C6D9EB 100%)!important}
-body[data-color-theme="por-defecto"] #screen-theory #theory-description .theory-content-section table thead th:nth-child(n+3){background:linear-gradient(180deg,#CFE0EF 0%,#B5CCE2 100%)!important}
+
 /* Esquema cromático común de categorías en árbol y detalle: ABC multicolor, libro rojo, diálogo café. */
 #screen-theory .theory-category-icon--grammar .category-icon-svg{color:#C62828!important;stroke:#C62828!important}
 #screen-theory .theory-category-icon--expressions .category-icon-svg{color:#795548!important;stroke:#795548!important}
@@ -917,23 +912,18 @@ body[data-color-theme="por-defecto"] #screen-theory #theory-description .theory-
 #screen-theory .theory-category-icon--vocabulary .vocabulary-abc-glyph .abc-letter-b{color:#D97736!important}
 #screen-theory .theory-category-icon--vocabulary .vocabulary-abc-glyph .abc-letter-c{color:#2E8B65!important}
 
-/* 03-12-2026: Por defecto uses one solid blue table-header fill (no gradient). */
-body[data-color-theme="por-defecto"] #screen-theory #theory-description .theory-content-section table thead tr,
-body[data-color-theme="por-defecto"] #screen-theory #theory-description .theory-content-section table thead th{
-  background:#BFD4EA!important;
-}
-body[data-color-theme="por-defecto"] #screen-theory #theory-description .theory-content-section table thead th{
-  color:#17365A!important;
-}
 
-/* 03-12-2026: hard override for Por defecto; reset background-image too. */
-body[data-color-theme="por-defecto"] #screen-theory #theory-description table thead,
-body[data-color-theme="por-defecto"] #screen-theory #theory-description table thead tr,
-body[data-color-theme="por-defecto"] #screen-theory #theory-description table thead th{
+
+/* 03-12-2026: final cascade guard — table headings in Por defecto are strictly solid. */
+body[data-color-theme="por-defecto"] #screen-theory #theory-description .theory-content-section table thead,
+body[data-color-theme="por-defecto"] #screen-theory #theory-description .theory-content-section table thead tr,
+body[data-color-theme="por-defecto"] #screen-theory #theory-description .theory-content-section table thead th,
+body[data-color-theme="por-defecto"] #screen-theory #theory-description .theory-table-scroll>table thead,
+body[data-color-theme="por-defecto"] #screen-theory #theory-description .theory-table-scroll>table thead tr,
+body[data-color-theme="por-defecto"] #screen-theory #theory-description .theory-table-scroll>table thead th{
+  background:#BFD4EA!important;
   background-color:#BFD4EA!important;
   background-image:none!important;
-}
-body[data-color-theme="por-defecto"] #screen-theory #theory-description table thead th{
   color:#17365A!important;
   -webkit-text-fill-color:#17365A!important;
 }
