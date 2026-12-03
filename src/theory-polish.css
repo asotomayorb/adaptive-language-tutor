@@ -654,7 +654,7 @@
   text-align:center!important;vertical-align:middle!important;
 }
 #screen-theory #theory-description table.theory-present-endings-table thead tr:first-child th{
-  font-weight:800!important;letter-spacing:.02em;
+  font-size:14px!important;font-weight:700!important;letter-spacing:.5px!important;text-transform:uppercase!important;
 }
 #screen-theory #theory-description table.theory-present-endings-table tbody td{
   text-align:center!important;vertical-align:middle!important;
@@ -662,7 +662,7 @@
 #screen-theory #theory-description table.theory-present-endings-table tbody td:first-child{
   text-align:left!important;font-weight:650!important;
 }
-#screen-theory #theory-description table.theory-present-endings-table tbody td[colspan]{
+#screen-theory #theory-description table.theory-present-endings-table tbody td:not(:first-child){
   font-weight:750!important;
 }
 #screen-theory #theory-description .theory-conjugation-example-grid{
@@ -683,7 +683,7 @@
 body[data-color-theme="default"] #screen-theory #theory-description table.theory-present-endings-table thead th{
   background:#eaf0f7!important;color:#203b5b!important;
 }
-body[data-color-theme="default"] #screen-theory #theory-description table.theory-present-endings-table tbody td[colspan]{
+body[data-color-theme="default"] #screen-theory #theory-description table.theory-present-endings-table tbody td:not(:first-child){
   background:#f2f6fb!important;
 }
 body[data-color-theme="default"] #screen-theory #theory-description .theory-conjugation-example{
@@ -695,7 +695,7 @@ body[data-color-theme="default"] #screen-theory #theory-description .theory-conj
 body[data-color-theme="verde"] #screen-theory #theory-description table.theory-present-endings-table thead th{
   background:#DCECE7!important;color:#245F59!important;
 }
-body[data-color-theme="verde"] #screen-theory #theory-description table.theory-present-endings-table tbody td[colspan]{
+body[data-color-theme="verde"] #screen-theory #theory-description table.theory-present-endings-table tbody td:not(:first-child){
   background:#EAF3F0!important;
 }
 body[data-color-theme="verde"] #screen-theory #theory-description .theory-conjugation-example{
@@ -813,4 +813,17 @@ body[data-color-theme="verde"] #screen-theory #theory-description table.theory-f
 #screen-theory #theory-description .theory-table-scroll>table.adjective-examples-table tbody tr:nth-child(odd) td,
 #screen-theory #theory-description .theory-example .theory-table-scroll>table tbody tr:nth-child(odd) td{
   background:#fff!important;
+}
+
+
+/* 03-12-2026: unify present endings and remove redundant example-card framing. */
+#screen-theory #theory-description .theory-table-scroll>table.theory-present-endings-table thead th{
+  font-size:14px!important;font-weight:700!important;letter-spacing:.5px!important;text-transform:uppercase!important;
+}
+body[data-color-theme="default"] #screen-theory #theory-description .theory-table-scroll>table.theory-present-endings-table tbody td:not(:first-child){background:#f2f6fb!important;}
+body[data-color-theme="verde"] #screen-theory #theory-description .theory-table-scroll>table.theory-present-endings-table tbody td:not(:first-child){background:#EAF3F0!important;}
+#screen-theory #theory-description .theory-example.theory-conjugation-examples,
+#screen-theory #theory-description .theory-example.adjective-example-block{
+  margin-top:0!important;padding:0!important;border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;
 }
