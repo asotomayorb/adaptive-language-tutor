@@ -2164,10 +2164,10 @@ function renderItalianAppliedTopic(category, index, locale) {
   if (category === "Gramática" && index === 0) {
     const pronouns = [["io","yo"],["tu","tú"],["lui / lei","él / ella"],["Lei","usted (formal)"],["noi","nosotros/as"],["voi","ustedes"],["loro","ellos/as"]];
     const verbs = [["io","sono","sto"],["tu","sei","stai"],["lui / lei","è","sta"],["Lei","è","sta"],["noi","siamo","stiamo"],["voi","siete","state"],["loro","sono","stanno"]];
-    return '<p class="theory-slide-text">El italiano suele omitir el pronombre sujeto porque la terminación verbal normalmente indica la persona: <em>Sono cileno</em> (soy chileno). Se usa para dar énfasis o evitar ambigüedad. «<span class="theory-target-word">Lei</span>» con mayúscula es el tratamiento formal de «usted» y lleva el verbo en tercera persona singular.</p>' +
+    return '<p class="theory-slide-text">En italiano suele omitirse el pronombre sujeto porque la terminación verbal indica la persona. Se añade para enfatizar o evitar ambigüedades. «<span class="theory-target-word">Lei</span>», con mayúscula, es el tratamiento formal de «usted» y lleva el verbo en tercera persona singular.</p>' +
       '<h3>Pronombres personales</h3><table class="theory-pronoun-table theory-bilingual-table"><thead><tr><th>Italiano</th><th>Español</th></tr></thead><tbody>' +
       pronouns.map(([term,meaning]) => '<tr><td>' + renderSpokenVariants(term) + '</td><td>' + meaning + '</td></tr>').join("") +
-      '</tbody></table><h3>Verbos essere y stare</h3><p class="theory-slide-text">«<em>Essere</em>» se usa para identidad, origen, profesión y características. «<em>Stare</em>» aparece, entre otros usos, en expresiones de estado o condición como <em>stare bene</em> (estar bien). No equivalen de forma automática al «ser» y «estar» españoles: el verbo depende de la construcción italiana.</p><table class="theory-pronoun-table theory-bilingual-table theory-verb-comparison-table"><thead><tr><th>Persona</th><th>Essere</th><th>Stare</th></tr></thead><tbody>' +
+      '</tbody></table><h3>Verbos essere y stare</h3><p class="theory-slide-text">«<em>Essere</em>» expresa identidad, origen, profesión y características. «<em>Stare</em>» aparece en expresiones de estado, como <em>stare bene</em> (estar bien). La elección depende de la construcción italiana, no de una equivalencia fija con «ser» o «estar».</p><table class="theory-pronoun-table theory-bilingual-table theory-verb-comparison-table"><thead><tr><th>Persona</th><th>Essere</th><th>Stare</th></tr></thead><tbody>' +
       verbs.map(([person,essere,stare]) => '<tr><td>' + renderSpokenVariants(person) + '</td><td>' + renderSpokenVariants(essere) + '</td><td>' + renderSpokenVariants(stare) + '</td></tr>').join("") +
       '</tbody></table><h3>Ejemplos</h3><p class="theory-slide-text"><em class="theory-target-word">Sono di Santiago.</em> (Soy de Santiago.) · <em class="theory-target-word">Sto bene.</em> (Estoy bien.)</p>';
   }
@@ -2180,7 +2180,7 @@ function renderItalianAppliedTopic(category, index, locale) {
         const exampleMarkup = example ? '<br><span class="theory-article-example">' + renderSpokenVariants(example) + '</span>' : '';
         return '<tr><td>' + singularCell + '</td><td>' + (plural === "—" ? "—" : renderSpokenVariants(plural)) + '</td><td>' + escapeHTML(rule) + exampleMarkup + '</td></tr>';
       }).join("") + '</tbody></table>';
-    return '<p class="theory-slide-text">El artículo concuerda con el sustantivo en género y número. Elige la forma según el género y el sonido inicial del sustantivo; observa también cómo cambia el sustantivo en plural.</p>' +
+    return '<p class="theory-slide-text">El artículo concuerda con el sustantivo en género y número. Su forma depende del género y del sonido inicial; el plural también puede modificarla.</p>' +
       articleTable("Artículos definidos", [
         ["il (masculino)", "i", "Consonante ordinaria", "il libro / i libri"],
         ["lo (masculino)", "gli", "s seguida de consonante; z, gn, ps o x al inicio de palabra", "lo studente / gli studenti"],
@@ -2226,7 +2226,7 @@ function renderItalianAppliedTopic(category, index, locale) {
       ).join("");
       return '<td>' + renderSpokenVariants(term) + (asCountry ? ' <span class="theory-translation">(' + escapeHTML(translation) + ')</span>' : '') + '</td>';
     };
-    return '<p class="theory-slide-text">Países, gentilicios e idiomas se presentan juntos para comparar las formas habituales. Las variantes de género se pronuncian por separado.</p><table class="theory-pronoun-table theory-bilingual-table country-language-table"><thead><tr><th>País</th><th>Gentilicio</th><th>Idioma</th></tr></thead><tbody>' +
+    return '<p class="theory-slide-text">Compara en cada fila el país, su gentilicio y el idioma. Se muestran las variantes de género cuando corresponden.</p><table class="theory-pronoun-table theory-bilingual-table country-language-table"><thead><tr><th>País</th><th>Gentilicio</th><th>Idioma</th></tr></thead><tbody>' +
       countries.map(([country,countryEs,nationality,nationalityEs,language,languageEs]) => '<tr>' + cell(country,countryEs,true) + cell(nationality,nationalityEs) + cell(language,languageEs) + '</tr>').join("") +
       '</tbody></table>';
   }
@@ -2249,7 +2249,7 @@ function renderItalianAppliedTopic(category, index, locale) {
       ["prendere → voi prendete","Ustedes toman."],
       ["dormire → loro dormono","Ellos duermen."]
     ];
-    return '<p class="theory-slide-text">El presente expresa hábitos, rutinas y hechos actuales. Los verbos regulares se agrupan en tres conjugaciones: <em>-are</em>, <em>-ere</em> e <em>-ire</em>. Muchas terminaciones coinciden entre las tres; las diferencias se concentran en algunas personas. El modelo de <em>-ire</em> mostrado corresponde a verbos como ' + renderSpokenVariants("dormire") + '. Otros, como ' + renderSpokenVariants("finire") + ', incorporan <em>-isc-</em> en algunas personas (por ejemplo, ' + renderSpokenVariants("finisco") + ').</p>' +
+    return '<p class="theory-slide-text">El presente expresa hábitos, rutinas y hechos actuales. Los verbos regulares se agrupan en <em>-are</em>, <em>-ere</em> e <em>-ire</em>; muchas terminaciones coinciden. Algunos verbos en <em>-ire</em>, como ' + renderSpokenVariants("finire") + ', añaden <em>-isc-</em> en ciertas personas (por ejemplo, ' + renderSpokenVariants("finisco") + ').</p>' +
       '<h3>Terminaciones en presente</h3><table class="theory-pronoun-table theory-bilingual-table theory-reference-table theory-present-endings-table"><thead>' + presentRows.slice(0,2).join("") + '</thead><tbody>' + presentRows.slice(2).join("") + '</tbody></table>' +
       '<h3>Verbos frecuentes irregulares</h3>' +
       bilingualTable("theory-vocabulary-table",["Italiano","Español"],[["essere","ser / estar"],["avere","tener"],["fare","hacer"],["andare","ir"]]) +
@@ -2257,32 +2257,32 @@ function renderItalianAppliedTopic(category, index, locale) {
   }
   if (category === "Gramática" && index === 8) {
     const avereForms = [["io","ho"],["tu","hai"],["lui / lei","ha"],["Lei","ha"],["noi","abbiamo"],["voi","avete"],["loro","hanno"]];
-    return '<p class="theory-slide-text"><em>Avere</em> significa tener y es irregular en presente. Se usa para expresar posesión y edad; también funciona como auxiliar en el <em>passato prossimo</em>, que se desarrolla en su propio subtema.</p>' +
+    return '<p class="theory-slide-text"><em>Avere</em> significa tener y es irregular en presente. Expresa posesión y edad; también es auxiliar en el <em>passato prossimo</em>, que se estudia en otro subtema.</p>' +
       '<h3>Conjugación de avere en presente</h3><table class="theory-pronoun-table theory-bilingual-table theory-reference-table theory-verb-conjugation-table"><thead><tr><th>Persona</th><th>Avere</th></tr></thead><tbody>' +
       avereForms.map(([person,form]) => '<tr><td>' + renderSpokenVariants(person) + '</td><td>' + renderSpokenVariants(form) + '</td></tr>').join("") +
       '</tbody></table><h3>Ejemplos</h3>' + examplesTable([["Ho vent’anni.","Tengo veinte años."],["Hai un fratello.","Tienes un hermano."],["Abbiamo una casa.","Tenemos una casa."]]);
   }
   if (category === "Gramática" && index === 9) {
     const verbs = [["io","faccio","vado"],["tu","fai","vai"],["lui / lei","fa","va"],["Lei","fa","va"],["noi","facciamo","andiamo"],["voi","fate","andate"],["loro","fanno","vanno"]];
-    return '<p class="theory-slide-text"><em>Fare</em> (hacer) y <em>andare</em> (ir) son verbos frecuentes e irregulares. Se usan para hablar de actividades y desplazamientos cotidianos.</p>' +
+    return '<p class="theory-slide-text"><em>Fare</em> (hacer) y <em>andare</em> (ir) son irregulares en presente y sirven para hablar de actividades y desplazamientos cotidianos.</p>' +
       '<h3>Conjugación en presente</h3><table class="theory-pronoun-table theory-bilingual-table theory-reference-table theory-verb-conjugation-table"><thead><tr><th>Persona</th><th>Fare</th><th>Andare</th></tr></thead><tbody>' +
       verbs.map(([person,fare,andare]) => '<tr><td>' + renderSpokenVariants(person) + '</td><td>' + renderSpokenVariants(fare) + '</td><td>' + renderSpokenVariants(andare) + '</td></tr>').join("") +
       '</tbody></table><h3>Ejemplos</h3>' + examplesTable([["Faccio colazione alle sette.","Desayuno a las siete."],["Vado al lavoro in autobus.","Voy al trabajo en autobús."],["Facciamo una pausa e andiamo a casa.","Hacemos una pausa y vamos a casa."]]);
   }
   if (category === "Gramática" && index === 4) {
     const pastExamples = [
-      ["Auxiliar avere","Ho mangiato una pizza.","He comido una pizza."],
-      ["Auxiliar essere","Sono arrivata a casa. / Sono arrivato a casa.","Llegué a casa."],
-      ["Ejemplo","Ieri ho studiato italiano.","Ayer estudié italiano."],
-      ["Ejemplo","Sabato siamo andati al mercato.","El sábado fuimos al mercado."],
-      ["Ejemplo","Maria è tornata alle sei.","Maria volvió a las seis."]
+      ["Ho mangiato una pizza.","He comido una pizza."],
+      ["Sono arrivata a casa. / Sono arrivato a casa.","Llegué a casa."],
+      ["Ieri ho studiato italiano.","Ayer estudié italiano."],
+      ["Sabato siamo andati al mercato.","El sábado fuimos al mercado."],
+      ["Maria è tornata alle sei.","Maria volvió a las seis."]
     ];
-    return '<p class="theory-slide-text">El <em>passato prossimo</em> expresa acciones terminadas relacionadas con el pasado. Se forma con el presente de <em>avere</em> o <em>essere</em> más el participio pasado. La elección del auxiliar depende del verbo: <em>avere</em> se usa con muchos verbos transitivos; <em>essere</em> aparece con verbos de movimiento, cambio de estado y verbos reflexivos. Con <em>essere</em>, el participio concuerda en género y número con el sujeto.</p>' +
+    return '<p class="theory-slide-text">El <em>passato prossimo</em> expresa acciones terminadas. Se forma con el presente de <em>avere</em> o <em>essere</em> y el participio pasado. <em>Avere</em> se usa con muchos verbos transitivos; <em>essere</em>, con verbos de movimiento, cambio de estado y reflexivos. Con <em>essere</em>, el participio concuerda con el sujeto.</p>' +
       '<h3>Formación del participio regular</h3><table class="theory-pronoun-table theory-bilingual-table theory-reference-table theory-past-table theory-past-table-3"><thead><tr><th>Infinitivo</th><th>Participio</th><th>Ejemplo</th></tr></thead><tbody>' +
       [["-are","-ato","parlare → parlato"],["-ere","-uto","credere → creduto"],["-ire","-ito","dormire → dormito"]].map(([inf,part,ex]) => '<tr><td>' + renderSpokenVariants(inf) + '</td><td>' + renderSpokenVariants(part) + '</td><td>' + renderSpokenVariants(ex) + '</td></tr>').join("") +
       '</tbody></table><h3>Participios frecuentes</h3>' + italianTable("theory-reference-table theory-past-table theory-past-table-2 theory-past-participles-table",["Infinitivo","Participio"],[["fare","fatto"],["vedere","visto"],["prendere","preso"],["scrivere","scritto"],["leggere","letto"],["essere","stato"]]) +
-      '<h3>Ejemplos</h3><table class="theory-pronoun-table theory-bilingual-table theory-examples-table theory-past-table theory-past-table-2 theory-past-auxiliary-table"><thead><tr><th>Uso</th><th>Italiano</th><th>Español</th></tr></thead><tbody>' +
-      pastExamples.map(([usage,italian,spanish]) => '<tr><td>' + escapeHTML(usage) + '</td><td>' + renderSpokenVariants(italian) + '</td><td>' + escapeHTML(spanish) + '</td></tr>').join("") + '</tbody></table>';
+      '<h3>Ejemplos</h3><table class="theory-pronoun-table theory-bilingual-table theory-examples-table theory-past-table theory-past-table-2 theory-past-auxiliary-table"><thead><tr><th>Italiano</th><th>Español</th></tr></thead><tbody>' +
+      pastExamples.map(([italian,spanish]) => '<tr><td>' + renderSpokenVariants(italian) + '</td><td>' + escapeHTML(spanish) + '</td></tr>').join("") + '</tbody></table>';
   }
   if (category === "Gramática" && index === 5) {
     const futureEndings = [["io","-ò"],["tu","-ai"],["lui / lei","-à"],["noi","-emo"],["voi","-ete"],["loro","-anno"]];
@@ -2294,7 +2294,7 @@ function renderItalianAppliedTopic(category, index, locale) {
       ["prendere → voi prenderete","Ustedes tomarán."],
       ["dormire → loro dormiranno","Ellos dormirán."]
     ];
-    return '<p class="theory-slide-text">El <em>futuro semplice</em> permite hablar de acciones posteriores al momento actual, previsiones y promesas. En conversaciones cotidianas también se usa el presente acompañado de una expresión temporal. En A1 se presenta como introducción; conviene priorizar primero el presente para planes inmediatos. Para formarlo, se elimina la <em>-e</em> final del infinitivo; en los verbos en <em>-are</em>, la <em>-a-</em> cambia a <em>-e-</em> antes de añadir la terminación (por ejemplo, ' + renderSpokenVariants("parlare → parler-") + '). La misma serie de terminaciones se usa con las tres conjugaciones.</p>' +
+    return '<p class="theory-slide-text">El <em>futuro semplice</em> expresa acciones posteriores al presente, previsiones y promesas. Para formarlo, se elimina la <em>-e</em> final del infinitivo; en los verbos en <em>-are</em>, la <em>-a-</em> cambia a <em>-e-</em> (por ejemplo, ' + renderSpokenVariants("parlare → parler-") + '). Las tres conjugaciones comparten las terminaciones.</p>' +
       '<h3>Terminaciones del futuro</h3><table class="theory-pronoun-table theory-bilingual-table theory-reference-table theory-future-table theory-future-endings-table"><thead><tr><th>Pronombre</th><th>Terminación</th></tr></thead><tbody>' +
       futureEndings.map(([person,ending]) => '<tr><td>' + renderSpokenVariants(person) + '</td><td>' + renderSpokenVariants(ending) + '</td></tr>').join("") +
       '</tbody></table>' +
@@ -2302,7 +2302,7 @@ function renderItalianAppliedTopic(category, index, locale) {
       '<h3>Ejemplos</h3>' + examplesTable(futureExamples.concat([["Domani lavorerò da casa.","Mañana trabajaré desde casa."],["La prossima settimana andremo a Roma.","La próxima semana iremos a Roma."],["Stasera farò una telefonata.","Esta noche haré una llamada."]]));
   }
   if (category === "Vocabulario" && index === 1) {
-    return '<p class="theory-slide-text">Nombres de familiares cercanos. Los artículos ayudan a reconocer el género y el plural de cada sustantivo.</p>' +
+    return '<p class="theory-slide-text">Vocabulario de familiares cercanos, con sus artículos y formas de plural.</p>' +
       bilingualTable("theory-vocabulary-table",["Italiano","Español"],[["la madre","la madre"],["il padre","el padre"],["i genitori","los padres"],["il fratello","el hermano"],["la sorella","la hermana"],["il figlio / la figlia","el hijo / la hija"],["il marito / la moglie","el marido / la esposa"],["i nonni","los abuelos"]]) +
       '<h3>Ejemplos</h3>' + examplesTable([["Mia sorella si chiama Anna.","Mi hermana se llama Anna."],["Ho due fratelli.","Tengo dos hermanos."],["I miei genitori abitano in Cile.","Mis padres viven en Chile."]]);
   }
@@ -2318,26 +2318,26 @@ function renderItalianAppliedTopic(category, index, locale) {
     const professionTable = '<table class="theory-pronoun-table theory-bilingual-table theory-vocabulary-table"><thead><tr><th>Masculino</th><th>Femenino</th><th>Español</th></tr></thead><tbody>' +
       professionRows.map(([masculine,feminine,spanish]) => '<tr><td>' + renderSpokenVariants(masculine) + '</td><td>' + renderSpokenVariants(feminine) + '</td><td>' + escapeHTML(spanish) + '</td></tr>').join("") +
       '</tbody></table>';
-    return '<p class="theory-slide-text">Profesiones frecuentes. En italiano, muchas profesiones cambian de forma según el género; otras mantienen la misma forma y cambian el artículo.</p>' +
+    return '<p class="theory-slide-text">Muchas profesiones cambian de forma según el género; otras mantienen la misma forma y cambian solo el artículo.</p>' +
       professionTable +
       '<h3>Ejemplos</h3>' + examplesTable([["Sono insegnante.","Soy docente."],["Mio padre è medico.","Mi padre es médico."],["Mia sorella fa la cuoca.","Mi hermana trabaja como cocinera."]]);
   }
   if (category === "Vocabulario" && index === 3) {
-    return '<p class="theory-slide-text">Verbos y lugares útiles para describir un día habitual, desde el inicio de la mañana hasta el final de la jornada.</p>' +
+    return '<p class="theory-slide-text">Verbos y lugares para describir las actividades de un día habitual.</p>' +
       bilingualTable("theory-vocabulary-table",["Italiano","Español"],[["svegliarsi","despertarse"],["fare colazione","desayunar"],["andare al lavoro","ir al trabajo"],["studiare","estudiar"],["tornare a casa","volver a casa"],["andare a letto","acostarse"],["la casa","la casa"],["l’ufficio","la oficina"],["la scuola","la escuela"],["la palestra","el gimnasio"]]) +
       '<h3>Ejemplos</h3>' + examplesTable([["Mi sveglio alle sette.","Me despierto a las siete."],["Studio italiano a casa.","Estudio italiano en casa."],["Dopo il lavoro torno a casa.","Después del trabajo vuelvo a la oficina."]]);
   }
   if (category === "Vocabulario" && index === 4) {
-    return '<p class="theory-slide-text">Los días de la semana y los meses se escriben con minúscula en italiano. Para expresar una fecha se usa normalmente el artículo y el número; «primo» se emplea para el primer día del mes.</p>' +
+    return '<p class="theory-slide-text">Los días y meses se escriben con minúscula. Las fechas suelen llevar artículo y número; «primo» se usa para el primer día del mes.</p>' +
       bilingualTable("theory-vocabulary-table",["Italiano","Español"],[["lunedì","lunes"],["martedì","martes"],["mercoledì","miércoles"],["giovedì","jueves"],["venerdì","viernes"],["sabato","sábado"],["domenica","domingo"],["gennaio / febbraio / marzo / aprile","enero / febrero / marzo / abril"],["maggio / giugno / luglio / agosto","mayo / junio / julio / agosto"],["settembre / ottobre / novembre / dicembre","septiembre / octubre / noviembre / diciembre"]]) +
       '<h3>Ejemplos</h3>' + examplesTable([["Oggi è lunedì.","Hoy es lunes."],["Il mio compleanno è il primo maggio.","Mi cumpleaños es el primero de mayo."],["Parto il ventidue giugno.","Salgo el veintidós de junio."]]);
   }
   if (category === "Expresiones" && index === 4) {
-    return '<p class="theory-slide-text">Frases sencillas para contar una rutina y ordenar las actividades del día. Los verbos aparecen en presente.</p>' +
+    return '<p class="theory-slide-text">Cuenta tu rutina y ordena las actividades del día usando verbos en presente.</p>' +
       '<h3>Ejemplos</h3>' + examplesTable([["Mi sveglio alle sette.","Me despierto a las siete."],["Faccio colazione e vado al lavoro.","Desayuno y voy al trabajo."],["Studio italiano nel pomeriggio.","Estudio italiano por la tarde."],["Torno a casa alle sei.","Vuelvo a casa a las seis."],["Vado a letto alle dieci e mezza.","Me acuesto a las diez y media."]]);
   }
   if (category === "Expresiones" && index === 5) {
-    return '<p class="theory-slide-text">Para preguntar la hora se usa <em>Che ora è?</em> o <em>Che ore sono?</em>. La hora va precedida por el artículo en singular o plural según corresponda.</p>' +
+    return '<p class="theory-slide-text">Para preguntar la hora, usa <em>Che ora è?</em> o <em>Che ore sono?</em>. La expresión cambia según sea la una o varias horas.</p>' +
       '<h3>Ejemplos</h3>' + examplesTable([["È l’una.","Es la una."],["Sono le due.","Son las dos."],["Sono le dodici.","Son las doce."],["È mezzogiorno.","Es mediodía."],["È mezzanotte.","Es medianoche."],["Sono le tre e un quarto.","Son las tres y cuarto."],["Sono le quattro e mezza.","Son las cuatro y media."],["Sono le cinque meno un quarto.","Son las cinco menos cuarto."],["Il treno parte alle otto.","El tren sale a las ocho."],["A che ora lavori?","¿A qué hora trabajas?"]]);
   }
   if (category === "Expresiones" && index >= 0 && index <= 3) {
@@ -2349,9 +2349,9 @@ function renderItalianAppliedTopic(category, index, locale) {
     ];
     const introductions = [
       "Saluda y despídete según el momento y la cercanía.",
-      "Preséntate y pregunta el nombre de otra persona; usa la forma informal con alguien de confianza y la formal para mostrar cortesía.",
-      "Pregunta por el estado de alguien y responde. «Come stai?» y «Come sta?» expresan el mismo mensaje en trato informal y formal.",
-      "Para la edad se usa «avere» (tener). El origen puede expresarse con «essere di» (ser de) o «venire da» (venir de). «Hai / sei» se usa en trato informal; «ha / è» corresponde al tratamiento formal «Lei»."
+      "Di tu nombre y pregunta el de otra persona. Usa la forma informal con personas de confianza y la formal para mostrar cortesía.",
+      "Pregunta cómo está alguien y responde. Usa <em>Come stai?</em> en trato informal y <em>Come sta?</em> en trato formal.",
+      "La edad se expresa con «avere». El origen se indica con «essere di» o «venire da». «Hai / sei» son formas informales; «ha / è» corresponden al trato formal con «Lei»."
     ];
     return '<p class="theory-slide-text">' + introductions[index] + '</p><h3>Ejemplos</h3><table class="theory-pronoun-table theory-bilingual-table theory-examples-table' + (index === 0 ? ' theory-greetings-table' : '') + (index === 3 ? ' theory-age-origin-table' : '') + '"><thead><tr><th>Italiano</th><th>Español</th></tr></thead><tbody>' + rows(expressions[index]) + '</tbody></table>';
   }
