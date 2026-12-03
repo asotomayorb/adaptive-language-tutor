@@ -201,6 +201,8 @@ try {
     const topicText = await topicBody.innerText();
     assert.equal(await topicBody.locator(".theory-subtopic-content").count(),1,"Unit 1 should use the shared subtopic wrapper");
     assert.equal(await topicBody.locator(".theory-subtopic-intro").count(),1,"Unit 1 should use the shared introduction block");
+    const introText=(await topicBody.locator(".theory-subtopic-intro").innerText()).replace(/\s+/g," ").trim();
+    assert.ok(introText.length<=320,"Unit 1 introductions should remain concise and scannable");
     await assertTheoryTypography(page, topicBody);
     await assertExampleTableScheme(topicBody);
     assert.ok(await topicBody.locator(".theory-content-section").count()>0,"Unit 1 reference content should use shared sections");
@@ -298,6 +300,9 @@ try {
     const body=page.locator("#theory-description");
     assert.equal(await body.locator(".theory-subtopic-content").count(),1,"every developed topic should use the shared content wrapper");
     assert.equal(await body.locator(".theory-subtopic-intro").count(),1,"every developed topic should begin with one concise introduction");
+    const introText=(await body.locator(".theory-subtopic-intro").innerText()).replace(/\s+/g," ").trim();
+    assert.ok(introText.length<=320,"Unit 2 introductions should remain concise and scannable");
+    assert.equal(/\bA1\b/i.test(introText),false,"introductions should not contain curriculum-level commentary");
     await assertTheoryTypography(page, body);
     await assertExampleTableScheme(body);
     assert.ok(await body.locator(".theory-content-section").count()>0,"every developed topic should group its reference material into sections");
@@ -414,6 +419,9 @@ try {
     const body=page.locator("#theory-description");
     assert.equal(await body.locator(".theory-subtopic-content").count(),1,"Unit 3 should use the shared content wrapper");
     assert.equal(await body.locator(".theory-subtopic-intro").count(),1,"Unit 3 should include one concise introduction");
+    const introText=(await body.locator(".theory-subtopic-intro").innerText()).replace(/\s+/g," ").trim();
+    assert.ok(introText.length<=320,"Unit 3 introductions should remain concise and scannable");
+    assert.equal(/\bA1\b/i.test(introText),false,"introductions should not contain curriculum-level commentary");
     await assertTheoryTypography(page, body);
     await assertExampleTableScheme(body);
     assert.ok(await body.locator(".theory-content-section").count()>0,"Unit 3 should group its reference content into sections");
@@ -516,7 +524,10 @@ try {
       assert.deepEqual((await futureExamples.locator("thead th").allInnerTexts()).map(value=>value.trim().toLowerCase()),["italiano","español"],"future examples should preserve the standard bilingual table headings");
       assert.ok((await futureExamples.innerText()).replace(/\s+/g," ").includes("parlare → io parlerò"),"future examples should show the infinitive-to-conjugated-form transformation");
       assert.equal(await futureExamples.locator(".theory-target-tap").count(),16,"each future example fragment should remain independently pronounceable across all nine rows");
-      assert.ok((await body.locator(".theory-subtopic-intro").innerText()).replace(/\s+/g," ").includes("parlare → parler-"),"future stem formation should be explained in the introductory paragraph");
+      const futureIntro=(await body.locator(".theory-subtopic-intro").innerText()).replace(/\s+/g," ");
+      assert.ok(futureIntro.includes("parlare → parler-"),"future stem formation should be explained in the introductory paragraph");
+      assert.equal(futureIntro.includes("En A1"),false,"the future introduction should not contain curriculum-level commentary");
+      assert.ok(futureIntro.length<280,"the future introduction should stay focused on meaning and formation");
        assert.equal(await body.locator(".theory-conjugation-note").count(),0,"the future explanation should not remain in a special footnote callout");
       const futureMetrics=await futureTable.evaluate(table=>({
         layout:getComputedStyle(table).tableLayout,
@@ -573,13 +584,15 @@ try {
       const auxiliaryExamples=body.locator("table.theory-past-auxiliary-table");
       assert.equal(await auxiliaryExamples.count(),1,"the auxiliary table should be moved into the examples section");
       assert.equal(await auxiliaryExamples.locator("tbody tr").count(),5,"the examples table should combine both auxiliary demonstrations with three contextual examples");
-      assert.deepEqual((await auxiliaryExamples.locator("thead th").allInnerTexts()).map(value=>value.trim().toLowerCase()),["uso","italiano","español"],"the combined past examples table should identify usage, Italian and Spanish");
+      assert.deepEqual((await auxiliaryExamples.locator("thead th").allInnerTexts()).map(value=>value.trim().toLowerCase()),["italiano","español"],"the past examples table should use only the standard Italian and Spanish columns");
+      assert.equal(await auxiliaryExamples.locator("thead th").count(),2,"the auxiliary examples table should not include a redundant usage column");
       assert.equal(await body.locator("table.theory-examples-table").count(),1,"Passato prossimo should have one consolidated examples table");
       assert.ok(await pastTables.evaluateAll(tables=>tables.every(table=>table.parentElement.classList.contains("theory-table-scroll") && table.parentElement.scrollWidth>=table.scrollWidth-1)),"past tables must expose their complete intrinsic width through an independent horizontal scroller");
       const pastColumnWidths=await pastTables.evaluateAll(tables=>tables.map(table=>[...table.querySelectorAll("thead th")].map(cell=>cell.getBoundingClientRect().width)));
       assert.ok(pastColumnWidths[0][2]>pastColumnWidths[0][0] && pastColumnWidths[0][2]>pastColumnWidths[0][1],"past formation table should give the longer example column more width");
       assert.ok(pastColumnWidths[1].every(width=>width>0),"past participle columns should retain measurable intrinsic widths");
-      assert.ok(pastColumnWidths[2][1]>pastColumnWidths[2][0] && pastColumnWidths[2][2]>pastColumnWidths[2][0],"the consolidated past examples table should give both language columns more width than its usage label");
+      assert.equal(pastColumnWidths[2].length,2,"the consolidated past examples table should contain exactly two language columns");
+      assert.ok(pastColumnWidths[2].every(width=>width>0),"both past example language columns should retain measurable widths");
       const participleExample=body.locator(".theory-reference-table tbody tr").first().locator("td").nth(2);
       assert.equal(await participleExample.locator(".theory-target-tap").count(),2,"infinitive and participle separated by an arrow should be independently pronounceable");
       assert.equal(await participleExample.locator(".theory-variant-separator").first().getAttribute("data-separator"),"→","the original arrow separator should remain visible");
