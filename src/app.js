@@ -2270,13 +2270,19 @@ function renderItalianAppliedTopic(category, index, locale) {
       '</tbody></table><h3>Ejemplos</h3>' + examplesTable([["Faccio colazione alle sette.","Desayuno a las siete."],["Vado al lavoro in autobus.","Voy al trabajo en autobús."],["Facciamo una pausa e andiamo a casa.","Hacemos una pausa y vamos a casa."]]);
   }
   if (category === "Gramática" && index === 4) {
-    return '<p class="theory-slide-text">El <em>passato prossimo</em> expresa acciones terminadas relacionadas con el pasado. Se forma con el presente de <em>avere</em> o <em>essere</em> más el participio pasado.</p>' +
+    const pastExamples = [
+      ["Auxiliar avere","Ho mangiato una pizza.","He comido una pizza."],
+      ["Auxiliar essere","Sono arrivata a casa. / Sono arrivato a casa.","Llegué a casa."],
+      ["Ejemplo","Ieri ho studiato italiano.","Ayer estudié italiano."],
+      ["Ejemplo","Sabato siamo andati al mercato.","El sábado fuimos al mercado."],
+      ["Ejemplo","Maria è tornata alle sei.","Maria volvió a las seis."]
+    ];
+    return '<p class="theory-slide-text">El <em>passato prossimo</em> expresa acciones terminadas relacionadas con el pasado. Se forma con el presente de <em>avere</em> o <em>essere</em> más el participio pasado. La elección del auxiliar depende del verbo: <em>avere</em> se usa con muchos verbos transitivos; <em>essere</em> aparece con verbos de movimiento, cambio de estado y verbos reflexivos. Con <em>essere</em>, el participio concuerda en género y número con el sujeto.</p>' +
       '<h3>Formación del participio regular</h3><table class="theory-pronoun-table theory-bilingual-table theory-reference-table theory-past-table theory-past-table-3"><thead><tr><th>Infinitivo</th><th>Participio</th><th>Ejemplo</th></tr></thead><tbody>' +
       [["-are","-ato","parlare → parlato"],["-ere","-uto","credere → creduto"],["-ire","-ito","dormire → dormito"]].map(([inf,part,ex]) => '<tr><td>' + renderSpokenVariants(inf) + '</td><td>' + renderSpokenVariants(part) + '</td><td>' + renderSpokenVariants(ex) + '</td></tr>').join("") +
-      '</tbody></table><h3>Elección del auxiliar</h3><p class="theory-slide-text"><em>Avere</em> se usa con muchos verbos transitivos; <em>essere</em> aparece con verbos de movimiento, cambio de estado y verbos reflexivos. Con <em>essere</em>, el participio concuerda en género y número con el sujeto.</p>' +
-      italianTable("theory-reference-table theory-past-table theory-past-table-2 theory-past-auxiliary-table",["Auxiliar","Ejemplo en italiano"],[["avere","Ho mangiato una pizza."],["essere","Sono arrivata a casa. / Sono arrivato a casa."]]) +
-      '<h3>Participios frecuentes</h3>' + italianTable("theory-reference-table theory-past-table theory-past-table-2 theory-past-participles-table",["Infinitivo","Participio"],[["fare","fatto"],["vedere","visto"],["prendere","preso"],["scrivere","scritto"],["leggere","letto"],["essere","stato"]]) +
-      '<h3>Ejemplos</h3>' + examplesTable([["Ieri ho studiato italiano.","Ayer estudié italiano."],["Sabato siamo andati al mercato.","El sábado fuimos al mercado."],["Maria è tornata alle sei.","Maria volvió a las seis."]]);
+      '</tbody></table><h3>Participios frecuentes</h3>' + italianTable("theory-reference-table theory-past-table theory-past-table-2 theory-past-participles-table",["Infinitivo","Participio"],[["fare","fatto"],["vedere","visto"],["prendere","preso"],["scrivere","scritto"],["leggere","letto"],["essere","stato"]]) +
+      '<h3>Ejemplos</h3><table class="theory-pronoun-table theory-bilingual-table theory-examples-table theory-past-table theory-past-table-2 theory-past-auxiliary-table"><thead><tr><th>Uso</th><th>Italiano</th><th>Español</th></tr></thead><tbody>' +
+      pastExamples.map(([usage,italian,spanish]) => '<tr><td>' + escapeHTML(usage) + '</td><td>' + renderSpokenVariants(italian) + '</td><td>' + escapeHTML(spanish) + '</td></tr>').join("") + '</tbody></table>';
   }
   if (category === "Gramática" && index === 5) {
     const futureEndings = [["io","-ò"],["tu","-ai"],["lui / lei","-à"],["noi","-emo"],["voi","-ete"],["loro","-anno"]];
@@ -2332,8 +2338,7 @@ function renderItalianAppliedTopic(category, index, locale) {
   }
   if (category === "Expresiones" && index === 5) {
     return '<p class="theory-slide-text">Para preguntar la hora se usa <em>Che ora è?</em> o <em>Che ore sono?</em>. La hora va precedida por el artículo en singular o plural según corresponda.</p>' +
-      bilingualTable("theory-vocabulary-table",["Italiano","Español"],[["È l’una.","Es la una."],["Sono le due.","Son las dos."],["Sono le dodici.","Son las doce."],["È mezzogiorno.","Es mediodía."],["È mezzanotte.","Es medianoche."]]) +
-      '<h3>Ejemplos</h3>' + examplesTable([["Sono le tre e un quarto.","Son las tres y cuarto."],["Sono le quattro e mezza.","Son las cuatro y media."],["Sono le cinque meno un quarto.","Son las cinco menos cuarto."],["Il treno parte alle otto.","El tren sale a las ocho."],["A che ora lavori?","¿A qué hora trabajas?"]]);
+      '<h3>Ejemplos</h3>' + examplesTable([["È l’una.","Es la una."],["Sono le due.","Son las dos."],["Sono le dodici.","Son las doce."],["È mezzogiorno.","Es mediodía."],["È mezzanotte.","Es medianoche."],["Sono le tre e un quarto.","Son las tres y cuarto."],["Sono le quattro e mezza.","Son las cuatro y media."],["Sono le cinque meno un quarto.","Son las cinco menos cuarto."],["Il treno parte alle otto.","El tren sale a las ocho."],["A che ora lavori?","¿A qué hora trabajas?"]]);
   }
   if (category === "Expresiones" && index >= 0 && index <= 3) {
     const expressions = [
@@ -2348,7 +2353,7 @@ function renderItalianAppliedTopic(category, index, locale) {
       "Pregunta por el estado de alguien y responde. «Come stai?» y «Come sta?» expresan el mismo mensaje en trato informal y formal.",
       "Para la edad se usa «avere» (tener). El origen puede expresarse con «essere di» (ser de) o «venire da» (venir de). «Hai / sei» se usa en trato informal; «ha / è» corresponde al tratamiento formal «Lei»."
     ];
-    return '<p class="theory-slide-text">' + introductions[index] + '</p><h3>Ejemplos</h3><table class="theory-pronoun-table theory-bilingual-table' + (index === 0 ? ' theory-greetings-table' : '') + (index === 3 ? ' theory-age-origin-table' : '') + '"><thead><tr><th>Italiano</th><th>Español</th></tr></thead><tbody>' + rows(expressions[index]) + '</tbody></table>';
+    return '<p class="theory-slide-text">' + introductions[index] + '</p><h3>Ejemplos</h3><table class="theory-pronoun-table theory-bilingual-table theory-examples-table' + (index === 0 ? ' theory-greetings-table' : '') + (index === 3 ? ' theory-age-origin-table' : '') + '"><thead><tr><th>Italiano</th><th>Español</th></tr></thead><tbody>' + rows(expressions[index]) + '</tbody></table>';
   }
   return null;
 }
