@@ -578,8 +578,8 @@ try {
       assert.ok(await pastTables.evaluateAll(tables=>tables.every(table=>table.parentElement.classList.contains("theory-table-scroll") && table.parentElement.scrollWidth>=table.scrollWidth-1)),"past tables must expose their complete intrinsic width through an independent horizontal scroller");
       const pastColumnWidths=await pastTables.evaluateAll(tables=>tables.map(table=>[...table.querySelectorAll("thead th")].map(cell=>cell.getBoundingClientRect().width)));
       assert.ok(pastColumnWidths[0][2]>pastColumnWidths[0][0] && pastColumnWidths[0][2]>pastColumnWidths[0][1],"past formation table should give the longer example column more width");
-      assert.ok(pastColumnWidths[1][1]>pastColumnWidths[1][0],"past auxiliary table should give the example column more width");
-      assert.ok(pastColumnWidths[2].every(width=>width>0),"past participle columns should retain measurable intrinsic widths");
+      assert.ok(pastColumnWidths[1].every(width=>width>0),"past participle columns should retain measurable intrinsic widths");
+      assert.ok(pastColumnWidths[2][1]>pastColumnWidths[2][0] && pastColumnWidths[2][2]>pastColumnWidths[2][0],"the consolidated past examples table should give both language columns more width than its usage label");
       const participleExample=body.locator(".theory-reference-table tbody tr").first().locator("td").nth(2);
       assert.equal(await participleExample.locator(".theory-target-tap").count(),2,"infinitive and participle separated by an arrow should be independently pronounceable");
       assert.equal(await participleExample.locator(".theory-variant-separator").first().getAttribute("data-separator"),"→","the original arrow separator should remain visible");
