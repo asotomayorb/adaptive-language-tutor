@@ -497,3 +497,10 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 - Render Preview LIVE: deploy automático verificado para los cambios de interfaz; el último código UI está publicado en Preview. 
 - No se modificaron dependencias, variables de entorno ni comandos de build/start (`npm install` / `npm start`).
 - Estado: [COMPLETADO: cambios implementados, Tests y Browser E2E aprobados y Preview LIVE; revisión visual/táctil Android pendiente].
+
+## 03-12-2026 — Paleta Por defecto azul monocolor e iconos de categorías
+- Solicitud: conservar las paletas existentes, añadir al inicio del selector «Por defecto» en azul monocolor y cambiar el libro SVG a rojo y los globos de diálogo a café.
+- Implementación: Por defecto queda como selección inicial para usuarios sin preferencia; Naranjo, Verde y Azul se conservan. La nueva paleta usa azules tonales en jerarquía, encabezados/filas de tablas, estados activos y títulos; el nivel del árbol usa azul oscuro con texto blanco legible. Los iconos SVG de Gramática y Expresiones usan rojo y café; ABC mantiene sus letras multicolor.
+- Archivos de código: `index.html`, `src/app.js`, `src/styles.css`, `src/theory-polish.css`, `tests/browser/e2e.js`. Documentación: `PRODUCT_SPEC.md`, `HUMAN_TEST_PLAN.md`, `PROJECT_STATUS.md` y `README.md`.
+- Validación y Render: pendientes para este cambio.
+- Estado: [PENDIENTE: ejecutar CI/E2E, confirmar Preview Render LIVE y completar revisión visual Android].
