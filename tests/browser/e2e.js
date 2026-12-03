@@ -36,7 +36,7 @@ async function assertExampleTableScheme(body) {
     }));
     assert.equal(metrics.width,"4px","every example table in every subtopic should use the Option 1 left accent");
     assert.equal(metrics.style,"solid","example accent should be a solid edge");
-    assert.notEqual(metrics.color,"rgba(0, 0, 0, 0)","example accent should remain visible");
+    assert.equal(metrics.color,"rgb(209, 138, 56)","every examples table should use the shared Naranjo accent");
     if(metrics.even) assert.equal(metrics.even,"rgb(255, 248, 240)","example tables should use a subtle alternating row tint");
   }
 }
