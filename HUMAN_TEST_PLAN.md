@@ -230,3 +230,9 @@
 - [ ] En todos los subtemas de todas las unidades, revisar las tablas de ejemplos: acento lateral de 4 px y alternancia sutil de filas.
 - [ ] Confirmar que las tablas normales de referencia no adquieren el acento ni la alternancia.
 - [ ] Repetir en paletas Estándar y Verde, escritorio y Android vertical.
+
+## 03-12-2026 — Revisión visual de tablas (pendiente de publicación)
+- Verificar Presente habitual: todas las celdas de terminaciones con el mismo fondo; encabezados con la misma tipografía que las tablas de referencia; separadores verticales conservados.
+- Verificar ejemplos de aplicación de Presente y Futuro: sin tarjeta exterior de fondo tenue, padding o borde redondeado; título y nota conservados; esquema 1 visible directamente en la tabla.
+- Verificar ejemplos de adjetivos: sin tarjeta exterior redundante.
+- Pendiente: revisar la versión LIVE de Render y hacer prueba visual en móvil después del despliegue.
