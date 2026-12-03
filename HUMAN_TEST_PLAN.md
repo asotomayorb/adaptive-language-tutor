@@ -451,9 +451,9 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 - Verificar que los controles de paleta permanezcan en la misma posición respecto del audio tanto en la cabecera general como en el detalle.
 
 
-## Verificación de tres paletas, jerarquía y categorías (03-12-2026)
-- Abrir el selector de colores y comprobar las tres opciones: Naranjo, Verde y Azul. Cambiar entre ellas y recargar para comprobar persistencia individual; la opción inicial para perfiles sin preferencia sigue siendo Naranjo.
-- En Azul comprobar fondo frío, títulos azules, navegación activa y jerarquía. Confirmar que Naranjo y Verde conservan sus colores anteriores.
+## Verificación de cuatro paletas, jerarquía y categorías (03-12-2026)
+- Abrir el selector de colores y comprobar las cuatro opciones en este orden: Por defecto, Naranjo, Verde y Azul. Por defecto debe ser la selección inicial de perfiles sin preferencia y persistir tras recargar.
+- En Por defecto comprobar azul monocolor, título de nivel en azul oscuro legible, unidades y estados activos en azules más claros, encabezados y filas alternas de tablas coordinados. En Azul comprobar que se conserva la paleta azul anterior. Confirmar que Naranjo y Verde conservan sus colores anteriores.
 - Confirmar que la jerarquía visible se lee Nivel → Unidad → Tema, sin la nomenclatura anterior en títulos, contador o accesibilidad.
-- Abrir un tema de cada categoría: ABC muestra a/b/c en azul/naranja/verde; Gramática muestra el libro azul; Expresiones muestra globos violetas. Verificar los mismos colores en el árbol y en el detalle.
+- Abrir un tema de cada categoría: ABC muestra a/b/c en azul/naranja/verde; Gramática muestra el libro rojo; Expresiones muestra globos café. Verificar los mismos colores en el árbol y en el detalle.
 - Confirmar que la ruta del detalle muestra el nivel y, al comienzo del segmento de unidad, su número: «Nivel A1 > Unidad 2 · Datos personales y entorno».
