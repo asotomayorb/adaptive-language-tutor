@@ -422,6 +422,7 @@ try {
     assert.ok(await examplesTables.count()<=1,"each subtopic should consolidate its examples into one bilingual table");
     const exampleHeadings=(await body.locator("h3").allInnerTexts()).map(value=>value.trim());
     assert.equal(exampleHeadings.some(value=>/^Ejemplos de\b/i.test(value)),false,"example sections should use the concise title Ejemplos");
+    if(await examplesTables.count()>0) assert.ok(exampleHeadings.includes("Ejemplos"),"a subtopic with an examples table should label its section Ejemplos");
 
     if(check.title==="Presente habitual") {
       const presentTable=body.locator("table.theory-present-endings-table");
