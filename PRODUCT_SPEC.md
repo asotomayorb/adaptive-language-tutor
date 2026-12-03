@@ -267,3 +267,12 @@ Estos módulos permanecen temporalmente inaccesibles desde la navegación y en e
 - En tablas de Artículos y adjetivos, el cuerpo completo —incluidos párrafos o fragmentos anidados en celdas— usa 15 px, igual que el texto explicativo fuera de tablas; solo los encabezados conservan 14 px.
 - Los separadores verticales de la tabla de terminaciones del presente son una sola línea sólida de 1 px, sin sombra interior.
 - Las explicaciones de terminaciones de Presente habitual y Futuro simple se integran en sus introducciones cuando preparan la lectura de las tablas. No se presentan como tarjetas o notas sombreadas al pie.
+
+
+### Consolidación y rotulación de ejemplos (03-12-2026)
+- Cada subtema presenta como máximo una tabla bilingüe de ejemplos; cuando existen ejemplos de aplicación y ejemplos contextuales, se combinan en una única tabla.
+- El título de la sección debe ser exactamente «Ejemplos». Evitar variantes como «Ejemplos de aplicación», «Ejemplos de rutina», «Ejemplos de uso» o «Ejemplos de fecha».
+- Los encabezados de columna usan «Ejemplo» en singular cuando corresponde, no «Ejemplo aplicado».
+- Presente habitual: una tabla de nueve filas que reúne seis aplicaciones de conjugación y tres ejemplos de rutina.
+- Futuro simple: una tabla de nueve filas que reúne seis aplicaciones de terminaciones y tres ejemplos contextuales, manteniendo aparte la tabla de terminaciones y la explicación de raíces irregulares.
+- El cuerpo de las tablas de Artículos y adjetivos y de Avere debe usar el mismo tamaño tipográfico de 15 px; sus encabezados conservan 14 px.
