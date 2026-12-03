@@ -2,46 +2,16 @@
 
 ## Estado actual verificado (03-12-2026)
 - Rama funcional única: `feature/mobile-bottom-navigation`.
-- Checkpoint anterior conservado: `checkpoint/palette-and-table-refinement-2026-12-01`, commit `c496af6985659b9e301e430064fd5d8590d5329d`.
+- Checkpoint fijado con autorización del usuario: `checkpoint/palette-and-table-refinement-2026-12-01` apunta al estado anterior a esta iteración, `3aeac32dca74aea3bc8a3741eb8850d28a6159dc`. El punto previo `c496af6985659b9e301e430064fd5d8590d5329d` queda documentado como respaldo anterior.
 - Jerarquía de Teoría: **Nivel → Unidad → Tema**; la ruta muestra el nivel y la unidad numerada al comienzo del segmento de unidad.
-- Paletas disponibles: Naranjo (inicial), Verde y Azul (recuperada como tercera opción); la selección persiste al recargar.
-- Iconos de categorías: ABC multicolor (a azul, b naranja, c verde), libro azul y globos violetas, en árbol y detalle.
+- Paletas: Por defecto (azul monocolor, inicial), Naranjo, Verde y Azul; las cuatro persisten al recargar.
+- Encabezados de tablas en Por defecto: gradientes monocolor azul claro-oscuro.
+- Iconos de categorías en árbol y detalle: ABC con a azul `#2F6E9E`, b naranja `#D97736`, c verde `#2E8B65`; libro rojo `#C62828`; globos café `#795548`.
 - Contenido: Unidades 1–3 desarrolladas; Unidades 4–6 conservan títulos y jerarquía, sin cuerpos didácticos.
-- Tests aprobados [47149510358](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47149510358) y Browser E2E aprobado [47149508690](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47149508690) para el commit de código `b6fb97771a5a8c71b12bad780301d9d331a15634`. El commit posterior `344f04f` actualiza solo documentación; sus workflows se ejecutan nuevamente.
-- Render Preview: interfaz de paletas, jerarquía e iconos LIVE en deploy `dep-dc8pdqa80fic73cakgm0`, commit `b6fb97771a5a8c71b12bad780301d9d331a15634`. El despliegue del commit documental más reciente está en curso.
+- Tests `npm run check` + `npm test` aprobados [47200446706](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47200446706); Browser E2E aprobado [47200446616](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47200446616), ambos para el commit `45495649025888911baa8b665cd2e2f3fbdd1219`.
+- Render Preview LIVE: deploy `dep-dc8tclv2jvos73clcdq0`, commit `45495649025888911baa8b665cd2e2f3fbdd1219`.
 - Sin cambios de dependencias, variables de entorno ni comandos build/start.
-- Pendiente: revisión visual y táctil humana en Android de las tres paletas, iconos y ruta compacta.
-
-
-## Estado actual verificado (03-12-2026)
-- Rama funcional única: `feature/mobile-bottom-navigation`.
-- Checkpoint anterior conservado: `checkpoint/palette-and-table-refinement-2026-12-01`, commit `c496af6985659b9e301e430064fd5d8590d5329d`.
-- Teoría: jerarquía **Nivel → Unidad → Tema**; el detalle muestra la ruta con la unidad numerada al inicio.
-- Apariencias disponibles: Naranjo (inicial), Verde y Azul (recuperada como tercera opción). Las tres selecciones persisten al recargar.
-- Categorías: ABC multicolor (a azul, b naranja, c verde), libro azul y globos de diálogo violetas; colores aplicados en árbol y detalle.
-- Contenido desarrollado: Unidades 1–3. Unidades 4–6 conservan títulos y jerarquía, sin cuerpos didácticos.
-- Pendiente de esta iteración: CI, Browser E2E, deploy LIVE y revisión visual/táctil en Android.
-- Sin cambios previstos de dependencias, variables de entorno ni comandos build/start.
-
-
-## Estado actual verificado (03-12-2026)
-- Rama funcional única: `feature/mobile-bottom-navigation`.
-- Checkpoint anterior conservado: `checkpoint/palette-and-table-refinement-2026-12-01`, commit `c496af6985659b9e301e430064fd5d8590d5329d`.
-- Solicitud en curso: mantener Naranjo y Verde, añadir Azul como tercera paleta; colores independientes para ABC/libro/globos; nomenclatura Nivel → Unidad → Tema; numeración de unidad en la ruta del tema.
-- Teoría: Unidades 1–3 desarrolladas; Unidades 4–6 conservan estructura sin cuerpos didácticos.
-- Pendiente de validación: CI, Browser E2E, deploy LIVE y revisión visual/táctil Android de las tres paletas e iconos.
-- Sin cambios previstos de dependencias, variables de entorno ni comandos build/start.
-
-
-## Estado actual verificado (03-12-2026)
-- Rama funcional única: `feature/mobile-bottom-navigation`.
-- Checkpoint guardado por solicitud del usuario antes de esta iteración: referencia `checkpoint/palette-and-table-refinement-2026-12-01`, commit `c496af6985659b9e301e430064fd5d8590d5329d`. Se conserva sin sobrescribirlo con los cambios posteriores.
-- Teoría: todos los temas desarrollados usan el contenedor común, introducción, secciones de referencia, jerarquía tipográfica y reglas de tablas. Unidades 1–3 conservan sus contenidos; Unidades 4–6 siguen sin cuerpos didácticos.
-- Paleta principal restaurada como «Naranjo» en toda la aplicación; «Verde» continúa como alternativa persistente. Las tablas de ejemplos comparten acento lateral naranjo y alternancia suave; las tablas de referencia mantienen su formato común.
-- Validación para el código/pruebas `e7849c4e3bb7d6b66a422991c0a6fef8e6f07d18`: Tests aprobados [47135253390](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47135253390) y Browser E2E aprobado [47135253566](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47135253566).
-- Render Preview: interfaz Naranjo LIVE en deploy `dep-dc8oc8tpu2hs73dqt5gg`, commit `3749ffa9edaca0aedbfd5b6821dd9aa3c7d05b96`. El último commit de pruebas posterior no altera la interfaz; README y este documento volverán a desplegarse por auto-deploy.
-- No se modificaron dependencias, variables de entorno ni comandos de build/start (`npm install` / `npm start`).
-- Pendiente: revisión visual y táctil humana en Android de la estructura común, tablas y ambas paletas. CI/E2E no sustituye esta comprobación.
+- Pendiente: revisión visual y táctil humana en Android de las cuatro paletas, gradientes de tablas e iconos.
 - Las entradas históricas siguientes documentan iteraciones anteriores; para el estado vigente prevalece este resumen y el HEAD real.
 
 
@@ -512,4 +482,5 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 - Solicitud: aplicar gradiente monocolor azul claro-oscuro a encabezados de tablas en Por defecto y consolidar un esquema de iconos distinto por categoría: ABC azul/naranja/verde, libro rojo y diálogo café.
 - Implementación: los encabezados de tablas Por defecto usan gradientes azules por columna; el mismo esquema de categorías se fuerza en árbol y detalle.
 - Archivos: `src/theory-polish.css`, `tests/browser/e2e.js`, `PRODUCT_SPEC.md`, `HUMAN_TEST_PLAN.md`, `PROJECT_STATUS.md` y `README.md`.
-- Estado: [PENDIENTE: ejecutar CI/E2E, confirmar Render LIVE y revisión visual Android].
+- CI Tests [47200446706](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47200446706) y Browser E2E [47200446616](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47200446616) aprobados para `45495649025888911baa8b665cd2e2f3fbdd1219`; Render Preview LIVE en `dep-dc8tclv2jvos73clcdq0`.
+- Estado: [COMPLETADO: gradientes e iconos implementados, CI/E2E aprobados y Render LIVE; revisión visual humana Android pendiente].
