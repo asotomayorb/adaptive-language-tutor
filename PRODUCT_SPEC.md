@@ -276,3 +276,10 @@ Estos módulos permanecen temporalmente inaccesibles desde la navegación y en e
 - Presente habitual: una tabla de nueve filas que reúne seis aplicaciones de conjugación y tres ejemplos de rutina.
 - Futuro simple: una tabla de nueve filas que reúne seis aplicaciones de terminaciones y tres ejemplos contextuales, manteniendo aparte la tabla de terminaciones y la explicación de raíces irregulares.
 - El cuerpo de las tablas de Artículos y adjetivos y de Avere debe usar el mismo tamaño tipográfico de 15 px; sus encabezados conservan 14 px.
+
+
+### Passato prossimo y expresiones: ubicación y formato de ejemplos (03-12-2026)
+- La explicación para elegir entre los auxiliares `avere` y `essere` forma parte de la introducción del subtema «Pasado (passato prossimo)»; no se presenta como un bloque separado entre las tablas.
+- La tabla que ilustra ambos auxiliares se integra en la sección «Ejemplos», junto con los ejemplos contextuales, en una sola tabla con columnas Uso / Italiano / Español y el esquema visual 1 de ejemplos.
+- Todos los subtemas desarrollados de la categoría Expresiones usan el esquema visual 1 en su tabla «Ejemplos».
+- En «La hora», las formas básicas de decir la hora y los ejemplos contextualizados se reúnen en una única tabla bilingüe de diez filas bajo el título «Ejemplos»; no se conserva una tabla de referencia separada.
