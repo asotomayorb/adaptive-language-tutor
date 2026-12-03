@@ -1963,18 +1963,18 @@ function closeSessionAndReturn() {
 const colorThemePicker = $("color-theme-picker");
 const colorThemeStorageKey = "adaptive-language-tutor.color-theme";
 function applyColorTheme(theme, persist = false) {
-  const selectedTheme = theme === "verde" || theme === "azul" ? theme : "default";
+  const selectedTheme = ["por-defecto","verde","azul"].includes(theme) ? theme : "default";
   document.body.dataset.colorTheme = selectedTheme;
   document.querySelectorAll("[data-color-theme-choice]").forEach(button => {
     button.classList.toggle("selected", button.dataset.colorThemeChoice === selectedTheme);
     button.setAttribute("aria-pressed", String(button.dataset.colorThemeChoice === selectedTheme));
   });
-  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", selectedTheme === "verde" ? "#EAF3F0" : selectedTheme === "azul" ? "#f3f5f8" : "#FBF7F2");
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", selectedTheme === "por-defecto" || selectedTheme === "azul" ? "#F3F6FA" : selectedTheme === "verde" ? "#EAF3F0" : "#FBF7F2");
   if (persist) {
     try { localStorage.setItem(colorThemeStorageKey, selectedTheme); } catch {}
   }
 }
-applyColorTheme(localStorage.getItem(colorThemeStorageKey));
+applyColorTheme(localStorage.getItem(colorThemeStorageKey) || "por-defecto");
 function openColorThemePicker() {
   if (colorThemePicker && !colorThemePicker.open) colorThemePicker.showModal();
 }
