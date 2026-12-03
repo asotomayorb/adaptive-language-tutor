@@ -84,7 +84,7 @@ La navegación vigente es:
 ### Detalle de tema
 
 - La cabecera interna contiene retorno a la izquierda, «Teoría» centrado y un interruptor global de audio a la derecha. Este interruptor solo habilita/deshabilita la pronunciación táctil; no reproduce el contenido ni sustituye el toque sobre el texto italiano.
-- Debajo de la cabecera, la ruta breve Nivel > Unidad ocupa una fila propia. El contador de temas (por ejemplo, 3/4) se alinea al extremo derecho de esa misma fila, no junto al título del tema. La categoría e icono aparecen debajo de la ruta y el título del tema en la línea siguiente.
+- Debajo de la cabecera, la ruta breve Nivel > Unidad ocupa una fila propia; el segmento de unidad comienza con su número (por ejemplo, «Nivel A1 > Unidad 2 · Datos personales y entorno»). El contador de temas (por ejemplo, 3/4) se alinea al extremo derecho de esa misma fila, no junto al título del tema. La categoría e icono aparecen debajo de la ruta y el título del tema en la línea siguiente.
 - El bloque superior del detalle permanece fijo durante el desplazamiento; el contenido se desplaza debajo y no debe quedar oculto.
 - La flecha de retorno es el único control de regreso del detalle. Devuelve al árbol y conserva expandida la unidad de origen.
 - La navegación Anterior/Siguiente permanece disponible al final del contenido, con área táctil suficiente. El área desplazable reserva al menos 170 px de espacio inferior para que el último elemento no quede cubierto por los controles.
