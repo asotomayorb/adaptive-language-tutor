@@ -444,3 +444,12 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 - Render Preview LIVE: deploy `dep-dc8moad510gc739dkjv0`, commit `701443f53a0ed57c3745dc31bd580582e013edbc`. El README/documentación posterior se sincroniza automáticamente; no modifica la interfaz.
 - No se modificaron dependencias, variables de entorno ni comandos de build/start (`npm install` / `npm start`).
 - Estado: [COMPLETADO: implementación, Tests y Browser E2E aprobados y Preview LIVE; revisión visual/táctil humana en Android pendiente].
+
+
+## 03-12-2026 — Simplificación de introducciones y tabla de pasado
+- Passato prossimo: se eliminó la columna «Uso» de la tabla «Ejemplos»; quedan únicamente Italiano / Español y se conservan cinco filas.
+- Introducciones: se revisaron los textos de los subtemas desarrollados de Gramática, Vocabulario y Expresiones. Se acortaron o reorganizaron las explicaciones de pronombres, essere/stare, artículos, adjetivos, países, presente, avere, fare/andare, pasado, futuro, familia, profesiones, rutinas, fechas, edad/procedencia y hora. Se quitó la mención curricular «En A1» del futuro.
+- Se conservaron las reglas necesarias para interpretar las tablas; se eliminaron redundancias y comentarios de planificación didáctica.
+- Archivos: `src/app.js`, `tests/browser/e2e.js`, `PRODUCT_SPEC.md`, `HUMAN_TEST_PLAN.md` y este `PROJECT_STATUS.md`; README se actualizará una sola vez al cierre.
+- Validación y despliegue de esta iteración: pendientes.
+- Estado: [PENDIENTE: ejecutar Tests y Browser E2E, verificar Render LIVE y solicitar revisión visual Android].
