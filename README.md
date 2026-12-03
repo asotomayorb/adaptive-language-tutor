@@ -318,3 +318,17 @@ La app queda en http://localhost:3000; desarrollo: npm run dev. El smoke test di
 - No se modificaron dependencias, variables de entorno ni comandos build/start (`npm install` / `npm start`). Auto-deploy por commit sigue activo.
 - Pendiente: revisión visual y táctil humana en Android, especialmente el formato de las tablas de ejemplos y la lectura de la tabla fusionada de «La hora».
 - **Estado: [COMPLETADO: implementación, Tests y Browser E2E aprobados; cambios de interfaz LIVE en Preview; revisión visual Android pendiente].**
+
+
+## 03-12-2026 — Simplificación de introducciones y tabla de passato prossimo
+- **Checkpoint fijado antes de esta iteración por autorización del usuario:** se actualizó la referencia existente `checkpoint/palette-and-table-refinement-2026-12-01` al HEAD previo `e325d0843e828e7a206d064905cf407ff13fcb9a`. Se conserva la rama funcional única `feature/mobile-bottom-navigation`; no se crearon ramas adicionales.
+- Passato prossimo: la tabla «Ejemplos» ya no incluye la columna «Uso»; conserva solo Italiano / Español y las cinco filas de ejemplos.
+- Introducciones revisadas y resumidas en los subtemas desarrollados: Pronombres y ser/estar; Artículos y concordancia; Artículos y adjetivos; Países e idiomas; Presente habitual; Avere; Fare y andare; Passato prossimo; Futuro simple; Familia; Profesiones; Rutinas y lugares; Días y fechas; Rutinas diarias; La hora; Decir el nombre; Cómo estás; Edad y procedencia.
+- Se mantuvieron las reglas didácticas necesarias para interpretar las tablas (terminaciones, formación de raíz, elección del auxiliar y concordancia). Se eliminaron repeticiones y comentarios de planificación curricular, incluida la referencia «En A1» del futuro.
+- Archivos de implementación: `src/app.js`, `tests/browser/e2e.js`. Documentación: `PRODUCT_SPEC.md`, `PROJECT_STATUS.md`, `HUMAN_TEST_PLAN.md` y este `README.md`.
+- Commits principales: interfaz `baeaa061b80fe4804371076fe4722b3df5699536`; pruebas `1fadae02267ecf7f05ba5e1ee0f6895e42488f62`, `9051da2e253cdbee7f00aa5f4aee0e37414533a9`, `3b6289864de443f018d649bcd910d8a3037c2dfa`, `e20013d92c8ec4ce36f8431c372d2b1c3332aa94`; especificación `9841fefb048a39448b39f40de75d5ef4974a25ce`; plan humano `6028558cdfa162e77a5b92b5ccff884fd8040b2b`; estado técnico `96329b1ef8879b034dab827e7ed873814de3ccb7`.
+- Validación para el código y pruebas `e20013d92c8ec4ce36f8431c372d2b1c3332aa94`: Tests aprobados ([47125972030](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47125972030)); Browser E2E aprobado ([47125972002](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47125972002)). E2E comprueba la longitud y limpieza de las introducciones, la eliminación del comentario «En A1», la explicación de los auxiliares y las dos columnas de la tabla de pasado.
+- Render Preview LIVE: deploy `dep-dc8nmclg1s2s73eeahpg`, commit `e20013d92c8ec4ce36f8431c372d2b1c3332aa94`, incluye la interfaz actualizada. El commit de documentación `96329b1` se está desplegando automáticamente; no modifica la interfaz.
+- No se modificaron dependencias, variables de entorno ni comandos de build/start (`npm install` / `npm start`).
+- Pendiente únicamente: revisión visual y táctil humana en Android para confirmar la legibilidad de las introducciones resumidas y de la tabla bilingüe de pasado.
+- **Estado: [COMPLETADO: implementación, Tests y Browser E2E aprobados; interfaz LIVE en Preview; revisión visual Android pendiente].**
