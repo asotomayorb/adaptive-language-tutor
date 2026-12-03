@@ -925,3 +925,15 @@ body[data-color-theme="por-defecto"] #screen-theory #theory-description .theory-
 body[data-color-theme="por-defecto"] #screen-theory #theory-description .theory-content-section table thead th{
   color:#17365A!important;
 }
+
+/* 03-12-2026: hard override for Por defecto; reset background-image too. */
+body[data-color-theme="por-defecto"] #screen-theory #theory-description table thead,
+body[data-color-theme="por-defecto"] #screen-theory #theory-description table thead tr,
+body[data-color-theme="por-defecto"] #screen-theory #theory-description table thead th{
+  background-color:#BFD4EA!important;
+  background-image:none!important;
+}
+body[data-color-theme="por-defecto"] #screen-theory #theory-description table thead th{
+  color:#17365A!important;
+  -webkit-text-fill-color:#17365A!important;
+}
