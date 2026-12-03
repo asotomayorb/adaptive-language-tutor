@@ -831,7 +831,7 @@ body[data-color-theme="verde"] #screen-theory #theory-description .theory-table-
 /* 03-12-2026: unify every Theory table header and increase lateral cell breathing room.
    Content-led auto layout and normal word wrapping remain primary; each table keeps
    its own horizontal scroller as a fallback for genuinely unbreakable content. */
-#screen-theory #theory-description .theory-table-scroll>table thead th{
+body[data-color-theme] #screen-theory #theory-description .theory-table-scroll>table[class] thead th{
   background:#dfe6ef!important;
   color:#203b5b!important;
 }
