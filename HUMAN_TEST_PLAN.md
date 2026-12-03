@@ -425,3 +425,11 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 - [ ] Futuro simple: confirmar que existe una sola tabla titulada «Ejemplos», con seis aplicaciones y tres ejemplos contextuales.
 - [ ] Revisar el resto de subtemas: cada sección de ejemplos debe titularse exactamente «Ejemplos» y no debe haber más de una tabla de ejemplos por subtema.
 - [ ] Verificar legibilidad, jerarquía y desplazamiento de las tablas en Android.
+
+
+## Passato prossimo y formato de ejemplos — 03-12-2026
+- [ ] Pasado: comprobar que la elección entre `avere` y `essere` está explicada en la introducción.
+- [ ] Pasado: comprobar que la tabla de auxiliares está dentro de «Ejemplos», unificada con los ejemplos contextuales y con traducción española.
+- [ ] Expresiones: comprobar que las tablas de Saludos y despedidas, Decir el nombre, Cómo estás y Edad y procedencia usan el acento lateral y la alternancia suave del esquema visual 1.
+- [ ] La hora: comprobar que las cinco expresiones básicas y los cinco ejemplos contextuales aparecen juntos en una única tabla «Ejemplos».
+- [ ] Verificar en Android que las tablas conservan el tamaño de texto común, el ajuste por palabras completas y el scroll horizontal solo cuando sea imprescindible.
