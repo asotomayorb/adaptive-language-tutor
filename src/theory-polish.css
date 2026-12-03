@@ -872,3 +872,21 @@ body[data-color-theme] #screen-theory #theory-description .theory-table-scroll>t
 #screen-theory #theory-description .theory-example .theory-table-scroll>table tbody tr:nth-child(even) td{
   background:#FFF8F0!important;
 }
+
+
+/* Category illustrations: distinct semantic colors in both hierarchy and topic detail. */
+#screen-theory .theory-tree-category-icon{filter:none!important;opacity:1!important}
+#screen-theory .theory-category-icon--grammar{color:#2F6E9E!important}
+#screen-theory .theory-category-icon--expressions{color:#8A5AB5!important}
+#screen-theory .theory-category-icon--vocabulary{color:#40556E!important}
+#screen-theory .theory-category-icon .category-icon-svg{
+  display:block;width:20px;height:20px;fill:none!important;stroke:currentColor!important;
+  stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;
+}
+#screen-theory .theory-category-icon--grammar .category-icon-svg{color:#2F6E9E!important}
+#screen-theory .theory-category-icon--expressions .category-icon-svg{color:#8A5AB5!important}
+#screen-theory .vocabulary-abc-glyph{gap:0;letter-spacing:-1.4px}
+#screen-theory .vocabulary-abc-glyph .abc-letter{font-weight:850}
+#screen-theory .vocabulary-abc-glyph .abc-letter-a{color:#2F6E9E!important}
+#screen-theory .vocabulary-abc-glyph .abc-letter-b{color:#D97736!important}
+#screen-theory .vocabulary-abc-glyph .abc-letter-c{color:#2E8B65!important}
