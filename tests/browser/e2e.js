@@ -282,11 +282,12 @@ try {
   assert.equal(await unitRows.nth(0).getAttribute("aria-expanded"), "false", "opening another unit should collapse the previous one");
   assert.equal(await unitRows.nth(1).getAttribute("aria-expanded"), "true", "the newly selected unit should be expanded");
   const unitTwoTopics = page.locator("#theory-tree .theory-tree-topic");
-  assert.deepEqual(await unitTwoTopics.locator(".theory-tree-topic-name").allInnerTexts(), ["Países e idiomas","Artículos y concordancia","Artículos y adjetivos","Edad y procedencia"], "Unit 2 should retain its four planned subtopics");
+  assert.deepEqual(await unitTwoTopics.locator(".theory-tree-topic-name").allInnerTexts(), ["Países e idiomas","Artículos y concordancia","Artículos y adjetivos","Avere: expresar edad y posesión","Edad y procedencia"], "Unit 2 should include a dedicated Avere conjugation subtopic");
   const unitTwoChecks = [
     {title:"Países e idiomas", terms:["(Italia)","italiano"]},
     {title:"Artículos y concordancia", terms:["Artículos definidos","Artículos indefinidos","lo","masculino","gli","z, gn, ps o x","un’","femenino","il libro","i libri","lo studente","gli studenti","dei libri","degli amici","delle case"]},
     {title:"Artículos y adjetivos", terms:["ragazzo","ragazza","Due ragazzi italiani.","Un ragazzo interessante.","Una ragazza interessante.","Due ragazzi interessanti."]},
+    {title:"Avere: expresar edad y posesión", terms:["Conjugación de avere en presente","io","ho","tu","hai","lui / lei","ha","noi","abbiamo","voi","avete","loro","hanno","Ho vent’anni.","Hai un fratello.","Abbiamo una casa."]},
     {title:"Edad y procedencia", terms:["Quanti anni hai?","Di dove sei?","Ho vent’anni.","Vengo dal Cile.","essere di","venire da"]}
   ];
   for (let i=0;i<unitTwoChecks.length;i++) {
@@ -398,10 +399,11 @@ try {
     {title:"Presente habitual",terms:["Terminaciones","-are","-ere","-ire","-o","-i","-iamo","-ate","-ete","-ite","-a","-e","-ano","-ono","parlare → io parlo","parlo","prendi","parliamo","dorme","Lavoro in ufficio."]},
     {title:"Pasado (passato prossimo)",displayTitle:"Pasado (Passato prossimo (pretérito perfecto compuesto))",terms:["avere","essere","-ato","fatto","Sono arrivata a casa.","Ieri ho studiato italiano."]},
     {title:"Futuro simple",terms:["futuro semplice","Terminación","-ò","-ai","-à","-emo","-ete","-anno","parlare → io parlerò","parlerò","prenderai","sar-","Domani lavorerò da casa."]},
+    {title:"Fare y andare: verbos frecuentes",terms:["Conjugación en presente","faccio","fai","fa","facciamo","fate","fanno","vado","vai","va","andiamo","andate","vanno","Faccio colazione alle sette.","Vado al lavoro in autobus."]},
     {title:"Rutinas diarias",terms:["Mi sveglio alle sette.","Faccio colazione e vado al lavoro.","Vado a letto alle dieci e mezza."]},
     {title:"La hora",terms:["Che ora è?","È l’una.","Sono le due.","e un quarto","meno un quarto","A che ora lavori?"]}
   ];
-  assert.deepEqual(await unitThreeTopics.locator(".theory-tree-topic-name").allInnerTexts(),unitThreeChecks.map(item=>item.title),"Unit 3 should retain the nine planned subtopics in the specified order");
+  assert.deepEqual(await unitThreeTopics.locator(".theory-tree-topic-name").allInnerTexts(),unitThreeChecks.map(item=>item.title),"Unit 3 should include the dedicated conjugation subtopic for fare and andare");
   for(let i=0;i<unitThreeChecks.length;i++){
     await unitThreeTopics.nth(i).click();
     const check=unitThreeChecks[i];
@@ -431,7 +433,8 @@ try {
       assert.deepEqual(spans,[[3],[3],[1,2],[3],[1,1,1],[1,2]],"identical endings should use real merged cells");
       assert.equal(await presentTable.locator(".theory-ending-separator").count(),6,"Option A should separate distinct conjugation columns without splitting merged shared endings");
       const separatorMetrics=await presentTable.locator(".theory-ending-separator").first().evaluate(el=>({width:getComputedStyle(el).borderLeftWidth,style:getComputedStyle(el).borderLeftStyle,color:getComputedStyle(el).borderLeftColor,shadow:getComputedStyle(el).boxShadow}));
-      assert.equal(separatorMetrics.width,"3px","present endings separators should be visibly stronger than the former subtle line");
+      assert.equal(separatorMetrics.width,"1px","present endings separators should be a single fine line");
+       assert.equal(separatorMetrics.shadow,"none","present endings separators should not have a second shaded inset line");
       assert.equal(separatorMetrics.style,"solid","present endings separators should render as solid cell borders");
       assert.notEqual(separatorMetrics.color,"rgba(0, 0, 0, 0)","present endings separators should have a visible color");
       const endingBackgrounds=await presentTable.locator("tbody td:not(:first-child)").evaluateAll(cells=>[...new Set(cells.map(cell=>getComputedStyle(cell).backgroundColor))]);
@@ -444,7 +447,7 @@ try {
 
 
       const separatorStyle=await presentTable.locator(".theory-ending-separator").first().evaluate(el=>getComputedStyle(el).borderLeftWidth);
-      assert.equal(separatorStyle,"3px","Option A should use a clearly visible vertical separator");
+      assert.equal(separatorStyle,"1px","Option A should use a single fine vertical separator");
 
       assert.equal(await presentTable.locator("tbody tr td:first-child .theory-target-tap").count(),7,"all person labels, including both forms of lui/lei, should remain individually pronounceable");
       const applied=body.locator(".theory-conjugation-examples table.theory-examples-table");
@@ -453,7 +456,26 @@ try {
       assert.deepEqual((await applied.locator("thead th").allInnerTexts()).map(value=>value.trim().toLowerCase()),["italiano","español"],"applied examples should preserve the standard bilingual table headings");
       assert.ok((await applied.innerText()).replace(/\s+/g," ").includes("parlare → io parlo"),"examples should demonstrate infinitive-to-conjugated-form application");
       assert.equal(await applied.locator(".theory-target-tap").count(),13,"each Italian example fragment should remain independently pronounceable");
-      assert.ok((await body.locator(".theory-conjugation-note").innerText()).includes("-isc-"),"the -ire -isc- variant should be distinguished from the dormire pattern");
+      assert.ok((await body.locator(".theory-subtopic-intro").innerText()).includes("-isc-"),"the -ire -isc- variant should be explained in the introductory paragraph");
+       assert.equal(await body.locator(".theory-conjugation-note").count(),0,"the present-tense explanation should not remain in a special footnote callout");
+    }
+    if(check.title==="Avere: expresar edad y posesión") {
+      const conjugation=body.locator("table.theory-verb-conjugation-table");
+      assert.equal(await conjugation.count(),1,"Avere should have a dedicated present-tense conjugation table");
+      assert.deepEqual(await conjugation.locator("tbody tr").evaluateAll(rows=>rows.map(row=>row.cells[1].innerText.trim())),["ho","hai","ha","ha","abbiamo","avete","hanno"],"Avere conjugation should include informal and formal third person");
+      assert.ok(content.includes("passato prossimo"),"Avere should be cross-referenced as an auxiliary in the past tense");
+    }
+    if(check.title==="Fare y andare: verbos frecuentes") {
+      const conjugation=body.locator("table.theory-verb-conjugation-table");
+      assert.equal(await conjugation.count(),1,"Fare and andare should share a dedicated conjugation comparison table");
+      assert.deepEqual(await conjugation.locator("tbody tr").evaluateAll(rows=>rows.map(row=>[row.cells[1].innerText.trim(),row.cells[2].innerText.trim()])),[["faccio","vado"],["fai","vai"],["fa","va"],["fa","va"],["facciamo","andiamo"],["fate","andate"],["fanno","vanno"]],"Fare and andare conjugations should include the formal Lei forms");
+    }
+    if(check.title==="Artículos y adjetivos") {
+      const paragraphSizes=await body.locator(".theory-subtopic-intro, .theory-content-section > p").evaluateAll(nodes=>nodes.map(el=>getComputedStyle(el).fontSize));
+      const tableTextSizes=await body.locator("table tbody td, table tbody td *").evaluateAll(nodes=>nodes.map(el=>getComputedStyle(el).fontSize));
+      assert.ok(paragraphSizes.length>0 && paragraphSizes.every(size=>size==="15px"),"Articles and Adjectives paragraphs should use the defined 15px body size");
+      assert.ok(tableTextSizes.length>0 && tableTextSizes.every(size=>size==="15px"),"Articles and Adjectives table text and nested content should match paragraphs at 15px");
+      assert.equal(new Set([...paragraphSizes,...tableTextSizes]).size,1,"Articles and Adjectives prose and table content should share one text size");
     }
     if(check.title==="Profesiones") {
       const feminineTable=body.locator("table.theory-vocabulary-table").first();
@@ -478,7 +500,8 @@ try {
       assert.deepEqual((await futureExamples.locator("thead th").allInnerTexts()).map(value=>value.trim().toLowerCase()),["italiano","español"],"future examples should preserve the standard bilingual table headings");
       assert.ok((await futureExamples.innerText()).replace(/\s+/g," ").includes("parlare → io parlerò"),"future examples should show the infinitive-to-conjugated-form transformation");
       assert.equal(await futureExamples.locator(".theory-target-tap").count(),13,"each future example fragment should remain independently pronounceable");
-      assert.ok((await body.locator(".theory-future-examples .theory-conjugation-note").innerText()).replace(/\s+/g," ").includes("parlare → parler-"),"future note should explain the -are stem vowel change");
+      assert.ok((await body.locator(".theory-subtopic-intro").innerText()).replace(/\s+/g," ").includes("parlare → parler-"),"future stem formation should be explained in the introductory paragraph");
+       assert.equal(await body.locator(".theory-conjugation-note").count(),0,"the future explanation should not remain in a special footnote callout");
       const futureMetrics=await futureTable.evaluate(table=>({
         layout:getComputedStyle(table).tableLayout,
         width:table.getBoundingClientRect().width,
