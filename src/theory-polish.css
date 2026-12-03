@@ -921,9 +921,9 @@ body[data-color-theme="por-defecto"] #screen-theory #theory-description .theory-
 body[data-color-theme="por-defecto"] #screen-theory #theory-description .theory-table-scroll>table thead,
 body[data-color-theme="por-defecto"] #screen-theory #theory-description .theory-table-scroll>table thead tr,
 body[data-color-theme="por-defecto"] #screen-theory #theory-description .theory-table-scroll>table thead th{
-  background:#BFD4EA!important;
-  background-color:#BFD4EA!important;
+  background:#A9C7E5!important;
+  background-color:#A9C7E5!important;
   background-image:none!important;
-  color:#17365A!important;
-  -webkit-text-fill-color:#17365A!important;
+  color:#12365A!important;
+  -webkit-text-fill-color:#12365A!important;
 }
