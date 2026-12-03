@@ -211,6 +211,7 @@ try {
     assert.ok(topicText.includes(unitOneChecks[i].term), "Unit 1 topic should contain its own relevant Italian content");
     assert.ok(topicText.toLowerCase().includes(unitOneChecks[i].paired.toLowerCase()), "Unit 1 topic should include its related variant or concept");
     assert.deepEqual((await page.locator("#theory-description table").first().locator("thead th").allInnerTexts()).map(value => value.toLowerCase()), ["italiano","español"], "bilingual Unit 1 tables should use Italian and Spanish headings");
+    assert.equal(await topicBody.locator("table.theory-examples-table").count(),1,"every Unit 1 expression subtopic should use the established examples-table format");
     if (i === 0) {
       const greetingCell = page.locator("#theory-description table tbody tr").first().locator("td").first();
       assert.equal(await greetingCell.locator(".theory-speech-variant").count(), 2, "paired greeting variants should share one cell with separate speech controls");
@@ -329,6 +330,7 @@ try {
       const widths=await table.locator("thead th").evaluateAll(cells=>cells.map(cell=>cell.getBoundingClientRect().width));
       assert.ok(widths.every(width=>width>0),"table columns should have measurable widths");
     }
+    if(i===4) assert.equal(await body.locator("table.theory-examples-table").count(),1,"Age and origin expressions should use the established examples-table format");
     if(i===1) {
       const articleLayout=await body.locator(".theory-subtopic-content").evaluate(el=>({gap:getComputedStyle(el).gap,margins:[...el.querySelectorAll("table")].map(table=>getComputedStyle(table).margin)}));
       assert.equal(articleLayout.gap,"8px","article subtopic should use compact, consistent spacing between table sections");
@@ -424,6 +426,13 @@ try {
     assert.equal(exampleHeadings.some(value=>/^Ejemplos de\b/i.test(value)),false,"example sections should use the concise title Ejemplos");
     if(await examplesTables.count()>0) assert.ok(exampleHeadings.includes("Ejemplos"),"a subtopic with an examples table should label its section Ejemplos");
 
+    if(check.title==="La hora") {
+      const hourExamples=body.locator("table.theory-examples-table");
+      assert.equal(await body.locator("table").count(),1,"La hora should consolidate the reference and contextual examples into one table");
+      assert.equal(await hourExamples.count(),1,"La hora should use the established examples-table format");
+      assert.equal(await hourExamples.locator("tbody tr").count(),10,"La hora should combine five basic time expressions and five contextual examples");
+      assert.deepEqual((await hourExamples.locator("thead th").allInnerTexts()).map(value=>value.trim().toLowerCase()),["italiano","español"],"La hora should use the standard bilingual example headings");
+    }
     if(check.title==="Presente habitual") {
       const presentTable=body.locator("table.theory-present-endings-table");
       assert.equal(await presentTable.count(),1,"present habitual should show one grouped endings table");
@@ -558,8 +567,14 @@ try {
     }
     if(check.title==="Pasado (passato prossimo)") {
       const pastTables=body.locator("table.theory-past-table");
-      assert.equal(await pastTables.count(),3,"past subtopic should expose all three tables for their dedicated layout checks");
+      assert.equal(await pastTables.count(),3,"past subtopic should retain its participle formation, frequent participles and auxiliary/example tables");
       assert.deepEqual(await pastTables.evaluateAll(tables=>tables.map(table=>getComputedStyle(table).tableLayout)),["auto","auto","auto"],"all Passato prossimo tables should distribute columns automatically from intrinsic content needs");
+      assert.ok((await body.locator(".theory-subtopic-intro").innerText()).includes("La elección del auxiliar depende del verbo"),"auxiliary selection guidance should be part of the introduction");
+      const auxiliaryExamples=body.locator("table.theory-past-auxiliary-table");
+      assert.equal(await auxiliaryExamples.count(),1,"the auxiliary table should be moved into the examples section");
+      assert.equal(await auxiliaryExamples.locator("tbody tr").count(),5,"the examples table should combine both auxiliary demonstrations with three contextual examples");
+      assert.deepEqual((await auxiliaryExamples.locator("thead th").allInnerTexts()).map(value=>value.trim().toLowerCase()),["uso","italiano","español"],"the combined past examples table should identify usage, Italian and Spanish");
+      assert.equal(await body.locator("table.theory-examples-table").count(),1,"Passato prossimo should have one consolidated examples table");
       assert.ok(await pastTables.evaluateAll(tables=>tables.every(table=>table.parentElement.classList.contains("theory-table-scroll") && table.parentElement.scrollWidth>=table.scrollWidth-1)),"past tables must expose their complete intrinsic width through an independent horizontal scroller");
       const pastColumnWidths=await pastTables.evaluateAll(tables=>tables.map(table=>[...table.querySelectorAll("thead th")].map(cell=>cell.getBoundingClientRect().width)));
       assert.ok(pastColumnWidths[0][2]>pastColumnWidths[0][0] && pastColumnWidths[0][2]>pastColumnWidths[0][1],"past formation table should give the longer example column more width");
