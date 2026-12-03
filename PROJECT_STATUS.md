@@ -420,3 +420,13 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 - Validación final para el HEAD `12f01d62ece5317df09696e2ddd3cb752de8a2c0`: `npm run check` y `npm test` aprobados en [47107755718](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47107755718); Browser E2E aprobado en [47107755720](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47107755720). Render Preview LIVE: deploy `dep-dc8m5u8m7kps73ft6c4g`, mismo commit.
 - No se modificaron variables de entorno, dependencias ni comandos/configuración de build (`npm install` / `npm start`).
 - **Estado: [COMPLETADO: implementación, Tests, Browser E2E y Render Preview LIVE; pendiente revisión visual/táctil humana en Android].**
+
+
+## 03-12-2026 — Comparación tipográfica y unificación de ejemplos
+- Checkpoint fijado por autorización del usuario en la referencia existente `checkpoint/palette-and-table-refinement-2026-12-01`, apuntando al HEAD previo `48f167765aa7b0a58fb942ffd5dbbcd60a1977f3`. Se conserva la rama funcional única.
+- Artículos y adjetivos: el texto de las celdas se compara con Avere; ambos deben quedar en 15 px (encabezados 14 px), con aserciones E2E para la igualdad de tamaño.
+- Todas las secciones de ejemplos se titulan «Ejemplos»; se eliminan encabezados «Ejemplos de ...» y variantes «Usos y ejemplos».
+- Presente habitual: se consolida la aplicación de terminaciones y los ejemplos de rutina en una única tabla bilingüe de nueve filas.
+- Futuro simple: se consolidan las aplicaciones de terminaciones y los ejemplos contextuales en una única tabla bilingüe de nueve filas.
+- Se actualizan las pruebas para verificar una sola tabla de ejemplos por subtema, títulos uniformes y tamaño tipográfico de Avere.
+- Validación y Render pendientes para el nuevo HEAD. **Estado: [PENDIENTE: ejecutar validaciones, corregir fallos y confirmar Preview LIVE; revisión visual Android pendiente].**
