@@ -682,7 +682,7 @@ try {
     assert.equal(await page.locator("body").getAttribute("data-color-theme"), "por-defecto", "color chooser should switch to Por defecto");
     const blueHeaderCells=page.locator("#theory-description table thead th");
     const blueHeaderStyles=await blueHeaderCells.evaluateAll(cells=>cells.map(el=>({background:getComputedStyle(el).backgroundColor,image:getComputedStyle(el).backgroundImage,color:getComputedStyle(el).color})));
-    assert.ok(blueHeaderStyles.length>0 && blueHeaderStyles.every(style=>style.background==="rgb(191, 212, 234)" && style.image==="none" && style.color==="rgb(23, 54, 90)"),"Por defecto table headers must use one solid blue fill and darker blue text, without gradients");
+    assert.ok(blueHeaderStyles.length>0 && blueHeaderStyles.every(style=>style.background==="rgb(169, 199, 229)" && style.image==="none" && style.color==="rgb(18, 54, 90)"),"Por defecto table headers must use one solid blue fill and darker blue text, without gradients");
     await page.locator("#appearance-toggle-detail").click();
     await page.locator('[data-color-theme-choice="verde"]').click();
     assert.equal(await page.locator("body").getAttribute("data-color-theme"), "verde", "color chooser should activate green palette");
