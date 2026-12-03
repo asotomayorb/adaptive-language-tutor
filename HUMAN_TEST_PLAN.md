@@ -456,4 +456,4 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 - En Azul comprobar fondo frío, títulos azules, navegación activa y jerarquía. Confirmar que Naranjo y Verde conservan sus colores anteriores.
 - Confirmar que la jerarquía visible se lee Nivel → Unidad → Tema, sin la nomenclatura anterior en títulos, contador o accesibilidad.
 - Abrir un tema de cada categoría: ABC muestra a/b/c en azul/naranja/verde; Gramática muestra el libro azul; Expresiones muestra globos violetas. Verificar los mismos colores en el árbol y en el detalle.
-- Confirmar que la ruta del detalle muestra el nivel y, al comienzo del segmento de unidad, su número: «A1 · Principiante > Unidad 2 · Datos personales y entorno».
+- Confirmar que la ruta del detalle muestra el nivel y, al comienzo del segmento de unidad, su número: «Nivel A1 > Unidad 2 · Datos personales y entorno».
