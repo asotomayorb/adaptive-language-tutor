@@ -77,12 +77,11 @@ async function assertTheoryTypography(page, body) {
       cellWrapping:[...el.querySelectorAll("th,td")].map(cell=>({overflowWrap:getComputedStyle(cell).overflowWrap,wordBreak:getComputedStyle(cell).wordBreak,hyphens:getComputedStyle(cell).hyphens})),
       clientWidth:el.clientWidth,
       scrollWidth:el.scrollWidth,
-      right:el.getBoundingClientRect().right,
-      className:el.className,
+      right:el.getBoundingClientRect().right,      className:el.className,
       scroller:el.parentElement.getBoundingClientRect().toJSON(),
       scrollerScrollWidth:el.parentElement.scrollWidth,
       containerRight:el.parentElement.parentElement.getBoundingClientRect().right,
-      headers:[...el.querySelectorAll("thead th")].map(cell => [getComputedStyle(cell).fontSize,getComputedStyle(cell).paddingTop,getComputedStyle(cell).paddingRight,getComputedStyle(cell).paddingBottom,getComputedStyle(cell).paddingLeft,getComputedStyle(cell).width]),
+      headers:[...el.querySelectorAll("thead th")].map(cell => [getComputedStyle(cell).fontSize,getComputedStyle(cell).paddingTop,getComputedStyle(cell).paddingRight,getComputedStyle(cell).paddingBottom,getComputedStyle(cell).paddingLeft,getComputedStyle(cell).width,getComputedStyle(cell).backgroundColor,getComputedStyle(cell).color]),
       cells:[...el.querySelectorAll("tbody td")].map(cell => ({
         fontSize:getComputedStyle(cell).fontSize,
         fontWeight:getComputedStyle(cell).fontWeight,
@@ -98,8 +97,9 @@ async function assertTheoryTypography(page, body) {
     assert.ok(metrics.scroller.width <= metrics.containerRight - metrics.scroller.left + 1, "table scroller must remain inside the fixed reading viewport");
     assert.ok(metrics.scrollerScrollWidth >= metrics.scrollWidth - 1, "table scroller must expose the table width only when intrinsic unbreakable words exceed the viewport");
     assert.equal(await tables.nth(i).evaluate(el=>el.parentElement.classList.contains("theory-table-scroll")),true,"every Theory table must have its own overflow container; it should scroll only when its unbreakable words cannot fit");
-    const expectedHorizontalPadding="4px";
-    assert.ok(metrics.headers.length > 0 && metrics.headers.every(v => v[0]==="14px" && v[1]==="8px" && v[2]===expectedHorizontalPadding && v[3]==="8px" && v[4]===expectedHorizontalPadding), "table headers should retain 8px vertical padding and 4px horizontal padding");
+    const expectedHorizontalPadding="8px";
+    assert.ok(metrics.headers.length > 0 && metrics.headers.every(v => v[0]==="14px" && v[1]==="8px" && v[2]===expectedHorizontalPadding && v[3]==="8px" && v[4]===expectedHorizontalPadding), "table headers should use 8px padding on every side");
+    assert.ok(metrics.headers.every(v => v[6]==="rgb(223, 230, 239)" && v[7]==="rgb(32, 59, 91)"), "every table header should use the same slightly darker background and common text color");
     const invalidCells=metrics.cells.filter(cell => cell.fontSize!=="15px" || cell.padding.join("|")!==`8px|${expectedHorizontalPadding}|8px|${expectedHorizontalPadding}` || cell.children.some(child=>child.fontSize!=="15px" || child.fontWeight!==(child.isItalian?"750":"400")));
     assert.equal(invalidCells.length,0,"table body typography/padding mismatch: "+JSON.stringify(invalidCells));
     const wordFlow=await tables.nth(i).locator("th,td").evaluateAll(cells=>cells.map(cell=>({wrap:getComputedStyle(cell).overflowWrap,word:getComputedStyle(cell).wordBreak,hyphens:getComputedStyle(cell).hyphens})));
@@ -157,8 +157,7 @@ try {
   assert.equal(await page.locator("#language-picker").isVisible(), true, "the central icon should open language selection");
   assert.equal(await languageOptions.count(), 1, "Italian should be the only visible language option");
   assert.equal(await languageOptions.first().getAttribute("data-language"), "Italiano");
-  await languageOptions.first().click();
-  await page.locator("#screen-theory").waitFor({ state: "visible" });
+  await languageOptions.first().click();  await page.locator("#screen-theory").waitFor({ state: "visible" });
 
   const routeButton = page.locator('.bottom-nav [data-screen="route"]');
   const trainingButton = page.locator('.bottom-nav [data-screen="exercises"]');
@@ -237,8 +236,7 @@ try {
       assert.equal(await verbHeading.innerText(), "Verbos Essere (ser) y Stare (estar)", "Italian terms in subtopic headings should be bold-italic and translated without quote marks");
       assert.equal(await verbHeading.locator("em").count(), 2, "Italian terms should be italicized only in the heading");
       assert.ok(await verbHeading.locator("em").evaluateAll(nodes=>nodes.every(node=>getComputedStyle(node).fontWeight==="750")),"Italian terms in headings must also be bold");
-      assert.ok(!(await verbHeading.innerText()).includes("«") && !(await verbHeading.innerText()).includes("»"),"Italian expressions must not retain angle quote delimiters");
-      const introItalian=page.locator("#theory-description .theory-subtopic-intro .theory-target-word").first();
+      assert.ok(!(await verbHeading.innerText()).includes("«") && !(await verbHeading.innerText()).includes("»"),"Italian expressions must not retain angle quote delimiters");      const introItalian=page.locator("#theory-description .theory-subtopic-intro .theory-target-word").first();
       assert.equal(await introItalian.evaluate(el=>getComputedStyle(el).fontStyle),"italic","Italian expressions in prose must be italic");
       assert.equal(await introItalian.evaluate(el=>getComputedStyle(el).fontWeight),"750","Italian expressions in prose must be bold");
       const tableItalian=page.locator("#theory-description table .theory-target-word").first();
@@ -317,8 +315,7 @@ try {
     }
     const tables=body.locator("table");
     assert.ok(await tables.count()>0,"each Unit 2 subtopic should contain a reference table");
-    for (let tableIndex=0;tableIndex<await tables.count();tableIndex++) {
-      const table=tables.nth(tableIndex);
+    for (let tableIndex=0;tableIndex<await tables.count();tableIndex++) {      const table=tables.nth(tableIndex);
       const headers=(await table.locator("thead th").allInnerTexts()).map(v=>v.trim().toLowerCase());
       if(i===0) assert.deepEqual(headers,["país","gentilicio","idioma"],"country table should identify country, demonym and language separately");
       else if(i===1) assert.deepEqual(headers,["singular","plural","sustantivo / regla"],"article tables should use the approved three-column scheme");
@@ -397,8 +394,7 @@ try {
   const unitThreeChecks=[
     {title:"Familia",terms:["la madre","il padre","i genitori","Mia sorella si chiama Anna."]},
     {title:"Profesiones",terms:["il medico","la medica","lo studente","la studentessa","Sono insegnante."]},
-    {title:"Rutinas y lugares",terms:["svegliarsi","fare colazione","la casa","l’ufficio","Mi sveglio alle sette."]},
-    {title:"Días y fechas",terms:["lunedì","domenica","gennaio","Il mio compleanno è il primo maggio."]},
+    {title:"Rutinas y lugares",terms:["svegliarsi","fare colazione","la casa","l’ufficio","Mi sveglio alle sette."]},    {title:"Días y fechas",terms:["lunedì","domenica","gennaio","Il mio compleanno è il primo maggio."]},
     {title:"Presente habitual",terms:["Terminaciones","-are","-ere","-ire","-o","-i","-iamo","-ate","-ete","-ite","-a","-e","-ano","-ono","parlare → io parlo","parlo","prendi","parliamo","dorme","Lavoro in ufficio."]},
     {title:"Pasado (passato prossimo)",displayTitle:"Pasado (Passato prossimo (pretérito perfecto compuesto))",terms:["avere","essere","-ato","fatto","Sono arrivata a casa.","Ieri ho studiato italiano."]},
     {title:"Futuro simple",terms:["futuro semplice","Terminación","-ò","-ai","-à","-emo","-ete","-anno","parlare → io parlerò","parlerò","prenderai","sar-","Domani lavorerò da casa."]},
@@ -477,8 +473,7 @@ try {
       assert.deepEqual((await futureTable.locator("thead th").allInnerTexts()).map(value=>value.trim().toLowerCase()),["pronombre","terminación"],"future table should identify pronoun and shared ending");
       assert.equal(await futureTable.locator("tbody tr").count(),6,"future table should contain the six grammatical persons");
       assert.deepEqual(await futureTable.locator("tbody tr").evaluateAll(rows=>rows.map(row=>row.cells[1].innerText.trim())),["-ò","-ai","-à","-emo","-ete","-anno"],"future endings should be listed once per person");
-      const futureExamples=body.locator(".theory-future-examples table.theory-examples-table");
-      assert.equal(await futureExamples.count(),1,"future applied examples should use the established Italian/Spanish table format");
+      const futureExamples=body.locator(".theory-future-examples table.theory-examples-table");      assert.equal(await futureExamples.count(),1,"future applied examples should use the established Italian/Spanish table format");
       assert.equal(await futureExamples.locator("tbody tr").count(),6,"six future application examples should appear as table rows");
       assert.deepEqual((await futureExamples.locator("thead th").allInnerTexts()).map(value=>value.trim().toLowerCase()),["italiano","español"],"future examples should preserve the standard bilingual table headings");
       assert.ok((await futureExamples.innerText()).replace(/\s+/g," ").includes("parlare → io parlerò"),"future examples should show the infinitive-to-conjugated-form transformation");
@@ -557,8 +552,7 @@ try {
     assert.ok(await laterTopics.count()>0,"later units must retain their planned subtopic titles");
     for (let topicIndex=0;topicIndex<await laterTopics.count();topicIndex++) {
       const laterTitle=await laterTopics.nth(topicIndex).locator(".theory-tree-topic-name").innerText();
-      await laterTopics.nth(topicIndex).click();
-      assert.ok((await page.locator("#theory-title").innerText()).toLocaleLowerCase().includes(laterTitle.split(" (")[0].toLocaleLowerCase()),"later-unit subtopic title must be preserved");
+      await laterTopics.nth(topicIndex).click();      assert.ok((await page.locator("#theory-title").innerText()).toLocaleLowerCase().includes(laterTitle.split(" (")[0].toLocaleLowerCase()),"later-unit subtopic title must be preserved");
       assert.equal((await page.locator("#theory-description").innerText()).trim(),"","Units 3–6 must contain no lesson text or residual data");
       assert.equal(await page.locator("#theory-description table").count(),0,"Units 3–6 must contain no residual tables");
       await page.locator("#theory-back").click();
@@ -637,8 +631,7 @@ try {
   assert.ok(await page.locator("#statistics-content").count() === 1, "Statistics content should remain mounted");
   assert.equal(await page.locator("#screen-stats > .screen-heading").evaluate(el => getComputedStyle(el).position), "sticky", "Statistics section title should remain fixed while scrolling, like other sections");
   const statsHeading = page.locator("#screen-stats > .screen-heading");
-  assert.ok(await statsHeading.evaluate((el, baseline) => Math.abs(el.getBoundingClientRect().top - baseline) < 1, theoryHeadingTop), "Theory and Statistics titles must occupy the same vertical screen line when switching sections");
-  assert.equal(await statsHeading.evaluate(el => el.getBoundingClientRect().height), 42, "Statistics title row should share the common 42px height");
+  assert.ok(await statsHeading.evaluate((el, baseline) => Math.abs(el.getBoundingClientRect().top - baseline) < 1, theoryHeadingTop), "Theory and Statistics titles must occupy the same vertical screen line when switching sections");  assert.equal(await statsHeading.evaluate(el => el.getBoundingClientRect().height), 42, "Statistics title row should share the common 42px height");
   const statsSelect = page.locator("#stats-view-select");
   const languageOption = await statsSelect.locator("option").nth(1).getAttribute("value");
   assert.ok(languageOption, "Statistics should expose a language-specific view for the reset test");
