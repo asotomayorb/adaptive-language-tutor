@@ -453,7 +453,7 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 
 ## Verificación de cuatro paletas, jerarquía y categorías (03-12-2026)
 - Abrir el selector de colores y comprobar las cuatro opciones en este orden: Por defecto, Naranjo, Verde y Azul. Por defecto debe ser la selección inicial de perfiles sin preferencia y persistir tras recargar.
-- En Por defecto comprobar azul monocolor, título de nivel en azul oscuro legible, unidades y estados activos en azules más claros, encabezados y filas alternas de tablas coordinados. En Azul comprobar que se conserva la paleta azul anterior. Confirmar que Naranjo y Verde conservan sus colores anteriores.
+- En Por defecto comprobar azul monocolor, título de nivel en azul oscuro legible, unidades y estados activos en azules más claros, y encabezados de tablas con gradiente azul claro-oscuro. En Azul comprobar que se conserva la paleta azul anterior. Confirmar que Naranjo y Verde conservan sus colores anteriores.
 - Confirmar que la jerarquía visible se lee Nivel → Unidad → Tema, sin la nomenclatura anterior en títulos, contador o accesibilidad.
-- Abrir un tema de cada categoría: ABC muestra a/b/c en azul/naranja/verde; Gramática muestra el libro rojo; Expresiones muestra globos café. Verificar los mismos colores en el árbol y en el detalle.
+- Abrir un tema de cada categoría y comprobar en árbol y detalle: ABC muestra a azul (#2F6E9E), b naranja (#D97736), c verde (#2E8B65); Gramática muestra el libro SVG rojo (#C62828); Expresiones muestra globos SVG café (#795548). Confirmar que cada categoría se distingue visualmente de la anterior.
 - Confirmar que la ruta del detalle muestra el nivel y, al comienzo del segmento de unidad, su número: «Nivel A1 > Unidad 2 · Datos personales y entorno».
