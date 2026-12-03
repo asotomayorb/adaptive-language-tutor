@@ -304,3 +304,17 @@ La app queda en http://localhost:3000; desarrollo: npm run dev. El smoke test di
 - No se modificaron dependencias, variables de entorno ni comandos build/start (`npm install` / `npm start`). Auto-deploy por commit sigue activo.
 - Pendiente: revisión visual/táctil humana en Android, en particular comparar visualmente Artículos y adjetivos con Avere y comprobar la lectura de las tablas consolidadas.
 - **Estado: [COMPLETADO: cambios implementados, Tests y Browser E2E aprobados, Preview LIVE; revisión visual Android pendiente].**
+
+
+## 03-12-2026 — Passato prossimo y formato común de ejemplos en Expresiones
+- **Checkpoint fijado antes de esta iteración por solicitud del usuario:** referencia técnica existente `checkpoint/palette-and-table-refinement-2026-12-01`, actualizada al HEAD previo `6d0ba582dfcffe6986a9e35f434ecb7899c352cc`. No se creó ninguna rama adicional; `feature/mobile-bottom-navigation` sigue siendo la única rama funcional.
+- Passato prossimo: la elección entre `avere` y `essere` se explica ahora en la introducción. La tabla de auxiliares se movió a «Ejemplos» y se consolidó con tres ejemplos contextuales en una sola tabla de cinco filas (Uso / Italiano / Español).
+- Expresiones: las tablas de «Saludos y despedidas», «Decir el nombre», «Cómo estás» y «Edad y procedencia» usan la clase común `theory-examples-table` y, por tanto, el esquema visual 1 (acento lateral y alternancia suave).
+- La hora: se fusionaron las cinco expresiones básicas y los cinco ejemplos contextualizados en una única tabla bilingüe de diez filas bajo «Ejemplos».
+- Archivos de implementación: `src/app.js`, `tests/browser/e2e.js`. Documentación: `PRODUCT_SPEC.md`, `PROJECT_STATUS.md`, `HUMAN_TEST_PLAN.md` y este `README.md`.
+- Commits: implementación `abd353491ea2146a417850a9dc4a85860de66d45`; pruebas `72d3ef7db201bc2ddbed79a9452266c8e1445cdc` y `701443f53a0ed57c3745dc31bd580582e013edbc`; especificación `aaa1050898c0d90f18e812efdfbec2f23dcf64ce`; estado técnico `4011eddf02ffe5851163fe8c77319f58ea8d61c6`; plan humano `047aae84868a64755a0d65495bcdd3ef14f54b0b`.
+- Validación para el HEAD `701443f53a0ed57c3745dc31bd580582e013edbc`: Tests aprobados [47114335046](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47114335046); Browser E2E aprobado [47114335006](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47114335006).
+- Render Preview: la interfaz del cambio está LIVE en deploy `dep-dc8mnjelhhes738roorg`, commit `72d3ef7db201bc2ddbed79a9452266c8e1445cdc`, que incluye el commit de implementación `abd3534`. Los commits posteriores `047aae8` (documentación) y `701443f` (pruebas) tienen deploys automáticos en cola/en actualización; no cambian la interfaz.
+- No se modificaron dependencias, variables de entorno ni comandos build/start (`npm install` / `npm start`). Auto-deploy por commit sigue activo.
+- Pendiente: revisión visual y táctil humana en Android, especialmente el formato de las tablas de ejemplos y la lectura de la tabla fusionada de «La hora».
+- **Estado: [COMPLETADO: implementación, Tests y Browser E2E aprobados; cambios de interfaz LIVE en Preview; revisión visual Android pendiente].**
