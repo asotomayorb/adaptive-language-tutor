@@ -141,11 +141,12 @@ Unidad 1 debe permanecer intacta durante cambios limitados a Unidad 2. Las Unida
 
 ## 6. Estética general
 
-- La paleta predeterminada es «Naranjo». Las paletas «Naranjo», «Verde» y «Azul» se seleccionan desde el icono de paleta situado inmediatamente a la izquierda del audio, tanto en la cabecera global como en el detalle de Teoría. El selector es compacto y la selección persiste al recargar.
+- El selector ofrece cuatro paletas, en este orden: «Por defecto», «Naranjo», «Verde» y «Azul». «Por defecto» es la selección inicial para usuarios sin preferencia guardada y usa una paleta azul monocolor. La selección persiste al recargar.
 - Apariencia «Naranjo»: título y acciones principales **#A85C24**; tema **#B66A32**; fondo **#FBF7F2**; italiano pronunciable **#B66A32**; estado activo **#F5E6D8**; texto general **#3F332B**; encabezados de tabla **#F1E1D2** con texto **#70421F**. Las tablas de ejemplos usan acento lateral **#D18A38** y alternancia suave **#FFF8F0**.
 - Apariencia «Verde»: título **#245F59**; tema **#39877A**; fondo **#EAF3F0**; italiano pronunciable **#B66A32**; estado activo **#DCECE7**; texto general **#263B38**.
-- Apariencia «Azul»: título y acciones principales **#315B85**; tema **#315B85**; fondo **#F3F5F8**; italiano pronunciable **#286DA9**; estado activo **#E0EDF9**; texto general **#172B4D**. Se recupera como tercera opción y no sustituye Naranjo ni Verde.
-- Las tres paletas se aplican por función a todas las pantallas, niveles, unidades y temas, sin alterar jerarquía, tipografía ni contenido. Naranjo sigue siendo la opción inicial para usuarios sin preferencia guardada.
+- Apariencia «Azul»: título y acciones principales **#315B85**; tema **#315B85**; fondo **#F3F5F8**; italiano pronunciable **#286DA9**; estado activo **#E0EDF9**; texto general **#172B4D**. Se conserva como opción adicional.
+- Apariencia «Por defecto»: título principal y nivel del árbol **#24476A**; unidades y títulos secundarios **#315F8C**; fondo **#F3F6FA**; estados activos **#DCE8F5**; texto **#1D3048**; encabezados de tablas **#DCE8F5** con texto **#24476A**; filas alternas de ejemplos **#F0F5FA** y acento **#6688AD**. La jerarquía usa azul oscuro para el nivel y tonos más claros para unidades y tablas.
+- Las cuatro paletas se aplican por función a todas las pantallas, niveles, unidades y temas, sin alterar jerarquía, tipografía ni contenido.
 - Mobile-first, limpia, clara y minimalista. Evitar desplazamiento horizontal de página.
 - Fondo claro, tipografía común y tamaños legibles; no copiar el tema oscuro de capturas de referencia.
 - El texto italiano se distingue visualmente del español y se pronuncia tocando directamente cada fragmento; no se añaden controles de reproducción junto al texto.
@@ -299,7 +300,7 @@ Estos módulos permanecen temporalmente inaccesibles desde la navegación y en e
 ### Nomenclatura y recursos gráficos (03-12-2026)
 - La jerarquía visible y documental es siempre **Nivel → Unidad → Tema**. No usar «subtema» en etiquetas, rutas, contadores, ayudas ni documentación vigente.
 - La ruta dentro de cada tema muestra el nivel y la unidad numerada al inicio del segmento de unidad.
-- Los iconos de categoría tienen colores semánticos constantes en el árbol y el detalle: ABC con a azul, b naranja y c verde; libro con azul medio; globos de diálogo con violeta. No aplicar filtros monocromáticos o escala de grises a estos iconos.
+- Los iconos de categoría tienen colores semánticos constantes en el árbol y el detalle: ABC con a azul, b naranja y c verde; libro SVG rojo; globos de diálogo SVG color café. No aplicar filtros monocromáticos o escala de grises a estos iconos.
 
 
 ### Nomenclatura e iconos de categoría (03-12-2026)
