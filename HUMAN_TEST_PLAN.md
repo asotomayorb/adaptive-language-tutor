@@ -222,3 +222,11 @@
 - [ ] Confirmar que las celdas combinadas para terminaciones compartidas siguen unificadas y no muestran divisiones internas falsas.
 - [ ] Confirmar que la tabla de Futuro conserva exactamente su formato visual anterior.
 - [ ] Tras elegir el tratamiento visual de las tablas de ejemplos, comprobarlo en Presente habitual y Futuro sin alterar las tablas normales de referencia.
+
+
+## Corrección visible de terminaciones y esquema 1 global para ejemplos (03-12-2026)
+- [ ] Presente habitual: comprobar que los separadores entre las terminaciones diferenciadas se ven claramente (3 px, sólidos) y que no aparecen divisiones dentro de celdas combinadas.
+- [ ] Futuro: confirmar que la tabla de terminaciones conserva exactamente su aspecto anterior.
+- [ ] En todos los subtemas de todas las unidades, revisar las tablas de ejemplos: acento lateral de 4 px y alternancia sutil de filas.
+- [ ] Confirmar que las tablas normales de referencia no adquieren el acento ni la alternancia.
+- [ ] Repetir en paletas Estándar y Verde, escritorio y Android vertical.
