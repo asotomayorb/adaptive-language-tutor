@@ -7,12 +7,12 @@ Documentos operativos: [especificación de producto](PRODUCT_SPEC.md), [estado t
 ## 1. Estado actual
 
 - **Rama funcional única:** `feature/mobile-bottom-navigation`. Aplicar los cambios directamente aquí; no crear ramas de trabajo adicionales.
-- **Checkpoint anterior conservado:** `checkpoint/palette-and-table-refinement-2026-12-01`, commit `c496af6985659b9e301e430064fd5d8590d5329d`. No sobrescribirlo sin autorización.
+- **Checkpoint fijado por autorización del usuario:** `checkpoint/palette-and-table-refinement-2026-12-01`, commit `3aeac32dca74aea3bc8a3741eb8850d28a6159dc`. El punto previo `c496af6985659b9e301e430064fd5d8590d5329d` queda registrado como respaldo anterior.
 - **Jerarquía de Teoría:** **Nivel → Unidad → Tema**. La nomenclatura vigente es «tema»; no usar «subtema» en la interfaz.
 - **Contenido:** Unidades 1–3 desarrolladas; Unidades 4–6 mantienen títulos y jerarquía, pero sus cuerpos didácticos siguen vacíos.
 - **Paletas:** Por defecto (azul monocolor, inicial), Naranjo, Verde y Azul. Las cuatro están disponibles desde el selector y su elección persiste al recargar.
 - **Preview Render:** [adaptive-language-tutor-preview-5b3d.onrender.com](https://adaptive-language-tutor-preview-5b3d.onrender.com/). Servicio `srv-dbus3hnf3r2c739j9ir0`. [Dashboard Render](https://dashboard.render.com/web/srv-dbus3hnf3r2c739j9ir0).
-- **Validación del código:** `npm run check` + `npm test` aprobados [47149510358](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47149510358); Browser E2E aprobado [47149508690](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47149508690), ambos para el código `b6fb97771a5a8c71b12bad780301d9d331a15634`. Los commits posteriores actualizaron solo documentación y vuelven a ejecutar CI.
+- **Validación del código actual:** `npm run check` + `npm test` aprobados [47200446706](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47200446706); Browser E2E aprobado [47200446616](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47200446616), ambos para `45495649025888911baa8b665cd2e2f3fbdd1219`.
 
 ## 2. Jerarquía y navegación de Teoría
 
@@ -67,7 +67,7 @@ Los tamaños se mantienen iguales en móvil y escritorio.
 - Ajustar texto entre palabras completas. No cortar, dividir, guionar ni desbordar palabras.
 - Usar scroll horizontal solo en el contenedor de la tabla cuando una etiqueta indivisible supere el ancho disponible; nunca desplazar horizontalmente la página.
 - Padding de todas las celdas: **8 px por lado**. Márgenes de tabla: **3,5 px arriba y 6 px abajo**.
-- Encabezados comunes en Naranjo, Verde y Azul: fondo `#F1E1D2`, texto `#70421F`; Por defecto usa encabezados azules `#DCE8F5` / `#24476A`.
+- Encabezados comunes en Naranjo, Verde y Azul: fondo `#F1E1D2`, texto `#70421F`; Por defecto usa gradiente monocolor azul claro-oscuro (`#EAF2FA` → `#BFD3E8`) con texto `#24476A`.
 - Tablas normales de referencia sin acento lateral de ejemplos.
 - Las tablas de ejemplos usan acento lateral de **4 px** y alternancia suave; en Por defecto el acento y las filas alternas usan tonos azules.
 - Passato prossimo: tabla de ejemplos solo con Italiano / Español, sin columna «Uso».
@@ -86,7 +86,7 @@ El selector ofrece cuatro opciones en este orden: Por defecto, Naranjo, Verde y 
 | Fondo general | `#F3F6FA` |
 | Estado activo y unidad expandida | `#DCE8F5` |
 | Texto general | `#1D3048` |
-| Encabezados de tablas | `#DCE8F5` con texto `#24476A` |
+| Encabezados de tablas | Gradiente azul claro-oscuro `#EAF2FA` → `#BFD3E8`, texto `#24476A` |
 | Filas alternas de ejemplos | `#F0F5FA` |
 | Acento de ejemplos | `#6688AD` |
 
@@ -176,7 +176,7 @@ Render usa auto-deploy desde `feature/mobile-bottom-navigation`. No se requieren
 
 ## 8. Checkpoints
 
-Un checkpoint es un punto de respaldo concreto, no una rama de trabajo. Se conserva la referencia `checkpoint/palette-and-table-refinement-2026-12-01`; no sobrescribirla ni eliminarla sin autorización. La rama funcional sigue siendo únicamente `feature/mobile-bottom-navigation`.
+Un checkpoint es un punto de respaldo concreto, no una rama de trabajo. La referencia vigente `checkpoint/palette-and-table-refinement-2026-12-01` apunta a `3aeac32dca74aea3bc8a3741eb8850d28a6159dc`; el estado previo `c496af6985659b9e301e430064fd5d8590d5329d` se conserva registrado como checkpoint anterior. La rama funcional sigue siendo únicamente `feature/mobile-bottom-navigation`.
 
 
 ## 03-12-2026 — Paleta Por defecto azul monocolor e iconos de categorías
@@ -186,3 +186,13 @@ Un checkpoint es un punto de respaldo concreto, no una rama de trabajo. Se conse
 - Tests: `npm run check` y `npm test` aprobados en [47185428695](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47185428695); Browser E2E aprobado en [47185428653](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47185428653), ambos para el commit de código `073edbe02aee82b8a82afd6d5d52997e2989b62e`.
 - Render Preview LIVE: deploy `dep-dc8s5md11dhc73etf6ug`, mismo commit de código. Auto-deploy habilitado; esta actualización documental también generará un deploy sin cambios de aplicación. Sin cambios de variables de entorno, dependencias ni comandos build/start.
 - Estado: [COMPLETADO: paleta e iconos implementados, CI/E2E aprobados y Render LIVE; revisión visual humana Android pendiente].
+
+
+## 03-12-2026 — Gradiente azul en encabezados e iconos de categorías
+- Checkpoint fijado por autorización del usuario: `checkpoint/palette-and-table-refinement-2026-12-01` apunta al estado previo `3aeac32dca74aea3bc8a3741eb8850d28a6159dc`; el punto anterior `c496af6985659b9e301e430064fd5d8590d5329d` queda registrado.
+- Solicitud: aplicar gradiente monocolor azul claro-oscuro a encabezados de tablas en Por defecto y consolidar un esquema de iconos distinto por categoría: ABC azul/naranja/verde, libro rojo y diálogo café.
+- Implementación: encabezados de tablas Por defecto con gradientes azules por columna; el esquema de categorías se fuerza en árbol y detalle.
+- Archivos: `src/theory-polish.css`, `tests/browser/e2e.js`, `PRODUCT_SPEC.md`, `HUMAN_TEST_PLAN.md`, `PROJECT_STATUS.md` y `README.md`.
+- Tests: `npm run check` + `npm test` aprobados [47200446706](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47200446706); Browser E2E aprobado [47200446616](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47200446616), ambos para el código `45495649025888911baa8b665cd2e2f3fbdd1219`.
+- Render Preview LIVE: deploy `dep-dc8tclv2jvos73clcdq0`, mismo commit de código. Sin cambios de variables de entorno, dependencias ni comandos build/start.
+- Estado: [COMPLETADO: gradientes e iconos implementados, CI/E2E aprobados y Render LIVE; revisión visual humana Android pendiente].
