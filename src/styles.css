@@ -737,7 +737,7 @@
 .theory-detail-inline .theory-slide-footer{margin-top:4px!important}
 .theory-detail-inline .theory-slide-footer button{min-height:44px}
 
-/* 23-11-2026: strengthen Theory A spacing and compact subtopic detail controls. */
+/* 23-11-2026: strengthen Theory A spacing and compact topic detail controls. */
 .theory-tree{gap:14px!important}
 .theory-tree-unit{border-left-width:2px!important}
 .theory-unit-row{min-height:48px!important;padding-block:11px!important}
@@ -758,7 +758,7 @@
  .theory-detail-header{margin-top:8px!important}
 }
 
-/* 23-11-2026: Theory category line icons and compact two-row subtopic header. */
+/* 23-11-2026: Theory category line icons and compact two-row topic header. */
 .theory-category-icon{background:transparent!important;border:0!important;color:#53677d!important;filter:none!important;opacity:1!important}
 .theory-category-icon svg{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
 .theory-tree-category-icon{width:24px;height:24px;flex-basis:24px;border-radius:0}
@@ -783,7 +783,7 @@
 .theory-detail-topbar .theory-breadcrumb{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 
-/* 23-11-2026: sticky hierarchy headings across the Theory section + stronger subtopic markers. */
+/* 23-11-2026: sticky hierarchy headings across the Theory section + stronger topic markers. */
 #screen-theory .screen-heading{
   position:sticky!important;
   top:0!important;
@@ -839,7 +839,7 @@
   #screen-theory .theory-tree-unit.is-expanded .theory-unit-row{top:calc(84px + env(safe-area-inset-top))}
 }
 
-/* Hierarchy cell treatment: softer branch blue, with subtopics lighter than their parent unit. */
+/* Hierarchy cell treatment: softer branch blue, with topics lighter than their parent unit. */
 #screen-theory .theory-tree-unit.is-expanded .theory-unit-row{background:#e3effa!important}
 #screen-theory .theory-tree-topic{background:#eff8fe!important}
 #screen-theory .theory-tree-topic:hover{background:#e4f3fd!important}
@@ -849,7 +849,7 @@
 #screen-theory .section-detail-header .audio-toggle{grid-column:3;grid-row:1}
 
 
-/* 23-11-2026: final Theory header layout — sticky through the subtopic title. */
+/* 23-11-2026: final Theory header layout — sticky through the topic title. */
 #screen-theory .theory-detail-inline{margin-top:0!important}
 #screen-theory .theory-detail-sticky-head{
   position:sticky;
@@ -1256,7 +1256,7 @@ body:has(#screen-theory.is-theory-detail-open)>.app-shell>.topbar{display:none!i
 }
 
 
-/* Consistent readable prose and list typography across every theory subtopic. */
+/* Consistent readable prose and list typography across every theory topic. */
 #screen-theory .theory-slide-content p,
 #screen-theory .theory-slide-content li{font-size:14px!important;line-height:1.6!important}
 
@@ -1360,7 +1360,7 @@ body:has(#screen-theory.is-theory-detail-open)>.app-shell>.topbar{display:none!i
 }
 
 
-/* Global standard: every Theory subtopic table uses the same body-text size. */
+/* Global standard: every Theory topic table uses the same body-text size. */
 #screen-theory #theory-description table tbody td,
 #screen-theory #theory-description table tbody td p,
 #screen-theory #theory-description table tbody td li,
@@ -1418,15 +1418,15 @@ body:has(#screen-theory.is-theory-detail-open)>.app-shell>.topbar{display:none!i
 }
 
 
-/* Canonical Theory layout: every developed subtopic shares an intro and grouped reference sections. */
-#screen-theory #theory-description .theory-subtopic-content{
+/* Canonical Theory layout: every developed topic shares an intro and grouped reference sections. */
+#screen-theory #theory-description .theory-topic-content{
   display:flex;
   flex-direction:column;
   gap:14px;
   width:100%;
   min-width:0;
 }
-#screen-theory #theory-description .theory-subtopic-intro{
+#screen-theory #theory-description .theory-topic-intro{
   margin:0;
   color:#44566d;
   font-size:15px;
@@ -1545,7 +1545,7 @@ body[data-color-theme="verde"] .theory-speech-variant{color:#B66A32!important;-w
 body[data-color-theme="verde"] .theory-content-section h3{color:#245F59!important}
 body[data-color-theme="verde"] .theory-content-section p,
 body[data-color-theme="verde"] .theory-content-section li,
-body[data-color-theme="verde"] .theory-subtopic-intro,
+body[data-color-theme="verde"] .theory-topic-intro,
 body[data-color-theme="verde"] .theory-tree-topic{color:#263B38!important}
 
 
