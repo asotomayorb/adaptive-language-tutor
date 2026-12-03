@@ -2203,7 +2203,7 @@ function renderItalianAppliedTopic(category, index, locale) {
       adjectiveRules.map(([ending,feminine,plural]) => '<tr><td>' + renderSpokenVariants(ending) + '</td><td>' + feminine + '</td><td>' + plural + '</td></tr>').join("") +
       '</tbody></table><h3>Adjetivos frecuentes</h3><table class="theory-pronoun-table theory-bilingual-table adjective-vocabulary-table"><thead><tr><th>Italiano</th><th>Español</th></tr></thead><tbody>' +
       adjectives.map(([word,meaning]) => '<tr><td>' + renderSpokenVariants(word) + '</td><td>' + meaning + '</td></tr>').join("") +
-      '</tbody></table><section class="theory-example adjective-example-block"><h3>Ejemplos</h3><table class="theory-pronoun-table theory-bilingual-table adjective-examples-table"><thead><tr><th>Terminación</th><th>Ejemplo aplicado</th></tr></thead><tbody>' +
+      '</tbody></table><section class="theory-example adjective-example-block"><h3>Ejemplos</h3><table class="theory-pronoun-table theory-bilingual-table theory-examples-table adjective-examples-table"><thead><tr><th>Terminación</th><th>Ejemplo aplicado</th></tr></thead><tbody>' +
       examples.map(([ending,phrase,translation]) => '<tr><td><strong>' + ending + '</strong></td><td>' + renderSpokenVariants(phrase) + '<p>' + translation + '</p></td></tr>').join("") +
       '</tbody></table></section>';
   }
