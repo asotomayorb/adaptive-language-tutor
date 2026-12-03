@@ -248,3 +248,9 @@ Estos módulos permanecen temporalmente inaccesibles desde la navegación y en e
 ### Distinción visual entre tablas de referencia y tablas de ejemplos (02-12-2026)
 - Las tablas normales de referencia conservan su presentación actual sin cambios.
 - Las tablas de ejemplos siguen siendo tablas bilingües, no tarjetas. Su diferenciación visual se encuentra en revisión: se presentaron tres tratamientos posibles (acento lateral y bandas suaves; encabezado reforzado; separadores horizontales más marcados). No aplicar ninguno hasta que el usuario elija.
+
+
+### Aplicación global del esquema visual 1 a ejemplos (03-12-2026)
+- Todas las tablas generadas por el helper compartido de ejemplos (theory-examples-table) usan acento lateral azul grisáceo de 4 px y alternancia muy suave de filas. La tabla de ejemplos de adjetivos se incorpora también a la clase compartida.
+- La tabla normal de referencia mantiene el estilo existente. Las tablas de terminaciones, incluida la del Futuro, no reciben el acento ni la alternancia de ejemplos.
+- En Presente habitual, la opción A se refuerza con separadores verticales sólidos de 3 px entre las terminaciones diferenciadas; no se colorean las columnas ni se dividen las celdas combinadas.
