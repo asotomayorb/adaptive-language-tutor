@@ -433,3 +433,10 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 - [ ] Expresiones: comprobar que las tablas de Saludos y despedidas, Decir el nombre, Cómo estás y Edad y procedencia usan el acento lateral y la alternancia suave del esquema visual 1.
 - [ ] La hora: comprobar que las cinco expresiones básicas y los cinco ejemplos contextuales aparecen juntos en una única tabla «Ejemplos».
 - [ ] Verificar en Android que las tablas conservan el tamaño de texto común, el ajuste por palabras completas y el scroll horizontal solo cuando sea imprescindible.
+
+
+## Introducciones y tabla de pasado — 03-12-2026
+- [ ] Passato prossimo: comprobar que «Ejemplos» solo tiene las columnas Italiano / Español y conserva las cinco filas.
+- [ ] Revisar las introducciones de todos los subtemas desarrollados: lectura breve, ordenada y sin comentarios de currículo o nivel.
+- [ ] Futuro simple: confirmar que se explica la formación de la raíz y terminaciones sin la mención «En A1».
+- [ ] Comprobar que las reglas necesarias (terminaciones, elección del auxiliar y concordancia) siguen presentes y se entienden.
