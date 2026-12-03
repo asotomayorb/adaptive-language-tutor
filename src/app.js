@@ -2057,10 +2057,10 @@ const theoryContent = {
     ["Presente habitual", ""],
     ["Pasado (passato prossimo)", ""],
     ["Futuro simple", ""],
-    ["Avere: expresar edad y posesión", ""],
-    ["Fare y andare: verbos frecuentes", ""],
     ["Cantidades y artículos", ""],
-    ["Preposiciones de lugar", ""]
+    ["Preposiciones de lugar", ""],
+    ["Avere: expresar edad y posesión", ""],
+    ["Fare y andare: verbos frecuentes", ""]
   ]],
   vocabulary: ["Vocabulario", [
     ["Países e idiomas", ""],
