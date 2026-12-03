@@ -1,66 +1,114 @@
 # Adaptive Language Tutor
 
-Aplicación móvil-first para aprender italiano desde el español mediante teoría contextual y seguimiento del aprendizaje.
+Aplicación mobile-first para aprender italiano desde el español mediante teoría contextual y seguimiento del aprendizaje.
 
-> **Punto de entrada operativo para personas y agentes IA.** Este README define cómo orientarse en el repositorio y qué documentación consultar. La especificación funcional completa está en [PRODUCT_SPEC.md](PRODUCT_SPEC.md); el estado técnico comprobado está en [PROJECT_STATUS.md](PROJECT_STATUS.md); las pruebas manuales pendientes están en [HUMAN_TEST_PLAN.md](HUMAN_TEST_PLAN.md).
+Este README es el punto de entrada operativo. La especificación de producto está en [PRODUCT_SPEC.md](PRODUCT_SPEC.md), el estado técnico en [PROJECT_STATUS.md](PROJECT_STATUS.md) y la revisión manual en [HUMAN_TEST_PLAN.md](HUMAN_TEST_PLAN.md).
 
-## 1. Lectura rápida según la tarea
+## 1. Estado actual
 
-| Tipo de tarea | Lectura requerida |
+- **Rama funcional única:** `feature/mobile-bottom-navigation`. Los cambios se aplican directamente aquí; no crear ramas de trabajo adicionales.
+- **Checkpoint previo a la iteración actual:** referencia técnica `checkpoint/palette-and-table-refinement-2026-12-01`, commit `c496af6985659b9e301e430064fd5d8590d5329d`. Se conserva como respaldo del estado anterior a la restauración de la paleta Naranjo y la consolidación de estilos.
+- **Producto activo:** Teoría y Estadísticas. El idioma de origen es español (`es-CL`) y el idioma objetivo es italiano (`it-IT`).
+- **Teoría desarrollada:** Unidades 1–3. Unidades 4–6 conservan títulos y jerarquía, pero sus cuerpos siguen vacíos.
+- **Paleta inicial:** Naranjo. **Alternativa:** Verde. La selección se guarda y persiste al recargar.
+- **Preview Render:** [adaptive-language-tutor-preview-5b3d.onrender.com](https://adaptive-language-tutor-preview-5b3d.onrender.com/). Servicio: `srv-dbus3hnf3r2c739j9ir0`. [Dashboard Render](https://dashboard.render.com/web/srv-dbus3hnf3r2c739j9ir0).
+- **Validación de la iteración:** Tests aprobados [47135253390](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47135253390); Browser E2E aprobado [47135253566](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47135253566). El código validado es `e7849c4e3bb7d6b66a422991c0a6fef8e6f07d18).
+- **Pendiente:** revisión visual y táctil humana en Android, especialmente la uniformidad de subtemas, las tablas y la aplicación de las dos paletas.
+
+## 2. Reglas comunes de Teoría
+
+Todos los subtemas desarrollados deben seguir la misma estructura y presentación, sin excepciones particulares de maquetación:
+
+1. **Introducción breve:** presenta el tema y su utilidad. Evitar párrafos extensos, repeticiones, comentarios de planificación curricular o referencias de nivel que no ayuden a entender el contenido.
+2. **Referencia:** reglas y explicaciones agrupadas en bloques breves antes de la tabla o lista correspondiente. Una regla por línea; las excepciones se separan de los ejemplos.
+3. **Ejemplos:** se agrupan después de las reglas y se titulan siempre «Ejemplos». Se usa una tabla bilingüe cuando aporta claridad; no duplicar tablas equivalentes si pueden fusionarse sin perder estructura didáctica.
+4. **Pronunciación:** cada palabra, frase o variante italiana se pronuncia al tocarla directamente. Las variantes separadas por barra, guion u otro separador son objetivos independientes. No incluir botones Play ni altavoces junto al contenido. El audio global solo habilita o deshabilita la pronunciación táctil.
+
+### Jerarquía tipográfica global
+
+| Elemento | Regla |
+|---|---:|
+| Título de sección | 24 px |
+| Ruta | 12 px |
+| Categoría | 11 px |
+| Título de subtema | 22 px |
+| Títulos internos y «Ejemplos» | 17 px |
+| Introducciones, explicaciones, reglas, listas y cuerpo de tablas | 15 px |
+| Encabezados de tablas | 14 px |
+
+Los tamaños se mantienen iguales en móvil y escritorio. El texto de las celdas debe tener el mismo tamaño que los párrafos explicativos; únicamente el encabezado de la tabla usa un tamaño distinto.
+
+### Tablas
+
+- Todas las tablas usan distribución automática según el contenido (`table-layout: auto`); no fijar anchos porcentuales ni columnas rígidas.
+- Ajustar texto solo entre palabras completas. Prohibido cortar, dividir, guionar o desbordar palabras.
+- Usar scroll horizontal únicamente en el contenedor de la tabla cuando una palabra/etiqueta indivisible supere el ancho disponible. Nunca desplazar horizontalmente la página.
+- Padding de todas las celdas: **8 px por lado**. Márgenes de tabla: **3,5 px arriba y 6 px abajo**.
+- Encabezados uniformes: fondo `#F1E1D2`, texto `#70421F`.
+- Las tablas normales de referencia no llevan el acento lateral propio de los ejemplos.
+
+### Tablas de ejemplos y ajustes didácticos
+
+- Todas las tablas de ejemplos comparten el mismo esquema: borde/acento lateral naranjo de **4 px** y alternancia suave de filas (`#FFF8F0)). Se aplica también a tablas especiales de ejemplos, como adjetivos y expresiones.
+- Los ejemplos bilingües usan los encabezados «Italiano» / «Español», salvo que la comparación necesite categorías más específicas.
+- Presente habitual y Futuro simple enseñan las terminaciones compartidas mediante tablas de referencia compactas; las aplicaciones van en tablas bilingües de ejemplos. Las celdas de terminaciones compartidas se agrupan cuando corresponde.
+- Passato prossimo: la elección entre `avere` y `essere` se explica en la introducción; la tabla de «Ejemplos» contiene solo Italiano / Español, sin columna «Uso».
+- La hora: las expresiones básicas y los ejemplos contextualizados se presentan juntos en una única tabla de ejemplos.
+- Artículos y adjetivos: mantener separadas la tabla de reglas y la tabla de ejemplos aplicados, con tipografía del cuerpo de 15 px.
+- No alterar contenido pedagógico cuando la tarea sea exclusivamente de estilo.
+
+## 3. Paletas de color
+
+### Naranjo — predeterminada
+
+| Función | Color |
 |---|---|
-| Cualquier cambio | README + rama/HEAD real |
-| UI, navegación, estilos o audio | PRODUCT_SPEC.md: secciones 2, 3, 4 y 6; PROJECT_STATUS.md; pruebas relacionadas |
-| Teoría, gramática, vocabulario o ejemplos | PRODUCT_SPEC.md: secciones 4 y 5; revisar contenido/código afectado |
-| Estadísticas | PRODUCT_SPEC.md: sección 7; revisar persistencia y pruebas |
-| Ruta o Entrenamiento | PRODUCT_SPEC.md: sección 8; comprobar primero el estado real del módulo |
-| Backend, arquitectura, seguridad o despliegue | PROJECT_STATUS.md, package.json y archivos técnicos afectados |
-| Validación visual o prueba humana | HUMAN_TEST_PLAN.md y estado LIVE de Render |
-| Checkpoint o recuperación | Rama recovery/intermediate-theory-content; comparar commits/diff antes de recuperar |
+| Títulos y acciones principales | `#A85C24` |
+| Subtemas e italiano pronunciable | `#B66A32` |
+| Fondo general | `#FBF7F2` |
+| Estado activo | `#F5E6D8` |
+| Texto general | `#3F332B` |
+| Encabezado de tabla | `#F1E1D2` |
+| Acento de ejemplos | `#D18A38` |
 
-**Regla de lectura:** no releer todos los documentos por defecto. Consultar las secciones necesarias y ampliar el alcance solo si aparecen dependencias o contradicciones. PROJECT_STATUS.md contiene el estado operativo y las decisiones de auditoría vigentes; consultar sus secciones relevantes y contrastarlas con el HEAD real. Confirmar siempre la realidad contra HEAD, pruebas y estado LIVE, porque una entrada antigua puede estar desactualizada.
+### Verde — alternativa
 
-## 2. Alcance funcional vigente
-
-- Idioma de origen: español (`es-CL`). Idioma objetivo: italiano (`it-IT`), único idioma disponible.
-- Unidades 1, 2 y 3 mantienen contenido desarrollado y validado; las tres siguen una estructura editorial y visual común.
-- Unidades 4–6 conservan títulos y jerarquía, con cuerpos vacíos hasta su desarrollo.
-- Las versiones anteriores de otros idiomas y sus catálogos se retiran. Si se decide incorporar otra lengua, se reconstruirá replicando el modelo italiano.
-- Ruta, Entrenamiento y tutor IA permanecen en espera. Se conserva su infraestructura solo cuando sea dependencia útil de una futura reactivación, siempre con español como origen e italiano como destino.
-
-## 3. Estado y entorno de trabajo
-
-- Repositorio: https://github.com/asotomayorb/adaptive-language-tutor
-- **Rama funcional activa:** `feature/mobile-bottom-navigation`. Todo cambio nuevo se trabaja directamente aquí.
-- **Checkpoint vigente:** el punto de respaldo aprobado antes de una iteración. Actualmente está conservado mediante la referencia técnica `checkpoint/palette-and-table-refinement-2026-12-01`; esa referencia almacena el checkpoint, pero no es una rama funcional ni una línea paralela de desarrollo. No se crean ramas de trabajo adicionales para iteraciones, PRs o tareas pequeñas.
-- Las ramas `checkpoint/*` y `recovery/*` antiguas se consideran referencias históricas; no se usan como ramas activas ni se eliminan sin autorización.
-- Preview Render: https://adaptive-language-tutor-preview-5b3d.onrender.com/
-- Servicio Render: adaptive-language-tutor-preview-5b3d, workspace confirmado **My Workspace** (`tea-dbus0u5g1s2s73coteeg`). Verificar el deploy LIVE y su commit antes de afirmar que el preview contiene un cambio.
-- El proyecto original de Replit permanece intacto; no modificarlo ni sincronizarlo sin autorización expresa.
-- El estado técnico, commits, pruebas y pendientes verificados están en [PROJECT_STATUS.md](PROJECT_STATUS.md).
-- Las comprobaciones manuales pendientes están en [HUMAN_TEST_PLAN.md](HUMAN_TEST_PLAN.md).
-- Las reglas funcionales y de producto están en [PRODUCT_SPEC.md](PRODUCT_SPEC.md).
-- La aprobación visual/funcional de Teoría en Unidades 1 y 2 es un checkpoint de producto; no implica que otros módulos estén terminados ni que futuras modificaciones estén aprobadas.
-
-## 4. Mapa de la especificación
-
-| Sección de PRODUCT_SPEC.md | Contenido |
+| Función | Color |
 |---|---|
-| 2 | Alcance, navegación y controles globales |
-| 3 | Idioma y audio |
-| 4 | Teoría: jerarquía y navegación |
-| 5 | Teoría: reglas editoriales, contenido, tablas y ejemplos |
-| 6 | Estética general |
-| 7 | Estadísticas |
-| 8 | Requisitos conservados para Ruta y Entrenamiento |
-| 9 | Privacidad de contenido y derechos |
-| 12 | Registro breve de decisiones vigentes |
+| Título | `#245F59` |
+| Subtema | `#39877A` |
+| Fondo | `#EAF3F0` |
+| Italiano pronunciable | `#B66A32` |
+| Estado activo | `#DCECE7` |
+| Texto general | `#263B38` |
 
-## 5. Arquitectura y comandos
+El icono de paleta se ubica inmediatamente a la izquierda del control de audio, tanto en la cabecera global como en el detalle de Teoría. El selector es compacto y la elección persiste al recargar. Cambiar la paleta no debe modificar estructura, tipografía, contenido ni reglas de tablas.
 
-- Frontend: index.html, src/app.js, src/styles.css.
-- Backend/API: server/index.js; adaptadores IA: server/provider.js; prompts/esquemas: server/prompts.js.
-- Cliente IA: src/core/tutor-client.js; pedagogía, audio y progreso local: src/core/. La teoría italiana vigente está integrada en src/app.js; los catálogos de idiomas anteriores se retiraron.
-- Pruebas: tests/. Runtime: Node.js 20.6 o superior.
+## 4. Navegación y alcance
+
+La barra inferior contiene Ruta (bloqueada), Entrenamiento (bloqueado), selector central de Idiomas, Teoría y Estadísticas. En móvil ocupa una sola fila y los accesos de sección usan solo iconos. El selector central destaca visualmente; Italiano es el único idioma disponible.
+
+Teoría sigue la jerarquía **Etapa → Unidad → Subtema → Contenido**. Solo una unidad puede estar expandida a la vez. El detalle conserva retorno, ruta y contador, y navegación Anterior/Siguiente. No añadir una pantalla de bienvenida ni una sección Configuración.
+
+Ruta, Entrenamiento y tutor IA permanecen en espera; no reactivar ni eliminar su infraestructura sin una tarea específica. El proyecto original de Replit permanece intacto.
+
+## 5. Mapa del repositorio
+
+| Archivo | Responsabilidad |
+|---|---|
+| `index.html` | Estructura de pantallas, navegación y selector de paleta |
+| `src/app.js` | Contenido italiano, navegación, renderizado y lógica de la aplicación |
+| `src/styles.css` | Estilos generales, navegación y paletas |
+| `src/theory-polish.css` | Reglas visuales transversales de Teoría, tipografía y tablas |
+| `src/theory-polish.js` | Ajustes de presentación de Teoría |
+| `tests/browser/e2e.js` | Validación de navegación, contenido, tipografía, tablas, paletas y pronunciación |
+| `PRODUCT_SPEC.md` | Requisitos funcionales, editoriales, pedagógicos y visuales |
+| `PROJECT_STATUS.md` | Estado técnico, commits, CI y despliegues |
+| `HUMAN_TEST_PLAN.md` | Comprobaciones visuales, táctiles y auditivas en dispositivo |
+
+## 6. Comandos y validación
+
+Requiere Node.js 20.6 o superior.
 
 ```bash
 npm ci
@@ -70,265 +118,19 @@ npm test
 npm run test:e2e
 ```
 
-La app queda en http://localhost:3000; desarrollo: npm run dev. El smoke test directo del proveedor requiere secretos/variables privados configurados. No hay smoke de navegador del tutor IA mientras esa UI permanezca en espera. Nunca subir claves API al repositorio.
+La aplicación queda disponible en `http://localhost:3000`; desarrollo: `npm run dev`.
 
-## 6. Protocolo de trabajo
+Antes de cerrar cambios:
+1. Ejecutar `npm run check`, `npm test` y Browser E2E cuando corresponda.
+2. Asociar cada resultado al HEAD exacto.
+3. Verificar el deploy LIVE y el commit de Render.
+4. Realizar revisión visual/táctil/auditiva en Android; CI/E2E no la sustituye.
+5. Actualizar `PRODUCT_SPEC.md`, `PROJECT_STATUS.md` y `HUMAN_TEST_PLAN.md` si cambia alguna regla o comportamiento.
+6. Editar este README una sola vez al final de cada iteración, registrando solicitud, archivos, validación, deploy y estado.
 
-### Antes de editar
-1. Leer este README y verificar rama, HEAD y estado limpio/diff real.
-2. Consultar únicamente las secciones de PRODUCT_SPEC.md relacionadas con el alcance; ampliar cuando existan dependencias.
-3. Revisar PROJECT_STATUS.md, pruebas relacionadas y alcance autorizado.
-4. Si hay una decisión visual sin aprobar, presentar el esquema solicitado y esperar confirmación.
-5. Distinguir siempre entre requisito documentado, implementación existente y comportamiento efectivamente validado.
+No se modificaron dependencias, variables de entorno ni comandos de build/start en la iteración del 03-12-2026. Render usa auto-deploy desde `feature/mobile-bottom-navigation`.
 
-### Después de editar
-1. Actualizar PRODUCT_SPEC.md si cambió una regla funcional o de producto.
-2. Actualizar PROJECT_STATUS.md con cambios técnicos, commit, pruebas y pendientes reales.
-3. Actualizar HUMAN_TEST_PLAN.md si cambió una vista o interacción.
-4. Ejecutar npm run check, npm test y Browser E2E cuando corresponda.
-5. Vincular cada resultado de prueba al HEAD exacto; un build correcto no equivale a validación funcional.
-6. Verificar Render LIVE y su commit antes de afirmar que el preview está actualizado.
-7. Solicitar prueba humana solo cuando la versión publicada corresponda al cambio validado; E2E no sustituye la revisión visual, táctil y auditiva en Android.
-8. Un checkpoint es una instantánea/punto de respaldo de un estado concreto, no una rama funcional. Registrar su commit y conservarlo mediante la referencia técnica de respaldo correspondiente; la única rama funcional sigue siendo `feature/mobile-bottom-navigation`. No sobrescribir ni eliminar checkpoints existentes.
-9. No asignar una versión numerada a cada iteración: registrar hitos con commit, resultados CI y deploy. Reservar versiones semánticas/tags para releases identificables.
+## 7. Checkpoints
 
-## 7. Historial de documentación
+Un checkpoint es un punto de respaldo concreto, no una rama de trabajo. Se conserva mediante la referencia técnica `checkpoint/palette-and-table-refinement-2026-12-01`; no sobrescribirlo ni eliminarlo sin autorización. La rama funcional sigue siendo únicamente `feature/mobile-bottom-navigation`.
 
-- **26-11-2026:** reorganización documental para reducir lectura repetida: README convertido en índice operativo, especificación de producto separada en PRODUCT_SPEC.md, estado técnico y plan humano conservados en sus documentos respectivos. No se modificó código de la aplicación.
-- **26-11-2026:** checkpoint de continuidad guardado en `recovery/intermediate-theory-content`, commit `59c87d6a02d9dfe8ebc84de6e9417e29401f4a74`. El checkpoint conserva como padre el estado previo de recuperación y añade como segundo padre el HEAD activo `e2f930645d2655de4493edb258501a38ce292766`; no se sobrescribió el historial anterior. La rama de desarrollo permanece `feature/mobile-bottom-navigation`.
-
-- **26-11-2026:** workspace Render confirmado por el usuario: `My Workspace` (`tea-dbus0u5g1s2s73coteeg`).- **26-11-2026:** el usuario confirma que Render Preview funciona correctamente. Se fija español (`es-CL`) → italiano (`it-IT`) como único par lingüístico; se retiran los catálogos antiguos de otros idiomas y el código multilingüe asociado. En ese momento las Unidades 3–6 conservaban solo títulos y jerarquía; esta situación fue reemplazada el 27-11-2026 por el desarrollo de Unidad 3. Se mantienen en espera los módulos futuros con utilidad demostrable; no se eliminan ramas ni el checkpoint de recuperación.- **26-11-2026:** se retira el smoke de navegador del tutor IA porque esa interfaz no está activa; se conserva el smoke directo del backend italiano.
-- **26-11-2026:** auditoría español → italiano completada. Tests y Browser E2E aprobados en el commit `8dc529f`; smoke directo del proveedor italiano aprobado en `0994113`. Render Preview sigue mostrando el deploy anterior (`a947068`) y requiere confirmar el nuevo despliegue antes de la prueba humana de persistencia.
-- **27-11-2026:** checkpoint de la auditoría guardado en `recovery/intermediate-theory-content`, commit `d14fbdd8cb1daace8a31a321cfe445b32447139f`, conservando el checkpoint anterior y capturando el estado auditado como segundo padre.
-- **27-11-2026:** Países e idiomas actualizado en `bd4161f`: TTS táctil individual sin Play, separadores preservados, traducción entre paréntesis solo en País y columnas/celdas equilibradas. Tests y Browser E2E aprobados (`45988073370`, `45988073334`). Render confirmó LIVE el deploy `dep-dc4n04h7lnhs73948v10` para el HEAD `8f268aab801356625bf6d00fa4a1775d43ec6505`.
-- **27-11-2026:** Países e idiomas ajustado tras revisión: columnas adaptadas al contenido (sin anchos idénticos forzados), texto con ajuste de línea sin desbordamiento y celdas alineadas por fila. E2E actualizado para comprobar el ajuste y ausencia de overflow. Render confirmó LIVE el deploy `dep-dc4nrn56e07s73808l0g` para el HEAD `b48966800b17b633631e19d2712d89d7100c9e97`.
-
-- **27-11-2026:** checkpoint posterior al ajuste de Países e idiomas guardado en `recovery/intermediate-theory-content`, commit `ae0c064940062ccb71fdfd16a10ab74cfb3a28ae`, conservando el checkpoint previo y capturando el HEAD activo como segundo padre. Revisión pedagógica de Unidades 1 y 2 completada en conversación; no se modificó contenido didáctico. Hallazgo principal: cobertura temática A1 inicial razonable, pero conviene complementar con tareas comunicativas y práctica guiada. Estado: `[COMPLETADO]`.
-
-
-- **27-11-2026:** ampliación de la teoría de referencia A1 implementada. En Unidad 1 se añadieron la omisión habitual del sujeto, el uso formal de `Lei` y contextos de `essere/stare`; en Unidad 2 se incorporaron ejemplos concretos de artículos y plurales, uso partitivo de `dei/degli/delle`, concordancia adjetival con más combinaciones y `venire da` junto con la distinción formal/informal. Las frases italianas nuevas tienen pronunciación individual. Archivos: `src/app.js`, `tests/browser/e2e.js`, `PRODUCT_SPEC.md`, `PROJECT_STATUS.md` y este `README.md`. Una primera ejecución E2E detectó variantes que compartían control; se corrigió y la ejecución final quedó aprobada. Tests: [46017975532](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/46017975532); Browser E2E: [46017975252](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/46017975252). Render Preview LIVE: `dep-dc4pcsijnfac73b6bsb0`, commit de aplicación `e946ebc2759cf77f6670d18c61be2fccd5b086c5`. Estado: [COMPLETADO].
-
-
-- **27-11-2026:** consolidación de las reglas funcionales, editoriales y estéticas de Teoría completada. Unidades 1–3 comparten introducción breve, bloques de referencia agrupados y ejemplos aplicados cuando aportan valor; sin excepciones de maquetación. El audio en cabecera es solo un interruptor global; el contenido italiano se pronuncia tocando cada fragmento, sin botones Play ni altavoces junto al texto. Las variantes separadas por barra, guion, raya o flecha mantienen su separador y pronunciación independiente; pronombres de tablas de conjugación también son táctiles. Unidad 3 desarrollada con nueve subtemas: Familia, Profesiones, Rutinas y lugares, Días y fechas, Presente habitual, Pasado (`passato prossimo`), Futuro simple (introducción), Rutinas diarias y La hora. Unidades 4–6 siguen vacías. Se retiraron reglas activas obsoletas que indicaban Unidades 3–6 vacías. Archivos: `src/app.js`, `src/styles.css`, `tests/browser/e2e.js`, `PRODUCT_SPEC.md`, `HUMAN_TEST_PLAN.md`, `PROJECT_STATUS.md` y `README.md`. Checkpoint previo conservado en `recovery/intermediate-theory-content`, commit `a5a22797a0e42e13d0402b0a9567fd8a33b82bb9`. Tests aprobados: [46031008271](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/46031008271); Browser E2E aprobado: [46031008250](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/46031008250), para el HEAD `e7c04c7067b58b7bb7e2d788728e6ff2402efc48`. Estado: [COMPLETADO]. Render Preview: sincronizar tras esta actualización documental; no se requieren cambios de variables ni de build.
-
-
-- **27-11-2026:** checkpoint previo a ajustes estéticos de Teoría guardado en `recovery/theory-style-before-fixes-2026-11-27`, apuntando al HEAD `ed42e70fd00ab9238727bef5b42618ee7693da2f`. El checkpoint conserva el estado aprobado de Unidades 1–3 antes de cambios de formato, scroll y navegación. Estado de ajustes: `[PENDIENTE: implementación y validación aún no iniciadas]`.
-
-
-- **27-11-2026:** ajustes estéticos de Teoría iniciados: se agregaron `src/theory-polish.css` y `src/theory-polish.js`, enlazados desde `index.html`. Incluyen tipografía heredada uniforme, cursiva para italiano fuera de tablas, texto sin delimitadores angulares, limpieza de separadores, reinicio de scroll al cambiar de subtema y controles anterior/siguiente fijados sobre la navegación inferior. Archivos modificados: `index.html`, `src/theory-polish.css`, `src/theory-polish.js`. Tests aprobados en commit `53c10bee5df03a4c72cfd7938b2eb64ad8b0188e`; Browser E2E sigue en ejecución y Render aún no se ha sincronizado. Estado: [PENDIENTE: esperar Browser E2E, validar comportamiento visual y sincronizar Render].
-
-- **27-11-2026:** corrección de la vista previa solicitada: se eliminaron secuencias literales `\\n` que aparecían en la esquina superior, se restauró el scroll vertical del contenido largo de Teoría y se añadió negrita a las expresiones italianas (manteniendo cursiva fuera de tablas y texto sin cursiva dentro de ellas). Archivos: `index.html`, `src/theory-polish.css`, `src/theory-polish.js`. Commit de código: `f9fb1ac98cad13a5fb8293e897c11f14c8cce106`. Deploy Render: `dep-dc4td0p7lnhs739q2k30`, estado al registrar: `build_in_progress`. No se ejecutó aún una prueba humana en navegador. Estado: [PENDIENTE: confirmar deploy live y validar scroll/visual en preview].
-
-- **27-11-2026:** revisión editorial y de navegación de las Unidades 1–3: expresiones italianas en negrita y cursiva fuera de tablas, en negrita sin cursiva dentro de tablas, sin comillas angulares; normalización de `//` a `/`; y 170 px de espacio inferior en el área desplazable para que el contenido final no quede cubierto por Anterior/Siguiente. Archivos: `src/app.js`, `src/theory-polish.js`, `src/theory-polish.css`, `tests/browser/e2e.js`, `PRODUCT_SPEC.md`, `HUMAN_TEST_PLAN.md`, `PROJECT_STATUS.md` y este `README.md`. Código: `f7b6d2cfc1bbb7f1d3509cdd713321b2ff1babba`; registro técnico: `2b1f82910efa4fc94e94878f61f6705a7098d5d8`. E2E actualizado, pero sin resultado de ejecución para este HEAD; Render aún muestra el deploy previo `f9fb1ac`. Estado: [PENDIENTE: desplegar y validar pruebas automatizadas y visuales en Android]. No se modificaron variables ni configuración de build.
-
-- **27-11-2026:** checkpoint guardado antes de los nuevos ajustes en `checkpoint/theory-units1-3-visual-adjustments-2026-11-27` (commit base publicado `549ef530fd26b37f69b65b1410966f9879f031d0`). Se redujo el margen inferior de Teoría de 170 px a 56 px y se equilibró la tabla de saludos/despedidas al 50/50, con ajuste de línea para expresiones italianas largas. Archivos: `src/theory-polish.css`, `src/app.js`, `tests/browser/e2e.js`, `PROJECT_STATUS.md` y este `README.md`. Commit código/pruebas: `c3b171e064b0b5950956c32fb063c80ab1ecfa1d`. E2E actualizado, aún sin resultado de ejecución. Estado: [PENDIENTE: deploy y validación visual Android]. Editor temporal de tamaños no implementado; propuesta separada para ajuste de px en título, párrafos y tablas.
-
-- **30-11-2026:** por solicitud del usuario se restaura `feature/mobile-bottom-navigation` al estado del checkpoint `checkpoint/theory-layout-before-size-editor-2026-11-27`, commit `91907e382ab652b1e6af3a9b61f5a01a3c60e5a3`. Se retira completamente el medidor visual temporal y su integración: se revierten respecto al HEAD anterior `index.html`, `package.json`, `src/theory-measure.js`, `tests/browser/e2e.js`, `HUMAN_TEST_PLAN.md` y `PROJECT_STATUS.md`; este README registra la recuperación. Render Preview LIVE: deploy `dep-dc6ok8vavr4c73augmg0`, commit `91907e382ab652b1e6af3a9b61f5a01a3c60e5a3`; build `npm install` correcto y proceso iniciado en `0.0.0.0:10000`. No se modificaron variables ni configuración de build. No se detectó ejecución CI/E2E asociada al commit de recuperación. **Estado: [COMPLETADO: código y Preview restaurados al checkpoint; validación CI/E2E automatizada pendiente].**
-
-- **30-11-2026:** checkpoint fijado por solicitud del usuario sobre la recuperación previa al medidor visual. Referencia: `checkpoint/theory-layout-restored-2026-11-30`, commit base `e5ee95a6abf9caa0dada92af06dfb14438047c7a` (incluye únicamente el registro de recuperación en README sobre el código de `91907e3`). No se reincorpora el medidor temporal. **Estado: [COMPLETADO].**
-
-
-- **30-11-2026:** calibración tipográfica solicitada aplicada de forma común a los subtemas desarrollados: K 22 px, D 15 px, E/H 17 px, F/G 15 px, encabezados G 14 px, padding G 8 × 10 px, márgenes G 7/12 px. Unidades 1–3 (17 subtemas desarrollados) reciben los estilos y pruebas; Unidades 4–6 conservan sus cuerpos vacíos y heredarán la misma regla al desarrollarse. Archivos: `src/theory-polish.css`, `tests/browser/e2e.js`, `PRODUCT_SPEC.md`, `HUMAN_TEST_PLAN.md`, `PROJECT_STATUS.md` y este `README.md`. Commit final de implementación/pruebas: `57691272e2d6157bfa655e59e3cf3c542eb8c4d3`. Tests aprobados: [46451003011](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/46451003011); Browser E2E aprobado: [46451003052](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/46451003052). Render Preview LIVE: deploy `dep-dc6pdjm1egvs73d0rkjg`, commit `57691272e2d6157bfa655e59e3cf3c542eb8c4d3`. No se modificaron variables ni comandos de build. **Estado: [COMPLETADO: ajuste aplicado, pruebas automatizadas aprobadas y Render LIVE; revisión humana visual en Android pendiente].**
-
-
-- **30-11-2026:** checkpoint solicitado antes de compactar las tablas: rama `checkpoint/theory-typography-calibrated-2026-11-30`, basada en `18a0cdf5068b316abef6dbe0e4a1019819adb5b4`. A continuación se redujo a la mitad el espacio alrededor de las tablas en todos los subtemas desarrollados: margen superior 7 → 3,5 px y margen inferior 12 → 6 px; tipografía, padding y márgenes de títulos se conservan. Archivos: `src/theory-polish.css`, `tests/browser/e2e.js`, `PRODUCT_SPEC.md`, `HUMAN_TEST_PLAN.md`, `PROJECT_STATUS.md` y este README. Commit de código/pruebas: `fd3dd34f01c2587778d43daadba74f6fdd3c27df`. Tests y Browser E2E aprobados: [46453136308](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/46453136308) y [46453136111](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/46453136111). Render Preview LIVE: deploy `dep-dc6pi5u1egvs73d19a50`, commit `fd3dd34f01c2587778d43daadba74f6fdd3c27df`. No se modificaron variables ni comandos de build. **Estado: [COMPLETADO: checkpoint guardado, espaciado reducido, pruebas aprobadas y Render LIVE; revisión visual humana en Android pendiente].**
-
-- **30-11-2026:** jerarquía tipográfica de Teoría y posición del contador implementadas: título de sección «Teoría» 24 px, ruta 12 px, categoría 11 px, título de subtema 22 px, títulos internos/ejemplos 17 px, contenido de introducciones/explicaciones/reglas/listas/celdas 15 px y encabezados de tablas 14 px. El contador (ej. 3/4) se alinea al extremo derecho de la fila de ruta. Aplicado a los 17 subtemas desarrollados de Unidades 1–3; Unidades 4–6 siguen vacías. Archivos: `index.html`, `src/theory-polish.css`, `tests/browser/e2e.js`, `PRODUCT_SPEC.md`, `HUMAN_TEST_PLAN.md`, `PROJECT_STATUS.md` y este README. Commit final: `4330412391f2b45d914337f659850a7d98b5b74b`. Tests aprobados: [46456390822](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/46456390822); Browser E2E aprobado: [46456390915](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/46456390915). Render Preview aún no se ha sincronizado: último LIVE confirmado `dep-dc6pi5u1egvs73d19a50` para el commit anterior `fd3dd34f01c2587778d43daadba74f6fdd3c27df`. No se modificaron variables ni comandos de build. **Estado: [PENDIENTE: confirmar/publicar el nuevo commit en Render y realizar revisión visual humana en Android].**
-
-
-- **30-11-2026:** por solicitud del usuario se guardó un checkpoint antes de revisar nuevos ajustes visuales: rama `checkpoint/theory-hierarchy-before-table-balance-2026-11-30`, basada en `d2093c3e34829cf51594956f18b5897fdc33ac0f`. Se compactó la separación entre bloques de tablas en «Artículos y concordancia» y «Artículos y adjetivos» a 8 px, manteniendo márgenes exteriores comunes de tabla de 3,5 px arriba y 6 px abajo. En «Pasado (passato prossimo)» se asignó reparto uniforme de columnas: 33,33 % en la tabla de tres columnas y 50/50 en las tablas de dos columnas. Archivos: `src/app.js`, `src/theory-polish.css`, `tests/browser/e2e.js`, `PRODUCT_SPEC.md`, `HUMAN_TEST_PLAN.md`, `PROJECT_STATUS.md` y este README. Commits de implementación/pruebas: `18b77131afd2ee81044cbaf773ff5c2f3c15a127`, `f8dceedf16f0c5a39c98d0faf3fa8d6d99971783`, `f5896d5f4794fa37dc93bdfdbf4bc52f72dff273`; documentación: `ea43f39374f8fe2115269529dcda3c91aca91736`, `182d9cd3913800ee3ff0acae1aadb6fdf9159f9e`, `13f3b36bf039b2b5b67543148ee617382f3a8796`. Se verificó sintaxis JavaScript de app y E2E; no se ejecutaron los suites npm/Browser E2E en esta sesión, por lo que quedan pendientes. Render Preview LIVE: deploy `dep-dc6r9c61egvs73d6arv0`, commit `13f3b36bf039b2b5b67543148ee617382f3a8796`; build y arranque correctos. No se modificaron variables ni comandos de build. **Estado: [PENDIENTE: validación CI/E2E y revisión visual humana Android; implementación y deploy completados].**
-
-
-- **30-11-2026 — checkpoint y regla general de columnas:** checkpoint visual guardado en `checkpoint/past-table-column-balance-2026-11-30`, basado en `3b40d5ddc332e52877d087acffea34c1067cdd69`. El usuario confirmó que el reparto 33,33/33,33/33,33 y 50/50 aplicado a las tablas de «Pasado» se ve bien en ese caso. Se precisa como regla general que las columnas se dimensionan según la necesidad real del contenido: una columna con palabras debe ocupar el ancho mínimo razonable que permita su palabra más larga, dejando más espacio a columnas con frases o contenido extenso. No usar reparto igualitario por defecto; hacerlo solo si la densidad/longitud del contenido es comparable o hay motivo pedagógico/visual. Mantener ajuste de línea entre palabras, legibilidad y ausencia de desbordamiento. Archivos actualizados: `PRODUCT_SPEC.md`, `PROJECT_STATUS.md` y `README.md`. La regla quedó documentada; la recalibración automática global de tablas no se ha implementado todavía. **Estado: [COMPLETADO: checkpoint guardado y regla general especificada; implementación global pendiente].**
-
-
-- **30-11-2026:** por solicitud del usuario se implementa la regla global de columnas proporcionales al contenido: todas las tablas de Teoría usan dimensionamiento automático intrínseco; etiquetas breves conservan el ancho mínimo razonable y las frases reciben más espacio. Se eliminan anchos fijos e igualitarios específicos (incluidos los repartos anteriores de «Pasado»), manteniendo el ancho exterior de tabla, tipografía, padding, márgenes y ajuste de línea entre palabras. También se reinicia el estado al seleccionar una sección: al volver a Teoría, todas las unidades aparecen colapsadas y el detalle se limpia; el retorno desde un subtema dentro de Teoría conserva la unidad expandida. Al volver a Estadísticas, el selector del gráfico regresa a «Global». Archivos: `src/app.js`, `src/theory-polish.css`, `tests/browser/e2e.js`, `PRODUCT_SPEC.md`, `HUMAN_TEST_PLAN.md`, `PROJECT_STATUS.md` y este README. Se actualizan las pruebas E2E para validar el layout automático y el reinicio de navegación. CI Tests aprobados: [46479440968](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/46479440968), con `npm run check` y `npm test`; Browser E2E aprobado: [46479440974](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/46479440974), ambos para el HEAD de código `ed38b395810d3b705b36316439ecd791bed967fc`. El E2E valida el dimensionamiento automático de tablas, el reinicio de Teoría y Estadísticas y la conservación de la unidad al retornar desde un subtema. Durante la validación se corrigió la inicialización temprana del estado de Teoría. Render Preview LIVE: deploy `dep-dc6rjl6i0phs73friqhg`, commit `ed38b395810d3b705b36316439ecd791bed967fc`. Build y deploy finalizaron correctamente. No se modifican variables ni comandos de build. **Estado: [COMPLETADO: implementación, CI/E2E y Render LIVE; revisión visual humana en Android pendiente].**
-
-- **30-11-2026 — checkpoint previo y auditoría global:** a petición del usuario se fijó primero el checkpoint `recovery/intermediate-theory-content`, commit `edb3b29d1d461e89d2e13c72a19a27932a0780ea`, basado en el estado validado anterior `63ac70c301ccd8e9acfa0287f93c6010476ee1ff`. Después se completó la revisión de todas las tablas y títulos: se eliminaron reglas heredadas de layout fijo y porcentajes por columna; todas las tablas de Teoría usan `table-layout: auto` con distribución según contenido. Los títulos de Teoría en jerarquía, Teoría en detalle y Estadísticas comparten 24 px, peso 800, color `#172b4d`, interlineado 1.15, letter-spacing -0.4 px y centrado. El cuerpo de las celdas usa peso regular; solo los objetivos italianos pronunciables permanecen en negrita. La tabla Profesiones se corrigió para que las columnas Masculino y Femenino sean objetivos TTS independientes en italiano, mientras Español queda como traducción normal; se verificó `la medica` con locale `it-IT`. Archivos: `src/app.js`, `src/styles.css`, `src/theory-polish.css`, `tests/browser/e2e.js`, `PRODUCT_SPEC.md`, `HUMAN_TEST_PLAN.md`, `PROJECT_STATUS.md` y este README. Commits de implementación: `dc61ffac70911a5e6afa43e0f57dc02fbb6285f4`, `6036a8626d4d2060f9a07bb6bf981d6546c91636`, `e719737e2ee169f9cb86fd99afd7179d0cc81fb5`. Tests aprobados: [46502035075](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/46502035075) (`npm run check` + `npm test`); Browser E2E aprobado: [46502034958](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/46502034958), para el HEAD de código `e719737e2ee169f9cb86fd99afd7179d0cc81fb5`. Render Preview LIVE: deploy `dep-dc6tdst9fdbs7398v2f0`, commit `e719737e2ee169f9cb86fd99afd7179d0cc81fb5`. No se modificaron variables ni comandos de build. **Estado: [COMPLETADO: implementación, CI/E2E y Render LIVE; revisión visual humana en Android pendiente].**
-
-- **30-11-2026:** checkpoint previo a la corrección de desbordamiento y posición de títulos guardado en `checkpoint/before-future-table-and-title-position-2026-11-30`, basado en `f209d18375ece38979a81fe71a3f585f189e33d2`. Se corrigió el ajuste responsive de todas las tablas de subtemas: conservan `table-layout: auto`, ancho completo y ajuste de línea, con salto de emergencia para términos indivisibles solo cuando sea necesario para evitar desbordamiento. Se normalizó la franja superior sticky de todos los títulos principales a 42 px, incluyendo la cabecera de detalle de Teoría. Archivos de implementación/pruebas: `src/theory-polish.css`, `tests/browser/e2e.js`; documentación: `PRODUCT_SPEC.md`, `HUMAN_TEST_PLAN.md`, `PROJECT_STATUS.md` y este README. Commits: CSS `cd84cc1ec118b62c61cf6c3ebd59291e6c2c98c1`; E2E y ajuste de criterios `af2fbf58e113ce2ed0c5f12da8828cb4142654e2`, `4eb355b72cb97b4e76f0d0b63aa0e8e692867ab9`, `f2e90cc7ca725ed706594cd0b762bf8423e0c9d2`; documentación `19ad5f2a7e6f09d1e86308e10d5ee89d467bb6c0`, `05107a5a59b89904cac0d2e81f611206145d6fed`, `b7d098663f742a05052f180ae63947408798044c`. Tests (`npm run check` + `npm test`) aprobados para `f2e90cc7ca725ed706594cd0b762bf8423e0c9d2` ([46513890752](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/46513890752)). Browser E2E aprobado para el mismo HEAD ([46513890837](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/46513890837)); valida que todas las tablas de subtemas desarrollados permanezcan dentro de su contenedor y que los títulos de Teoría/Estadísticas compartan posición y altura. Durante la validación se corrigieron dos expectativas E2E: se permitió el ajuste de emergencia de términos indivisibles solo cuando hace falta evitar overflow y se pasó correctamente la coordenada de referencia al contexto de navegador. Render mantiene LIVE el commit anterior `e719737e2ee169f9cb86fd99afd7179d0cc81fb5`; aunque el servicio informa auto-deploy habilitado, todavía no registra un deploy nuevo para estos commits. No se modificaron variables ni comandos de build. **Estado: [PENDIENTE: confirmar sincronización Render LIVE y revisión visual humana Android].**
-
-- **30-11-2026 — sincronización de Preview solicitada:** la rama `feature/mobile-bottom-navigation` estaba actualizada, pero Render no había iniciado el auto-deploy pese a tener `autoDeploy=yes` y `autoDeployTrigger=commit`. Se solicitó el deploy de la última revisión de la rama, `e553de26b3f4c6806b7be3620a8389d8a71a07fa`; deploy `dep-dc6uomuq1p3s73a348g0` finalizado en estado `live` a las 21:36:53 UTC. Se verificó el arranque de `node server/index.js`, escucha en `0.0.0.0:10000` y mensaje de servicio LIVE. Build `npm install`, start `npm start`; sin cambios en variables, build o configuración. El esquema de colores por sección se presenta en conversación como propuesta visual; no se modificó todavía la paleta de la aplicación, a la espera de elección del usuario. **Estado: [COMPLETADO: Preview sincronizado y LIVE; propuesta cromática pendiente de aprobación].**
-
-
-- **30-11-2026:** se aplican de forma explícita las reglas comunes de tablas a todos los subtemas de Teoría (actuales y futuros): columnas automáticas según contenido, ancho completo, ajuste de texto, cuerpo 15 px, encabezados 14 px, padding 8 × 10 px y márgenes 3,5/6 px. Se incorpora selector global «Apariencia» con «Estándar» y «Verde», persistencia local y paleta Verde: Título `#245F59`, Subtema `#39877A`, Fondo `#EAF3F0`, Italiano `#B66A32`, Activo `#DCECE7`, Texto `#263B38`. Archivos de código: `index.html`, `src/app.js`, `src/styles.css`, `src/theory-polish.css`, `tests/browser/e2e.js`; documentación: `PRODUCT_SPEC.md`, `HUMAN_TEST_PLAN.md`, `PROJECT_STATUS.md` y este README. Commits de implementación y correcciones de prueba culminan en `5451cf4ace7ef7b71e04c84f1e45e2249f3cf32b`. CI Tests aprobados [46535871943](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/46535871943); Browser E2E aprobado [46535871838](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/46535871838). Render Preview LIVE: deploy `dep-dc70ahbl550s73a8ufig`, commit `5451cf4ace7ef7b71e04c84f1e45e2249f3cf32b`. No se modificaron variables ni comandos de build. **Estado: [COMPLETADO: implementación, CI/E2E y Render LIVE; revisión visual humana Android pendiente].**
-
-
-- **30-11-2026 — Corrección tras reporte de Preview sin cambios visibles:** se identificó que el selector global de apariencia quedaba oculto en el detalle de Teoría. Se añadió un selector sincronizado dentro del encabezado del subtema, de modo que el cambio de paleta sea accesible tanto en la jerarquía como en el detalle. Se amplió la aplicación de colores a encabezados de secciones, títulos de subtemas, navegación activa, texto y expresiones italianas. Archivos: `index.html`, `src/app.js`, `src/styles.css`, `tests/browser/e2e.js`. Se agregaron pruebas para cambiar a Estándar/Verde desde el detalle. CI Tests [46539336727](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/46539336727) y Browser E2E [46539336713](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/46539336713) aprobados para `7c2b9cdfc3f04c529e60ea3f7d80439d285f5bcd`. Render Preview LIVE: deploy `dep-dc70l1l9fdbs738ffcd0`, mismo commit. No se modificaron variables ni comandos de build. **Estado: [COMPLETADO: selector visible en jerarquía y detalle, paleta ampliada, CI/E2E aprobados y Render LIVE; revisión visual humana Android pendiente].**
-
-
-- **30-11-2026 — Corrección responsive de tablas Pasado/Futuro y texto inferior:** solicitud recibida: corregir el tamaño de las tablas de Pasado y Futuro y evitar que el texto final de Futuro quede tapado por los botones Anterior/Siguiente. Se añadieron selectores de tabla específicos para las tres tablas de Pasado y la tabla de cuatro columnas de Futuro, con proporciones de columna adaptadas a su función y manteniendo el ajuste automático al contenido. Se amplió el espacio inferior desplazable a 132 px y se limitó el área de lectura para separarla de la navegación fija. Archivos de código: `src/app.js`, `src/theory-polish.css`, `tests/browser/e2e.js`. Documentación: `PROJECT_STATUS.md`, `HUMAN_TEST_PLAN.md` y este README. Commits de código/pruebas: `d2ed6df25995f0a81b920245ad60a106712f1d9f`, `7881aed0608d25c549c6ee42f9540f7181ccd3c7`, `06015d7bcd1a79992d3b36151249f8273d3e5577`. Render Preview LIVE: deploy `dep-dc70r559el5s739tj7ig`, commit `06015d7bcd1a79992d3b36151249f8273d3e5577`; build `npm install` y arranque `npm start` correctos. No se modificaron variables, comandos ni configuración de build. Se añadieron aserciones E2E para columnas, overflow y separación del footer; no se obtuvo un resultado CI verificable para este commit, por lo que la suite no se marca como aprobada. **Estado: [COMPLETADO: corrección publicada y Render LIVE; ejecución E2E automatizada y revisión visual humana Android pendientes].**
-
-- **01-12-2026 — Corrección de regresión en tablas/lectura:** el usuario reportó que la iteración anterior cortaba palabras de encabezados y ocultaba contenido superior/inferior. Se corrigió `src/theory-polish.css`: saltos de línea en límites de palabra, encabezados más compactos, columnas controladas y lectura en flujo normal sin altura máxima artificial; se amplió el espacio final para la navegación fija. Pruebas E2E actualizadas en `tests/browser/e2e.js` para detectar encabezados recortados y contenido limitado. Commit: `d42919caca3bcff7675d1f7dcfb6047080b245e5`. Render deploy `dep-dc711tvlot8c73ce150g` estaba `build_in_progress` al registrar esta entrada; no se declara publicado hasta confirmar LIVE. CI sin estado verificable; revisión Android pendiente. **Estado: [PENDIENTE: confirmar deploy LIVE y validación visual humana].**
-
-- **01-12-2026 — Ajuste final de columnas proporcionales y espacio inferior:** el usuario pidió recuperar el dimensionamiento proporcional según el contenido y reducir el espacio final a una cuarta parte. Se restableció `table-layout: auto` sin porcentajes fijos por columna; etiquetas cortas ocupan menos y frases largas reciben más espacio. Los encabezados ajustan entre palabras; celdas y objetivos italianos permiten salto de emergencia solo si el ancho móvil lo exige, evitando desbordamiento. Se mantiene tipografía común de tabla (encabezados 14 px, cuerpo 15 px, padding 8 × 10 px aplicado a la celda). El espacio final se reduce de 180 a 45 px más el inset seguro del dispositivo. Archivos de código: `src/theory-polish.css`, `tests/browser/e2e.js`; documentación: `PROJECT_STATUS.md`, `HUMAN_TEST_PLAN.md` y este README. Commits de implementación: `e76e70ab212ef89004c8eeacd6a08067c160d1a6`, `e341b7e911fbb123c98596d47da333122afbe8a7`, `99d4ed1eff425be952af41ce66a69f4a7f263295`, `bb46136081f5c1bcc48a990cd1e0bbc66e319ab9`, `000c8154d885bf77a30d28f705f991657fcd8e01`; pruebas ajustadas en `de875ee5501bf5866c71ffab3e076182481090bf`. CI Tests aprobados: [46557913683](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/46557913683). Browser E2E [46557913663](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/46557913663) aún sin resultado final; no se declara aprobado. Render Preview LIVE: deploy `dep-dc72l0q9lscs739q8ihg`, commit `000c8154d885bf77a30d28f705f991657fcd8e01`. No se modificaron variables ni configuración de build. **Estado: [PENDIENTE: resultado Browser E2E y validación visual humana Android].**
-
-
-- **01-12-2026 — Ajuste fino de legibilidad en Pasado y Futuro:** el usuario informó que algunas palabras del contenido de ambas tablas se partían. Se redujo el padding horizontal de esas tablas de 10 px a 4 px por lado, manteniendo 8 px verticales y `table-layout: auto` para conservar la distribución proporcional según contenido. Además, se sustituyó el salto de emergencia `anywhere` por `break-word` en celdas y objetivos italianos de Pasado/Futuro: primero se ajusta entre palabras y solo se parte un término no divisible si es imprescindible para evitar overflow. Encabezados conservan 14 px y tipografía/cuerpo 15 px. Archivos: `src/theory-polish.css`, `tests/browser/e2e.js`; documentación: `PROJECT_STATUS.md`, `HUMAN_TEST_PLAN.md` y este README. Commit: `a2c7cee8db7d18d8f03a3634d16816d8ba5d8ba3`. CI Tests aprobados [46564616346](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/46564616346); Browser E2E [46564616082](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/46564616082) seguía en ejecución al registrar. Render Preview deploy `dep-dc73dul6e07s73dkeph0` en `update_in_progress`; aún no se declara LIVE. Sin cambios de variables ni configuración de build. **Estado: [PENDIENTE: confirmar Browser E2E, Render LIVE y revisión visual Android].**
-
-
-- **01-12-2026 — Regla global de tablas sin división de palabras:** por solicitud del usuario, se aplica a todos los subtemas de Teoría: ninguna palabra se parte bajo ninguna circunstancia. Todas las tablas conservan dimensionamiento intrínseco proporcional, con padding horizontal de 4 px y vertical de 8 px. Si no caben en el viewport, cada tabla se desplaza horizontalmente dentro de su propio contenedor; la pantalla permanece fija y el contenido completo, incluidos encabezados y la última columna, sigue accesible. La regla se extiende a las tablas futuras de Unidades 4–6. Archivos: `src/theory-polish.css`, `src/theory-polish.js`, `tests/browser/e2e.js`, `PRODUCT_SPEC.md`, `HUMAN_TEST_PLAN.md`, `PROJECT_STATUS.md` y este README. Implementación publicada en la rama `feature/mobile-bottom-navigation`. Render Preview LIVE: deploy `dep-dc73l5uq1p3s73dt38a0`, commit `637e7e14b40d9bc605ff4b2c7e8eafffc685d51e`; build y deploy correctos. No hay resultado CI/Browser E2E verificable para el HEAD actual; prueba visual Android pendiente. Sin cambios de variables ni configuración de build. **Estado: [PENDIENTE: validar CI/Browser E2E y revisión visual humana Android].**
-
-
-- **01-12-2026 — Corrección de prioridad de ajuste de frases antes del scroll:** el usuario aclaró que las frases largas deben ajustarse primero en renglones adicionales, con columnas proporcionales dentro del ancho disponible. El scroll horizontal queda reservado exclusivamente para casos en que palabras o etiquetas indivisibles no quepan completas, incluso con padding horizontal de 4 px. Se ajustó el CSS global de todas las tablas de Teoría a `width: 100%`, `min-width: min-content`, `table-layout: auto`, `overflow-wrap: normal`, `word-break: normal` y `hyphens: none`; el wrapper individual mantiene `overflow-x: auto` solo como fallback. Se actualizó E2E para verificar el ancho mínimo intrínseco, además de `PRODUCT_SPEC.md` y `HUMAN_TEST_PLAN.md`. Archivos: `src/theory-polish.css`, `tests/browser/e2e.js`, `PRODUCT_SPEC.md`, `HUMAN_TEST_PLAN.md`, `PROJECT_STATUS.md` y este README. Commit de código/pruebas: `34e69d13424ab904c9e100a96bffdad64c68fa0c`; documentación de especificación: `a83e237a92a4398611549e6cc585033a2f98b3b1`, `fadaab880c5258ea9310516ac7ac99560aa6b1a5`, `4cea67be4d157ab67be229f6a4f8c744e7644eaa`. Render deploy `dep-dc73q9flk1mc739e2rqg` iniciado para el commit `4cea67be4d157ab67be229f6a4f8c744e7644eaa`; al registrar, estado `update_in_progress`. No hay checks CI verificables publicados para el commit de pruebas; revisión visual Android pendiente. Sin cambios de variables ni configuración de build. **Estado: [PENDIENTE: confirmar Render LIVE, pruebas E2E y revisión visual Android].**
-
-
-- **01-12-2026 — Selector de color convertido en icono:** por solicitud del usuario, se sustituye el selector desplegable «Apariencia/Color» por un icono SVG de paleta, ubicado arriba a la derecha inmediatamente a la izquierda del audio, tanto en el encabezado global como en el detalle de Teoría. El icono abre un diálogo compacto con las opciones «Estándar» y «Verde»; se conserva la persistencia local y la sincronización entre vistas. Archivos: `index.html`, `src/app.js`, `src/styles.css`, `tests/browser/e2e.js`, `PRODUCT_SPEC.md`, `PROJECT_STATUS.md` y este README. Se actualizaron aserciones E2E para presencia, orden y cambio de paleta; todavía no se han ejecutado en esta sesión. Sin cambios de variables ni configuración de build. **Estado: [PENDIENTE: validar CI/Browser E2E, confirmar Render LIVE y revisar visualmente en Android].**
-
-- **01-12-2026 — Corrección de Preview sin cambios visibles (icono de paleta):** el usuario reportó que Preview no reflejaba el cambio. Diagnóstico: Render permanecía en el deploy anterior `4cea67be...`; la prueba E2E del commit `998fb05` aún buscaba el selector eliminado `#appearance-select`. Se actualizaron las pruebas para abrir el diálogo desde el icono, comprobar Estándar/Verde y persistencia. La siguiente ejecución detectó que el encabezado sticky de Teoría tapaba el control global; se elevó el encabezado global a z-index 50 y se reservó una cuadrícula de cuatro columnas en el detalle (volver, título, paleta, audio). Archivos tocados en esta corrección: `src/styles.css`, `tests/browser/e2e.js`, `PROJECT_STATUS.md`, `HUMAN_TEST_PLAN.md` y este README. Tests (`npm run check` + `npm test`) aprobados para `d5b5b1e6c2400d578d249d1bd8a993a5f4c35e35`. Browser E2E todavía falla en una aserción de padding horizontal de encabezados de tablas (espera 4 px), antes de completar las comprobaciones del detalle; no es una falla de las comprobaciones del selector global. Render Preview LIVE: deploy `dep-dc744d15efls73f6rudg`, commit `d5b5b1e6c2400d578d249d1bd8a993a5f4c35e35`. Sin cambios de variables ni configuración de build. **Estado: [PENDIENTE: resolver la aserción E2E de padding, validar posición de iconos en detalle y revisar táctilmente en Android].**
-
-
-- **01-12-2026 — Solicitud: checkpoint, icono de paleta y proporciones de tablas:** se creó el checkpoint `checkpoint/palette-and-table-refinement-2026-12-01` desde `feature/mobile-bottom-navigation`, preservando el estado previo. Cambios solicitados para la siguiente iteración: sustituir el SVG actual por una paleta más colorida con manchas de pintura; ajustar la tabla de edad/procedencia para equilibrar filas/celdas de distinta altura y reducir el espacio libre a la derecha en la segunda tabla de `passato prossimo`. Se revisó el README y se recuperó el estado previo: Browser E2E sigue pendiente por una aserción de padding horizontal de encabezados; Render Preview LIVE conocido `dep-dc744d15efls73f6rudg` (`d5b5b1e6...`), con validación táctil Android pendiente. En esta iteración no se modificó código ni se ejecutaron pruebas ni deploy; los archivos de implementación quedan intactos. **Estado: [PENDIENTE: implementar los tres ajustes, corregir/ejecutar E2E, publicar y verificar Render LIVE y revisión visual Android].**
-
-
-- **01-12-2026 — Disciplina de ramas:** por indicación del usuario se establece una sola rama de trabajo (`feature/mobile-bottom-navigation`) y una sola rama de respaldo vigente (`checkpoint/palette-and-table-refinement-2026-12-01`). No crear ramas de trabajo adicionales ni PRs para iteraciones ordinarias. Las ramas antiguas checkpoint/recovery se conservan como histórico. El PR borrador #9 queda cerrado como flujo de integración; su rama se mantiene únicamente como respaldo temporal de los cambios de paleta/tablas/cabecera aún pendientes de trasladar y validar en la rama activa. Estado: [PENDIENTE: trasladar esos cambios a feature/mobile-bottom-navigation, ejecutar las pruebas y confirmar Render LIVE].
-
-
-- **01-12-2026 — Traslado de ajustes de paleta, cabecera y tablas a la rama activa:** se trasladaron desde el respaldo `checkpoint/palette-and-table-refinement-2026-12-01` los cambios de `index.html`, `src/app.js`, `src/styles.css`, `src/theory-polish.css`, `tests/browser/e2e.js`, `PRODUCT_SPEC.md`, `HUMAN_TEST_PLAN.md` y `PROJECT_STATUS.md`, conservando el README operativo de la rama activa. Commit: `5ce5b67c7b784c2728bfa293f97dce580ac80ebe`. Render Preview LIVE: deploy `dep-dc74ogp5efls73f8rsfg`, mismo commit; build `npm install` exitoso y deploy LIVE confirmado. No se modificaron variables ni comandos/configuración de build. No fue posible ejecutar `npm run check`, `npm test` ni Browser E2E desde el entorno de trabajo porque no hubo resolución de red para clonar el repositorio; no se declaran aprobados. La revisión visual y táctil en Android sigue pendiente. El respaldo se conserva intacto y no se crearon ramas adicionales. **Estado: [COMPLETADO: cambios trasladados y Preview LIVE; validación automatizada local y revisión humana Android pendientes].**
-
-
-- **01-12-2026 — Checkpoint y corrección de la segunda tabla de Passato prossimo:** por solicitud del usuario se actualiza la rama de respaldo ya existente `checkpoint/palette-and-table-refinement-2026-12-01` con una instantánea del HEAD activo anterior al nuevo ajuste. Commit de checkpoint: `7a5d0c338001d84ae309952aa7155c3bd50134d9`; no se creó ninguna rama adicional. En la rama activa se corrige la tabla «Elección del auxiliar»: columnas 30 % («Auxiliar») / 70 % («Ejemplo en italiano»), alineación superior y regla específica que no altera las demás tablas. Se actualizan las aserciones Browser E2E para comprobar esa proporción y mantener layout automático en las otras tablas de Pasado. Archivos: `src/theory-polish.css`, `tests/browser/e2e.js`, `PRODUCT_SPEC.md`, `HUMAN_TEST_PLAN.md`, `PROJECT_STATUS.md` y este `README.md`. Commit de código/documentación: `e04b34de65d30bc95ad6588031f998318e76fcdc`. Render Preview LIVE confirmado en deploy `dep-dc754l4ipgvc73fbqu4g`, mismo commit; build `npm install` correcto y proceso `npm start` escuchando en el puerto 10000. No se modificaron variables ni comandos/configuración de build. No hay checks CI publicados y no se ejecutaron localmente `npm run check`, `npm test` ni Browser E2E; no se declaran aprobados. La inspección visual final en Android queda pendiente. El esquema de terminaciones para las tablas densas de conjugación de Unidad 3 se presentó en conversación y queda pendiente de aprobación; no se modificó ese contenido. **Estado: [COMPLETADO: checkpoint guardado, corrección publicada y Preview LIVE; pruebas automatizadas y revisión visual Android pendientes].**
-
-
-## 01-12-2026 — Simplificación de tablas de conjugación de Unidad 3
-- Solicitud: sustituir tablas densas de conjugación por terminaciones y ejemplos aplicados, con apariencia clásica.
-- Presente habitual: encabezado «Terminaciones» agrupando `-are`, `-ere`, `-ire`; celdas combinadas reales para terminaciones compartidas; seis ejemplos de infinitivo → pronombre + forma conjugada. Se añade la nota sobre verbos en `-ire` con `-isc-`.
-- Futuro simple: una sola columna de terminaciones, comunes a las tres conjugaciones, y seis ejemplos aplicados. Se aclara la transformación de la raíz `-are → -er-` y se conserva la referencia a raíces irregulares.
-- Estética: tarjetas de ejemplos compactas en la paleta clásica/Estándar, con compatibilidad para Verde y pronunciación táctil de fragmentos italianos.
-- También se corrigió la precedencia del padding de tablas y se eliminó el espacio superior innecesario del contenido teórico para mantener la geometría comprobada por E2E.- Archivos tocados: `src/app.js`, `src/theory-polish.css`, `tests/browser/e2e.js`, `PRODUCT_SPEC.md`, `HUMAN_TEST_PLAN.md`, `PROJECT_STATUS.md`, `README.md`.
-- Commits principales de implementación: `37b6449`, `1969d6f`, `dc1da78` (rama `feature/mobile-bottom-navigation`).- Validación: `npm run check`, `npm test` y Browser E2E aprobados en `dc1da78`. E2E: https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/46639616521. Tests: https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/46639616551.
-- Render: autoDeploy está habilitado, pero no se registró un despliegue nuevo después de los commits; el último deploy LIVE continúa en `30f429a`. No se modificaron variables ni comandos de build. La revisión visual en Android también queda pendiente.
-- Estado: [PENDIENTE: sincronizar Render Preview y completar revisión visual Android].
-
-
-## 01-12-2026 — Sincronización de Preview tras reporte de versión sin cambios
-- Solicitud del usuario: continuar el trabajo de Lang porque el Preview seguía sin reflejar los últimos cambios.
-- Diagnóstico: el servicio canónico `adaptive-language-tutor-preview-5b3d` estaba conectado correctamente a `feature/mobile-bottom-navigation`, pero su último deploy LIVE era `30f429a81a23af9d850a4d511610baa1ef491f53`, mientras la rama tenía 17 commits posteriores. El servicio secundario `adaptive-language-tutor-rebuild-preview` apunta a `rebuild/functional-baseline` y permanece como respaldo histórico; no se modificó.
-- Se verificó que el HEAD de la rama activa era `c158848edb0b0cbba7a1e6848f12405ca76dbc72`; los workflows GitHub Actions `Tests` y `Browser E2E` finalizaron con conclusión `success` para ese commit.
-- Acción: se lanzó un deploy de la última versión de la rama activa en el servicio canónico. Deploy Render `dep-dc7bov15efls73fsoo70`, commit `c158848edb0b0cbba7a1e6848f12405ca76dbc72`; build `npm install` aprobado, proceso `npm start` iniciado y escuchando en `0.0.0.0:10000`; Render confirmó estado `live` y URL principal disponible.
-- URL Preview: https://adaptive-language-tutor-preview-5b3d.onrender.com
-- Archivos de aplicación modificados en esta intervención: ninguno. Único archivo actualizado: `README.md`. Sin cambios de variables, comandos ni configuración de build.
-- La inspección visual final en Android y la confirmación del usuario de que ve los cambios siguen pendientes; el acceso HTTP externo desde este entorno no pudo verificarse por una limitación de resolución DNS. La salud del deploy sí quedó confirmada por estado LIVE, evento de despliegue exitoso y logs de arranque.
-- **Estado: [COMPLETADO: Preview sincronizado con el HEAD de la rama activa y deploy LIVE; revisión visual humana Android pendiente].**
-
-
-- **01-12-2026 — Aclaración conceptual de ramas y checkpoints:** por corrección del usuario, se explicita que `feature/mobile-bottom-navigation` es la única rama funcional activa. «Checkpoint» significa el punto/instantánea de respaldo de un estado concreto; la referencia `checkpoint/palette-and-table-refinement-2026-12-01` es solo el mecanismo técnico que conserva ese punto, no una rama funcional alternativa. No se modificó código, pruebas ni configuración de Render. **Estado: [COMPLETADO: terminología y protocolo documental aclarados].**
-
-
-## 02-12-2026 — Checkpoint y regla estricta global de tablas
-- Solicitud: guardar un Checkpoint antes de editar; establecer una regla estricta para las tablas de Teoría (palabras completas, sin cortes ni desbordamientos, distribución proporcional por contenido para reducir el total de renglones y scroll lateral solo como último recurso); restaurar el formato tabular previo de ejemplos de Presente habitual y Futuro; publicar en Render y presentar alternativas visuales de tablas de terminaciones.
-- Checkpoint guardado antes de la implementación: commit `89b57aa7696b0e9be8feffc8ae5fe9e0d86e7851` en la referencia técnica `checkpoint/palette-and-table-refinement-2026-12-01`. La rama funcional sigue siendo únicamente `feature/mobile-bottom-navigation`.
-- Implementación: `src/theory-polish.css` establece contenedor horizontal propio por tabla, `table-layout: auto`, ancho mínimo intrínseco, celdas sin `overflow-wrap` de emergencia ni guionado y padding 4 px horizontal / 8 px vertical. Se eliminan las excepciones de layout fijo y porcentajes 50/50 y 30/70: las columnas se distribuyen según el contenido de toda la tabla; el scroll se activa solo cuando una palabra indivisible supera el viewport.
-- Presente habitual y Futuro: los seis ejemplos aplicados de cada subtema vuelven al formato tabular bilingüe Italiano / Español, con traducciones y pronunciación táctil individual. Se mantienen las tablas de terminaciones y sus celdas combinadas.
-- Archivos de implementación: `src/app.js`, `src/theory-polish.css`, `tests/browser/e2e.js`, `PRODUCT_SPEC.md`, `HUMAN_TEST_PLAN.md`, `PROJECT_STATUS.md` y este `README.md`.
-- Commits: implementación `5adcb1c`; registro operativo `9381e90`; ajustes de aserciones E2E `4251a22` y `efe8b31`.
-- Validación final para `efe8b31`: Tests (incluye `npm run check` y `npm test`) aprobado: [46923770473](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/46923770473). Browser E2E aprobado: [46923770689](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/46923770689).
-- Render Preview LIVE: deploy `dep-dc848017lnhs738rc7q0`, commit `efe8b31a77fb841db13f7c4cc5abac457c270ce7`. Build `npm install` y arranque `npm start` correctos. Sin cambios de variables ni comandos/configuración de build.
-- Preview: https://adaptive-language-tutor-preview-5b3d.onrender.com
-- La revisión visual y táctil humana en Android queda pendiente; E2E no la sustituye.
-- **Estado: [COMPLETADO: checkpoint guardado, regla global aplicada, ejemplos tabulares restaurados, Tests/E2E aprobados y Render LIVE; revisión visual Android pendiente].**
-
-
-## 02-12-2026 — Checkpoint y opción A para terminaciones
-- Solicitud: guardar checkpoint, aplicar opción A a la tabla de terminaciones, mantener Futuro sin cambios y presentar por chat esquemas visuales para distinguir tablas de ejemplos de la tabla normal de referencia.
-- Checkpoint previo a cambios: `ffe4e02153e9782674ad292144da9cf15ff6fbe4`, en la referencia existente `checkpoint/palette-and-table-refinement-2026-12-01`; conserva el HEAD funcional previo `d1838a155ff4255a4b1da48299221036701342d4`. No se creó ninguna rama.
-- Presente habitual: opción A aplicada con separadores verticales discretos de 2 px; el mismo fondo y color se mantienen, y las celdas combinadas siguen intactas. Futuro no se modificó.
-- Las tablas de ejemplos permanecen en formato bilingüe Italiano / Español. Se mostraron tres alternativas visuales en la conversación; ninguna se aplicó, a la espera de elección. La tabla normal de referencia queda sin cambios.
-- Archivos: `src/app.js`, `src/theory-polish.css`, `tests/browser/e2e.js`, `PRODUCT_SPEC.md`, `HUMAN_TEST_PLAN.md`, `PROJECT_STATUS.md` y este `README.md`.
-- Commits de código/pruebas: `e0f86ee`, `9dfa540`, `97c8e0d`, `75fc7f1`.
-- Tests aprobados: [47000900006](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47000900006). Browser E2E aprobado: [47000899901](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47000899901).
-- Render Preview aún no tiene deploy del HEAD `75fc7f1`; el último LIVE confirmado es `efe8b31` / `dep-dc848017lnhs738rc7q0`. Auto-deploy figura habilitado, pero no ha aparecido un nuevo deploy. No se cambiaron variables ni configuración de build.
-- **Estado: [PENDIENTE: sincronización Render, elección del esquema de ejemplos y revisión visual Android].**
-
-
-## 03-12-2026 — Refuerzo visual de terminaciones y esquema 1 global de ejemplos
-- Solicitud: corregir que no se visualizaba la opción A de la tabla de terminaciones y aplicar el esquema 1 a todos los ejemplos de todos los subtemas.
-- Checkpoint previo: `bcf153e53a022e8d07a3941585152ec9ce8a920b`, en la referencia técnica existente `checkpoint/palette-and-table-refinement-2026-12-01`; preserva el HEAD funcional previo `570f1080b6bfb68e7e8573f89a6b826141d1b8d5`. No se creó otra rama.
-- Presente habitual: separadores de 3 px, sólidos y claramente visibles entre las terminaciones diferenciadas. Las celdas combinadas siguen unificadas.
-- Todos los ejemplos: acento lateral de 4 px y alternancia muy suave de filas en las tablas de ejemplos compartidas, incluida la tabla especial de adjetivos. Las tablas normales de referencia y la tabla de terminaciones de Futuro no cambian.
-- Archivos: `src/app.js`, `src/theory-polish.css`, `tests/browser/e2e.js`, `PRODUCT_SPEC.md`, `HUMAN_TEST_PLAN.md`, `PROJECT_STATUS.md` y este `README.md`.
-- Commits de código/pruebas: `a4227ae`, `ead5d55`, `afd89c7`, `1e852ba`. Documentación: `2453d9d`, `47e3086`.
-- Tests aprobados: [47044351255](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47044351255). Browser E2E aprobado: [47044351287](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47044351287).
-- Render Preview está configurado con auto-deploy, pero no había iniciado un deploy del HEAD `1e852ba` al verificarlo. El último LIVE confirmado continúa en `efe8b31a` / `dep-dc848017lnhs738rc7q0`. Sin cambios de variables o build.
-- Revisión visual Android pendiente.
-- **Estado: [PENDIENTE: sincronización Render y verificación visual final en Preview/Android].**
-
-- **03-12-2026:** corrección de jerarquía visual de tablas. En Presente habitual todas las celdas de terminaciones comparten un mismo fondo y los encabezados usan la tipografía común de las tablas; se conservan los separadores verticales. Se elimina el fondo, relleno y marco redundante de los contenedores que envolvían las tablas de ejemplos de Presente/Futuro y adjetivos, manteniendo títulos, notas y esquema 1 directamente en las tablas. Archivos: `src/theory-polish.css`, `tests/browser/e2e.js`, `PRODUCT_SPEC.md`, `PROJECT_STATUS.md`, `HUMAN_TEST_PLAN.md` y este `README.md`. Checkpoint previo: `1cd76e238eaa3b230813315ce887c3be3e186ed3` en `checkpoint/palette-and-table-refinement-2026-12-01`. Tests: aprobados; Browser E2E: en ejecución al registrar. Render Preview LIVE aún corresponde al commit anterior `9f737e6220b6baa84fbe6b5df5de752129078751`; requiere sincronización tras finalizar E2E. No se modificaron variables ni comandos de build. **Estado: [PENDIENTE: esperar Browser E2E y desplegar/validar el nuevo commit en Render].**
-
-## 03-12-2026 — Checkpoint de continuidad antes de la siguiente iteración
-- Por solicitud del usuario se guarda un nuevo punto de respaldo antes de continuar el trabajo de Lang.
-- Checkpoint actualizado en la referencia técnica existente `checkpoint/palette-and-table-refinement-2026-12-01`, apuntando al HEAD funcional `7e0f2add2bfdb0db37ca8b73fd55292b1db501c1`. No se creó ninguna rama adicional; `feature/mobile-bottom-navigation` sigue siendo la única rama funcional.
-- Estado preservado: corrección visual de terminaciones de Presente y eliminación de marcos/fondos redundantes en tablas de ejemplos; Futuro y tablas normales de referencia sin cambios.
-- Último Browser E2E y Tests aprobados para el commit de código `cafcc1e751257e5b41129cad07dc6251a11a57ea`. Render Preview LIVE confirmado en deploy `dep-dc8gi5c9v7es7394u780`, commit `7e0f2add2bfdb0db37ca8b73fd55292b1db501c1`.
-- Archivos de esta acción: únicamente este `README.md`; no se modificó código, variables ni comandos de build.
-- Pendiente: revisión visual/táctil humana en Android y continuar solo con la siguiente indicación visual del usuario.
-- **Estado: [COMPLETADO: checkpoint guardado y estado operativo registrado].**
-
-## 03-12-2026 — Unificación de encabezados y padding de tablas
-- Solicitud: hacer ligeramente más oscuro y uniforme el color de todos los encabezados de tabla; aumentar el padding lateral a 8 px solo manteniendo palabras completas y evitando desbordamiento de texto.
-- Implementación: todos los encabezados de tablas de Teoría usan el mismo fondo gris azulado `#dfe6ef` y el mismo color de texto `#203b5b`, sin diferencias por tipo de tabla ni tema activo.
-- Celdas y encabezados: padding de 8 px; se mantiene el dimensionamiento automático por contenido, el ajuste entre palabras completas, sin división ni guionado, y el contenedor de desplazamiento horizontal como fallback para contenido intrínsecamente indivisible.
-- Archivos modificados: `src/theory-polish.css`, `tests/browser/e2e.js` y este `README.md`.
-- Commits: CSS base `d75c48c`; aserciones E2E `1b0561a`; precedencia global del color `d1e2fbc`; padding definitivo de 8 px `275cd1a`.
-- Tests aprobados: [47103740640](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47103740640). Browser E2E aprobado: [47103740659](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47103740659).
-- Render Preview LIVE: deploy `dep-dc8lqfe7bikc73b3eq80`, commit `275cd1a4b43a27b10de18cda0c42f7d374c82ba6`. Auto-deploy por commit confirmado; build `npm install` y start `npm start` sin cambios. No se requieren nuevas variables de entorno.
-- Revisión visual/táctil humana en Android pendiente.
-- **Estado: [COMPLETADO: cambios implementados, Tests y Browser E2E aprobados, Render Preview LIVE; pendiente solo revisión visual humana].**
-
-
-## 03-12-2026 — Conjugaciones frecuentes y refinamiento de tablas
-- Solicitud: guardar checkpoint y revisar el tamaño del cuerpo de las tablas de Artículos y adjetivos; auditar verbos aplicados y añadir subtemas de conjugación cuando falten; simplificar la línea divisoria de Presente habitual; integrar las explicaciones de Presente y Futuro en el texto introductorio.
-- **Checkpoint previo guardado:** referencia técnica existente `checkpoint/palette-and-table-refinement-2026-12-01`, actualizada al estado previo de esta iteración, commit `155bcc44e3c1d82cb71370c57c48beb7e209b455`. No se creó ninguna rama adicional; `feature/mobile-bottom-navigation` continúa como única rama funcional.
-- Auditoría y cobertura: `essere/stare` ya se desarrolla en Unidad 1; se añadió «Avere: expresar edad y posesión» en Unidad 2, con conjugación completa en presente (incluido `Lei`), edad, posesión y referencia a su uso como auxiliar; se añadió «Fare y andare: verbos frecuentes» en Unidad 3, con conjugaciones completas en presente (incluido `Lei`) y ejemplos cotidianos.
-- Artículos y adjetivos: todo el texto del cuerpo de las tablas, incluidos fragmentos y párrafos anidados en celdas, queda fijado a 15 px, igual que el texto explicativo; los encabezados mantienen 14 px.
-- Presente habitual: separadores verticales de una sola línea sólida de 1 px, sin sombra interior. Las explicaciones de las terminaciones de Presente y Futuro se trasladan a las introducciones y dejan de mostrarse como notas sombreadas al pie.
-- Archivos de implementación: `src/app.js`, `src/theory-polish.css`, `tests/browser/e2e.js`. Documentación: `PRODUCT_SPEC.md`, `PROJECT_STATUS.md`, `HUMAN_TEST_PLAN.md` y este `README.md`.
-- Commits relevantes: código `74a0c81`; estilos `4208dc7`; pruebas E2E `12f01d6`; especificación `ed3b023`; plan humano `fbd299a`; estado técnico final `14b7eda`.
-- Validación para el código `12f01d62ece5317df09696e2ddd3cb752de8a2c0`: `npm run check` y `npm test` aprobados ([47107755718](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47107755718)); Browser E2E aprobado ([47107755720](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47107755720)).
-- Render Preview LIVE: deploy `dep-dc8m5u8m7kps73ft6c4g`, commit de código `12f01d62ece5317df09696e2ddd3cb752de8a2c0`. Auto-deploy por commit activo. No se modificaron variables de entorno, dependencias ni comandos de build/start (`npm install` / `npm start`).
-- Pendiente únicamente: revisión visual y táctil humana en Android, especialmente tamaño de texto de tablas, nuevos subtemas y apariencia de separadores.
-- **Estado: [COMPLETADO: cambios implementados, Tests y Browser E2E aprobados y Preview LIVE; revisión visual humana Android pendiente].**
-
-
-## 03-12-2026 — Checkpoint y unificación de ejemplos
-- Solicitud: fijar checkpoint; comparar la tipografía del cuerpo de las tablas de «Artículos y adjetivos» con Avere; revisar los ejemplos de los subtemas, uniformar sus títulos y consolidar en una tabla cuando hubiera más de una tabla de ejemplos.
-- **Checkpoint fijado por autorización del usuario:** se actualizó la referencia existente `checkpoint/palette-and-table-refinement-2026-12-01` al HEAD previo `48f167765aa7b0a58fb942ffd5dbbcd60a1977f3`. No se creó ninguna rama adicional; `feature/mobile-bottom-navigation` sigue siendo la única rama funcional.
-- Tipografía: las tablas de «Artículos y adjetivos» y la conjugación de Avere usan cuerpo de 15 px; los encabezados conservan 14 px. Browser E2E valida ambos tamaños.
-- Títulos: todas las secciones que presentan ejemplos usan exactamente «Ejemplos». Se normalizaron también los ejemplos de Presente, Futuro, Avere, Fare/Andare, fechas y expresiones; se evitó la nomenclatura «Ejemplos de ...».
-- Presente habitual: una sola tabla bilingüe de nueve filas que reúne seis aplicaciones de conjugación y tres ejemplos de rutina.
-- Futuro simple: una sola tabla bilingüe de nueve filas que reúne seis aplicaciones de terminaciones y tres ejemplos contextuales. La tabla de terminaciones y la explicación de raíces irregulares se mantienen separadas por su función didáctica.
-- Archivos de implementación: `src/app.js`, `tests/browser/e2e.js`. Documentación: `PRODUCT_SPEC.md`, `PROJECT_STATUS.md`, `HUMAN_TEST_PLAN.md` y este `README.md`.
-- Commits de interfaz: consolidación de ejemplos `5a82fcd`; títulos unificados `436d475`. Pruebas: cobertura de tipografía/filas `0e72e8c`, títulos `7161bc9`, encabezado de ejemplos de adjetivos `3fdd0d2`.
-- Validación final: `npm run check` y `npm test` aprobados ([47111223651](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47111223651)); Browser E2E aprobado ([47111223734](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47111223734)). Se verifican una sola tabla de ejemplos por subtema, encabezados «Ejemplos», nueve filas para Presente y Futuro y tamaño de texto de Avere en 15 px.
-- Render Preview LIVE: deploy `dep-dc8mfdumjdvc73balh0g`, commit `7161bc9100dca78ff48ab42c1873c925c74886f1`, que incluye los cambios de interfaz del commit `436d475a5501d71c83bab1074745b32227901cd1`. El commit posterior `3fdd0d2` modifica solo una aserción E2E.
-- No se modificaron dependencias, variables de entorno ni comandos build/start (`npm install` / `npm start`). Auto-deploy por commit sigue activo.
-- Pendiente: revisión visual/táctil humana en Android, en particular comparar visualmente Artículos y adjetivos con Avere y comprobar la lectura de las tablas consolidadas.
-- **Estado: [COMPLETADO: cambios implementados, Tests y Browser E2E aprobados, Preview LIVE; revisión visual Android pendiente].**
-
-
-## 03-12-2026 — Passato prossimo y formato común de ejemplos en Expresiones
-- **Checkpoint fijado antes de esta iteración por solicitud del usuario:** referencia técnica existente `checkpoint/palette-and-table-refinement-2026-12-01`, actualizada al HEAD previo `6d0ba582dfcffe6986a9e35f434ecb7899c352cc`. No se creó ninguna rama adicional; `feature/mobile-bottom-navigation` sigue siendo la única rama funcional.
-- Passato prossimo: la elección entre `avere` y `essere` se explica ahora en la introducción. La tabla de auxiliares se movió a «Ejemplos» y se consolidó con tres ejemplos contextuales en una sola tabla de cinco filas (Uso / Italiano / Español).
-- Expresiones: las tablas de «Saludos y despedidas», «Decir el nombre», «Cómo estás» y «Edad y procedencia» usan la clase común `theory-examples-table` y, por tanto, el esquema visual 1 (acento lateral y alternancia suave).
-- La hora: se fusionaron las cinco expresiones básicas y los cinco ejemplos contextualizados en una única tabla bilingüe de diez filas bajo «Ejemplos».
-- Archivos de implementación: `src/app.js`, `tests/browser/e2e.js`. Documentación: `PRODUCT_SPEC.md`, `PROJECT_STATUS.md`, `HUMAN_TEST_PLAN.md` y este `README.md`.
-- Commits: implementación `abd353491ea2146a417850a9dc4a85860de66d45`; pruebas `72d3ef7db201bc2ddbed79a9452266c8e1445cdc` y `701443f53a0ed57c3745dc31bd580582e013edbc`; especificación `aaa1050898c0d90f18e812efdfbec2f23dcf64ce`; estado técnico `4011eddf02ffe5851163fe8c77319f58ea8d61c6`; plan humano `047aae84868a64755a0d65495bcdd3ef14f54b0b`.
-- Validación para el HEAD `701443f53a0ed57c3745dc31bd580582e013edbc`: Tests aprobados [47114335046](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47114335046); Browser E2E aprobado [47114335006](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47114335006).
-- Render Preview: la interfaz del cambio está LIVE en deploy `dep-dc8mnjelhhes738roorg`, commit `72d3ef7db201bc2ddbed79a9452266c8e1445cdc`, que incluye el commit de implementación `abd3534`. Los commits posteriores `047aae8` (documentación) y `701443f` (pruebas) tienen deploys automáticos en cola/en actualización; no cambian la interfaz.
-- No se modificaron dependencias, variables de entorno ni comandos build/start (`npm install` / `npm start`). Auto-deploy por commit sigue activo.
-- Pendiente: revisión visual y táctil humana en Android, especialmente el formato de las tablas de ejemplos y la lectura de la tabla fusionada de «La hora».
-- **Estado: [COMPLETADO: implementación, Tests y Browser E2E aprobados; cambios de interfaz LIVE en Preview; revisión visual Android pendiente].**
-
-
-## 03-12-2026 — Simplificación de introducciones y tabla de passato prossimo
-- **Checkpoint fijado antes de esta iteración por autorización del usuario:** se actualizó la referencia existente `checkpoint/palette-and-table-refinement-2026-12-01` al HEAD previo `e325d0843e828e7a206d064905cf407ff13fcb9a`. Se conserva la rama funcional única `feature/mobile-bottom-navigation`; no se crearon ramas adicionales.
-- Passato prossimo: la tabla «Ejemplos» ya no incluye la columna «Uso»; conserva solo Italiano / Español y las cinco filas de ejemplos.
-- Introducciones revisadas y resumidas en los subtemas desarrollados: Pronombres y ser/estar; Artículos y concordancia; Artículos y adjetivos; Países e idiomas; Presente habitual; Avere; Fare y andare; Passato prossimo; Futuro simple; Familia; Profesiones; Rutinas y lugares; Días y fechas; Rutinas diarias; La hora; Decir el nombre; Cómo estás; Edad y procedencia.
-- Se mantuvieron las reglas didácticas necesarias para interpretar las tablas (terminaciones, formación de raíz, elección del auxiliar y concordancia). Se eliminaron repeticiones y comentarios de planificación curricular, incluida la referencia «En A1» del futuro.
-- Archivos de implementación: `src/app.js`, `tests/browser/e2e.js`. Documentación: `PRODUCT_SPEC.md`, `PROJECT_STATUS.md`, `HUMAN_TEST_PLAN.md` y este `README.md`.
-- Commits principales: interfaz `baeaa061b80fe4804371076fe4722b3df5699536`; pruebas `1fadae02267ecf7f05ba5e1ee0f6895e42488f62`, `9051da2e253cdbee7f00aa5f4aee0e37414533a9`, `3b6289864de443f018d649bcd910d8a3037c2dfa`, `e20013d92c8ec4ce36f8431c372d2b1c3332aa94`; especificación `9841fefb048a39448b39f40de75d5ef4974a25ce`; plan humano `6028558cdfa162e77a5b92b5ccff884fd8040b2b`; estado técnico `96329b1ef8879b034dab827e7ed873814de3ccb7`.
-- Validación para el código y pruebas `e20013d92c8ec4ce36f8431c372d2b1c3332aa94`: Tests aprobados ([47125972030](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47125972030)); Browser E2E aprobado ([47125972002](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47125972002)). E2E comprueba la longitud y limpieza de las introducciones, la eliminación del comentario «En A1», la explicación de los auxiliares y las dos columnas de la tabla de pasado.
-- Render Preview LIVE: deploy `dep-dc8nmclg1s2s73eeahpg`, commit `e20013d92c8ec4ce36f8431c372d2b1c3332aa94`, incluye la interfaz actualizada. El commit de documentación `96329b1` se está desplegando automáticamente; no modifica la interfaz.
-- No se modificaron dependencias, variables de entorno ni comandos de build/start (`npm install` / `npm start`).
-- Pendiente únicamente: revisión visual y táctil humana en Android para confirmar la legibilidad de las introducciones resumidas y de la tabla bilingüe de pasado.
-- **Estado: [COMPLETADO: implementación, Tests y Browser E2E aprobados; interfaz LIVE en Preview; revisión visual Android pendiente].**
