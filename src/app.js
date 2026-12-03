@@ -2381,7 +2381,6 @@ function openTheoryTopic(index) {
   detailMarkup = formatItalianQuotedExpressions(detailMarkup);
   detailMarkup = detailMarkup.replace(/<h3>([\s\S]*?)<\/h3>/g, (_, heading) => '<h3>' + formatItalianTheoryTitle(heading) + '</h3>');
   $("theory-title").innerHTML = formatItalianTheoryTitle(title);
-  const categoryKey = activeTheoryTopics[activeTheoryIndex]?.[3] || "";
   const categoryIcon = theoryCategoryIcons[categoryKey] || "";
   $("theory-category").innerHTML = '<span class="theory-category-icon theory-category-icon--' + categoryKey + '" aria-hidden="true">' + categoryIcon + '</span><span>' + escapeHTML(activeTheoryCategory) + '</span>';
   $("theory-breadcrumb").textContent = "Nivel A1 · Principiante > Unidad " + (activeTheoryUnit + 1) + " · " + (theoryUnits[activeTheoryUnit]?.title || "");
