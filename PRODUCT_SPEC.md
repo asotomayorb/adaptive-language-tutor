@@ -280,6 +280,14 @@ Estos módulos permanecen temporalmente inaccesibles desde la navegación y en e
 
 ### Passato prossimo y expresiones: ubicación y formato de ejemplos (03-12-2026)
 - La explicación para elegir entre los auxiliares `avere` y `essere` forma parte de la introducción del subtema «Pasado (passato prossimo)»; no se presenta como un bloque separado entre las tablas.
-- La tabla que ilustra ambos auxiliares se integra en la sección «Ejemplos», junto con los ejemplos contextuales, en una sola tabla con columnas Uso / Italiano / Español y el esquema visual 1 de ejemplos.
+- La tabla que ilustra ambos auxiliares se integra en la sección «Ejemplos», junto con los ejemplos contextuales, en una sola tabla bilingüe con columnas Italiano / Español y el esquema visual 1 de ejemplos.
 - Todos los subtemas desarrollados de la categoría Expresiones usan el esquema visual 1 en su tabla «Ejemplos».
 - En «La hora», las formas básicas de decir la hora y los ejemplos contextualizados se reúnen en una única tabla bilingüe de diez filas bajo el título «Ejemplos»; no se conserva una tabla de referencia separada.
+
+
+### Introducciones de los subtemas (03-12-2026)
+- Cada subtema desarrollado comienza con una introducción breve, directa y ordenada, idealmente centrada en el concepto y la regla que ayudan a leer las tablas.
+- Evitar repeticiones, comentarios sobre el currículo o el nivel (por ejemplo, «En A1 se presenta...»), recomendaciones de secuenciación del curso y explicaciones que no aporten a la comprensión del concepto.
+- Mantener en la introducción las reglas necesarias para interpretar las tablas: elección de auxiliar en passato prossimo, formación de la raíz del futuro y terminaciones del presente.
+- Los detalles complementarios que no sean necesarios para comprender la regla principal deben trasladarse a la sección pertinente o eliminarse si son redundantes.
+- Passato prossimo: la tabla de ejemplos no debe incluir una columna «Uso»; la función de cada forma se explica en la introducción y los ejemplos se muestran en dos columnas bilingües.
