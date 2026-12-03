@@ -2383,7 +2383,7 @@ function openTheoryTopic(index) {
   $("theory-title").innerHTML = formatItalianTheoryTitle(title);
   const categoryIcon = theoryCategoryIcons[categoryKey] || "";
   $("theory-category").innerHTML = '<span class="theory-category-icon theory-category-icon--' + categoryKey + '" aria-hidden="true">' + categoryIcon + '</span><span>' + escapeHTML(activeTheoryCategory) + '</span>';
-  $("theory-breadcrumb").textContent = "Nivel A1 · Principiante > Unidad " + (activeTheoryUnit + 1) + " · " + (theoryUnits[activeTheoryUnit]?.title || "");
+  $("theory-breadcrumb").textContent = "Nivel A1 > Unidad " + (activeTheoryUnit + 1) + " · " + (theoryUnits[activeTheoryUnit]?.title || "");
   $("theory-breadcrumb").classList.remove("hidden");
   const normalizedContent = document.createElement("div");
   normalizedContent.className = "theory-topic-content";
