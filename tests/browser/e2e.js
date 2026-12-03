@@ -186,7 +186,7 @@ try {
   assert.equal(await page.locator("#screen-theory").isVisible(), true, "cancel should keep the current section");
 
   assert.equal(await page.locator("#screen-theory .screen-heading h1").evaluate(el => getComputedStyle(el).textAlign), "center", "section titles should remain centered");
-  assert.equal(await page.locator("#theory-level-heading").innerText(), "A1 · Principiante", "the stage should remain as a simple hierarchy heading");
+  assert.equal(await page.locator("#theory-level-heading").innerText(), "Nivel A1 · Principiante", "the level should remain as the first hierarchy heading");
   const unitRows = page.locator("#theory-tree .theory-unit-row");
   assert.equal(await unitRows.count(), 6, "A1 should preserve its six-unit hierarchy");
   assert.deepEqual(await page.locator("#theory-tree .theory-unit-number").allInnerTexts(), ["1.","2.","3.","4.","5.","6."], "only units should carry Arabic numbering");
@@ -296,7 +296,7 @@ try {
 
   assert.equal(await page.locator("#theory-tree .theory-tree-unit").first().evaluate(el => getComputedStyle(el).borderLeftWidth), "0px", "unit hierarchy should use the approved blue cells without a duplicate branch border");
   const hierarchyFontSizes = await page.locator("#theory-level-heading, #theory-tree .theory-unit-name, #theory-tree .theory-tree-topic-name").evaluateAll(nodes => nodes.map(el => getComputedStyle(el).fontSize));
-  assert.ok(hierarchyFontSizes.every(size => size === "16px"), "stage, unit and topic labels should share the A1 heading font size");
+  assert.ok(hierarchyFontSizes.every(size => size === "16px"), "level, unit and topic labels should share the A1 heading font size");
   await unitRows.nth(1).click();
   assert.equal(await page.locator("#theory-tree .theory-unit-row[aria-expanded='true']").count(), 1, "only one unit may remain expanded at a time");
   assert.equal(await unitRows.nth(0).getAttribute("aria-expanded"), "false", "opening another unit should collapse the previous one");
@@ -654,7 +654,7 @@ try {
   assert.equal(await page.locator("#theory-tree").evaluate(el => getComputedStyle(el).rowGap), "0px", "unit list should not add extra row gaps");
   assert.equal(await page.locator("#theory-tree .theory-tree-unit").first().evaluate(el => getComputedStyle(el).marginBottom), "2px", "spacing between units should be compact");
   // Content-specific assertions above cover Unit 1; category navigation is tested in its dedicated flow.
-  assert.equal(await page.locator("#theory-breadcrumb").innerText(), "A1 · Principiante > Unidad 2 · Datos personales y entorno", "breadcrumb should identify the expanded unit");
+  assert.equal(await page.locator("#theory-breadcrumb").innerText(), "Nivel A1 · Principiante > Unidad 2 · Datos personales y entorno", "breadcrumb should identify the expanded unit");
    assert.equal(await page.locator(".theory-detail-topbar #theory-back").count(), 1, "back arrow should sit in the left slot of the top row");
    assert.equal(await page.locator(".theory-detail-topbar .section-detail-title").innerText(), "Teoría", "detail header should identify the section");
    assert.equal(await page.locator(".theory-detail-topbar #theory-audio-toggle").count(), 1, "detail header should include audio control");
