@@ -417,3 +417,11 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 - [ ] Unidad 3: en «Presente habitual», comprobar que cada separador vertical es una única línea fina, sin efecto sombreado doble.
 - [ ] Unidad 3: en «Presente habitual» y «Futuro simple», comprobar que las explicaciones de terminaciones forman parte de la introducción y no aparecen en recuadros o notas sombreadas al pie.
 - [ ] Verificar legibilidad, scroll vertical y ausencia de scroll horizontal innecesario en Android.
+
+
+## Revisión de ejemplos y tipografía — 03-12-2026
+- [ ] Artículos y adjetivos: comparar visualmente el cuerpo de sus tablas con el de la tabla de conjugación de Avere; ambos deben tener el mismo tamaño (15 px).
+- [ ] Presente habitual: confirmar que existe una sola tabla titulada «Ejemplos», con seis aplicaciones de conjugación y tres ejemplos de rutina.
+- [ ] Futuro simple: confirmar que existe una sola tabla titulada «Ejemplos», con seis aplicaciones y tres ejemplos contextuales.
+- [ ] Revisar el resto de subtemas: cada sección de ejemplos debe titularse exactamente «Ejemplos» y no debe haber más de una tabla de ejemplos por subtema.
+- [ ] Verificar legibilidad, jerarquía y desplazamiento de las tablas en Android.
