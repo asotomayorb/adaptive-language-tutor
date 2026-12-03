@@ -120,6 +120,9 @@
   margin:0!important;
   font-size:12px!important;
   line-height:1.35;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
 }
 #screen-theory #theory-category{font-size:11px!important}
 #screen-theory #theory-title{font-size:22px!important}
