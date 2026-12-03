@@ -1,9 +1,9 @@
 # Estado operativo del proyecto — Adaptive Language Tutor
 
-**Fecha de auditoría:** 27-11-2026  
+**Fecha de auditoría:** 03-12-2026  
 **Repositorio:** https://github.com/asotomayorb/adaptive-language-tutor  
 **Rama de desarrollo:** `feature/mobile-bottom-navigation`  
-**Rama de checkpoints:** `recovery/intermediate-theory-content` — conservar siempre.  
+**Checkpoint conservado:** `checkpoint/palette-and-table-refinement-2026-12-01` (`c496af6985659b9e301e430064fd5d8590d5329d`).  
 **Workspace Render:** My Workspace (`tea-dbus0u5g1s2s73coteeg`).  
 **Servicio Preview:** `adaptive-language-tutor-preview-5b3d` (`srv-dbus3hnf3r2c739j9ir0`).  
 **URL:** https://adaptive-language-tutor-preview-5b3d.onrender.com/
@@ -14,7 +14,7 @@
 - **Idioma objetivo:** italiano (`it-IT`), único idioma disponible.
 - **UI activa:** Teoría y Estadísticas.
 - **Contenido desarrollado y validado por CI/E2E:** Unidades 1, 2 y 3.
-- **Unidad 3:** nueve temas desarrollados bajo la estructura común de Teoría.
+- **Unidad 3:** diez temas desarrollados bajo la estructura común de Teoría.
 - **Unidades 4–6:** conservar títulos de unidades y temas, categorías y jerarquía; sus cuerpos permanecen vacíos hasta su desarrollo.
 - **Ruta, Entrenamiento y tutor IA:** en espera. Mantener únicamente infraestructura que siga siendo una dependencia útil de su futura reactivación. Cuando se reactiven, usar español como origen e italiano como destino.
 - **Versiones de portugués e inglés:** descartadas como versiones de producto. No mantener sus catálogos ni contenido; una eventual versión posterior se reconstruirá desde el modelo italiano y no se reactivarán los catálogos antiguos.
