@@ -274,3 +274,17 @@ La app queda en http://localhost:3000; desarrollo: npm run dev. El smoke test di
 - Render Preview LIVE: deploy `dep-dc8lqfe7bikc73b3eq80`, commit `275cd1a4b43a27b10de18cda0c42f7d374c82ba6`. Auto-deploy por commit confirmado; build `npm install` y start `npm start` sin cambios. No se requieren nuevas variables de entorno.
 - Revisión visual/táctil humana en Android pendiente.
 - **Estado: [COMPLETADO: cambios implementados, Tests y Browser E2E aprobados, Render Preview LIVE; pendiente solo revisión visual humana].**
+
+
+## 03-12-2026 — Conjugaciones frecuentes y refinamiento de tablas
+- Solicitud: guardar checkpoint y revisar el tamaño del cuerpo de las tablas de Artículos y adjetivos; auditar verbos aplicados y añadir subtemas de conjugación cuando falten; simplificar la línea divisoria de Presente habitual; integrar las explicaciones de Presente y Futuro en el texto introductorio.
+- **Checkpoint previo guardado:** referencia técnica existente `checkpoint/palette-and-table-refinement-2026-12-01`, actualizada al estado previo de esta iteración, commit `155bcc44e3c1d82cb71370c57c48beb7e209b455`. No se creó ninguna rama adicional; `feature/mobile-bottom-navigation` continúa como única rama funcional.
+- Auditoría y cobertura: `essere/stare` ya se desarrolla en Unidad 1; se añadió «Avere: expresar edad y posesión» en Unidad 2, con conjugación completa en presente (incluido `Lei`), edad, posesión y referencia a su uso como auxiliar; se añadió «Fare y andare: verbos frecuentes» en Unidad 3, con conjugaciones completas en presente (incluido `Lei`) y ejemplos cotidianos.
+- Artículos y adjetivos: todo el texto del cuerpo de las tablas, incluidos fragmentos y párrafos anidados en celdas, queda fijado a 15 px, igual que el texto explicativo; los encabezados mantienen 14 px.
+- Presente habitual: separadores verticales de una sola línea sólida de 1 px, sin sombra interior. Las explicaciones de las terminaciones de Presente y Futuro se trasladan a las introducciones y dejan de mostrarse como notas sombreadas al pie.
+- Archivos de implementación: `src/app.js`, `src/theory-polish.css`, `tests/browser/e2e.js`. Documentación: `PRODUCT_SPEC.md`, `PROJECT_STATUS.md`, `HUMAN_TEST_PLAN.md` y este `README.md`.
+- Commits relevantes: código `74a0c81`; estilos `4208dc7`; pruebas E2E `12f01d6`; especificación `ed3b023`; plan humano `fbd299a`; estado técnico final `14b7eda`.
+- Validación para el código `12f01d62ece5317df09696e2ddd3cb752de8a2c0`: `npm run check` y `npm test` aprobados ([47107755718](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47107755718)); Browser E2E aprobado ([47107755720](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47107755720)).
+- Render Preview LIVE: deploy `dep-dc8m5u8m7kps73ft6c4g`, commit de código `12f01d62ece5317df09696e2ddd3cb752de8a2c0`. Auto-deploy por commit activo. No se modificaron variables de entorno, dependencias ni comandos de build/start (`npm install` / `npm start`).
+- Pendiente únicamente: revisión visual y táctil humana en Android, especialmente tamaño de texto de tablas, nuevos subtemas y apariencia de separadores.
+- **Estado: [COMPLETADO: cambios implementados, Tests y Browser E2E aprobados y Preview LIVE; revisión visual humana Android pendiente].**
