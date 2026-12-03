@@ -376,3 +376,16 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 - Render Preview LIVE: deploy dep-dc848017lnhs738rc7q0, commit efe8b31a77fb841db13f7c4cc5abac457c270ce7. Build npm install y arranque npm start correctos. No se modificaron variables ni configuración de build.
 - Revisión visual y táctil humana en Android pendiente.
 - Estado: [COMPLETADO: regla aplicada, ejemplos tabulares restaurados, Tests/E2E aprobados y Render LIVE; revisión visual Android pendiente].
+
+
+## 02-12-2026 — Opción A para terminaciones y propuesta visual de tablas de ejemplos
+- Checkpoint actualizado antes de editar: commit `ffe4e02153e9782674ad292144da9cf15ff6fbe4`, conservado en la referencia existente `checkpoint/palette-and-table-refinement-2026-12-01`; incluye el HEAD funcional anterior `d1838a155ff4255a4b1da48299221036701342d4` como segundo padre. No se creó otra rama.
+- En Presente habitual se aplicó la opción A: separadores verticales de 2 px entre las columnas diferenciadas de `-are`, `-ere` y `-ire`, sin cambiar paleta ni romper celdas combinadas.
+- Futuro permanece intacto. Los ejemplos de Presente y Futuro continúan como tablas bilingües Italiano / Español.
+- Se revisó la tabla normal de referencia y se presentaron tres propuestas para diferenciar solo las tablas de ejemplos. La elección queda pendiente del usuario; no se aplicó un estilo de ejemplos.
+- Archivos de código: `src/app.js`, `src/theory-polish.css`, `tests/browser/e2e.js`. Documentación: `PRODUCT_SPEC.md`, `HUMAN_TEST_PLAN.md`, `PROJECT_STATUS.md`, `README.md`.
+- Commits de código/pruebas: `e0f86ee98f72b15ea0a92bba8d8b17d1d6973d6c`, `9dfa5401510b1a53ec0d360abd98366c994b0507`, `97c8e0d5d117207405e84fdbf79dd57aa174b2f4`, `75fc7f139c06ccb3cfb529879191e65a5f43a783`.
+- Tests (incluye `npm run check` y `npm test`) aprobados: [47000900006](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47000900006). Browser E2E aprobado: [47000899901](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47000899901).
+- Render: el servicio mantiene auto-deploy habilitado, pero no se ha registrado un deploy nuevo para el HEAD `75fc7f1`; el último LIVE conocido sigue en `efe8b31` (deploy `dep-dc848017lnhs738rc7q0`). No se modificaron variables ni configuración de build. No se fuerza un deploy manual mientras auto-deploy está habilitado.
+- Revisión visual/táctil Android pendiente.
+- Estado: [PENDIENTE: Render aún no sincroniza el HEAD nuevo; falta elegir y aplicar el esquema visual de tablas de ejemplos y completar revisión Android].
