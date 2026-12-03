@@ -12,7 +12,7 @@ Documentos operativos: [especificación de producto](PRODUCT_SPEC.md), [estado t
 - **Contenido:** Unidades 1–3 desarrolladas; Unidades 4–6 mantienen títulos y jerarquía, pero sus cuerpos didácticos siguen vacíos.
 - **Paletas:** Naranjo (inicial), Verde y Azul. Las tres están disponibles desde el selector y su elección persiste al recargar.
 - **Preview Render:** [adaptive-language-tutor-preview-5b3d.onrender.com](https://adaptive-language-tutor-preview-5b3d.onrender.com/). Servicio `srv-dbus3hnf3r2c739j9ir0`. [Dashboard Render](https://dashboard.render.com/web/srv-dbus3hnf3r2c739j9ir0).
-- **Pendiente:** ejecutar CI y Browser E2E sobre este cambio, verificar Render LIVE y completar revisión visual/táctil Android.
+- **Validación del código:** `npm run check` + `npm test` aprobados [47149510358](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47149510358); Browser E2E aprobado [47149508690](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47149508690), ambos para el código `b6fb97771a5a8c71b12bad780301d9d331a15634`. Los commits posteriores actualizaron solo documentación y vuelven a ejecutar CI.
 
 ## 2. Jerarquía y navegación de Teoría
 
@@ -24,7 +24,7 @@ La navegación sigue estrictamente:
 - Las unidades se numeran con números arábigos; los temas no llevan numeración propia.
 - Gramática, Vocabulario y Expresiones son categorías visuales de los temas, no niveles adicionales.
 - Solo una unidad puede estar expandida a la vez.
-- Al abrir un tema, la ruta aparece en una fila propia y muestra el número al comienzo del segmento de unidad. Ejemplo: **Nivel A1 · Principiante > Unidad 2 · Datos personales y entorno**.
+- Al abrir un tema, la ruta aparece en una fila propia y muestra el número al comienzo del segmento de unidad. Ejemplo: **Nivel A1 > Unidad 2 · Datos personales y entorno**. El encabezado del árbol conserva el nombre completo «Nivel A1 · Principiante».
 - El contador de posición del tema permanece al extremo derecho de la ruta.
 - El detalle conserva retorno, categoría, título del tema, contenido y navegación Anterior/Siguiente.
 
