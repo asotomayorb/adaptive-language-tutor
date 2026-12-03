@@ -2169,7 +2169,7 @@ function renderItalianAppliedTopic(category, index, locale) {
       pronouns.map(([term,meaning]) => '<tr><td>' + renderSpokenVariants(term) + '</td><td>' + meaning + '</td></tr>').join("") +
       '</tbody></table><h3>Verbos essere y stare</h3><p class="theory-slide-text">«<em>Essere</em>» se usa para identidad, origen, profesión y características. «<em>Stare</em>» aparece, entre otros usos, en expresiones de estado o condición como <em>stare bene</em> (estar bien). No equivalen de forma automática al «ser» y «estar» españoles: el verbo depende de la construcción italiana.</p><table class="theory-pronoun-table theory-bilingual-table theory-verb-comparison-table"><thead><tr><th>Persona</th><th>Essere</th><th>Stare</th></tr></thead><tbody>' +
       verbs.map(([person,essere,stare]) => '<tr><td>' + renderSpokenVariants(person) + '</td><td>' + renderSpokenVariants(essere) + '</td><td>' + renderSpokenVariants(stare) + '</td></tr>').join("") +
-      '</tbody></table><p class="theory-slide-text"><em class="theory-target-word">Sono di Santiago.</em> (Soy de Santiago.) · <em class="theory-target-word">Sto bene.</em> (Estoy bien.)</p>';
+      '</tbody></table><h3>Ejemplos</h3><p class="theory-slide-text"><em class="theory-target-word">Sono di Santiago.</em> (Soy de Santiago.) · <em class="theory-target-word">Sto bene.</em> (Estoy bien.)</p>';
   }
   if (category === "Gramática" && index === 1) {
     const articleTable = (title, tableRows) =>
@@ -2328,12 +2328,12 @@ function renderItalianAppliedTopic(category, index, locale) {
   }
   if (category === "Expresiones" && index === 4) {
     return '<p class="theory-slide-text">Frases sencillas para contar una rutina y ordenar las actividades del día. Los verbos aparecen en presente.</p>' +
-      '<h3>Rutina diaria</h3>' + examplesTable([["Mi sveglio alle sette.","Me despierto a las siete."],["Faccio colazione e vado al lavoro.","Desayuno y voy al trabajo."],["Studio italiano nel pomeriggio.","Estudio italiano por la tarde."],["Torno a casa alle sei.","Vuelvo a casa a las seis."],["Vado a letto alle dieci e mezza.","Me acuesto a las diez y media."]]);
+      '<h3>Ejemplos</h3>' + examplesTable([["Mi sveglio alle sette.","Me despierto a las siete."],["Faccio colazione e vado al lavoro.","Desayuno y voy al trabajo."],["Studio italiano nel pomeriggio.","Estudio italiano por la tarde."],["Torno a casa alle sei.","Vuelvo a casa a las seis."],["Vado a letto alle dieci e mezza.","Me acuesto a las diez y media."]]);
   }
   if (category === "Expresiones" && index === 5) {
     return '<p class="theory-slide-text">Para preguntar la hora se usa <em>Che ora è?</em> o <em>Che ore sono?</em>. La hora va precedida por el artículo en singular o plural según corresponda.</p>' +
       bilingualTable("theory-vocabulary-table",["Italiano","Español"],[["È l’una.","Es la una."],["Sono le due.","Son las dos."],["Sono le dodici.","Son las doce."],["È mezzogiorno.","Es mediodía."],["È mezzanotte.","Es medianoche."]]) +
-      '<h3>Minutos y horarios</h3>' + examplesTable([["Sono le tre e un quarto.","Son las tres y cuarto."],["Sono le quattro e mezza.","Son las cuatro y media."],["Sono le cinque meno un quarto.","Son las cinco menos cuarto."],["Il treno parte alle otto.","El tren sale a las ocho."],["A che ora lavori?","¿A qué hora trabajas?"]]);
+      '<h3>Ejemplos</h3>' + examplesTable([["Sono le tre e un quarto.","Son las tres y cuarto."],["Sono le quattro e mezza.","Son las cuatro y media."],["Sono le cinque meno un quarto.","Son las cinco menos cuarto."],["Il treno parte alle otto.","El tren sale a las ocho."],["A che ora lavori?","¿A qué hora trabajas?"]]);
   }
   if (category === "Expresiones" && index >= 0 && index <= 3) {
     const expressions = [
@@ -2348,7 +2348,7 @@ function renderItalianAppliedTopic(category, index, locale) {
       "Pregunta por el estado de alguien y responde. «Come stai?» y «Come sta?» expresan el mismo mensaje en trato informal y formal.",
       "Para la edad se usa «avere» (tener). El origen puede expresarse con «essere di» (ser de) o «venire da» (venir de). «Hai / sei» se usa en trato informal; «ha / è» corresponde al tratamiento formal «Lei»."
     ];
-    return '<p class="theory-slide-text">' + introductions[index] + '</p><table class="theory-pronoun-table theory-bilingual-table' + (index === 0 ? ' theory-greetings-table' : '') + (index === 3 ? ' theory-age-origin-table' : '') + '"><thead><tr><th>Italiano</th><th>Español</th></tr></thead><tbody>' + rows(expressions[index]) + '</tbody></table>';
+    return '<p class="theory-slide-text">' + introductions[index] + '</p><h3>Ejemplos</h3><table class="theory-pronoun-table theory-bilingual-table' + (index === 0 ? ' theory-greetings-table' : '') + (index === 3 ? ' theory-age-origin-table' : '') + '"><thead><tr><th>Italiano</th><th>Español</th></tr></thead><tbody>' + rows(expressions[index]) + '</tbody></table>';
   }
   return null;
 }
