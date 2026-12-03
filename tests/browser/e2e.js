@@ -56,6 +56,8 @@ async function assertTheoryTypography(page, body) {
   assert.equal(await page.locator("#theory-category").evaluate(el => getComputedStyle(el).fontSize), "11px", "category should use 11px");
   assert.equal(await page.locator("#theory-title").evaluate(el => getComputedStyle(el).fontSize), "22px", "topic title should use 22px");
   assert.equal(await page.locator("#theory-counter").evaluate(el => getComputedStyle(el).fontSize), "12px", "route-level counter should use 12px");
+  assert.equal(await page.locator("#theory-counter").getAttribute("aria-label"), "Posición del tema", "the route counter should use the updated Tema nomenclature");
+  assert.equal(await page.locator("#theory-breadcrumb").evaluate(el => getComputedStyle(el).whiteSpace), "nowrap", "the numbered unit route should remain on one line beside its counter");
   assert.ok(await page.locator("#theory-counter").evaluate(el => el.parentElement.classList.contains("theory-route-row")), "topic counter should share the route row");
   assert.ok(await page.locator("#theory-counter").evaluate(el => {
     const counter=el.getBoundingClientRect(), route=el.parentElement.getBoundingClientRect();
@@ -654,7 +656,7 @@ try {
   assert.equal(await page.locator("#theory-tree").evaluate(el => getComputedStyle(el).rowGap), "0px", "unit list should not add extra row gaps");
   assert.equal(await page.locator("#theory-tree .theory-tree-unit").first().evaluate(el => getComputedStyle(el).marginBottom), "2px", "spacing between units should be compact");
   // Content-specific assertions above cover Unit 1; category navigation is tested in its dedicated flow.
-  assert.equal(await page.locator("#theory-breadcrumb").innerText(), "Nivel A1 · Principiante > Unidad 2 · Datos personales y entorno", "breadcrumb should identify the expanded unit");
+  assert.equal(await page.locator("#theory-breadcrumb").innerText(), "Nivel A1 > Unidad 2 · Datos personales y entorno", "breadcrumb should identify the expanded unit");
    assert.equal(await page.locator(".theory-detail-topbar #theory-back").count(), 1, "back arrow should sit in the left slot of the top row");
    assert.equal(await page.locator(".theory-detail-topbar .section-detail-title").innerText(), "Teoría", "detail header should identify the section");
    assert.equal(await page.locator(".theory-detail-topbar #theory-audio-toggle").count(), 1, "detail header should include audio control");
