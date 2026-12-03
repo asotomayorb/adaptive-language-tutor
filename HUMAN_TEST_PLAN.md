@@ -14,8 +14,8 @@
 - **Idioma objetivo:** italiano (`it-IT`), único idioma disponible.
 - **UI activa:** Teoría y Estadísticas.
 - **Contenido desarrollado y validado por CI/E2E:** Unidades 1, 2 y 3.
-- **Unidad 3:** nueve subtemas desarrollados bajo la estructura común de Teoría.
-- **Unidades 4–6:** conservar títulos de unidades y subtemas, categorías y jerarquía; sus cuerpos permanecen vacíos hasta su desarrollo.
+- **Unidad 3:** nueve temas desarrollados bajo la estructura común de Teoría.
+- **Unidades 4–6:** conservar títulos de unidades y temas, categorías y jerarquía; sus cuerpos permanecen vacíos hasta su desarrollo.
 - **Ruta, Entrenamiento y tutor IA:** en espera. Mantener únicamente infraestructura que siga siendo una dependencia útil de su futura reactivación. Cuando se reactiven, usar español como origen e italiano como destino.
 - **Versiones de portugués e inglés:** descartadas como versiones de producto. No mantener sus catálogos ni contenido; una eventual versión posterior se reconstruirá desde el modelo italiano y no se reactivarán los catálogos antiguos.
 - **Otros idiomas heredados:** descartados. No mostrar ni mantener selectores, catálogos o contenido multilingüe.
@@ -85,21 +85,21 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 - Unidad 2: artículos definidos/indefinidos ahora incluyen sustantivos concretos y sus plurales; se explica que no hay plural directo de `un/una` y se introducen `dei/degli/delle` en uso partitivo frecuente. Los ejemplos italianos tienen pronunciación individual.
 - Adjetivos: ejemplos ampliados para masculino/femenino y singular/plural en terminaciones `-o` y `-e`.
 - Edad y procedencia: añadido `venire da` y explicitada la correspondencia informal `hai/sei` frente al tratamiento formal `ha/è` con `Lei`.
-- Se actualizaron las aserciones Browser E2E para cubrir los nuevos conceptos, ejemplos y variantes. Unidad 1 solo se amplió en su subtema gramatical; la Unidad 3 se desarrolló posteriormente en nueve subtemas.
+- Se actualizaron las aserciones Browser E2E para cubrir los nuevos conceptos, ejemplos y variantes. Unidad 1 solo se amplió en su tema gramatical; la Unidad 3 se desarrolló posteriormente en nueve temas.
 - Commits de implementación: `f600190`, `acc0962`, `57c48bc`, `bcdd071`, `7a30e61`, `6336a65`, `e946ebc`. Una primera E2E detectó que las variantes de ejemplos con / compartían un solo control; se corrigió para que cada frase tenga TTS individual. Tests aprobados en [46017975532](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/46017975532) y Browser E2E aprobado en [46017975252](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/46017975252), ambos para el HEAD `e946ebc2759cf77f6670d18c61be2fccd5b086c5). Render Preview LIVE: deploy `dep-dc4pcsijnfac73b6bsb0` para ese mismo HEAD. No se requieren cambios de variables ni de configuración de build.
 
 
 ## 9. Consolidación de Teoría y Unidad 3 (27-11-2026)
 
 - **Checkpoint previo:** rama `recovery/intermediate-theory-content`, commit `a5a22797a0e42e13d0402b0a9567fd8a33b82bb9`. Conserva el checkpoint anterior `ae0c064940062ccb71fdfd16a10ab74cfb3a28ae` y captura como segundo padre el estado validado de Unidades 1–2 (`55bc0b04a65fc1e70257f18867bbccd4127cd23d)).
-- **Reglas consolidadas:** todos los subtemas desarrollados comparten introducción breve, secciones de referencia agrupadas y ejemplos aplicados cuando correspondan. Se elimina el uso de botones Play/altavoz en Teoría; todo texto italiano, incluidos fragmentos largos y términos en títulos, se pronuncia tocándolo. Las variantes separadas conservan el separador y son objetivos independientes. Traducciones españolas no se pronuncian como italiano.
-- **Unidad 3 desarrollada (nueve subtemas):** Familia, Profesiones, Rutinas y lugares, Días y fechas, Presente habitual, Pasado (`passato prossimo`), Futuro simple (introducción), Rutinas diarias y La hora. El futuro se presenta como ampliación inicial, priorizando el presente para planes inmediatos.
+- **Reglas consolidadas:** todos los temas desarrollados comparten introducción breve, secciones de referencia agrupadas y ejemplos aplicados cuando correspondan. Se elimina el uso de botones Play/altavoz en Teoría; todo texto italiano, incluidos fragmentos largos y términos en títulos, se pronuncia tocándolo. Las variantes separadas conservan el separador y son objetivos independientes. Traducciones españolas no se pronuncian como italiano.
+- **Unidad 3 desarrollada (nueve temas):** Familia, Profesiones, Rutinas y lugares, Días y fechas, Presente habitual, Pasado (`passato prossimo`), Futuro simple (introducción), Rutinas diarias y La hora. El futuro se presenta como ampliación inicial, priorizando el presente para planes inmediatos.
 - **Unidad 1 y 2:** se conserva su contenido; se normaliza el contenedor y la estructura visual común. Países e idiomas ahora también tiene introducción breve. Se retiran estilos CSS residuales de botones Play en Teoría.
 - **Unidad 4–6:** continúan con títulos y jerarquía, sin cuerpo didáctico.
 - **Archivos actualizados:** `src/app.js`, `src/styles.css`, `tests/browser/e2e.js`, `PRODUCT_SPEC.md`, `HUMAN_TEST_PLAN.md`, `PROJECT_STATUS.md` y `README.md`; README actualizado en `c3d20ddb64bf052158b54b8a68118f1067182b51`.
-- **Validación inicial de consolidación:** Tests y Browser E2E aprobados para el commit `56da0e6b287665017d5e27e73ffdb59d9922586d`. E2E cubre los ocho subtemas de Unidades 1–2, los nueve subtemas de Unidad 3, estructura común, pronunciación táctil, ausencia de botones y que Unidades 4–6 sigan vacías.\n- **Ajuste final de pronunciación:** commit `af736d14178141f33136cf9159e64467b3825559`; se hicieron pronunciables los pronombres de las tablas de conjugación, se conservan separadores originales (incluida la flecha en infinitivo → participio) y cada término se pronuncia de forma independiente. Se corrigió un ejemplo de rutina a `Dopo il lavoro torno a casa.` Tests aprobados: [46030836650](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/46030836650); Browser E2E aprobado: [46030836582](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/46030836582).
+- **Validación inicial de consolidación:** Tests y Browser E2E aprobados para el commit `56da0e6b287665017d5e27e73ffdb59d9922586d`. E2E cubre los ocho temas de Unidades 1–2, los nueve temas de Unidad 3, estructura común, pronunciación táctil, ausencia de botones y que Unidades 4–6 sigan vacías.\n- **Ajuste final de pronunciación:** commit `af736d14178141f33136cf9159e64467b3825559`; se hicieron pronunciables los pronombres de las tablas de conjugación, se conservan separadores originales (incluida la flecha en infinitivo → participio) y cada término se pronuncia de forma independiente. Se corrigió un ejemplo de rutina a `Dopo il lavoro torno a casa.` Tests aprobados: [46030836650](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/46030836650); Browser E2E aprobado: [46030836582](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/46030836582).
 - **Render:** deploy `dep-dc4qmako3iic73cuhof0` quedó en cola para el commit `c3d20ddb64bf052158b54b8a68118f1067182b51`; el deploy previo `dep-dc4qik95efls73ac1k20` permanece `update_in_progress` pese a build exitoso. Aún no hay evento `deploy_ended` ni confirmación `server_available`; el último LIVE confirmado sigue siendo `dep-dc4pcsijnfac73b6bsb0` (`e946ebc`). Se requiere verificar el nuevo deploy. No se modificaron variables de entorno ni configuración de build.
-- **Prueba humana pendiente:** revisar en Android la presentación responsive, pronunciación táctil de variantes y frases largas, y navegación por los subtemas.
+- **Prueba humana pendiente:** revisar en Android la presentación responsive, pronunciación táctil de variantes y frases largas, y navegación por los temas.
 
 ## 10. Ajustes editoriales y espacio inferior de Teoría (27-11-2026)
 
@@ -123,8 +123,8 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 
 ## 12. Calibración tipográfica común de Teoría (30-11-2026)
 
-- Instrucción: aplicar en todos los subtemas desarrollados de todas las unidades los tamaños K 22 px, D 15 px, E/H 17 px, F/G 15 px, encabezados G 14 px, padding G 8 × 10 px y márgenes G 7/12 px.
-- Alcance de contenido: Unidades 1–3 tienen 17 subtemas desarrollados; Unidades 4–6 mantienen sus cuerpos vacíos y reciben únicamente la regla CSS global para cuando se desarrollen.
+- Instrucción: aplicar en todos los temas desarrollados de todas las unidades los tamaños K 22 px, D 15 px, E/H 17 px, F/G 15 px, encabezados G 14 px, padding G 8 × 10 px y márgenes G 7/12 px.
+- Alcance de contenido: Unidades 1–3 tienen 17 temas desarrollados; Unidades 4–6 mantienen sus cuerpos vacíos y reciben únicamente la regla CSS global para cuando se desarrollen.
 - Archivos: src/theory-polish.css, tests/browser/e2e.js, PRODUCT_SPEC.md, HUMAN_TEST_PLAN.md, PROJECT_STATUS.md y README.md.
 - Validación/deploy: pendiente al crear este registro.
 - Estado: [COMPLETADO: calibración tipográfica y Render LIVE; revisión visual humana en Android pendiente].
@@ -141,10 +141,10 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 
 ## 8. Jerarquía tipográfica y contador de ruta (30-11-2026)
 
-- **Instrucción:** extender a todos los subtemas la clasificación tipográfica acordada y mover el contador de posición (p. ej. 3/4) al extremo derecho de la fila de ruta.
-- **Jerarquía:** título de sección Teoría 24 px; ruta 12 px; categoría 11 px; título del subtema 22 px; títulos internos/ejemplos 17 px; contenido de introducción, explicaciones, reglas, listas y celdas 15 px; encabezados de tablas 14 px.
+- **Instrucción:** extender a todos los temas la clasificación tipográfica acordada y mover el contador de posición (p. ej. 3/4) al extremo derecho de la fila de ruta.
+- **Jerarquía:** título de sección Teoría 24 px; ruta 12 px; categoría 11 px; título del tema 22 px; títulos internos/ejemplos 17 px; contenido de introducción, explicaciones, reglas, listas y celdas 15 px; encabezados de tablas 14 px.
 - **Regla de igualdad:** párrafos y contenido de celdas comparten exactamente 15 px. Solo los encabezados de tablas difieren dentro de la tabla.
-- **Alcance:** Unidades 1–3, 17 subtemas desarrollados; Unidades 4–6 permanecen vacías y heredarán la jerarquía global cuando se desarrollen.
+- **Alcance:** Unidades 1–3, 17 temas desarrollados; Unidades 4–6 permanecen vacías y heredarán la jerarquía global cuando se desarrollen.
 - **Archivos:** `index.html`, `src/theory-polish.css`, `tests/browser/e2e.js`, `PRODUCT_SPEC.md`, `HUMAN_TEST_PLAN.md`, `PROJECT_STATUS.md` y `README.md`.
 - **CI Tests:** aprobados para `4330412391f2b45d914337f659850a7d98b5b74b` ([46456390822](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/46456390822)).
 - **Browser E2E:** aprobado para el mismo HEAD ([46456390915](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/46456390915)); valida tamaños, igualdad de contenido entre párrafos/celdas y alineación derecha del contador en la fila de ruta.
@@ -154,8 +154,8 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 
 ## Ajuste de espaciado tabular y distribución de columnas (30-11-2026)
 - Checkpoint previo guardado en `checkpoint/theory-hierarchy-before-table-balance-2026-11-30`, apuntando al commit `d2093c3e34829cf51594956f18b5897fdc33ac0f`.
-- Solicitud: revisar los espacios del subtema Artículos y adjetivos y equilibrar las columnas de las tablas del subtema Pasado.
-- Implementación: los subtemas Artículos y concordancia y Artículos y adjetivos usan una separación vertical compacta de 8 px entre bloques tabulares; se conservan los márgenes comunes de tabla (3,5 px superior / 6 px inferior). Las tres tablas de Pasado distribuyen el ancho de forma equitativa: 33,33 % para la tabla de tres columnas y 50/50 para las dos tablas de dos columnas.
+- Solicitud: revisar los espacios del tema Artículos y adjetivos y equilibrar las columnas de las tablas del tema Pasado.
+- Implementación: los temas Artículos y concordancia y Artículos y adjetivos usan una separación vertical compacta de 8 px entre bloques tabulares; se conservan los márgenes comunes de tabla (3,5 px superior / 6 px inferior). Las tres tablas de Pasado distribuyen el ancho de forma equitativa: 33,33 % para la tabla de tres columnas y 50/50 para las dos tablas de dos columnas.
 - Archivos de código/pruebas: `src/app.js`, `src/theory-polish.css`, `tests/browser/e2e.js`; documentación: `PRODUCT_SPEC.md`, `HUMAN_TEST_PLAN.md`, `PROJECT_STATUS.md` y `README.md`.
 - Validación: se verificó sintaxis JavaScript de `src/app.js` y `tests/browser/e2e.js` mediante compilación estática en el entorno de trabajo. No se ejecutaron `npm run check`, `npm test` ni Browser E2E: no hay runner local con acceso a GitHub/dependencias en esta sesión ni herramienta disponible para despachar los workflows del repositorio. No atribuirles resultado.
 - Render Preview LIVE: deploy `dep-dc6r9c61egvs73d6arv0`, commit `13f3b36bf039b2b5b67543148ee617382f3a8796`; build `npm install` y arranque `npm start` confirmados. Sin cambios de variables ni comandos de build.
@@ -163,7 +163,7 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 
 
 ## Regla general de ancho de columnas — precisión acordada (30-11-2026)
-- El usuario confirma que el reparto 33,33/33,33/33,33 y 50/50 del subtema «Pasado» se ve bien como solución puntual de esas tablas.
+- El usuario confirma que el reparto 33,33/33,33/33,33 y 50/50 del tema «Pasado» se ve bien como solución puntual de esas tablas.
 - Aclaración para todas las tablas futuras y existentes: el ancho de columna debe ser proporcional a la necesidad del contenido, no igualitario por defecto. Una columna que solo contiene palabras debe ocupar el ancho mínimo razonable que permita su palabra más larga; el espacio restante se asigna a columnas con frases o contenido más extenso.
 - Mantener legibilidad y ajuste de línea entre palabras; evitar cortes incómodos y desbordamiento. Usar anchos iguales solo cuando el contenido sea comparable o haya una razón pedagógica/visual.
 - Checkpoint solicitado: `checkpoint/past-table-column-balance-2026-11-30`, basado en el estado visual confirmado del commit `3b40d5ddc332e52877d087acffea34c1067cdd69`.
@@ -173,7 +173,7 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 ## 14. Columnas proporcionales y reinicio de sección (30-11-2026)
 
 - Instrucción: aplicar el dimensionamiento proporcional al contenido a todas las tablas y reiniciar el estado interno de una sección cada vez que se vuelva a seleccionar desde la navegación principal.
-- Implementación: todas las tablas de Teoría usan algoritmo de layout automático del navegador, ancho exterior común y anchos intrínsecos por columna; se eliminan las distribuciones fijas 50/50 y 33/33/33, así como porcentajes específicos que anulaban la regla general. Se conservan ajuste de línea entre palabras, tipografía, padding y márgenes. En Teoría, seleccionar la sección reinicia la jerarquía a todas las unidades colapsadas y limpia el detalle; volver desde un subtema sin cambiar de sección conserva la unidad abierta. En Estadísticas, seleccionar la sección restablece el gráfico a la vista «Global».
+- Implementación: todas las tablas de Teoría usan algoritmo de layout automático del navegador, ancho exterior común y anchos intrínsecos por columna; se eliminan las distribuciones fijas 50/50 y 33/33/33, así como porcentajes específicos que anulaban la regla general. Se conservan ajuste de línea entre palabras, tipografía, padding y márgenes. En Teoría, seleccionar la sección reinicia la jerarquía a todas las unidades colapsadas y limpia el detalle; volver desde un tema sin cambiar de sección conserva la unidad abierta. En Estadísticas, seleccionar la sección restablece el gráfico a la vista «Global».
 - Archivos de implementación/pruebas: src/app.js, src/theory-polish.css, tests/browser/e2e.js. Documentación: PRODUCT_SPEC.md, HUMAN_TEST_PLAN.md, PROJECT_STATUS.md y README.md.
 - CI Tests: aprobados en el HEAD de código `ed38b395810d3b705b36316439ecd791bed967fc` ([46479440968](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/46479440968)); incluye `npm run check` y `npm test`.
 - Browser E2E: aprobado en el mismo HEAD ([46479440974](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/46479440974)); valida todas las tablas con layout automático, el reinicio de Teoría al salir y volver a seleccionarla, la conservación de la unidad al retornar desde el detalle y el restablecimiento del selector de Estadísticas a «Global».
@@ -192,34 +192,34 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 - Archivos: `src/app.js`, `src/styles.css`, `src/theory-polish.css`, `tests/browser/e2e.js`, `PRODUCT_SPEC.md`, `HUMAN_TEST_PLAN.md`, `PROJECT_STATUS.md` y `README.md`.
 - Commits de implementación: `dc61ffac70911a5e6afa43e0f57dc02fbb6285f4` (layout y títulos), `6036a8626d4d2060f9a07bb6bf981d6546c91636` (peso de objetivos italianos) y `e719737e2ee169f9cb86fd99afd7179d0cc81fb5` (TTS de profesiones femeninas).
 - CI Tests: aprobados en el HEAD de código `e719737e2ee169f9cb86fd99afd7179d0cc81fb5`, ejecución [46502035075](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/46502035075); incluye `npm run check` y `npm test`.
-- Browser E2E: aprobado para el mismo HEAD, ejecución [46502034958](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/46502034958). Recorre las tablas de los 17 subtemas desarrollados de Unidades 1–3 y verifica layout automático, formato de títulos, pesos tipográficos y pronunciación de `la medica`.
+- Browser E2E: aprobado para el mismo HEAD, ejecución [46502034958](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/46502034958). Recorre las tablas de los 17 temas desarrollados de Unidades 1–3 y verifica layout automático, formato de títulos, pesos tipográficos y pronunciación de `la medica`.
 - Render Preview LIVE: deploy `dep-dc6tdst9fdbs7398v2f0`, commit desplegado `e719737e2ee169f9cb86fd99afd7179d0cc81fb5`; build y actualización finalizaron correctamente. No se modificaron variables ni comandos de build.
 - Estado: [COMPLETADO: implementación, CI/E2E y Render LIVE; revisión visual humana en Android pendiente].
 
 ## 30-11-2026 — Ajuste responsive de tablas y posición de títulos
 - Checkpoint previo fijado en `checkpoint/before-future-table-and-title-position-2026-11-30`, basado en `f209d18375ece38979a81fe71a3f585f189e33d2`.
-- Solicitud: corregir el desbordamiento de la última columna de la tabla Futuro y extender la regla a las demás tablas de subtemas; mantener los títulos de sección en la misma línea vertical al cambiar de sección y aplicar la regla a toda aparición de títulos principales.
-- Implementación: todas las tablas de contenido de subtemas conservan layout automático y ancho 100 %, pero ahora permiten ajuste de palabras/expresiones largas en encabezados, celdas y objetivos italianos antes de desbordar. Los títulos de todas las pantallas usan una franja sticky común de 42 px y el título del detalle de Teoría se alinea con esa franja.
+- Solicitud: corregir el desbordamiento de la última columna de la tabla Futuro y extender la regla a las demás tablas de temas; mantener los títulos de sección en la misma línea vertical al cambiar de sección y aplicar la regla a toda aparición de títulos principales.
+- Implementación: todas las tablas de contenido de temas conservan layout automático y ancho 100 %, pero ahora permiten ajuste de palabras/expresiones largas en encabezados, celdas y objetivos italianos antes de desbordar. Los títulos de todas las pantallas usan una franja sticky común de 42 px y el título del detalle de Teoría se alinea con esa franja.
 - Archivos de implementación/pruebas: `src/theory-polish.css`, `tests/browser/e2e.js`. Documentación: `PRODUCT_SPEC.md`, `HUMAN_TEST_PLAN.md`, `PROJECT_STATUS.md` y `README.md`.
-- Validación: `npm run check` + `npm test` aprobados para `f2e90cc7ca725ed706594cd0b762bf8423e0c9d2` ([46513890752](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/46513890752)); Browser E2E aprobado para el mismo HEAD ([46513890837](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/46513890837)). El E2E recorre todos los subtemas desarrollados y comprueba que las tablas no excedan su contenedor y que Teoría/Estadísticas compartan coordenada vertical y altura del título.
+- Validación: `npm run check` + `npm test` aprobados para `f2e90cc7ca725ed706594cd0b762bf8423e0c9d2` ([46513890752](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/46513890752)); Browser E2E aprobado para el mismo HEAD ([46513890837](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/46513890837)). El E2E recorre todos los temas desarrollados y comprueba que las tablas no excedan su contenedor y que Teoría/Estadísticas compartan coordenada vertical y altura del título.
 - Render: el servicio informa auto-deploy habilitado, pero no registra un deploy para el nuevo commit; último LIVE confirmado `e719737e2ee169f9cb86fd99afd7179d0cc81fb5` (`dep-dc6tdst9fdbs7398v2f0`). No se modificaron variables ni comandos de build.
 - Estado: [PENDIENTE: confirmar sincronización Render LIVE y realizar revisión visual humana Android].
 
 
 ## 30-11-2026 — Reglas globales de tablas y apariencia alternativa
-- Solicitud: aplicar a todos los subtemas las reglas acordadas de tablas y añadir una apariencia alternativa seleccionable con seis colores semánticos.
+- Solicitud: aplicar a todos los temas las reglas acordadas de tablas y añadir una apariencia alternativa seleccionable con seis colores semánticos.
 - Tablas: se refuerza en src/theory-polish.css un único contrato para todos los bloques de referencia de Teoría, actuales y futuros: table-layout: auto, ancho 100 %, columnas intrínsecas al contenido, padding 8 × 10 px, encabezados 14 px, cuerpo 15 px, márgenes 3,5/6 px, ajuste de texto y sin overflow. Se conserva el resaltado en negrita solo para objetivos italianos.
 - Apariencia: se añade selector global «Apariencia» con «Estándar» y «Verde». La nueva paleta usa Título #245F59, Subtema #39877A, Fondo #EAF3F0, Italiano #B66A32, Activo #DCECE7 y Texto #263B38. La elección se persiste en almacenamiento local; no modifica variables de entorno ni comandos de build.
 - Archivos de código: index.html, src/app.js, src/styles.css, src/theory-polish.css, tests/browser/e2e.js. Documentación: PRODUCT_SPEC.md, HUMAN_TEST_PLAN.md, PROJECT_STATUS.md y README.md.
-- Estado de implementación: cambios publicados en la rama feature/mobile-bottom-navigation. CI Tests aprobados para el commit 5451cf4ace7ef7b71e04c84f1e45e2249f3cf32b ([46535871943](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/46535871943)); Browser E2E aprobado para el mismo commit ([46535871838](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/46535871838)). El E2E cubre selección y persistencia de paleta, colores de fondo/título/subtema/italiano/activo y las reglas globales de tablas.
+- Estado de implementación: cambios publicados en la rama feature/mobile-bottom-navigation. CI Tests aprobados para el commit 5451cf4ace7ef7b71e04c84f1e45e2249f3cf32b ([46535871943](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/46535871943)); Browser E2E aprobado para el mismo commit ([46535871838](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/46535871838)). El E2E cubre selección y persistencia de paleta, colores de fondo/título/tema/italiano/activo y las reglas globales de tablas.
 - Render Preview LIVE: deploy dep-dc70ahbl550s73a8ufig, commit 5451cf4ace7ef7b71e04c84f1e45e2249f3cf32b. Build y arranque correctos. No se modificaron variables, comandos de build ni configuración.
 - Revisión visual humana en Android pendiente.
 - Estado: [COMPLETADO: reglas globales, selector de paleta, persistencia, CI/E2E aprobados y Render LIVE; prueba visual humana Android pendiente].
 
 
 ## 30-11-2026 — Corrección de selector no visible en detalle de Teoría
-- Causa identificada: el encabezado global que contenía el selector se oculta durante la vista de detalle de subtema.
-- Corrección: selector de apariencia adicional en el encabezado del detalle, sincronizado con el selector global y con persistencia común; paleta extendida a títulos de sección, subtemas, navegación activa, texto y expresiones italianas.
+- Causa identificada: el encabezado global que contenía el selector se oculta durante la vista de detalle de tema.
+- Corrección: selector de apariencia adicional en el encabezado del detalle, sincronizado con el selector global y con persistencia común; paleta extendida a títulos de sección, temas, navegación activa, texto y expresiones italianas.
 - Archivos modificados: `index.html`, `src/app.js`, `src/styles.css`, `tests/browser/e2e.js`.
 - Validación: CI Tests y Browser E2E aprobados en commit `7c2b9cdfc3f04c529e60ea3f7d80439d285f5bcd`.
 - Render: deploy `dep-dc70l1l9fdbs738ffcd0` [LIVE], mismo commit. Variables/build sin cambios.
@@ -281,9 +281,9 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 
 
 ## 9. Regla global de tablas sin división de palabras (01-12-2026)
-- Solicitud: revisar todos los subtemas y garantizar que ninguna palabra se corte por ningún motivo. Reducir el padding horizontal a 4 px por lado y, si la tabla no cabe, permitir desplazamiento horizontal de la tabla completa manteniendo fijo el viewport de la aplicación.
+- Solicitud: revisar todos los temas y garantizar que ninguna palabra se corte por ningún motivo. Reducir el padding horizontal a 4 px por lado y, si la tabla no cabe, permitir desplazamiento horizontal de la tabla completa manteniendo fijo el viewport de la aplicación.
 - Implementación: wrapper desplazable individual para cada tabla, ancho intrínseco automático y proporcional, 4 px de padding horizontal y 8 px vertical; overflow-wrap normal, word-break normal, hyphens none, sin porcentajes de columnas. El scroll horizontal queda contenido en cada tabla.
-- Alcance: todas las tablas presentes y futuras de Teoría; revisión de Unidades 1–3 (17 subtemas desarrollados). Unidades 4–6 heredarán el contrato CSS al incorporar contenido.
+- Alcance: todas las tablas presentes y futuras de Teoría; revisión de Unidades 1–3 (17 temas desarrollados). Unidades 4–6 heredarán el contrato CSS al incorporar contenido.
 - Archivos: src/theory-polish.css, src/theory-polish.js, tests/browser/e2e.js, PRODUCT_SPEC.md, HUMAN_TEST_PLAN.md y README.md.
 - Validación: Render Preview LIVE en deploy dep-dc73l5uq1p3s73dt38a0 para el commit 637e7e14b40d9bc605ff4b2c7e8eafffc685d51e; build y deploy correctos. No hay estado CI/Browser E2E verificable para el HEAD actual. Prueba visual Android pendiente. Sin cambios de variables ni configuración de build.
 - Estado: [PENDIENTE: validar CI/Browser E2E y revisión visual humana Android].
@@ -292,7 +292,7 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 ## 10. Prioridad de ajuste de frases antes del scroll horizontal (01-12-2026)
 - Corrección solicitada: se aclara que el scroll horizontal no es la respuesta a frases largas. Las frases deben ocupar renglones adicionales dentro del viewport y las columnas deben repartirse proporcionalmente; scroll solo si palabras/etiquetas indivisibles no caben completas ni con padding horizontal de 4 px.
 - Implementación: tablas con `width:100%`, `min-width:min-content`, `table-layout:auto`, padding 4 × 8 px, `overflow-wrap:normal`, `word-break:normal`, `hyphens:none`; cada tabla mantiene su wrapper `overflow-x:auto` como fallback de desbordamiento intrínseco.
-- Alcance: regla CSS global para todos los subtemas de Teoría (Unidades 1–3 desarrolladas y contenido futuro). Actualizados PRODUCT_SPEC.md y HUMAN_TEST_PLAN.md; E2E verifica min-content y ajuste antes del scroll.
+- Alcance: regla CSS global para todos los temas de Teoría (Unidades 1–3 desarrolladas y contenido futuro). Actualizados PRODUCT_SPEC.md y HUMAN_TEST_PLAN.md; E2E verifica min-content y ajuste antes del scroll.
 - Archivos de código: `src/theory-polish.css`, `tests/browser/e2e.js`. Documentación: `PRODUCT_SPEC.md`, `HUMAN_TEST_PLAN.md`, `PROJECT_STATUS.md` y `README.md`.
 - Validación: pendiente CI/Browser E2E y Render LIVE; revisión visual Android pendiente. Sin cambios de variables ni configuración de build.
 - Estado: [PENDIENTE: validar pruebas, publicación y revisión visual Android].
@@ -331,7 +331,7 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 
 
 ## 15. Geometría estable de cabecera en detalle de Teoría (01-12-2026)
-- Reporte: al seleccionar un subtema, el título «Teoría» y el icono de paleta se desplazaban ligeramente respecto de su posición esperada.
+- Reporte: al seleccionar un tema, el título «Teoría» y el icono de paleta se desplazaban ligeramente respecto de su posición esperada.
 - Diagnóstico: la cabecera del detalle combinaba una cuadrícula de cuatro columnas con reglas responsive heredadas; el título se centraba en el espacio restante y no en el viewport.
 - Corrección: cabecera de 48 px con título centrado respecto del viewport; botón Volver anclado a la izquierda y paleta/audio anclados en slots fijos a la derecha. Se conserva la paleta SVG multicolor.
 - E2E ampliado para comprobar altura fija, centrado del título y alineación vertical de paleta/audio.
@@ -423,7 +423,7 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 - [ ] Artículos y adjetivos: comparar visualmente el cuerpo de sus tablas con el de la tabla de conjugación de Avere; ambos deben tener el mismo tamaño (15 px).
 - [ ] Presente habitual: confirmar que existe una sola tabla titulada «Ejemplos», con seis aplicaciones de conjugación y tres ejemplos de rutina.
 - [ ] Futuro simple: confirmar que existe una sola tabla titulada «Ejemplos», con seis aplicaciones y tres ejemplos contextuales.
-- [ ] Revisar el resto de subtemas: cada sección de ejemplos debe titularse exactamente «Ejemplos» y no debe haber más de una tabla de ejemplos por subtema.
+- [ ] Revisar el resto de temas: cada sección de ejemplos debe titularse exactamente «Ejemplos» y no debe haber más de una tabla de ejemplos por tema.
 - [ ] Verificar legibilidad, jerarquía y desplazamiento de las tablas en Android.
 
 
@@ -437,15 +437,23 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 
 ## Introducciones y tabla de pasado — 03-12-2026
 - [ ] Passato prossimo: comprobar que «Ejemplos» solo tiene las columnas Italiano / Español y conserva las cinco filas.
-- [ ] Revisar las introducciones de todos los subtemas desarrollados: lectura breve, ordenada y sin comentarios de currículo o nivel.
+- [ ] Revisar las introducciones de todos los temas desarrollados: lectura breve, ordenada y sin comentarios de currículo o nivel.
 - [ ] Futuro simple: confirmar que se explica la formación de la raíz y terminaciones sin la mención «En A1».
 - [ ] Comprobar que las reglas necesarias (terminaciones, elección del auxiliar y concordancia) siguen presentes y se entienden.
 
 
 ## Revisión transversal de Teoría y paleta Naranjo (03-12-2026)
-- Recorrer todos los subtemas desarrollados de Unidades 1–3 y confirmar en cada uno: una introducción, secciones de referencia agrupadas, títulos internos uniformes, ejemplos bajo el título «Ejemplos» cuando correspondan y ausencia de contenedores/estilos excepcionales.
-- Confirmar la jerarquía común: título de sección 24 px, título de subtema 22 px, títulos internos 17 px, introducciones/reglas/listas/celdas 15 px y encabezados de tablas 14 px.
+- Recorrer todos los temas desarrollados de Unidades 1–3 y confirmar en cada uno: una introducción, secciones de referencia agrupadas, títulos internos uniformes, ejemplos bajo el título «Ejemplos» cuando correspondan y ausencia de contenedores/estilos excepcionales.
+- Confirmar la jerarquía común: título de sección 24 px, título de tema 22 px, títulos internos 17 px, introducciones/reglas/listas/celdas 15 px y encabezados de tablas 14 px.
 - Revisar que las tablas distribuyan columnas según el contenido, no corten palabras, mantengan padding de 8 px y usen scroll horizontal solo como último recurso.
 - Revisar todas las tablas de ejemplos: acento lateral naranjo de 4 px y alternancia suave de filas; tablas de referencia sin ese acento.
 - Confirmar que Naranjo es la paleta inicial y colorea cabeceras, jerarquía, navegación, acciones e italiano pronunciable. Cambiar a Verde, recargar y comprobar persistencia; volver a Naranjo.
 - Verificar que los controles de paleta permanezcan en la misma posición respecto del audio tanto en la cabecera general como en el detalle.
+
+
+## Verificación de tres paletas, jerarquía y categorías (03-12-2026)
+- Abrir el selector de colores y comprobar las tres opciones: Naranjo, Verde y Azul. Cambiar entre ellas y recargar para comprobar persistencia individual; la opción inicial para perfiles sin preferencia sigue siendo Naranjo.
+- En Azul comprobar fondo frío, títulos azules, navegación activa y jerarquía. Confirmar que Naranjo y Verde conservan sus colores anteriores.
+- Confirmar que la jerarquía visible se lee Nivel → Unidad → Tema, sin la nomenclatura anterior en títulos, contador o accesibilidad.
+- Abrir un tema de cada categoría: ABC muestra a/b/c en azul/naranja/verde; Gramática muestra el libro azul; Expresiones muestra globos violetas. Verificar los mismos colores en el árbol y en el detalle.
+- Confirmar que la ruta del detalle muestra el nivel y, al comienzo del segmento de unidad, su número: «A1 · Principiante > Unidad 2 · Datos personales y entorno».
