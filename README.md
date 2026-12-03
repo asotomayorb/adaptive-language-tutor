@@ -209,3 +209,12 @@ Un checkpoint es un punto de respaldo concreto, no una rama de trabajo. La refer
 - Corrección: selector reforzado sobre todas las tablas de Teoría; se fuerza `background-color:#BFD4EA`, `background-image:none` y texto `#17365A`. Se añadió versión a la URL de `theory-polish.css` para invalidar caché del navegador. E2E ahora exige fondo sólido uniforme, sin imagen de gradiente, y texto azul oscuro.
 - Archivos modificados: `src/theory-polish.css`, `index.html`, `tests/browser/e2e.js`, `README.md`.
 - Estado: **[PENDIENTE: CI y despliegue Render; confirmar visualmente en Android tras recargar la app]**.
+
+
+## 03-12-2026 — Eliminación definitiva del gradiente en encabezados
+- Causa identificada: una regla antigua de gradiente tenía mayor especificidad CSS que el override sólido añadido anteriormente; por eso seguía prevaleciendo aunque existiera `background-image:none` en una regla menos específica.
+- Corrección: se retiraron las reglas antiguas que aplicaban gradientes por columna y se añadió una regla final con especificidad superior para `thead`, `tr` y `th`, tanto en tablas normales como dentro de contenedores con scroll. Fondo uniforme `#BFD4EA`, texto `#17365A`, sin imagen de fondo.
+- Caché: se versionó nuevamente `src/theory-polish.css` en `index.html` para forzar la descarga de la hoja corregida.
+- Archivos modificados: `src/theory-polish.css`, `index.html`, `README.md`. La prueba E2E existente ya verifica fondo sólido, `background-image:none` y texto oscuro.
+- Validación: código enviado a la rama funcional; CI, despliegue LIVE y comprobación visual en Android quedan pendientes. No afirmar que el gradiente está corregido en producción hasta verificar el nuevo despliegue.
+- Estado: **[PENDIENTE: CI, Render LIVE y comprobación visual humana]**.
