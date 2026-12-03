@@ -581,7 +581,7 @@ try {
       assert.equal(await pastTables.count(),3,"past subtopic should retain its participle formation, frequent participles and auxiliary/example tables");
       assert.deepEqual(await pastTables.evaluateAll(tables=>tables.map(table=>getComputedStyle(table).tableLayout)),["auto","auto","auto"],"all Passato prossimo tables should distribute columns automatically from intrinsic content needs");
       const pastIntro=(await body.locator(".theory-subtopic-intro").innerText()).replace(/\s+/g," ");
-      assert.ok(pastIntro.includes("Avere se usa con muchos verbos transitivos") && pastIntro.includes("Essere"),"the introduction should explain when to use avere and essere");
+      assert.ok(["avere","essere","transitivos","movimiento"].every(term=>pastIntro.toLocaleLowerCase().includes(term)),"the introduction should explain when to use avere and essere");
       const auxiliaryExamples=body.locator("table.theory-past-auxiliary-table");
       assert.equal(await auxiliaryExamples.count(),1,"the auxiliary table should be moved into the examples section");
       assert.equal(await auxiliaryExamples.locator("tbody tr").count(),5,"the examples table should combine both auxiliary demonstrations with three contextual examples");
