@@ -3,6 +3,17 @@
 ## Estado actual verificado (03-12-2026)
 - Rama funcional única: `feature/mobile-bottom-navigation`.
 - Checkpoint anterior conservado: `checkpoint/palette-and-table-refinement-2026-12-01`, commit `c496af6985659b9e301e430064fd5d8590d5329d`.
+- Teoría: jerarquía **Nivel → Unidad → Tema**; el detalle muestra la ruta con la unidad numerada al inicio.
+- Apariencias disponibles: Naranjo (inicial), Verde y Azul (recuperada como tercera opción). Las tres selecciones persisten al recargar.
+- Categorías: ABC multicolor (a azul, b naranja, c verde), libro azul y globos de diálogo violetas; colores aplicados en árbol y detalle.
+- Contenido desarrollado: Unidades 1–3. Unidades 4–6 conservan títulos y jerarquía, sin cuerpos didácticos.
+- Pendiente de esta iteración: CI, Browser E2E, deploy LIVE y revisión visual/táctil en Android.
+- Sin cambios previstos de dependencias, variables de entorno ni comandos build/start.
+
+
+## Estado actual verificado (03-12-2026)
+- Rama funcional única: `feature/mobile-bottom-navigation`.
+- Checkpoint anterior conservado: `checkpoint/palette-and-table-refinement-2026-12-01`, commit `c496af6985659b9e301e430064fd5d8590d5329d`.
 - Solicitud en curso: mantener Naranjo y Verde, añadir Azul como tercera paleta; colores independientes para ABC/libro/globos; nomenclatura Nivel → Unidad → Tema; numeración de unidad en la ruta del tema.
 - Teoría: Unidades 1–3 desarrolladas; Unidades 4–6 conservan estructura sin cuerpos didácticos.
 - Pendiente de validación: CI, Browser E2E, deploy LIVE y revisión visual/táctil Android de las tres paletas e iconos.
