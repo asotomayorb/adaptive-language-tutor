@@ -288,3 +288,19 @@ La app queda en http://localhost:3000; desarrollo: npm run dev. El smoke test di
 - Render Preview LIVE: deploy `dep-dc8m5u8m7kps73ft6c4g`, commit de código `12f01d62ece5317df09696e2ddd3cb752de8a2c0`. Auto-deploy por commit activo. No se modificaron variables de entorno, dependencias ni comandos de build/start (`npm install` / `npm start`).
 - Pendiente únicamente: revisión visual y táctil humana en Android, especialmente tamaño de texto de tablas, nuevos subtemas y apariencia de separadores.
 - **Estado: [COMPLETADO: cambios implementados, Tests y Browser E2E aprobados y Preview LIVE; revisión visual humana Android pendiente].**
+
+
+## 03-12-2026 — Checkpoint y unificación de ejemplos
+- Solicitud: fijar checkpoint; comparar la tipografía del cuerpo de las tablas de «Artículos y adjetivos» con Avere; revisar los ejemplos de los subtemas, uniformar sus títulos y consolidar en una tabla cuando hubiera más de una tabla de ejemplos.
+- **Checkpoint fijado por autorización del usuario:** se actualizó la referencia existente `checkpoint/palette-and-table-refinement-2026-12-01` al HEAD previo `48f167765aa7b0a58fb942ffd5dbbcd60a1977f3`. No se creó ninguna rama adicional; `feature/mobile-bottom-navigation` sigue siendo la única rama funcional.
+- Tipografía: las tablas de «Artículos y adjetivos» y la conjugación de Avere usan cuerpo de 15 px; los encabezados conservan 14 px. Browser E2E valida ambos tamaños.
+- Títulos: todas las secciones que presentan ejemplos usan exactamente «Ejemplos». Se normalizaron también los ejemplos de Presente, Futuro, Avere, Fare/Andare, fechas y expresiones; se evitó la nomenclatura «Ejemplos de ...».
+- Presente habitual: una sola tabla bilingüe de nueve filas que reúne seis aplicaciones de conjugación y tres ejemplos de rutina.
+- Futuro simple: una sola tabla bilingüe de nueve filas que reúne seis aplicaciones de terminaciones y tres ejemplos contextuales. La tabla de terminaciones y la explicación de raíces irregulares se mantienen separadas por su función didáctica.
+- Archivos de implementación: `src/app.js`, `tests/browser/e2e.js`. Documentación: `PRODUCT_SPEC.md`, `PROJECT_STATUS.md`, `HUMAN_TEST_PLAN.md` y este `README.md`.
+- Commits de interfaz: consolidación de ejemplos `5a82fcd`; títulos unificados `436d475`. Pruebas: cobertura de tipografía/filas `0e72e8c`, títulos `7161bc9`, encabezado de ejemplos de adjetivos `3fdd0d2`.
+- Validación final: `npm run check` y `npm test` aprobados ([47111223651](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47111223651)); Browser E2E aprobado ([47111223734](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47111223734)). Se verifican una sola tabla de ejemplos por subtema, encabezados «Ejemplos», nueve filas para Presente y Futuro y tamaño de texto de Avere en 15 px.
+- Render Preview LIVE: deploy `dep-dc8mfdumjdvc73balh0g`, commit `7161bc9100dca78ff48ab42c1873c925c74886f1`, que incluye los cambios de interfaz del commit `436d475a5501d71c83bab1074745b32227901cd1`. El commit posterior `3fdd0d2` modifica solo una aserción E2E.
+- No se modificaron dependencias, variables de entorno ni comandos build/start (`npm install` / `npm start`). Auto-deploy por commit sigue activo.
+- Pendiente: revisión visual/táctil humana en Android, en particular comparar visualmente Artículos y adjetivos con Avere y comprobar la lectura de las tablas consolidadas.
+- **Estado: [COMPLETADO: cambios implementados, Tests y Browser E2E aprobados, Preview LIVE; revisión visual Android pendiente].**
