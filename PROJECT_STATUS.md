@@ -451,5 +451,7 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 - Introducciones: se revisaron los textos de los subtemas desarrollados de Gramática, Vocabulario y Expresiones. Se acortaron o reorganizaron las explicaciones de pronombres, essere/stare, artículos, adjetivos, países, presente, avere, fare/andare, pasado, futuro, familia, profesiones, rutinas, fechas, edad/procedencia y hora. Se quitó la mención curricular «En A1» del futuro.
 - Se conservaron las reglas necesarias para interpretar las tablas; se eliminaron redundancias y comentarios de planificación didáctica.
 - Archivos: `src/app.js`, `tests/browser/e2e.js`, `PRODUCT_SPEC.md`, `HUMAN_TEST_PLAN.md` y este `PROJECT_STATUS.md`; README se actualizará una sola vez al cierre.
-- Validación y despliegue de esta iteración: pendientes.
-- Estado: [PENDIENTE: ejecutar Tests y Browser E2E, verificar Render LIVE y solicitar revisión visual Android].
+- Validación para el HEAD `e20013d92c8ec4ce36f8431c372d2b1c3332aa94`: Tests aprobados ([47125972030](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47125972030)); Browser E2E aprobado ([47125972002](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47125972002)). E2E comprueba introducciones breves (máximo 320 caracteres), ausencia de comentarios curriculares, explicación de auxiliares y tabla de pasado con dos columnas.
+- Render Preview LIVE: deploy automático verificado para los cambios de interfaz; el último código UI está publicado en Preview. 
+- No se modificaron dependencias, variables de entorno ni comandos de build/start (`npm install` / `npm start`).
+- Estado: [COMPLETADO: cambios implementados, Tests y Browser E2E aprobados y Preview LIVE; revisión visual/táctil Android pendiente].
