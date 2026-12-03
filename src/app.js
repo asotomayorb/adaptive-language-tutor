@@ -1963,13 +1963,13 @@ function closeSessionAndReturn() {
 const colorThemePicker = $("color-theme-picker");
 const colorThemeStorageKey = "adaptive-language-tutor.color-theme";
 function applyColorTheme(theme, persist = false) {
-  const selectedTheme = theme === "verde" ? "verde" : "default";
+  const selectedTheme = theme === "verde" || theme === "azul" ? theme : "default";
   document.body.dataset.colorTheme = selectedTheme;
   document.querySelectorAll("[data-color-theme-choice]").forEach(button => {
     button.classList.toggle("selected", button.dataset.colorThemeChoice === selectedTheme);
     button.setAttribute("aria-pressed", String(button.dataset.colorThemeChoice === selectedTheme));
   });
-  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", selectedTheme === "verde" ? "#EAF3F0" : "#FBF7F2");
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", selectedTheme === "verde" ? "#EAF3F0" : selectedTheme === "azul" ? "#f3f5f8" : "#FBF7F2");
   if (persist) {
     try { localStorage.setItem(colorThemeStorageKey, selectedTheme); } catch {}
   }
@@ -2257,7 +2257,7 @@ function renderItalianAppliedTopic(category, index, locale) {
   }
   if (category === "Gramática" && index === 8) {
     const avereForms = [["io","ho"],["tu","hai"],["lui / lei","ha"],["Lei","ha"],["noi","abbiamo"],["voi","avete"],["loro","hanno"]];
-    return '<p class="theory-slide-text"><em>Avere</em> significa tener y es irregular en presente. Expresa posesión y edad; también es auxiliar en el <em>passato prossimo</em>, que se estudia en otro subtema.</p>' +
+    return '<p class="theory-slide-text"><em>Avere</em> significa tener y es irregular en presente. Expresa posesión y edad; también es auxiliar en el <em>passato prossimo</em>, que se estudia en otro tema.</p>' +
       '<h3>Conjugación de avere en presente</h3><table class="theory-pronoun-table theory-bilingual-table theory-reference-table theory-verb-conjugation-table"><thead><tr><th>Persona</th><th>Avere</th></tr></thead><tbody>' +
       avereForms.map(([person,form]) => '<tr><td>' + renderSpokenVariants(person) + '</td><td>' + renderSpokenVariants(form) + '</td></tr>').join("") +
       '</tbody></table><h3>Ejemplos</h3>' + examplesTable([["Ho vent’anni.","Tengo veinte años."],["Hai un fratello.","Tienes un hermano."],["Abbiamo una casa.","Tenemos una casa."]]);
@@ -2362,9 +2362,9 @@ let activeTheoryIndex = 0;
 let activeTheoryCategory = "";
 let activeTheoryUnit = null;
 const theoryCategoryIcons = {
-  grammar:'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 6.2C9.6 4.5 6.4 4.1 3 5.1v13.1c3.4-1 6.6-.6 9 1.1 2.4-1.7 5.6-2.1 9-1.1V5.1c-3.4-1-6.6-.6-9 1.1Z"/><path d="M12 6.4v12.8"/></svg>',
-  vocabulary:'<span class="vocabulary-abc-glyph" aria-hidden="true">abc</span>',
-  expressions:'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5.5h11a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3H9l-4.5 3v-3.2A3 3 0 0 1 2 12.5v-4a3 3 0 0 1 2-3Z"/><path d="M10 5.5v-1A2.5 2.5 0 0 1 12.5 2h6A2.5 2.5 0 0 1 21 4.5v6a2.5 2.5 0 0 1-2.5 2.5H18"/></svg>'
+  grammar:'<svg class="category-icon-svg category-icon-book" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 6.2C9.6 4.5 6.4 4.1 3 5.1v13.1c3.4-1 6.6-.6 9 1.1 2.4-1.7 5.6-2.1 9-1.1V5.1c-3.4-1-6.6-.6-9 1.1Z"/><path d="M12 6.4v12.8"/></svg>',
+  vocabulary:'<span class="vocabulary-abc-glyph" aria-hidden="true"><span class="abc-letter abc-letter-a">a</span><span class="abc-letter abc-letter-b">b</span><span class="abc-letter abc-letter-c">c</span></span>',
+  expressions:'<svg class="category-icon-svg category-icon-chat" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5.5h11a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3H9l-4.5 3v-3.2A3 3 0 0 1 2 12.5v-4a3 3 0 0 1 2-3Z"/><path d="M10 5.5v-1A2.5 2.5 0 0 1 12.5 2h6A2.5 2.5 0 0 1 21 4.5v6a2.5 2.5 0 0 1-2.5 2.5H18"/></svg>'
 };
 
 function openTheoryTopic(index) {
@@ -2381,12 +2381,13 @@ function openTheoryTopic(index) {
   detailMarkup = formatItalianQuotedExpressions(detailMarkup);
   detailMarkup = detailMarkup.replace(/<h3>([\s\S]*?)<\/h3>/g, (_, heading) => '<h3>' + formatItalianTheoryTitle(heading) + '</h3>');
   $("theory-title").innerHTML = formatItalianTheoryTitle(title);
-  const categoryIcon = theoryCategoryIcons[activeTheoryTopics[activeTheoryIndex]?.[3]] || "";
-  $("theory-category").innerHTML = '<span class="theory-category-icon" aria-hidden="true">' + categoryIcon + '</span><span>' + escapeHTML(activeTheoryCategory) + '</span>';
-  $("theory-breadcrumb").textContent = "A1 · Principiante > " + (theoryUnits[activeTheoryUnit]?.title || "");
+  const categoryKey = activeTheoryTopics[activeTheoryIndex]?.[3] || "";
+  const categoryIcon = theoryCategoryIcons[categoryKey] || "";
+  $("theory-category").innerHTML = '<span class="theory-category-icon theory-category-icon--' + categoryKey + '" aria-hidden="true">' + categoryIcon + '</span><span>' + escapeHTML(activeTheoryCategory) + '</span>';
+  $("theory-breadcrumb").textContent = "A1 · Principiante > Unidad " + (activeTheoryUnit + 1) + " · " + (theoryUnits[activeTheoryUnit]?.title || "");
   $("theory-breadcrumb").classList.remove("hidden");
   const normalizedContent = document.createElement("div");
-  normalizedContent.className = "theory-subtopic-content";
+  normalizedContent.className = "theory-topic-content";
   normalizedContent.innerHTML = detailMarkup;
   if (normalizedContent.querySelector(".article-concordance-table, .adjective-rules-table, .adjective-vocabulary-table, .adjective-examples-table")) {
     normalizedContent.classList.add("theory-compact-table-spacing");
@@ -2395,8 +2396,8 @@ function openTheoryTopic(index) {
   normalizedContent.replaceChildren();
   let section = null;
   originalNodes.forEach(node => {
-    if (node.nodeType === Node.ELEMENT_NODE && node.matches("p.theory-slide-text") && !normalizedContent.querySelector(".theory-subtopic-intro") && !section) {
-      node.classList.add("theory-subtopic-intro");
+    if (node.nodeType === Node.ELEMENT_NODE && node.matches("p.theory-slide-text") && !normalizedContent.querySelector(".theory-topic-intro") && !section) {
+      node.classList.add("theory-topic-intro");
       normalizedContent.append(node);
       return;
     }
@@ -2460,7 +2461,7 @@ function populateTheoryUnits() {
           '<button class="theory-tree-topic" type="button" data-unit-index="' + unitIndex +
           '" data-category="' + topic.key + '" data-theory-topic="' + topic.sourceIndex + '">' +
           '<span class="theory-topic-completion-slot" aria-hidden="true"></span>' +
-          '<span class="theory-category-icon theory-tree-category-icon" aria-hidden="true">' + theoryCategoryIcons[topic.key] + '</span>' +
+          '<span class="theory-category-icon theory-tree-category-icon theory-category-icon--' + topic.key + '" aria-hidden="true">' + theoryCategoryIcons[topic.key] + '</span>' +
           '<span class="theory-tree-topic-name">' + escapeHTML(topic.title) + '</span></button>'
         ).join("")
       : "";
