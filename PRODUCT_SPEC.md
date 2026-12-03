@@ -63,9 +63,9 @@ Teoría es una sección independiente de consulta. Abrirla no inicia ejercicios 
 
 La navegación vigente es:
 
-**Etapa → Unidad → Subtema → Contenido del subtema**
+**Nivel → Unidad → Tema**
 
-- Gramática, Vocabulario y Expresiones son categorías de subtemas, no niveles de navegación.
+- Gramática, Vocabulario y Expresiones son categorías de temas, no niveles de navegación.
 - A1 se titula «Principiante». La jerarquía conserva seis unidades, en este orden:
   1. Primeros contactos
   2. Datos personales y entorno
@@ -73,18 +73,18 @@ La navegación vigente es:
   4. Comida y compras
   5. Viajes y orientación
   6. Números y cantidades
-- En la lista, las unidades se numeran con números arábigos. Los subtemas no se numeran.
-- Los subtemas se agrupan bajo su unidad y llevan un icono de categoría: Gramática, Vocabulario o Expresiones.
+- En la lista, las unidades se numeran con números arábigos. Los temas no se numeran.
+- Los temas se agrupan bajo su unidad y llevan un icono de categoría: Gramática, Vocabulario o Expresiones.
 - Solo una unidad puede estar expandida a la vez. Al abrir otra, la anterior se colapsa. Tocar la unidad abierta la colapsa.
-- La lista conserva las ramas abiertas, sin tarjetas altas ni conectores duplicados. Las unidades tienen un acento azul y una línea/borde lateral; los subtemas mantienen sangría e icono de categoría.
+- La lista conserva las ramas abiertas, sin tarjetas altas ni conectores duplicados. Las unidades tienen un acento azul y una línea/borde lateral; los temas mantienen sangría e icono de categoría.
 - El encabezado de Teoría permanece fijo al desplazarse por la lista. La etapa y las unidades se desplazan normalmente.
 - El título de sección mantiene un formato único en todas sus ubicaciones: Teoría en la jerarquía, Teoría dentro del detalle y Estadísticas. Alinear tamaño (24 px), peso, color, interlineado, espaciado y centrado; el cambio a detalle no debe reducir ni alterar visualmente el título.
-- Los títulos de etapa, unidad y subtema mantienen una jerarquía tipográfica consistente; las filas son compactas, legibles y con área táctil adecuada.
+- Los títulos de etapa, unidad y tema mantienen una jerarquía tipográfica consistente; las filas son compactas, legibles y con área táctil adecuada.
 
-### Detalle de subtema
+### Detalle de tema
 
 - La cabecera interna contiene retorno a la izquierda, «Teoría» centrado y un interruptor global de audio a la derecha. Este interruptor solo habilita/deshabilita la pronunciación táctil; no reproduce el contenido ni sustituye el toque sobre el texto italiano.
-- Debajo de la cabecera, la ruta breve Etapa > Unidad ocupa una fila propia. El contador de subtemas (por ejemplo, 3/4) se alinea al extremo derecho de esa misma fila, no junto al título del subtema. La categoría e icono aparecen debajo de la ruta y el título del subtema en la línea siguiente.
+- Debajo de la cabecera, la ruta breve Nivel > Unidad ocupa una fila propia. El contador de temas (por ejemplo, 3/4) se alinea al extremo derecho de esa misma fila, no junto al título del tema. La categoría e icono aparecen debajo de la ruta y el título del tema en la línea siguiente.
 - El bloque superior del detalle permanece fijo durante el desplazamiento; el contenido se desplaza debajo y no debe quedar oculto.
 - La flecha de retorno es el único control de regreso del detalle. Devuelve al árbol y conserva expandida la unidad de origen.
 - La navegación Anterior/Siguiente permanece disponible al final del contenido, con área táctil suficiente. El área desplazable reserva al menos 170 px de espacio inferior para que el último elemento no quede cubierto por los controles.
@@ -95,7 +95,7 @@ La navegación vigente es:
 ### Criterios comunes
 
 - El contenido debe ser real, correcto y pertinente al idioma objetivo. No mostrar textos genéricos como si fueran material desarrollado.
-- Todos los subtemas desarrollados siguen la misma estructura visual y editorial: (1) introducción breve que sitúa el contenido; (2) uno o más bloques de referencia con regla/explicación antes de la tabla o lista; (3) ejemplos aplicados con traducción española cuando aporten valor. Si una sección no aplica, se omite su contenido, pero se conserva la misma jerarquía, espaciado y agrupación. No crear excepciones de maquetación por subtema. Evitar redundancias, duplicación de reglas y párrafos extensos que puedan convertirse en una tabla o lista más clara.
+- Todos los temas desarrollados siguen la misma estructura visual y editorial: (1) introducción breve que sitúa el contenido; (2) uno o más bloques de referencia con regla/explicación antes de la tabla o lista; (3) ejemplos aplicados con traducción española cuando aporten valor. Si una sección no aplica, se omite su contenido, pero se conserva la misma jerarquía, espaciado y agrupación. No crear excepciones de maquetación por tema. Evitar redundancias, duplicación de reglas y párrafos extensos que puedan convertirse en una tabla o lista más clara.
 - Explicar las reglas antes de la tabla correspondiente, nunca dentro de las celdas. Los ejemplos trabajados aparecen después de las reglas.
 - Una regla por línea o elemento. Usar listas, subtítulos, tablas breves y sangría para expresar relaciones; una subregla se anida bajo su regla principal. Las excepciones forman un bloque separado y explican el caso, no son ejemplos sueltos.
 - Mantener separado el contenido de tiempos verbales distintos. Una excepción del pasado no se coloca en el futuro, aunque el mismo verbo sea irregular en ambos.
@@ -106,50 +106,51 @@ La navegación vigente es:
 ### Tablas y ejemplos
 
 - **Regla estricta y global de tablas (todas las unidades, presentes y futuras): ninguna palabra puede cortarse, dividirse, guionarse automáticamente ni desbordarse fuera de su celda o del viewport.** Las celdas se dimensionan con algoritmo automático e intrínseco (table-layout: auto): cada columna recibe espacio según el contenido de toda la tabla, procurando minimizar el número total de renglones usados por las celdas en conjunto, no optimizar cada columna de forma aislada. Las frases se ajustan solo entre palabras. Las palabras/etiquetas indivisibles conservan su ancho mínimo completo. Primero se aprovecha todo el ancho disponible y se distribuye proporcionalmente entre columnas; solo si el ancho mínimo intrínseco de la tabla supera el viewport, su contenedor individual activa scroll horizontal. Nunca se desplaza horizontalmente la página. No usar anchos porcentuales fijos ni layout fijo como excepción en tablas existentes. Ajustes secundarios: padding de 8 px en los cuatro lados; márgenes exteriores 3,5 px arriba y 6 px abajo. El scroll es el último recurso, no el comportamiento predeterminado. En Artículos y Artículos y adjetivos, el espacio entre bloques/tablas se compacta conforme al espaciado común.
-- Jerarquía tipográfica común para todos los subtemas desarrollados (Unidades 1–3): título de sección «Teoría» **24 px**; ruta **12 px**; categoría **11 px**; título del subtema K **22 px**; títulos internos (sub-subtemas, ejemplos y similares) E/H **17 px** con margen superior de **4 px**; contenido —introducciones, explicaciones, reglas, listas y celdas del cuerpo de tablas— D/F/G **15 px**, idéntico en párrafos y tablas; encabezados de tablas **14 px**. El único tamaño de texto distinto dentro de una tabla es el encabezado. Padding de celdas G **8 px en los cuatro lados**; margen de tablas G **3,5 px superior y 6 px inferior**. Los mismos valores se aplican en móvil y escritorio, sin una escala tipográfica distinta por viewport.
+- Jerarquía tipográfica común para todos los temas desarrollados (Unidades 1–3): título de sección «Teoría» **24 px**; ruta **12 px**; categoría **11 px**; título del tema K **22 px**; títulos internos (sub-temas, ejemplos y similares) E/H **17 px** con margen superior de **4 px**; contenido —introducciones, explicaciones, reglas, listas y celdas del cuerpo de tablas— D/F/G **15 px**, idéntico en párrafos y tablas; encabezados de tablas **14 px**. El único tamaño de texto distinto dentro de una tabla es el encabezado. Padding de celdas G **8 px en los cuatro lados**; margen de tablas G **3,5 px superior y 6 px inferior**. Los mismos valores se aplican en móvil y escritorio, sin una escala tipográfica distinta por viewport.
 - La regla estricta de tablas prevalece en todas las vistas: palabras completas, sin cortes ni desbordamiento; columnas automáticas proporcionales según el contenido global para reducir renglones totales; scroll horizontal individual solo cuando el mínimo intrínseco de palabras completas lo exija.
 - Priorizar encabezados breves y columnas que reflejen las categorías relevantes. Usar tablas compactas frente a párrafos o listas extensas cuando la comparación sea más clara.
 - Agrupar ejemplos por forma, terminación o categoría gramatical pertinente; no usar pronombres como eje si no representan la regla.
 - Cada palabra, frase o variante italiana separada por «/», guion u otro separador debe tener pronunciación individual al tocar el propio texto. Si el contenido de origen trae «//» consecutivos, se normalizan visualmente a un único «/». No añadir botones Play, altavoces ni iconos de audio dentro de tablas o ejemplos; tampoco añadir etiquetas de género, traducciones ni puntuación auxiliar al fragmento pronunciado.
 - Las capturas de referencia aportan estructura, no instrucciones para copiar fondos oscuros o tipografía ajena. Conservar la estética clara y tipografía base de la app.
 
-### Subtemas desarrollados
+### Temas desarrollados
 
-Unidad 1 conserva cuatro subtemas desarrollados:
+Unidad 1 conserva cuatro temas desarrollados:
 - Saludos y despedidas.
 - Decir el nombre.
 - Cómo estás.
 - Pronombres y ser/estar.
 
-Unidad 2 conserva cinco subtemas desarrollados:
+Unidad 2 conserva cinco temas desarrollados:
 - Profesiones: las formas masculinas y femeninas italianas son objetivos TTS individuales (incluidas las formas de la columna Femenino); deben verse identificadas como texto italiano táctil y usar locale `it-IT`.
 - Países e idiomas: tabla País / Gentilicio / Idioma. Mostrar la traducción española entre paréntesis solo junto al país, en la primera columna; no repetir traducciones en las columnas de gentilicio e idioma. Eliminar botones Play: cada forma italiana se pronuncia tocando el texto, y las variantes separadas por /, guion u otro separador deben ser objetivos TTS independientes. Ajustar el ancho de las columnas al contenido para una composición equilibrada, sin forzar anchos iguales; permitir que el texto se envuelva entre palabras y variantes sin desbordarse, y mantener alineadas las celdas de cada fila.
 - Artículos y concordancia: reglas breves antes de tablas separadas para artículos definidos e indefinidos. Las tablas usan las columnas Singular / Plural / Sustantivo-regla; identificar el género en Singular e incluir sustantivos concretos con su cambio al plural. Aclarar que no hay una forma plural directa de `un/una`; presentar `dei/degli/delle` como formas partitivas frecuentes para cantidades no especificadas, con ejemplos pronunciables.
 - Artículos y adjetivos: conservar el párrafo introductorio breve, tabla de reglas Terminación / Femenino / Plural y tabla de ejemplos Terminación / Ejemplo aplicado. Para adjetivos en -o: femenino -a; plural -i masculino y -e femenino. Para adjetivos en -e: misma forma en singular masculino/femenino y plural -i. Los ejemplos deben cubrir masculino/femenino y singular/plural; frases italianas con TTS individual y traducción española.
-- Avere: expresar edad y posesión: desarrollar la conjugación completa en presente, incluida la forma formal Lei; explicar su uso para posesión y edad (avere + anni) y enlazar su función de auxiliar en passato prossimo con el subtema correspondiente.
+- Avere: expresar edad y posesión: desarrollar la conjugación completa en presente, incluida la forma formal Lei; explicar su uso para posesión y edad (avere + anni) y enlazar su función de auxiliar en passato prossimo con el tema correspondiente.
 - Edad y procedencia: explicar `avere` para la edad, `essere di` y `venire da` para el origen, con distinción explícita entre preguntas informales (`hai/sei`) y formales (`ha/è`, tratamiento `Lei`); evitar aclaraciones parentéticas redundantes en las traducciones.
 - Pronombres y ser/estar (Unidad 1): explicar la omisión habitual del pronombre sujeto, el uso formal de `Lei` con tercera persona singular y evitar equivalencias automáticas entre `essere/stare` y «ser/estar»; incluir contextos y ejemplos italianos breves.
 
-Unidad 3 — «Rutinas y tiempo» se desarrolla con diez subtemas, respetando la jerarquía y la estructura común:
+Unidad 3 — «Rutinas y tiempo» se desarrolla con diez temas, respetando la jerarquía y la estructura común:
 - Gramática: Presente habitual, Pasado (`passato prossimo`), Futuro simple y Fare y andare: verbos frecuentes. El presente se enseña como recurso central para hábitos y rutinas; el `passato prossimo` incluye auxiliares `avere/essere`, participios regulares y frecuentes irregulares, y concordancia básica con `essere`. El futuro se presenta como introducción/alcance ampliado, distinguiéndolo del uso del presente con marcadores temporales para planes inmediatos. Fare y andare incluyen conjugación completa en presente y ejemplos cotidianos.
 - Vocabulario: Familia, Profesiones, Rutinas y lugares, Días y fechas.
 - Expresiones: Rutinas diarias y La hora.
-Los subtemas incluyen vocabulario y ejemplos funcionales de nivel inicial, con traducción española y pronunciación táctil independiente por frase/variante.
+Los temas incluyen vocabulario y ejemplos funcionales de nivel inicial, con traducción española y pronunciación táctil independiente por frase/variante.
 
 - En Presente habitual y Futuro simple, los ejemplos de aplicación mantienen el formato tabular bilingüe común «Italiano / Español»; no se sustituyen por tarjetas individuales.
-Unidad 1 debe permanecer intacta durante cambios limitados a Unidad 2. Las Unidades 4–6 conservan únicamente títulos de unidades y subtemas, categorías y jerarquía; sus cuerpos permanecen vacíos hasta su desarrollo. Las Unidades 1–3 siguen la misma estructura visual y editorial común.
+Unidad 1 debe permanecer intacta durante cambios limitados a Unidad 2. Las Unidades 4–6 conservan únicamente títulos de unidades y temas, categorías y jerarquía; sus cuerpos permanecen vacíos hasta su desarrollo. Las Unidades 1–3 siguen la misma estructura visual y editorial común.
 
 ## 6. Estética general
 
 - La paleta predeterminada es «Naranjo». La paleta «Verde» se conserva como alternativa seleccionable desde el icono de paleta situado arriba a la derecha, inmediatamente a la izquierda del audio en el encabezado global y en el detalle de Teoría. El selector es compacto y la selección persiste al recargar.
-- Apariencia «Naranjo»: título y acciones principales **#A85C24**; subtema **#B66A32**; fondo **#FBF7F2**; italiano pronunciable **#B66A32**; estado activo **#F5E6D8**; texto general **#3F332B**; encabezados de tabla **#F1E1D2** con texto **#70421F**. Las tablas de ejemplos usan acento lateral **#D18A38** y alternancia suave **#FFF8F0**.
-- Apariencia «Verde»: título **#245F59**; subtema **#39877A**; fondo **#EAF3F0**; italiano pronunciable **#B66A32**; estado activo **#DCECE7**; texto general **#263B38**.
-- Ambas paletas se aplican por función a todas las pantallas, unidades y subtemas, sin alterar la jerarquía, la tipografía, el contenido ni las reglas de tablas. «Naranjo» es la apariencia inicial para usuarios sin preferencia guardada.
+- Apariencia «Naranjo»: título y acciones principales **#A85C24**; tema **#B66A32**; fondo **#FBF7F2**; italiano pronunciable **#B66A32**; estado activo **#F5E6D8**; texto general **#3F332B**; encabezados de tabla **#F1E1D2** con texto **#70421F**. Las tablas de ejemplos usan acento lateral **#D18A38** y alternancia suave **#FFF8F0**.
+- Apariencia «Verde»: título **#245F59**; tema **#39877A**; fondo **#EAF3F0**; italiano pronunciable **#B66A32**; estado activo **#DCECE7**; texto general **#263B38**.
+- Apariencia «Azul»: título y acciones principales **#315B85**; tema **#315B85**; fondo **#F3F5F8**; italiano pronunciable **#286DA9**; estado activo **#E0EDF9**; texto general **#172B4D**. Se recupera como tercera opción y no sustituye Naranjo ni Verde.
+- Las tres paletas se aplican por función a todas las pantallas, niveles, unidades y temas, sin alterar jerarquía, tipografía ni contenido. Naranjo sigue siendo la opción inicial para usuarios sin preferencia guardada.
 - Mobile-first, limpia, clara y minimalista. Evitar desplazamiento horizontal de página.
 - Fondo claro, tipografía común y tamaños legibles; no copiar el tema oscuro de capturas de referencia.
 - El texto italiano se distingue visualmente del español y se pronuncia tocando directamente cada fragmento; no se añaden controles de reproducción junto al texto.
 - Los colores de jerarquía deben comunicar nivel/unidad/categoría sin crear tarjetas pesadas ni decoraciones innecesarias.
-- Mantener espaciado suficiente entre unidades y subtemas sin huecos excesivos; no reducir áreas táctiles para compactar.
+- Mantener espaciado suficiente entre unidades y temas sin huecos excesivos; no reducir áreas táctiles para compactar.
 - Evitar textos cortados, palabras partidas, encabezados duplicados, controles repetidos y estilos contradictorios.
 - En propuestas de interfaz solicitadas por el usuario, mostrar pantallas visuales con aspecto de app, no tablas comparativas ni diagramas ASCII. Representar cada sección/subsección afectada y sus estados relevantes; para alternativas A/B, mostrar la misma pantalla en cada variante. No introducir mockups si no fueron solicitados.
 
@@ -199,7 +200,7 @@ Estos módulos permanecen temporalmente inaccesibles desde la navegación y en e
 - **26-11-2026:** tablas y ejemplos deben tener columnas proporcionadas al contenido, encabezados breves, reglas antes de tablas y TTS individual por variante italiana.
 - **26-11-2026:** se confirma conservar `recovery/intermediate-theory-content` como rama destinada a guardar checkpoints; no eliminarla ni usarla para desarrollo cotidiano o despliegue. Rama activa: `feature/mobile-bottom-navigation`; Render canónico asociado a esta rama.
 - **21-11-2026:** la app abre en Teoría; Ruta y Entrenamiento están temporalmente bloqueados; Italiano es la única opción de idioma habilitada.
-- **27-11-2026:** se consolida la estructura común de todos los subtemas desarrollados (introducción, bloques de referencia y ejemplos cuando aporten valor). En Teoría, todo texto italiano se pronuncia al tocarlo, sin botones Play ni iconos de altavoz, incluso en fragmentos largos y variantes; cada variante separada es independiente. Unidad 3 queda desarrollada con nueve subtemas; Unidades 4–6 permanecen vacías. Esta decisión sustituye las reglas anteriores de Play para fragmentos largos y de Unidades 3–6 vacías.
+- **27-11-2026:** se consolida la estructura común de todos los temas desarrollados (introducción, bloques de referencia y ejemplos cuando aporten valor). En Teoría, todo texto italiano se pronuncia al tocarlo, sin botones Play ni iconos de altavoz, incluso en fragmentos largos y variantes; cada variante separada es independiente. Unidad 3 queda desarrollada con nueve temas; Unidades 4–6 permanecen vacías. Esta decisión sustituye las reglas anteriores de Play para fragmentos largos y de Unidades 3–6 vacías.
 
 ### Historial resumido
 
@@ -210,7 +211,7 @@ Estos módulos permanecen temporalmente inaccesibles desde la navegación y en e
 
 ### Estado de navegación por sección
 
-- Cada vez que se selecciona una sección desde la navegación principal, se muestra su estado inicial. En Teoría, esto significa volver al menú de jerarquía con todas las unidades colapsadas y sin un subtema abierto. En Estadísticas, se restablece el selector del gráfico a «Global». El retorno desde el detalle de un subtema al menú, sin salir de Teoría, conserva la unidad expandida para mantener el contexto inmediato.
+- Cada vez que se selecciona una sección desde la navegación principal, se muestra su estado inicial. En Teoría, esto significa volver al menú de jerarquía con todas las unidades colapsadas y sin un tema abierto. En Estadísticas, se restablece el selector del gráfico a «Global». El retorno desde el detalle de un tema al menú, sin salir de Teoría, conserva la unidad expandida para mantener el contexto inmediato.
 
 ### Tablas — regla responsive vigente (01-12-2026)
 - Todas las tablas mantienen columnas automáticas y proporcionales; las frases se envuelven en renglones adicionales dentro del viewport.
@@ -224,7 +225,7 @@ Estos módulos permanecen temporalmente inaccesibles desde la navegación y en e
 - En la tabla de elección del auxiliar de «Passato prossimo», la columna «Auxiliar» ocupa aproximadamente el 23 % y la columna del ejemplo el 77 %, aprovechando el ancho completo sin cambiar la regla global de ajuste de frases antes del scroll.
 
 
-- **Cabecera de detalle de Teoría:** al seleccionar o cambiar de subtema, el título de sección debe permanecer centrado respecto del viewport; Volver queda anclado a la izquierda y paleta/audio conservan posiciones fijas en el extremo derecho dentro de una fila de 48 px. La transición de jerarquía a detalle no debe producir desplazamientos de los controles.
+- **Cabecera de detalle de Teoría:** al seleccionar o cambiar de tema, el título de sección debe permanecer centrado respecto del viewport; Volver queda anclado a la izquierda y paleta/audio conservan posiciones fijas en el extremo derecho dentro de una fila de 48 px. La transición de jerarquía a detalle no debe producir desplazamientos de los controles.
 
 
 ### Segunda tabla de Passato prossimo — elección del auxiliar (01-12-2026)
@@ -265,14 +266,14 @@ Estos módulos permanecen temporalmente inaccesibles desde la navegación y en e
 
 
 ### Conjugaciones frecuentes y coherencia tipográfica (03-12-2026)
-- Los verbos que se aplican en los ejemplos y reglas deben contar con un desarrollo de conjugación cuando son foco didáctico: essere/stare en Unidad 1; avere en Unidad 2; fare/andare en Unidad 3. Los usos auxiliares de avere/essere en passato prossimo se explican y se remiten a sus subtemas.
+- Los verbos que se aplican en los ejemplos y reglas deben contar con un desarrollo de conjugación cuando son foco didáctico: essere/stare en Unidad 1; avere en Unidad 2; fare/andare en Unidad 3. Los usos auxiliares de avere/essere en passato prossimo se explican y se remiten a sus temas.
 - En tablas de Artículos y adjetivos, el cuerpo completo —incluidos párrafos o fragmentos anidados en celdas— usa 15 px, igual que el texto explicativo fuera de tablas; solo los encabezados conservan 14 px.
 - Los separadores verticales de la tabla de terminaciones del presente son una sola línea sólida de 1 px, sin sombra interior.
 - Las explicaciones de terminaciones de Presente habitual y Futuro simple se integran en sus introducciones cuando preparan la lectura de las tablas. No se presentan como tarjetas o notas sombreadas al pie.
 
 
 ### Consolidación y rotulación de ejemplos (03-12-2026)
-- Cada subtema presenta como máximo una tabla bilingüe de ejemplos; cuando existen ejemplos de aplicación y ejemplos contextuales, se combinan en una única tabla.
+- Cada tema presenta como máximo una tabla bilingüe de ejemplos; cuando existen ejemplos de aplicación y ejemplos contextuales, se combinan en una única tabla.
 - El título de la sección debe ser exactamente «Ejemplos». Evitar variantes como «Ejemplos de aplicación», «Ejemplos de rutina», «Ejemplos de uso» o «Ejemplos de fecha».
 - Los encabezados de columna usan «Ejemplo» en singular cuando corresponde, no «Ejemplo aplicado».
 - Presente habitual: una tabla de nueve filas que reúne seis aplicaciones de conjugación y tres ejemplos de rutina.
@@ -281,15 +282,21 @@ Estos módulos permanecen temporalmente inaccesibles desde la navegación y en e
 
 
 ### Passato prossimo y expresiones: ubicación y formato de ejemplos (03-12-2026)
-- La explicación para elegir entre los auxiliares `avere` y `essere` forma parte de la introducción del subtema «Pasado (passato prossimo)»; no se presenta como un bloque separado entre las tablas.
+- La explicación para elegir entre los auxiliares `avere` y `essere` forma parte de la introducción del tema «Pasado (passato prossimo)»; no se presenta como un bloque separado entre las tablas.
 - La tabla que ilustra ambos auxiliares se integra en la sección «Ejemplos», junto con los ejemplos contextuales, en una sola tabla bilingüe con columnas Italiano / Español y el esquema visual 1 de ejemplos.
-- Todos los subtemas desarrollados de la categoría Expresiones usan el esquema visual 1 en su tabla «Ejemplos».
+- Todos los temas desarrollados de la categoría Expresiones usan el esquema visual 1 en su tabla «Ejemplos».
 - En «La hora», las formas básicas de decir la hora y los ejemplos contextualizados se reúnen en una única tabla bilingüe de diez filas bajo el título «Ejemplos»; no se conserva una tabla de referencia separada.
 
 
-### Introducciones de los subtemas (03-12-2026)
-- Cada subtema desarrollado comienza con una introducción breve, directa y ordenada, idealmente centrada en el concepto y la regla que ayudan a leer las tablas.
+### Introducciones de los temas (03-12-2026)
+- Cada tema desarrollado comienza con una introducción breve, directa y ordenada, idealmente centrada en el concepto y la regla que ayudan a leer las tablas.
 - Evitar repeticiones, comentarios sobre el currículo o el nivel (por ejemplo, «En A1 se presenta...»), recomendaciones de secuenciación del curso y explicaciones que no aporten a la comprensión del concepto.
 - Mantener en la introducción las reglas necesarias para interpretar las tablas: elección de auxiliar en passato prossimo, formación de la raíz del futuro y terminaciones del presente.
 - Los detalles complementarios que no sean necesarios para comprender la regla principal deben trasladarse a la sección pertinente o eliminarse si son redundantes.
 - Passato prossimo: la tabla de ejemplos no debe incluir una columna «Uso»; la función de cada forma se explica en la introducción y los ejemplos se muestran en dos columnas bilingües.
+
+
+### Nomenclatura y recursos gráficos (03-12-2026)
+- La jerarquía visible y documental es siempre **Nivel → Unidad → Tema**. No usar «subtema» en etiquetas, rutas, contadores, ayudas ni documentación vigente.
+- La ruta dentro de cada tema muestra el nivel y la unidad numerada al inicio del segmento de unidad.
+- Los iconos de categoría tienen colores semánticos constantes en el árbol y el detalle: ABC con a azul, b naranja y c verde; libro con azul medio; globos de diálogo con violeta. No aplicar filtros monocromáticos o escala de grises a estos iconos.
