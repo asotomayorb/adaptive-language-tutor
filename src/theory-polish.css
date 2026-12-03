@@ -684,7 +684,7 @@ body[data-color-theme="default"] #screen-theory #theory-description table.theory
   background:#eaf0f7!important;color:#203b5b!important;
 }
 body[data-color-theme="default"] #screen-theory #theory-description table.theory-present-endings-table tbody td:not(:first-child){
-  background:#f2f6fb!important;
+  background:#F5E6D8!important;
 }
 body[data-color-theme="default"] #screen-theory #theory-description .theory-conjugation-example{
   border-color:#dce4ee;border-left-color:#6684a8;background:#fff;color:#25364d;
@@ -791,14 +791,14 @@ body[data-color-theme="verde"] #screen-theory #theory-description table.theory-f
 #screen-theory #theory-description .theory-table-scroll>table.theory-examples-table,
 #screen-theory #theory-description .theory-table-scroll>table.adjective-examples-table,
 #screen-theory #theory-description .theory-example .theory-table-scroll>table{
-  border-left:4px solid #6684a8!important;
+  border-left:4px solid #D18A38!important;
   border-collapse:separate!important;
   border-spacing:0!important;
 }
 #screen-theory #theory-description .theory-table-scroll>table.theory-examples-table tbody tr:nth-child(even) td,
 #screen-theory #theory-description .theory-table-scroll>table.adjective-examples-table tbody tr:nth-child(even) td,
 #screen-theory #theory-description .theory-example .theory-table-scroll>table tbody tr:nth-child(even) td{
-  background:#f4f7fb!important;
+  background:#FFF8F0!important;
 }
 #screen-theory #theory-description .theory-table-scroll>table.theory-examples-table tbody tr:nth-child(odd) td,
 #screen-theory #theory-description .theory-table-scroll>table.adjective-examples-table tbody tr:nth-child(odd) td,
@@ -855,4 +855,20 @@ body[data-color-theme] #screen-theory #theory-description .theory-table-scroll>t
   color:inherit!important;
   font-size:15px!important;
   line-height:inherit!important;
+}
+
+
+/* Naranjo remains consistent across every reference and example table. */
+body[data-color-theme] #screen-theory #theory-description .theory-table-scroll>table[class] thead th{
+  background:#F1E1D2!important;color:#70421F!important;
+}
+#screen-theory #theory-description .theory-table-scroll>table.theory-examples-table,
+#screen-theory #theory-description .theory-table-scroll>table.adjective-examples-table,
+#screen-theory #theory-description .theory-example .theory-table-scroll>table{
+  border-left-color:#D18A38!important;
+}
+#screen-theory #theory-description .theory-table-scroll>table.theory-examples-table tbody tr:nth-child(even) td,
+#screen-theory #theory-description .theory-table-scroll>table.adjective-examples-table tbody tr:nth-child(even) td,
+#screen-theory #theory-description .theory-example .theory-table-scroll>table tbody tr:nth-child(even) td{
+  background:#FFF8F0!important;
 }
