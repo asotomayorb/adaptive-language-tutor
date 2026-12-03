@@ -14,7 +14,7 @@
 - **Idioma objetivo:** italiano (`it-IT`), único idioma disponible.
 - **UI activa:** Teoría y Estadísticas.
 - **Contenido desarrollado y validado por CI/E2E:** Unidades 1, 2 y 3.
-- **Unidad 3:** nueve subtemas desarrollados bajo la estructura común de Teoría.
+- **Unidad 3:** diez subtemas desarrollados bajo la estructura común de Teoría.
 - **Unidades 4–6:** conservar títulos de unidades y subtemas, categorías y jerarquía; sus cuerpos permanecen vacíos hasta su desarrollo.
 - **Ruta, Entrenamiento y tutor IA:** en espera. Mantener únicamente infraestructura que siga siendo una dependencia útil de su futura reactivación. Cuando se reactiven, usar español como origen e italiano como destino.
 - **Versiones de portugués e inglés:** descartadas como versiones de producto. No mantener sus catálogos ni contenido; una eventual versión posterior se reconstruirá desde el modelo italiano y no se reactivarán los catálogos antiguos.
