@@ -2057,6 +2057,8 @@ const theoryContent = {
     ["Presente habitual", ""],
     ["Pasado (passato prossimo)", ""],
     ["Futuro simple", ""],
+    ["Avere: expresar edad y posesión", ""],
+    ["Fare y andare: verbos frecuentes", ""],
     ["Cantidades y artículos", ""],
     ["Preposiciones de lugar", ""]
   ]],
@@ -2084,8 +2086,8 @@ const theoryContent = {
 };
 const theoryUnits=[
   {title:"Primeros contactos",categories:{expressions:[0,1,2],grammar:[0]}},
-  {title:"Datos personales y entorno",categories:{vocabulary:[0],grammar:[1,2],expressions:[3]}},
-  {title:"Rutinas y tiempo",categories:{vocabulary:[1,2,3,4],grammar:[3,4,5],expressions:[4,5]}},
+  {title:"Datos personales y entorno",categories:{vocabulary:[0],grammar:[1,2,8],expressions:[3]}},
+  {title:"Rutinas y tiempo",categories:{vocabulary:[1,2,3,4],grammar:[3,4,5,9],expressions:[4,5]}},
   {title:"Comida y compras",categories:{vocabulary:[5],expressions:[6,7]}},
   {title:"Viajes y orientación",categories:{vocabulary:[6],grammar:[7],expressions:[8,9]}},
   {title:"Números y cantidades",categories:{grammar:[6]}}
@@ -2247,13 +2249,27 @@ function renderItalianAppliedTopic(category, index, locale) {
       ["prendere → voi prendete","Ustedes toman."],
       ["dormire → loro dormono","Ellos duermen."]
     ];
-    return '<p class="theory-slide-text">El presente expresa hábitos, rutinas y hechos actuales. Los verbos regulares se agrupan en tres conjugaciones: <em>-are</em>, <em>-ere</em> e <em>-ire</em>. Muchas terminaciones coinciden entre las tres; las diferencias se concentran en algunas personas.</p>' +
+    return '<p class="theory-slide-text">El presente expresa hábitos, rutinas y hechos actuales. Los verbos regulares se agrupan en tres conjugaciones: <em>-are</em>, <em>-ere</em> e <em>-ire</em>. Muchas terminaciones coinciden entre las tres; las diferencias se concentran en algunas personas. El modelo de <em>-ire</em> mostrado corresponde a verbos como ' + renderSpokenVariants("dormire") + '. Otros, como ' + renderSpokenVariants("finire") + ', incorporan <em>-isc-</em> en algunas personas (por ejemplo, ' + renderSpokenVariants("finisco") + ').</p>' +
       '<h3>Terminaciones en presente</h3><table class="theory-pronoun-table theory-bilingual-table theory-reference-table theory-present-endings-table"><thead>' + presentRows.slice(0,2).join("") + '</thead><tbody>' + presentRows.slice(2).join("") + '</tbody></table>' +
       '<section class="theory-example theory-conjugation-examples"><h3>Ejemplos de aplicación</h3>' + examplesTable(appliedExamples) +
-      '<p class="theory-conjugation-note">El modelo de <em>-ire</em> mostrado corresponde a verbos como ' + renderSpokenVariants("dormire") + '. Otros, como ' + renderSpokenVariants("finire") + ', incorporan <em>-isc-</em> en algunas personas (por ejemplo, ' + renderSpokenVariants("finisco") + ').</p></section>' +
+      '</section>' +
       '<h3>Verbos frecuentes irregulares</h3>' +
       bilingualTable("theory-vocabulary-table",["Italiano","Español"],[["essere","ser / estar"],["avere","tener"],["fare","hacer"],["andare","ir"]]) +
       '<h3>Ejemplos de rutina</h3>' + examplesTable([["Lavoro in ufficio.","Trabajo en una oficina."],["Prendiamo il treno ogni mattina.","Tomamos el tren cada mañana."],["Dormono otto ore.","Duermen ocho horas."]]);
+  }
+  if (category === "Gramática" && index === 8) {
+    const avereForms = [["io","ho"],["tu","hai"],["lui / lei","ha"],["Lei","ha"],["noi","abbiamo"],["voi","avete"],["loro","hanno"]];
+    return '<p class="theory-slide-text"><em>Avere</em> significa tener y es irregular en presente. Se usa para expresar posesión y edad; también funciona como auxiliar en el <em>passato prossimo</em>, que se desarrolla en su propio subtema.</p>' +
+      '<h3>Conjugación de avere en presente</h3><table class="theory-pronoun-table theory-bilingual-table theory-reference-table theory-verb-conjugation-table"><thead><tr><th>Persona</th><th>Avere</th></tr></thead><tbody>' +
+      avereForms.map(([person,form]) => '<tr><td>' + renderSpokenVariants(person) + '</td><td>' + renderSpokenVariants(form) + '</td></tr>').join("") +
+      '</tbody></table><h3>Usos y ejemplos</h3>' + examplesTable([["Ho vent’anni.","Tengo veinte años."],["Hai un fratello.","Tienes un hermano."],["Abbiamo una casa.","Tenemos una casa."]]);
+  }
+  if (category === "Gramática" && index === 9) {
+    const verbs = [["io","faccio","vado"],["tu","fai","vai"],["lui / lei","fa","va"],["Lei","fa","va"],["noi","facciamo","andiamo"],["voi","fate","andate"],["loro","fanno","vanno"]];
+    return '<p class="theory-slide-text"><em>Fare</em> (hacer) y <em>andare</em> (ir) son verbos frecuentes e irregulares. Se usan para hablar de actividades y desplazamientos cotidianos.</p>' +
+      '<h3>Conjugación en presente</h3><table class="theory-pronoun-table theory-bilingual-table theory-reference-table theory-verb-conjugation-table"><thead><tr><th>Persona</th><th>Fare</th><th>Andare</th></tr></thead><tbody>' +
+      verbs.map(([person,fare,andare]) => '<tr><td>' + renderSpokenVariants(person) + '</td><td>' + renderSpokenVariants(fare) + '</td><td>' + renderSpokenVariants(andare) + '</td></tr>').join("") +
+      '</tbody></table><h3>Ejemplos de uso</h3>' + examplesTable([["Faccio colazione alle sette.","Desayuno a las siete."],["Vado al lavoro in autobus.","Voy al trabajo en autobús."],["Facciamo una pausa e andiamo a casa.","Hacemos una pausa y vamos a casa."]]);
   }
   if (category === "Gramática" && index === 4) {
     return '<p class="theory-slide-text">El <em>passato prossimo</em> expresa acciones terminadas relacionadas con el pasado. Se forma con el presente de <em>avere</em> o <em>essere</em> más el participio pasado.</p>' +
@@ -2274,11 +2290,11 @@ function renderItalianAppliedTopic(category, index, locale) {
       ["prendere → voi prenderete","Ustedes tomarán."],
       ["dormire → loro dormiranno","Ellos dormirán."]
     ];
-    return '<p class="theory-slide-text">El <em>futuro semplice</em> permite hablar de acciones posteriores al momento actual, previsiones y promesas. En conversaciones cotidianas también se usa el presente acompañado de una expresión temporal. En A1 se presenta como introducción; conviene priorizar primero el presente para planes inmediatos.</p>' +
+    return '<p class="theory-slide-text">El <em>futuro semplice</em> permite hablar de acciones posteriores al momento actual, previsiones y promesas. En conversaciones cotidianas también se usa el presente acompañado de una expresión temporal. En A1 se presenta como introducción; conviene priorizar primero el presente para planes inmediatos. Para formarlo, se elimina la <em>-e</em> final del infinitivo; en los verbos en <em>-are</em>, la <em>-a-</em> cambia a <em>-e-</em> antes de añadir la terminación (por ejemplo, ' + renderSpokenVariants("parlare → parler-") + '). La misma serie de terminaciones se usa con las tres conjugaciones.</p>' +
       '<h3>Terminaciones del futuro</h3><table class="theory-pronoun-table theory-bilingual-table theory-reference-table theory-future-table theory-future-endings-table"><thead><tr><th>Pronombre</th><th>Terminación</th></tr></thead><tbody>' +
       futureEndings.map(([person,ending]) => '<tr><td>' + renderSpokenVariants(person) + '</td><td>' + renderSpokenVariants(ending) + '</td></tr>').join("") +
       '</tbody></table><section class="theory-example theory-conjugation-examples theory-future-examples"><h3>Ejemplos de aplicación</h3>' + examplesTable(futureExamples) +
-      '<p class="theory-conjugation-note">En futuro se elimina la <em>-e</em> final del infinitivo; en los verbos en <em>-are</em>, la <em>-a-</em> cambia a <em>-e-</em>: ' + renderSpokenVariants("parlare → parler-") + '. La misma serie de terminaciones se usa con las tres conjugaciones.</p></section>' +
+      '</section>' +
       '<p class="theory-slide-text">Algunos verbos tienen raíz irregular: <em>essere → sar-</em>, <em>avere → avr-</em>, <em>andare → andr-</em>, <em>fare → far-</em>.</p>' +
       '<h3>Ejemplos</h3>' + examplesTable([["Domani lavorerò da casa.","Mañana trabajaré desde casa."],["La prossima settimana andremo a Roma.","La próxima semana iremos a Roma."],["Stasera farò una telefonata.","Esta noche haré una llamada."]]);
   }
