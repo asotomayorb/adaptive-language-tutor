@@ -417,5 +417,6 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 - Artículos y adjetivos: texto de todas las celdas y contenido anidado normalizado a 15 px, igual que los párrafos explicativos.
 - Presente habitual: separadores verticales simplificados a una sola línea sólida de 1 px, sin sombra. Presente y Futuro: las explicaciones de terminaciones pasan a la introducción y dejan de mostrarse como notas sombreadas al pie.
 - Archivos de implementación: `src/app.js`, `src/theory-polish.css`, `tests/browser/e2e.js`; documentación de producto: `PRODUCT_SPEC.md`, `PROJECT_STATUS.md`, `HUMAN_TEST_PLAN.md` y `README.md`.
-- Validación automatizada y publicación Render pendientes para este cambio; no declarar LIVE ni aprobado hasta verificar el HEAD exacto.
-- **Estado: [PENDIENTE: ejecutar npm run check, npm test y Browser E2E; verificar Preview LIVE y realizar revisión visual/táctil en Android].**
+- Validación final para el HEAD `12f01d62ece5317df09696e2ddd3cb752de8a2c0`: `npm run check` y `npm test` aprobados en [47107755718](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47107755718); Browser E2E aprobado en [47107755720](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47107755720). Render Preview LIVE: deploy `dep-dc8m5u8m7kps73ft6c4g`, mismo commit.
+- No se modificaron variables de entorno, dependencias ni comandos/configuración de build (`npm install` / `npm start`).
+- **Estado: [COMPLETADO: implementación, Tests, Browser E2E y Render Preview LIVE; pendiente revisión visual/táctil humana en Android].**
