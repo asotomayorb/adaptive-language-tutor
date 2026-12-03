@@ -196,3 +196,10 @@ Un checkpoint es un punto de respaldo concreto, no una rama de trabajo. La refer
 - Tests: `npm run check` + `npm test` aprobados [47200446706](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47200446706); Browser E2E aprobado [47200446616](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47200446616), ambos para el código `45495649025888911baa8b665cd2e2f3fbdd1219`.
 - Render Preview LIVE: deploy `dep-dc8tclv2jvos73clcdq0`, mismo commit de código. Sin cambios de variables de entorno, dependencias ni comandos build/start.
 - Estado: [COMPLETADO: gradientes e iconos implementados, CI/E2E aprobados y Render LIVE; revisión visual humana Android pendiente].
+
+## 03-12-2026 — Corrección de encabezados Por defecto
+- Solicitud: sustituir el gradiente azul anterior por un único azul sólido en todos los encabezados de tabla de la paleta «Por defecto», con texto azul más oscuro.
+- Implementación: se elimina visualmente la variación por columna mediante una regla final de precedencia en `src/theory-polish.css`. Se conservan los colores de iconos ya acordados: A `#2F6E9E`, B `#D97736`, C `#2E8B65`, Gramática `#C62828` y Expresiones `#795548`.
+- Archivos modificados: `src/theory-polish.css`, `README.md`.
+- Render: la rama `feature/mobile-bottom-navigation` tiene auto-deploy habilitado; el cambio CSS genera despliegue automático. Sin cambios de variables de entorno, dependencias ni comandos build/start.
+- Estado: **[PENDIENTE: validar CI y despliegue, y realizar revisión visual/táctil en Android]**.
