@@ -430,5 +430,6 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 - Futuro simple: se consolidan las aplicaciones de terminaciones y los ejemplos contextuales en una única tabla bilingüe de nueve filas.
 - Se actualizan las pruebas para verificar una sola tabla de ejemplos por subtema, títulos uniformes y tamaño tipográfico de Avere.
 - Validación del HEAD de código `3fdd0d2859de6c8edd9a73be3dc28329da9f5bc4`: `npm run check` y `npm test` aprobados ([47111223651](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47111223651)); Browser E2E aprobado ([47111223734](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47111223734)). El Browser E2E confirma tablas de ejemplos consolidadas, títulos «Ejemplos» y cuerpo tipográfico de Avere en 15 px, coincidente con Artículos y adjetivos.
-- Render Preview: despliegue del código en curso al registrar este estado; verificar LIVE para el commit exacto antes de cerrar. No se modificaron dependencias, variables de entorno ni comandos de build/start (`npm install` / `npm start`).
-- **Estado: [PENDIENTE: confirmar Render Preview LIVE; revisión visual Android pendiente].**
+- Render Preview LIVE: deploy `dep-dc8mfdumjdvc73balh0g`, commit `7161bc9100dca78ff48ab42c1873c925c74886f1`, que incluye los cambios de interfaz del commit `436d475a5501d71c83bab1074745b32227901cd1`. El último commit posterior `3fdd0d2` ajusta solo una aserción de prueba, sin modificar la interfaz.
+- No se modificaron dependencias, variables de entorno ni comandos de build/start (`npm install` / `npm start`).
+- **Estado: [COMPLETADO: Tests, Browser E2E y cambios de interfaz LIVE en Preview; revisión visual Android pendiente].**
