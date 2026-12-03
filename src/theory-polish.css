@@ -81,9 +81,9 @@
 #screen-theory .theory-greetings-table .theory-target-tap{display:inline;white-space:normal;overflow-wrap:normal;}
 
 
-/* 30-11-2026: calibrated typography and table spacing shared by every developed Theory subtopic. */
+/* 30-11-2026: calibrated typography and table spacing shared by every developed Theory topic. */
 #screen-theory #theory-title{font-size:22px!important}
-#screen-theory #theory-description .theory-subtopic-intro{font-size:15px!important}
+#screen-theory #theory-description .theory-topic-intro{font-size:15px!important}
 #screen-theory #theory-description .theory-content-section h3{
   margin:4px 0 0!important;
   font-size:17px!important;
@@ -132,7 +132,7 @@
   text-align:right;
   white-space:nowrap;
 }
-#screen-theory #theory-description .theory-subtopic-intro,
+#screen-theory #theory-description .theory-topic-intro,
 #screen-theory #theory-description .theory-content-section p,
 #screen-theory #theory-description .theory-content-section li,
 #screen-theory #theory-description .theory-content-section .theory-rule-list,
@@ -147,7 +147,7 @@
 
 
 /* 30-11-2026: compactar la separación entre bloques tabulares de Artículos y adjetivos. */
-#screen-theory #theory-description .theory-subtopic-content.theory-compact-table-spacing{
+#screen-theory #theory-description .theory-topic-content.theory-compact-table-spacing{
   gap:8px!important;
 }
 
@@ -210,7 +210,7 @@
   font-weight:750!important;
 }
 
-/* Responsive table rule for every developed subtopic: keep intrinsic sizing,
+/* Responsive table rule for every developed topic: keep intrinsic sizing,
    but allow a long header or Italian form to wrap before the table exceeds the viewport. */
 #screen-theory #theory-description .theory-content-section table{
   display:table;
@@ -252,7 +252,7 @@
 }
 
 
-/* Single table contract for every present and future developed Theory subtopic. */
+/* Single table contract for every present and future developed Theory topic. */
 #screen-theory #theory-description .theory-content-section table{
   display:table!important;width:100%!important;max-width:100%!important;min-width:0!important;
   table-layout:auto!important;margin:3.5px 0 6px!important;
