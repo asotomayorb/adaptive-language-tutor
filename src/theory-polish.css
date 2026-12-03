@@ -916,3 +916,12 @@ body[data-color-theme="por-defecto"] #screen-theory #theory-description .theory-
 #screen-theory .theory-category-icon--vocabulary .vocabulary-abc-glyph .abc-letter-a{color:#2F6E9E!important}
 #screen-theory .theory-category-icon--vocabulary .vocabulary-abc-glyph .abc-letter-b{color:#D97736!important}
 #screen-theory .theory-category-icon--vocabulary .vocabulary-abc-glyph .abc-letter-c{color:#2E8B65!important}
+
+/* 03-12-2026: Por defecto uses one solid blue table-header fill (no gradient). */
+body[data-color-theme="por-defecto"] #screen-theory #theory-description .theory-content-section table thead tr,
+body[data-color-theme="por-defecto"] #screen-theory #theory-description .theory-content-section table thead th{
+  background:#BFD4EA!important;
+}
+body[data-color-theme="por-defecto"] #screen-theory #theory-description .theory-content-section table thead th{
+  color:#17365A!important;
+}
