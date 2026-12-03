@@ -440,7 +440,7 @@ try {
       assert.notEqual(separatorMetrics.color,"rgba(0, 0, 0, 0)","present endings separators should have a visible color");
 
       const separatorStyle=await presentTable.locator(".theory-ending-separator").first().evaluate(el=>getComputedStyle(el).borderLeftWidth);
-      assert.equal(separatorStyle,"2px","Option A should use a clear but restrained vertical separator");
+      assert.equal(separatorStyle,"3px","Option A should use a clearly visible vertical separator");
 
       assert.equal(await presentTable.locator("tbody tr td:first-child .theory-target-tap").count(),7,"all person labels, including both forms of lui/lei, should remain individually pronounceable");
       const applied=body.locator(".theory-conjugation-examples table.theory-examples-table");
