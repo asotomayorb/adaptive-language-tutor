@@ -408,3 +408,14 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 - Commit CSS: `e07e7a32e29d65397fef0acc8f9cabbe98c7dc59`. Commit E2E: `cafcc1e751257e5b41129cad07dc6251a11a57ea`.
 - Checkpoint previo: `1cd76e238eaa3b230813315ce887c3be3e186ed3` en `checkpoint/palette-and-table-refinement-2026-12-01`.
 - Estado: [PENDIENTE: ejecutar CI/E2E y confirmar Render LIVE].
+
+
+## 03-12-2026 — Cobertura de conjugaciones y refinamiento de tablas
+- Se amplía Unidad 2 con el subtema «Avere: expresar edad y posesión», que desarrolla las siete formas de presente (incluido Lei), posesión, edad y referencia al uso auxiliar en passato prossimo.
+- Se amplía Unidad 3 con «Fare y andare: verbos frecuentes», que desarrolla ambos paradigmas completos en presente y ejemplos de rutina.
+- Se mantiene la correspondencia de contenido aplicado: essere/stare en Unidad 1; avere en Unidad 2; fare/andare en Unidad 3.
+- Artículos y adjetivos: texto de todas las celdas y contenido anidado normalizado a 15 px, igual que los párrafos explicativos.
+- Presente habitual: separadores verticales simplificados a una sola línea sólida de 1 px, sin sombra. Presente y Futuro: las explicaciones de terminaciones pasan a la introducción y dejan de mostrarse como notas sombreadas al pie.
+- Archivos de implementación: `src/app.js`, `src/theory-polish.css`, `tests/browser/e2e.js`; documentación de producto: `PRODUCT_SPEC.md`, `PROJECT_STATUS.md`, `HUMAN_TEST_PLAN.md` y `README.md`.
+- Validación automatizada y publicación Render pendientes para este cambio; no declarar LIVE ni aprobado hasta verificar el HEAD exacto.
+- **Estado: [PENDIENTE: ejecutar npm run check, npm test y Browser E2E; verificar Preview LIVE y realizar revisión visual/táctil en Android].**
