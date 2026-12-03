@@ -196,9 +196,9 @@ try {
   const bookCategoryIcon=page.locator("#theory-tree .theory-category-icon--grammar svg");
   const chatCategoryIcon=page.locator("#theory-tree .theory-category-icon--expressions svg");
   assert.ok(await bookCategoryIcon.count()>0,"grammar topics should use the book illustration");
-  assert.equal(await bookCategoryIcon.evaluate(el=>getComputedStyle(el).stroke),"rgb(47, 110, 158)","the book illustration should have its own blue color");
+  assert.equal(await bookCategoryIcon.first().evaluate(el=>getComputedStyle(el).stroke),"rgb(47, 110, 158)","the book illustration should have its own blue color");
   assert.ok(await chatCategoryIcon.count()>0,"expression topics should use the speech-bubble illustration");
-  assert.equal(await chatCategoryIcon.evaluate(el=>getComputedStyle(el).stroke),"rgb(138, 90, 181)","speech bubbles should have a distinct purple color");
+  assert.equal(await chatCategoryIcon.first().evaluate(el=>getComputedStyle(el).stroke),"rgb(138, 90, 181)","speech bubbles should have a distinct purple color");
   assert.equal(await page.locator("#theory-tree .theory-tree-topic").first().locator(".theory-tree-topic-name").innerText(), "Saludos y despedidas", "Unit 1 should begin with its greeting topic");
   assert.equal(await page.locator("#theory-tree .theory-tree-topic .theory-unit-number").count(), 0, "topics must not receive unit numbering");
   assert.equal(await page.locator("#theory-tree .theory-tree-connector").count(), 0, "topics must not retain duplicate branch connectors");
