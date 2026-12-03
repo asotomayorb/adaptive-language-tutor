@@ -1518,11 +1518,11 @@ body[data-color-theme="verde"] .theory-content-section li{color:#263B38}
 .color-theme-dialog-head .icon-control{width:34px;height:34px;font-size:22px}
 .color-theme-options{display:grid;gap:8px}
 .color-theme-options>button{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:8px 12px;border:1px solid #dce3ec;border-radius:12px;background:#fff;color:inherit;text-align:left;font:inherit;cursor:pointer}
-.color-theme-options>button.selected{border-color:#39877a;background:#eef6f3}
+.color-theme-options>button.selected{border-color:#C87532;background:#FFF8F0}
 .theme-swatch{width:28px;height:28px;flex:none;border-radius:9px;border:1px solid #dce3ec}
-.theme-swatch-standard{background:linear-gradient(135deg,#f3f5f8 50%,#315b85 50%)}
+.theme-swatch-orange{background:linear-gradient(135deg,#FBF7F2 50%,#C87532 50%)}
 .theme-swatch-green{background:linear-gradient(135deg,#eaf3f0 50%,#39877a 50%)}
-.theme-choice-check{margin-left:auto;opacity:0;color:#245f59;font-weight:800}
+.theme-choice-check{margin-left:auto;opacity:0;color:#A85C24;font-weight:800}
 .color-theme-options>button.selected .theme-choice-check{opacity:1}
 body[data-color-theme="verde"]{background:#EAF3F0!important;color:#263B38!important}
 body[data-color-theme="verde"] .app-shell{color:#263B38}
