@@ -121,16 +121,17 @@ Unidad 1 conserva cuatro subtemas desarrollados:
 - Cómo estás.
 - Pronombres y ser/estar.
 
-Unidad 2 conserva cuatro subtemas desarrollados:
+Unidad 2 conserva cinco subtemas desarrollados:
 - Profesiones: las formas masculinas y femeninas italianas son objetivos TTS individuales (incluidas las formas de la columna Femenino); deben verse identificadas como texto italiano táctil y usar locale `it-IT`.
 - Países e idiomas: tabla País / Gentilicio / Idioma. Mostrar la traducción española entre paréntesis solo junto al país, en la primera columna; no repetir traducciones en las columnas de gentilicio e idioma. Eliminar botones Play: cada forma italiana se pronuncia tocando el texto, y las variantes separadas por /, guion u otro separador deben ser objetivos TTS independientes. Ajustar el ancho de las columnas al contenido para una composición equilibrada, sin forzar anchos iguales; permitir que el texto se envuelva entre palabras y variantes sin desbordarse, y mantener alineadas las celdas de cada fila.
 - Artículos y concordancia: reglas breves antes de tablas separadas para artículos definidos e indefinidos. Las tablas usan las columnas Singular / Plural / Sustantivo-regla; identificar el género en Singular e incluir sustantivos concretos con su cambio al plural. Aclarar que no hay una forma plural directa de `un/una`; presentar `dei/degli/delle` como formas partitivas frecuentes para cantidades no especificadas, con ejemplos pronunciables.
 - Artículos y adjetivos: conservar el párrafo introductorio breve, tabla de reglas Terminación / Femenino / Plural y tabla de ejemplos Terminación / Ejemplo aplicado. Para adjetivos en -o: femenino -a; plural -i masculino y -e femenino. Para adjetivos en -e: misma forma en singular masculino/femenino y plural -i. Los ejemplos deben cubrir masculino/femenino y singular/plural; frases italianas con TTS individual y traducción española.
+- Avere: expresar edad y posesión: desarrollar la conjugación completa en presente, incluida la forma formal Lei; explicar su uso para posesión y edad (avere + anni) y enlazar su función de auxiliar en passato prossimo con el subtema correspondiente.
 - Edad y procedencia: explicar `avere` para la edad, `essere di` y `venire da` para el origen, con distinción explícita entre preguntas informales (`hai/sei`) y formales (`ha/è`, tratamiento `Lei`); evitar aclaraciones parentéticas redundantes en las traducciones.
 - Pronombres y ser/estar (Unidad 1): explicar la omisión habitual del pronombre sujeto, el uso formal de `Lei` con tercera persona singular y evitar equivalencias automáticas entre `essere/stare` y «ser/estar»; incluir contextos y ejemplos italianos breves.
 
-Unidad 3 — «Rutinas y tiempo» se desarrolla con nueve subtemas, respetando la jerarquía y la estructura común:
-- Gramática: Presente habitual, Pasado (`passato prossimo`) y Futuro simple. El presente se enseña como recurso central para hábitos y rutinas; el `passato prossimo` incluye auxiliares `avere/essere`, participios regulares y frecuentes irregulares, y concordancia básica con `essere`. El futuro se presenta como introducción/alcance ampliado, distinguiéndolo del uso del presente con marcadores temporales para planes inmediatos.
+Unidad 3 — «Rutinas y tiempo» se desarrolla con diez subtemas, respetando la jerarquía y la estructura común:
+- Gramática: Presente habitual, Pasado (`passato prossimo`), Futuro simple y Fare y andare: verbos frecuentes. El presente se enseña como recurso central para hábitos y rutinas; el `passato prossimo` incluye auxiliares `avere/essere`, participios regulares y frecuentes irregulares, y concordancia básica con `essere`. El futuro se presenta como introducción/alcance ampliado, distinguiéndolo del uso del presente con marcadores temporales para planes inmediatos. Fare y andare incluyen conjugación completa en presente y ejemplos cotidianos.
 - Vocabulario: Familia, Profesiones, Rutinas y lugares, Días y fechas.
 - Expresiones: Rutinas diarias y La hora.
 Los subtemas incluyen vocabulario y ejemplos funcionales de nivel inicial, con traducción española y pronunciación táctil independiente por frase/variante.
@@ -259,3 +260,10 @@ Estos módulos permanecen temporalmente inaccesibles desde la navegación y en e
 - La tabla de terminaciones del Presente habitual conserva separadores verticales entre conjugaciones, pero todas las celdas de terminaciones comparten un único fondo. Los encabezados usan la misma tipografía, tamaño, peso y transformación que las demás tablas de referencia.
 - Los bloques semánticos de ejemplos de conjugación (Presente y Futuro) no deben renderizarse como tarjetas exteriores: el título, la nota y la tabla permanecen en el flujo normal; el esquema visual 1 se aplica directamente a la tabla.
 - La sección de ejemplos de adjetivos tampoco añade una tarjeta exterior alrededor de su tabla.
+
+
+### Conjugaciones frecuentes y coherencia tipográfica (03-12-2026)
+- Los verbos que se aplican en los ejemplos y reglas deben contar con un desarrollo de conjugación cuando son foco didáctico: essere/stare en Unidad 1; avere en Unidad 2; fare/andare en Unidad 3. Los usos auxiliares de avere/essere en passato prossimo se explican y se remiten a sus subtemas.
+- En tablas de Artículos y adjetivos, el cuerpo completo —incluidos párrafos o fragmentos anidados en celdas— usa 15 px, igual que el texto explicativo fuera de tablas; solo los encabezados conservan 14 px.
+- Los separadores verticales de la tabla de terminaciones del presente son una sola línea sólida de 1 px, sin sombra interior.
+- Las explicaciones de terminaciones de Presente habitual y Futuro simple se integran en sus introducciones cuando preparan la lectura de las tablas. No se presentan como tarjetas o notas sombreadas al pie.
