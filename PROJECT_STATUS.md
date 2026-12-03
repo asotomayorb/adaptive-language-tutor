@@ -389,3 +389,15 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 - Render: el servicio mantiene auto-deploy habilitado, pero no se ha registrado un deploy nuevo para el HEAD `75fc7f1`; el último LIVE conocido sigue en `efe8b31` (deploy `dep-dc848017lnhs738rc7q0`). No se modificaron variables ni configuración de build. No se fuerza un deploy manual mientras auto-deploy está habilitado.
 - Revisión visual/táctil Android pendiente.
 - Estado: [PENDIENTE: Render aún no sincroniza el HEAD nuevo; falta elegir y aplicar el esquema visual de tablas de ejemplos y completar revisión Android].
+
+
+## 03-12-2026 — Refuerzo visual de terminaciones y esquema 1 global para ejemplos
+- Checkpoint previo a cambios: `bcf153e53a022e8d07a3941585152ec9ce8a920b`, guardado en la referencia técnica existente `checkpoint/palette-and-table-refinement-2026-12-01`, con el HEAD funcional previo `570f1080b6bfb68e7e8573f89a6b826141d1b8d5` preservado como segundo padre. No se creó otra rama.
+- Se reforzó la opción A de Presente habitual: separadores sólidos de 3 px y color visible entre las celdas de terminaciones diferenciadas; las celdas combinadas siguen intactas.
+- Se aplicó el esquema 1 a todas las tablas de ejemplos que usan la clase compartida, incluida la tabla especial de ejemplos de adjetivos: acento lateral de 4 px y alternancia de filas suave. La tabla normal de referencia y las terminaciones de Futuro quedan excluidas.
+- Archivos de implementación: `src/app.js`, `src/theory-polish.css`, `tests/browser/e2e.js`. Documentación: `PRODUCT_SPEC.md`, `HUMAN_TEST_PLAN.md`, `PROJECT_STATUS.md` y `README.md`.
+- Commits de implementación y pruebas: `a4227aee3b53795f5beb8ea1c4f5f79cb74ac93a` (clase común de ejemplos), `ead5d551ee8b1ec24e5e89b787fcbeb012c855f8` (CSS), `afd89c7b07f2acde402238f3a8af0955566d2033` (aserciones globales), `1e852ba8b342315dd4a854ed3b0cc0fe6463bed8` (expectativa 3 px). Documentación de producto y test plan: `2453d9d736d5b032dbc405acc48ea94d2b7a6073`, `47e3086e276fc96daa883f81000373543650fa6d`.
+- Tests (check + unitarios) aprobados: [47044351255](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47044351255). Browser E2E aprobado: [47044351287](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47044351287). El primer E2E detectó una aserción antigua de 2 px; se actualizó a 3 px y la ejecución final quedó aprobada.
+- Render Preview: el servicio `adaptive-language-tutor-preview-5b3d` sigue conectado a `feature/mobile-bottom-navigation` con auto-deploy habilitado, pero al verificar no existía un deploy nuevo del HEAD `1e852ba8`; el último LIVE sigue siendo `efe8b31a` / `dep-dc848017lnhs738rc7q0`. No se modificaron variables ni configuración de build. La sincronización de Render queda pendiente de confirmación automática del proveedor.
+- Revisión visual y táctil humana en Android pendiente.
+- Estado: [PENDIENTE: Render no ha iniciado el deploy del HEAD actual; falta confirmar que el nuevo esquema visual aparece en el Preview y completar la revisión Android].
