@@ -141,8 +141,10 @@ Unidad 1 debe permanecer intacta durante cambios limitados a Unidad 2. Las Unida
 
 ## 6. Estética general
 
-- La paleta predeterminada se conserva como «Estándar». Se ofrece una segunda apariencia seleccionable, «Verde», mediante un icono de paleta situado arriba a la derecha, inmediatamente a la izquierda del icono de audio tanto en el encabezado global como en el detalle de Teoría. Al tocarlo se abre un selector compacto; la selección se conserva al recargar.
-- Apariencia «Verde»: título **#245F59**; subtema **#39877A**; fondo **#EAF3F0**; italiano pronunciable **#B66A32**; estado activo **#DCECE7**; texto general **#263B38**. Aplicar los colores por función en la jerarquía, detalle, navegación y contenido sin alterar la estructura, tipografía ni reglas de tablas.
+- La paleta predeterminada es «Naranjo». La paleta «Verde» se conserva como alternativa seleccionable desde el icono de paleta situado arriba a la derecha, inmediatamente a la izquierda del audio en el encabezado global y en el detalle de Teoría. El selector es compacto y la selección persiste al recargar.
+- Apariencia «Naranjo»: título y acciones principales **#A85C24**; subtema **#B66A32**; fondo **#FBF7F2**; italiano pronunciable **#B66A32**; estado activo **#F5E6D8**; texto general **#3F332B**; encabezados de tabla **#F1E1D2** con texto **#70421F**. Las tablas de ejemplos usan acento lateral **#D18A38** y alternancia suave **#FFF8F0**.
+- Apariencia «Verde»: título **#245F59**; subtema **#39877A**; fondo **#EAF3F0**; italiano pronunciable **#B66A32**; estado activo **#DCECE7**; texto general **#263B38**.
+- Ambas paletas se aplican por función a todas las pantallas, unidades y subtemas, sin alterar la jerarquía, la tipografía, el contenido ni las reglas de tablas. «Naranjo» es la apariencia inicial para usuarios sin preferencia guardada.
 - Mobile-first, limpia, clara y minimalista. Evitar desplazamiento horizontal de página.
 - Fondo claro, tipografía común y tamaños legibles; no copiar el tema oscuro de capturas de referencia.
 - El texto italiano se distingue visualmente del español y se pronuncia tocando directamente cada fragmento; no se añaden controles de reproducción junto al texto.
