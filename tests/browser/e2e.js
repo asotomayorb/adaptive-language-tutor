@@ -399,6 +399,16 @@ try {
     assert.ok(await body.locator("table").count()>0,"each Unit 3 topic should include a reference table");
     assert.equal(await body.locator(".speak-button").count(),0,"no Play or speaker buttons should appear in Unit 3");
     const content=(await body.innerText()).replace(/\s+/g," ");
+    const exampleTables=body.locator("table.theory-examples-table, table.adjective-examples-table");
+    for(let exampleIndex=0;exampleIndex<await exampleTables.count();exampleIndex++){
+      const exampleTable=exampleTables.nth(exampleIndex);
+      const accent=await exampleTable.evaluate(el=>({width:getComputedStyle(el).borderLeftWidth,style:getComputedStyle(el).borderLeftStyle,color:getComputedStyle(el).borderLeftColor,even:el.querySelector("tbody tr:nth-child(even) td")?getComputedStyle(el.querySelector("tbody tr:nth-child(even) td")).backgroundColor:null}));
+      assert.equal(accent.width,"4px","every example table should use the Option 1 left accent");
+      assert.equal(accent.style,"solid","example accent should be a solid edge");
+      assert.notEqual(accent.color,"rgba(0, 0, 0, 0)","example accent should remain visible");
+      if(accent.even) assert.equal(accent.even,"rgb(244, 247, 251)","example tables should use a subtle alternating row tint");
+    }
+
     if(check.title==="Presente habitual") {
       const presentTable=body.locator("table.theory-present-endings-table");
       assert.equal(await presentTable.count(),1,"present habitual should show one grouped endings table");
@@ -413,6 +423,11 @@ try {
       const spans=await endingRows.evaluateAll(rows=>rows.map(row=>[...row.cells].slice(1).map(cell=>cell.colSpan)));
       assert.deepEqual(spans,[[3],[3],[1,2],[3],[1,1,1],[1,2]],"identical endings should use real merged cells");
       assert.equal(await presentTable.locator(".theory-ending-separator").count(),6,"Option A should separate distinct conjugation columns without splitting merged shared endings");
+      const separatorMetrics=await presentTable.locator(".theory-ending-separator").first().evaluate(el=>({width:getComputedStyle(el).borderLeftWidth,style:getComputedStyle(el).borderLeftStyle,color:getComputedStyle(el).borderLeftColor,shadow:getComputedStyle(el).boxShadow}));
+      assert.equal(separatorMetrics.width,"3px","present endings separators should be visibly stronger than the former subtle line");
+      assert.equal(separatorMetrics.style,"solid","present endings separators should render as solid cell borders");
+      assert.notEqual(separatorMetrics.color,"rgba(0, 0, 0, 0)","present endings separators should have a visible color");
+
       const separatorStyle=await presentTable.locator(".theory-ending-separator").first().evaluate(el=>getComputedStyle(el).borderLeftWidth);
       assert.equal(separatorStyle,"2px","Option A should use a clear but restrained vertical separator");
 
