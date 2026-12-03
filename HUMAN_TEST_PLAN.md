@@ -215,3 +215,10 @@
 - [ ] En Presente habitual, los seis ejemplos de aplicación aparecen en una tabla Italiano / Español, no en tarjetas; tocar cada forma italiana y comprobar pronunciación it-IT.
 - [ ] En Futuro simple, los seis ejemplos de aplicación aparecen en la misma tabla Italiano / Español; comprobar traducciones, pronunciación y ausencia de cortes/desbordamiento.
 - [ ] Repetir en Android vertical y escritorio, en paleta Estándar y Verde.
+
+
+## Opción A — separadores de terminaciones en Presente habitual (02-12-2026)
+- [ ] Confirmar que las columnas -are / -ere / -ire se distinguen por separadores verticales discretos, manteniendo el mismo fondo y color de texto.
+- [ ] Confirmar que las celdas combinadas para terminaciones compartidas siguen unificadas y no muestran divisiones internas falsas.
+- [ ] Confirmar que la tabla de Futuro conserva exactamente su formato visual anterior.
+- [ ] Tras elegir el tratamiento visual de las tablas de ejemplos, comprobarlo en Presente habitual y Futuro sin alterar las tablas normales de referencia.
