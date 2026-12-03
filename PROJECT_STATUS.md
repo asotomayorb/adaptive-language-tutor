@@ -429,4 +429,6 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 - Presente habitual: se consolida la aplicación de terminaciones y los ejemplos de rutina en una única tabla bilingüe de nueve filas.
 - Futuro simple: se consolidan las aplicaciones de terminaciones y los ejemplos contextuales en una única tabla bilingüe de nueve filas.
 - Se actualizan las pruebas para verificar una sola tabla de ejemplos por subtema, títulos uniformes y tamaño tipográfico de Avere.
-- Validación y Render pendientes para el nuevo HEAD. **Estado: [PENDIENTE: ejecutar validaciones, corregir fallos y confirmar Preview LIVE; revisión visual Android pendiente].**
+- Validación del HEAD de código `3fdd0d2859de6c8edd9a73be3dc28329da9f5bc4`: `npm run check` y `npm test` aprobados ([47111223651](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47111223651)); Browser E2E aprobado ([47111223734](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47111223734)). El Browser E2E confirma tablas de ejemplos consolidadas, títulos «Ejemplos» y cuerpo tipográfico de Avere en 15 px, coincidente con Artículos y adjetivos.
+- Render Preview: despliegue del código en curso al registrar este estado; verificar LIVE para el commit exacto antes de cerrar. No se modificaron dependencias, variables de entorno ni comandos de build/start (`npm install` / `npm start`).
+- **Estado: [PENDIENTE: confirmar Render Preview LIVE; revisión visual Android pendiente].**
