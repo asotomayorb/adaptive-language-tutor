@@ -145,7 +145,8 @@ try {
   assert.equal(await page.locator("body").getAttribute("data-color-theme"), "default", "the Naranjo palette should remain selectable");
   assert.equal(await page.locator("body").evaluate(el => getComputedStyle(el).backgroundColor), "rgb(251, 247, 242)", "the default Naranjo palette should apply the warm page background");
   assert.equal(await page.locator("#screen-theory > .screen-heading h1").evaluate(el => getComputedStyle(el).color), "rgb(168, 92, 36)", "the default Naranjo palette should apply the orange section-title color");
-  assert.equal(await page.locator(".nav-item.active").evaluate(el => getComputedStyle(el).color), "rgb(168, 92, 36)", "the Naranjo palette should extend to the active navigation item");\n  assert.equal(await page.locator(".nav-item.active").evaluate(el => getComputedStyle(el).backgroundColor), "rgb(245, 230, 216)", "the active navigation item should use the warm orange state color");
+  assert.equal(await page.locator(".nav-item.active").evaluate(el => getComputedStyle(el).color), "rgb(168, 92, 36)", "the Naranjo palette should extend to the active navigation item");
+  assert.equal(await page.locator(".nav-item.active").evaluate(el => getComputedStyle(el).backgroundColor), "rgb(245, 230, 216)", "the active navigation item should use the warm orange state color");
   await page.locator("#appearance-toggle").click();
   await page.locator('[data-color-theme-choice="verde"]').click();
   assert.deepEqual(pageErrors, [], "the app should initialize without uncaught browser errors");
