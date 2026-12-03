@@ -401,3 +401,10 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 - Render Preview: el servicio `adaptive-language-tutor-preview-5b3d` sigue conectado a `feature/mobile-bottom-navigation` con auto-deploy habilitado, pero al verificar no existía un deploy nuevo del HEAD `1e852ba8`; el último LIVE sigue siendo `efe8b31a` / `dep-dc848017lnhs738rc7q0`. No se modificaron variables ni configuración de build. La sincronización de Render queda pendiente de confirmación automática del proveedor.
 - Revisión visual y táctil humana en Android pendiente.
 - Estado: [PENDIENTE: Render no ha iniciado el deploy del HEAD actual; falta confirmar que el nuevo esquema visual aparece en el Preview y completar la revisión Android].
+
+## 03-12-2026 — Corrección de jerarquía visual de tablas
+- `src/theory-polish.css`: fondo uniforme en la columna/celdas de terminaciones del Presente; encabezados alineados tipográficamente con las tablas comunes; se elimina el fondo, padding y marco redundante de los contenedores de ejemplos de Presente/Futuro y adjetivos.
+- `tests/browser/e2e.js`: nuevas aserciones para color uniforme, tipografía común y ausencia de tarjeta exterior.
+- Commit CSS: `e07e7a32e29d65397fef0acc8f9cabbe98c7dc59`. Commit E2E: `cafcc1e751257e5b41129cad07dc6251a11a57ea`.
+- Checkpoint previo: `1cd76e238eaa3b230813315ce887c3be3e186ed3` en `checkpoint/palette-and-table-refinement-2026-12-01`.
+- Estado: [PENDIENTE: ejecutar CI/E2E y confirmar Render LIVE].
