@@ -34,7 +34,7 @@ async function assertExampleTableScheme(body) {
       color:getComputedStyle(el).borderLeftColor,
       even:el.querySelector("tbody tr:nth-child(even) td")?getComputedStyle(el.querySelector("tbody tr:nth-child(even) td")).backgroundColor:null
     }));
-    assert.equal(metrics.width,"4px","every example table in every subtopic should use the Option 1 left accent");
+    assert.equal(metrics.width,"4px","every example table in every topic should use the Option 1 left accent");
     assert.equal(metrics.style,"solid","example accent should be a solid edge");
     assert.equal(metrics.color,"rgb(209, 138, 56)","every examples table should use the shared Naranjo accent");
     if(metrics.even) assert.equal(metrics.even,"rgb(255, 248, 240)","example tables should use a subtle alternating row tint");
@@ -49,25 +49,25 @@ async function assertTheoryTypography(page, body) {
   const detailTitle=await page.locator(".section-detail-title").evaluate(sectionTitleStyle);
   const hierarchyTitle=await page.locator("#screen-theory > .screen-heading h1").evaluate(sectionTitleStyle);
   const statisticsTitle=await page.locator("#screen-stats > .screen-heading h1").evaluate(sectionTitleStyle);
-  assert.deepEqual(detailTitle,hierarchyTitle,"Theory hierarchy and subtopic title must share identical section-title formatting");
+  assert.deepEqual(detailTitle,hierarchyTitle,"Theory hierarchy and topic title must share identical section-title formatting");
   assert.deepEqual(detailTitle,statisticsTitle,"Theory and Statistics section titles must share identical formatting");
   assert.equal(detailTitle.size,"24px","section titles should use the common 24px size");
   assert.equal(await page.locator("#theory-breadcrumb").evaluate(el => getComputedStyle(el).fontSize), "12px", "route should use 12px");
   assert.equal(await page.locator("#theory-category").evaluate(el => getComputedStyle(el).fontSize), "11px", "category should use 11px");
-  assert.equal(await page.locator("#theory-title").evaluate(el => getComputedStyle(el).fontSize), "22px", "subtopic title should use 22px");
+  assert.equal(await page.locator("#theory-title").evaluate(el => getComputedStyle(el).fontSize), "22px", "topic title should use 22px");
   assert.equal(await page.locator("#theory-counter").evaluate(el => getComputedStyle(el).fontSize), "12px", "route-level counter should use 12px");
-  assert.ok(await page.locator("#theory-counter").evaluate(el => el.parentElement.classList.contains("theory-route-row")), "subtopic counter should share the route row");
+  assert.ok(await page.locator("#theory-counter").evaluate(el => el.parentElement.classList.contains("theory-route-row")), "topic counter should share the route row");
   assert.ok(await page.locator("#theory-counter").evaluate(el => {
     const counter=el.getBoundingClientRect(), route=el.parentElement.getBoundingClientRect();
     return Math.abs(counter.top-route.top)<2 && counter.right<=route.right+1 && counter.right>route.left;
   }), "counter should be aligned at the far right of the route row");
-  assert.equal(await body.locator(".theory-subtopic-intro").evaluate(el => getComputedStyle(el).fontSize), "15px", "introduction should use the common 15px content size");
+  assert.equal(await body.locator(".theory-topic-intro").evaluate(el => getComputedStyle(el).fontSize), "15px", "introduction should use the common 15px content size");
   const headings = await body.locator(".theory-content-section h3").evaluateAll(nodes => nodes.map(el => ({size:getComputedStyle(el).fontSize, margin:getComputedStyle(el).marginTop})));
   assert.ok(headings.every(item => item.size === "17px" && item.margin === "4px"), "subsection/example headings should use 17px with a 4px top margin; actual: " + JSON.stringify(headings));
   const proseAndCells = await body.locator(".theory-content-section p, .theory-content-section li, .theory-content-section .theory-rule-list, .theory-content-section table tbody td, .theory-content-section table tbody td *").evaluateAll(nodes => nodes.map(el => getComputedStyle(el).fontSize));
   assert.ok(proseAndCells.every(size => size === "15px"), "introduction, explanations, rules and table body content should all use the same 15px size");
   const tables = body.locator("table");
-  assert.ok(await tables.count() > 0, "developed subtopics should retain reference tables");
+  assert.ok(await tables.count() > 0, "developed topics should retain reference tables");
   for (let i=0; i<await tables.count(); i++) {
     const metrics = await tables.nth(i).evaluate(el => ({
       top:getComputedStyle(el).marginTop,
@@ -148,6 +148,13 @@ try {
   assert.equal(await page.locator(".nav-item.active").evaluate(el => getComputedStyle(el).color), "rgb(168, 92, 36)", "the Naranjo palette should extend to the active navigation item");
   assert.equal(await page.locator(".nav-item.active").evaluate(el => getComputedStyle(el).backgroundColor), "rgb(245, 230, 216)", "the active navigation item should use the warm orange state color");
   await page.locator("#appearance-toggle").click();
+  await page.locator('[data-color-theme-choice="azul"]').click();
+  assert.equal(await page.locator("body").getAttribute("data-color-theme"), "azul", "the recovered blue palette should be selectable as the third option");
+  assert.equal(await page.locator("body").evaluate(el => getComputedStyle(el).backgroundColor), "rgb(243, 245, 248)", "the blue palette should restore the original cool background");
+  assert.equal(await page.locator("#screen-theory > .screen-heading h1").evaluate(el => getComputedStyle(el).color), "rgb(49, 91, 133)", "the blue palette should restore the original blue section title");
+  await page.reload({ waitUntil: "networkidle" });
+  assert.equal(await page.locator("body").getAttribute("data-color-theme"), "azul", "the blue palette should persist after reload");
+  await page.locator("#appearance-toggle").click();
   await page.locator('[data-color-theme-choice="verde"]').click();
   assert.deepEqual(pageErrors, [], "the app should initialize without uncaught browser errors");
   await page.locator("#screen-theory").waitFor({ state: "visible" });
@@ -185,13 +192,19 @@ try {
   assert.deepEqual(await page.locator("#theory-tree .theory-unit-number").allInnerTexts(), ["1.","2.","3.","4.","5.","6."], "only units should carry Arabic numbering");
   await unitRows.nth(0).click();
   assert.equal(await unitRows.nth(0).getAttribute("aria-expanded"), "true", "the first unit should expand");
-  assert.ok(await page.locator("#theory-tree .theory-tree-topic").count() > 0, "the expanded unit should reveal its subtopics");
+  assert.ok(await page.locator("#theory-tree .theory-tree-topic").count() > 0, "the expanded unit should reveal its topics");
+  const bookCategoryIcon=page.locator("#theory-tree .theory-category-icon--grammar svg");
+  const chatCategoryIcon=page.locator("#theory-tree .theory-category-icon--expressions svg");
+  assert.ok(await bookCategoryIcon.count()>0,"grammar topics should use the book illustration");
+  assert.equal(await bookCategoryIcon.evaluate(el=>getComputedStyle(el).stroke),"rgb(47, 110, 158)","the book illustration should have its own blue color");
+  assert.ok(await chatCategoryIcon.count()>0,"expression topics should use the speech-bubble illustration");
+  assert.equal(await chatCategoryIcon.evaluate(el=>getComputedStyle(el).stroke),"rgb(138, 90, 181)","speech bubbles should have a distinct purple color");
   assert.equal(await page.locator("#theory-tree .theory-tree-topic").first().locator(".theory-tree-topic-name").innerText(), "Saludos y despedidas", "Unit 1 should begin with its greeting topic");
-  assert.equal(await page.locator("#theory-tree .theory-tree-topic .theory-unit-number").count(), 0, "subtopics must not receive unit numbering");
-  assert.equal(await page.locator("#theory-tree .theory-tree-connector").count(), 0, "subtopics must not retain duplicate branch connectors");
-  assert.equal(await page.locator("#theory-tree .theory-tree-marker").evaluateAll(nodes => nodes.every(el => getComputedStyle(el).display === "none")), true, "subtopic bullets should be removed while category glyphs remain");
+  assert.equal(await page.locator("#theory-tree .theory-tree-topic .theory-unit-number").count(), 0, "topics must not receive unit numbering");
+  assert.equal(await page.locator("#theory-tree .theory-tree-connector").count(), 0, "topics must not retain duplicate branch connectors");
+  assert.equal(await page.locator("#theory-tree .theory-tree-marker").evaluateAll(nodes => nodes.every(el => getComputedStyle(el).display === "none")), true, "topic bullets should be removed while category glyphs remain");
   const unitOneTopics = page.locator("#theory-tree .theory-tree-topic");
-  assert.equal(await unitOneTopics.count(), 4, "Unit 1 should contain exactly four focused subtopics");
+  assert.equal(await unitOneTopics.count(), 4, "Unit 1 should contain exactly four focused topics");
   const unitOneChecks = [
     { title:"Saludos y despedidas", term:"Buongiorno", paired:"Buonasera" },
     { title:"Decir el nombre", term:"Mi chiamo", paired:"Come si chiama?" },
@@ -203,21 +216,21 @@ try {
     assert.equal(await page.locator("#theory-title").innerText(), unitOneChecks[i].title, "Unit 1 topic title should match its content");
     const topicBody = page.locator("#theory-description");
     const topicText = await topicBody.innerText();
-    assert.equal(await topicBody.locator(".theory-subtopic-content").count(),1,"Unit 1 should use the shared subtopic wrapper");
-    assert.equal(await topicBody.locator(".theory-subtopic-intro").count(),1,"Unit 1 should use the shared introduction block");
-    const introText=(await topicBody.locator(".theory-subtopic-intro").innerText()).replace(/\s+/g," ").trim();
+    assert.equal(await topicBody.locator(".theory-topic-content").count(),1,"Unit 1 should use the shared topic wrapper");
+    assert.equal(await topicBody.locator(".theory-topic-intro").count(),1,"Unit 1 should use the shared introduction block");
+    const introText=(await topicBody.locator(".theory-topic-intro").innerText()).replace(/\s+/g," ").trim();
     assert.ok(introText.length<=320,"Unit 1 introductions should remain concise and scannable");
     await assertTheoryTypography(page, topicBody);
     await assertExampleTableScheme(topicBody);
     assert.ok(await topicBody.locator(".theory-content-section").count()>0,"Unit 1 reference content should use shared sections");
     assert.equal(await topicBody.locator(".speak-button").count(),0,"Unit 1 should not show Play or speaker buttons");
     const allUnitOneTableCells = page.locator("#theory-description table tbody td");
-    assert.ok(await allUnitOneTableCells.count() > 0, "each Unit 1 subtopic should render its comparison table");
-    assert.ok((await allUnitOneTableCells.evaluateAll(cells => cells.map(cell => getComputedStyle(cell).fontSize))).every(size => size === "15px"), "all Unit 1 subtopic table body cells should use the common 15px mobile size");
+    assert.ok(await allUnitOneTableCells.count() > 0, "each Unit 1 topic should render its comparison table");
+    assert.ok((await allUnitOneTableCells.evaluateAll(cells => cells.map(cell => getComputedStyle(cell).fontSize))).every(size => size === "15px"), "all Unit 1 topic table body cells should use the common 15px mobile size");
     assert.ok(topicText.includes(unitOneChecks[i].term), "Unit 1 topic should contain its own relevant Italian content");
     assert.ok(topicText.toLowerCase().includes(unitOneChecks[i].paired.toLowerCase()), "Unit 1 topic should include its related variant or concept");
     assert.deepEqual((await page.locator("#theory-description table").first().locator("thead th").allInnerTexts()).map(value => value.toLowerCase()), ["italiano","español"], "bilingual Unit 1 tables should use Italian and Spanish headings");
-    if(i<3) assert.equal(await topicBody.locator("table.theory-examples-table").count(),1,"every Unit 1 expression subtopic should use the established examples-table format");
+    if(i<3) assert.equal(await topicBody.locator("table.theory-examples-table").count(),1,"every Unit 1 expression topic should use the established examples-table format");
     if (i === 0) {
       const greetingCell = page.locator("#theory-description table tbody tr").first().locator("td").first();
       assert.equal(await greetingCell.locator(".theory-speech-variant").count(), 2, "paired greeting variants should share one cell with separate speech controls");
@@ -240,10 +253,10 @@ try {
       assert.equal(await page.locator("#theory-description .theory-verb-comparison-table tbody tr td:first-child .theory-target-tap").count(),8,"all Unit 1 person labels, including lui and lei separately, should be pronounceable");
       assert.ok(topicText.includes("Sono di Santiago.") && topicText.includes("Sto bene."), "essere and stare should be contextualized with Italian examples");
       const verbHeading = page.locator("#theory-description h3").nth(1);
-      assert.equal(await verbHeading.innerText(), "Verbos Essere (ser) y Stare (estar)", "Italian terms in subtopic headings should be bold-italic and translated without quote marks");
+      assert.equal(await verbHeading.innerText(), "Verbos Essere (ser) y Stare (estar)", "Italian terms in topic headings should be bold-italic and translated without quote marks");
       assert.equal(await verbHeading.locator("em").count(), 2, "Italian terms should be italicized only in the heading");
       assert.ok(await verbHeading.locator("em").evaluateAll(nodes=>nodes.every(node=>getComputedStyle(node).fontWeight==="750")),"Italian terms in headings must also be bold");
-      assert.ok(!(await verbHeading.innerText()).includes("«") && !(await verbHeading.innerText()).includes("»"),"Italian expressions must not retain angle quote delimiters");      const introItalian=page.locator("#theory-description .theory-subtopic-intro .theory-target-word").first();
+      assert.ok(!(await verbHeading.innerText()).includes("«") && !(await verbHeading.innerText()).includes("»"),"Italian expressions must not retain angle quote delimiters");      const introItalian=page.locator("#theory-description .theory-topic-intro .theory-target-word").first();
       assert.equal(await introItalian.evaluate(el=>getComputedStyle(el).fontStyle),"italic","Italian expressions in prose must be italic");
       assert.equal(await introItalian.evaluate(el=>getComputedStyle(el).fontWeight),"750","Italian expressions in prose must be bold");
       const tableItalian=page.locator("#theory-description table .theory-target-word").first();
@@ -277,19 +290,19 @@ try {
   assert.equal(await page.locator("#screen-theory .screen-heading").evaluate(el => getComputedStyle(el).position), "sticky", "only the Theory section heading should stick in the hierarchy menu");
   assert.equal(await page.locator("#theory-level-heading").evaluate(el => getComputedStyle(el).position), "static", "stage heading should scroll normally");
   assert.equal(await page.locator("#theory-tree .theory-tree-unit.is-expanded .theory-unit-row").evaluate(el => getComputedStyle(el).position), "static", "expanded unit heading should scroll normally");
-  assert.equal(await page.locator("#theory-tree .theory-tree-topic").first().evaluate(el => getComputedStyle(el).backgroundColor), "rgba(0, 0, 0, 0)", "subtopics should remain visually open rather than becoming cards");
-  assert.equal(await page.locator("#theory-tree .theory-tree-topic").first().locator(".theory-topic-completion-slot").count(), 1, "subtopics should reserve a left slot for future Route completion checks");
-  assert.equal(await page.locator("#theory-tree .theory-tree-branches").first().evaluate(el => parseFloat(getComputedStyle(el).marginLeft)) >= 34, true, "subtopics should be indented to make room for future checks");
+  assert.equal(await page.locator("#theory-tree .theory-tree-topic").first().evaluate(el => getComputedStyle(el).backgroundColor), "rgba(0, 0, 0, 0)", "topics should remain visually open rather than becoming cards");
+  assert.equal(await page.locator("#theory-tree .theory-tree-topic").first().locator(".theory-topic-completion-slot").count(), 1, "topics should reserve a left slot for future Route completion checks");
+  assert.equal(await page.locator("#theory-tree .theory-tree-branches").first().evaluate(el => parseFloat(getComputedStyle(el).marginLeft)) >= 34, true, "topics should be indented to make room for future checks");
 
   assert.equal(await page.locator("#theory-tree .theory-tree-unit").first().evaluate(el => getComputedStyle(el).borderLeftWidth), "0px", "unit hierarchy should use the approved blue cells without a duplicate branch border");
   const hierarchyFontSizes = await page.locator("#theory-level-heading, #theory-tree .theory-unit-name, #theory-tree .theory-tree-topic-name").evaluateAll(nodes => nodes.map(el => getComputedStyle(el).fontSize));
-  assert.ok(hierarchyFontSizes.every(size => size === "16px"), "stage, unit and subtopic labels should share the A1 heading font size");
+  assert.ok(hierarchyFontSizes.every(size => size === "16px"), "stage, unit and topic labels should share the A1 heading font size");
   await unitRows.nth(1).click();
   assert.equal(await page.locator("#theory-tree .theory-unit-row[aria-expanded='true']").count(), 1, "only one unit may remain expanded at a time");
   assert.equal(await unitRows.nth(0).getAttribute("aria-expanded"), "false", "opening another unit should collapse the previous one");
   assert.equal(await unitRows.nth(1).getAttribute("aria-expanded"), "true", "the newly selected unit should be expanded");
   const unitTwoTopics = page.locator("#theory-tree .theory-tree-topic");
-  assert.deepEqual(await unitTwoTopics.locator(".theory-tree-topic-name").allInnerTexts(), ["Países e idiomas","Artículos y concordancia","Artículos y adjetivos","Avere: expresar edad y posesión","Edad y procedencia"], "Unit 2 should include a dedicated Avere conjugation subtopic");
+  assert.deepEqual(await unitTwoTopics.locator(".theory-tree-topic-name").allInnerTexts(), ["Países e idiomas","Artículos y concordancia","Artículos y adjetivos","Avere: expresar edad y posesión","Edad y procedencia"], "Unit 2 should include a dedicated Avere conjugation topic");
   const unitTwoChecks = [
     {title:"Países e idiomas", terms:["(Italia)","italiano"]},
     {title:"Artículos y concordancia", terms:["Artículos definidos","Artículos indefinidos","lo","masculino","gli","z, gn, ps o x","un’","femenino","il libro","i libri","lo studente","gli studenti","dei libri","degli amici","delle case"]},
@@ -302,9 +315,9 @@ try {
     const check=unitTwoChecks[i];
     assert.equal(await page.locator("#theory-title").innerText(),check.title,"Unit 2 topic title should match its content");
     const body=page.locator("#theory-description");
-    assert.equal(await body.locator(".theory-subtopic-content").count(),1,"every developed topic should use the shared content wrapper");
-    assert.equal(await body.locator(".theory-subtopic-intro").count(),1,"every developed topic should begin with one concise introduction");
-    const introText=(await body.locator(".theory-subtopic-intro").innerText()).replace(/\s+/g," ").trim();
+    assert.equal(await body.locator(".theory-topic-content").count(),1,"every developed topic should use the shared content wrapper");
+    assert.equal(await body.locator(".theory-topic-intro").count(),1,"every developed topic should begin with one concise introduction");
+    const introText=(await body.locator(".theory-topic-intro").innerText()).replace(/\s+/g," ").trim();
     assert.ok(introText.length<=320,"Unit 2 introductions should remain concise and scannable");
     assert.equal(/\bA1\b/i.test(introText),false,"introductions should not contain curriculum-level commentary");
     await assertTheoryTypography(page, body);
@@ -314,7 +327,7 @@ try {
     const allTableCells=body.locator("table tbody td");
     if (await allTableCells.count()) {
       const tableBodySizes=await allTableCells.evaluateAll(cells=>cells.map(cell=>getComputedStyle(cell).fontSize));
-      assert.ok(tableBodySizes.every(size=>size==="15px"),"all Unit 2 subtopic tables should use the same 15px mobile body text as Articles and Adjectives");
+      assert.ok(tableBodySizes.every(size=>size==="15px"),"all Unit 2 topic tables should use the same 15px mobile body text as Articles and Adjectives");
     }
     const bodyText=(await body.innerText()).replace(/\s+/g," ").trim();
     for (const term of check.terms) assert.ok(bodyText.includes(term), "Unit 2 content should include "+term);
@@ -325,7 +338,7 @@ try {
       assert.ok((await heading.innerText()).includes(" ("),"Italian headings should include Spanish translations");
     }
     const tables=body.locator("table");
-    assert.ok(await tables.count()>0,"each Unit 2 subtopic should contain a reference table");
+    assert.ok(await tables.count()>0,"each Unit 2 topic should contain a reference table");
     for (let tableIndex=0;tableIndex<await tables.count();tableIndex++) {      const table=tables.nth(tableIndex);
       const headers=(await table.locator("thead th").allInnerTexts()).map(v=>v.trim().toLowerCase());
       if(i===0) assert.deepEqual(headers,["país","gentilicio","idioma"],"country table should identify country, demonym and language separately");
@@ -341,16 +354,16 @@ try {
     }
     if(i===4) assert.equal(await body.locator("table.theory-examples-table").count(),1,"Age and origin expressions should use the established examples-table format");
     if(i===1) {
-      const articleLayout=await body.locator(".theory-subtopic-content").evaluate(el=>({gap:getComputedStyle(el).gap,margins:[...el.querySelectorAll("table")].map(table=>getComputedStyle(table).margin)}));
-      assert.equal(articleLayout.gap,"8px","article subtopic should use compact, consistent spacing between table sections");
+      const articleLayout=await body.locator(".theory-topic-content").evaluate(el=>({gap:getComputedStyle(el).gap,margins:[...el.querySelectorAll("table")].map(table=>getComputedStyle(table).margin)}));
+      assert.equal(articleLayout.gap,"8px","article topic should use compact, consistent spacing between table sections");
       assert.ok(articleLayout.margins.every(margin=>margin==="3.5px 0px 6px"),"article tables should retain the common 3.5px/6px outer margins");
       assert.equal(await body.locator(".theory-rule-list").count(),0,"article intro should not be a bullet list");
-      assert.equal(await body.locator(".theory-slide-text").count(),2,"article subtopic should explain concordance and plural indefinite forms");
+      assert.equal(await body.locator(".theory-slide-text").count(),2,"article topic should explain concordance and plural indefinite forms");
       assert.ok(!(await body.innerText()).includes("…"),"article rules should not end in an unexplained ellipsis");
     }
     if(i===2) {
-      const adjectiveLayout=await body.locator(".theory-subtopic-content").evaluate(el=>({gap:getComputedStyle(el).gap,margins:[...el.querySelectorAll("table")].map(table=>getComputedStyle(table).margin)}));
-      assert.equal(adjectiveLayout.gap,"8px","adjective subtopic should use compact, consistent spacing between table sections");
+      const adjectiveLayout=await body.locator(".theory-topic-content").evaluate(el=>({gap:getComputedStyle(el).gap,margins:[...el.querySelectorAll("table")].map(table=>getComputedStyle(table).margin)}));
+      assert.equal(adjectiveLayout.gap,"8px","adjective topic should use compact, consistent spacing between table sections");
       assert.ok(adjectiveLayout.margins.every(margin=>margin==="3.5px 0px 6px"),"adjective tables should retain the common 3.5px/6px outer margins");
       assert.equal(await body.locator(".theory-slide-text").count(),1,"adjectives should retain one introductory paragraph");
       assert.equal(await body.locator(".theory-rule-list").count(),0,"adjective rules should use a simple table, not extended bullets");
@@ -397,7 +410,7 @@ try {
       assert.equal(await demonymTargets.count(),2,"slash-separated demonym forms should have independent pronunciation targets");
       assert.equal(await firstRow.locator("td").nth(1).locator(".theory-variant-separator").first().getAttribute("data-separator"),"/","the original slash separator should remain visible between separately pronounceable forms");
       for(let cellIndex=1;cellIndex<3;cellIndex++) assert.ok(await firstRow.locator("td").nth(cellIndex).locator(".theory-target-tap[role=button]").count()>0,"Italian demonym/language forms should remain individually tappable for pronunciation");
-      assert.equal(await body.locator(".theory-subtopic-intro").count(),1,"country subtopic should use the shared introduction block");
+      assert.equal(await body.locator(".theory-topic-intro").count(),1,"country topic should use the shared introduction block");
     }
     if(i===4) { assert.ok(!(await body.innerText()).includes("(formal)"),"translations should not contain parenthetical mini-explanations"); assert.ok((await body.innerText()).includes("Hai / sei") && (await body.innerText()).includes("ha / è"),"age and origin should distinguish informal and formal forms"); }
     await page.locator("#theory-back").click();
@@ -415,15 +428,15 @@ try {
     {title:"Rutinas diarias",terms:["Mi sveglio alle sette.","Faccio colazione e vado al lavoro.","Vado a letto alle dieci e mezza."]},
     {title:"La hora",terms:["Che ora è?","È l’una.","Sono le due.","e un quarto","meno un quarto","A che ora lavori?"]}
   ];
-  assert.deepEqual(await unitThreeTopics.locator(".theory-tree-topic-name").allInnerTexts(),unitThreeChecks.map(item=>item.title),"Unit 3 should include the dedicated conjugation subtopic for fare and andare");
+  assert.deepEqual(await unitThreeTopics.locator(".theory-tree-topic-name").allInnerTexts(),unitThreeChecks.map(item=>item.title),"Unit 3 should include the dedicated conjugation topic for fare and andare");
   for(let i=0;i<unitThreeChecks.length;i++){
     await unitThreeTopics.nth(i).click();
     const check=unitThreeChecks[i];
     assert.equal(await page.locator("#theory-title").innerText(),check.displayTitle || check.title,"Unit 3 topic title should match its content");
     const body=page.locator("#theory-description");
-    assert.equal(await body.locator(".theory-subtopic-content").count(),1,"Unit 3 should use the shared content wrapper");
-    assert.equal(await body.locator(".theory-subtopic-intro").count(),1,"Unit 3 should include one concise introduction");
-    const introText=(await body.locator(".theory-subtopic-intro").innerText()).replace(/\s+/g," ").trim();
+    assert.equal(await body.locator(".theory-topic-content").count(),1,"Unit 3 should use the shared content wrapper");
+    assert.equal(await body.locator(".theory-topic-intro").count(),1,"Unit 3 should include one concise introduction");
+    const introText=(await body.locator(".theory-topic-intro").innerText()).replace(/\s+/g," ").trim();
     assert.ok(introText.length<=320,"Unit 3 introductions should remain concise and scannable");
     assert.equal(/\bA1\b/i.test(introText),false,"introductions should not contain curriculum-level commentary");
     await assertTheoryTypography(page, body);
@@ -433,10 +446,10 @@ try {
     assert.equal(await body.locator(".speak-button").count(),0,"no Play or speaker buttons should appear in Unit 3");
     const content=(await body.innerText()).replace(/\s+/g," ");
     const examplesTables=body.locator("table.theory-examples-table");
-    assert.ok(await examplesTables.count()<=1,"each subtopic should consolidate its examples into one bilingual table");
+    assert.ok(await examplesTables.count()<=1,"each topic should consolidate its examples into one bilingual table");
     const exampleHeadings=(await body.locator("h3").allInnerTexts()).map(value=>value.trim());
     assert.equal(exampleHeadings.some(value=>/^Ejemplos de\b/i.test(value)),false,"example sections should use the concise title Ejemplos");
-    if(await examplesTables.count()>0) assert.ok(exampleHeadings.includes("Ejemplos"),"a subtopic with an examples table should label its section Ejemplos");
+    if(await examplesTables.count()>0) assert.ok(exampleHeadings.includes("Ejemplos"),"a topic with an examples table should label its section Ejemplos");
 
     if(check.title==="La hora") {
       const hourExamples=body.locator("table.theory-examples-table");
@@ -479,7 +492,7 @@ try {
       assert.deepEqual((await applied.locator("thead th").allInnerTexts()).map(value=>value.trim().toLowerCase()),["italiano","español"],"applied examples should preserve the standard bilingual table headings");
       assert.ok((await applied.innerText()).replace(/\s+/g," ").includes("parlare → io parlo"),"examples should demonstrate infinitive-to-conjugated-form application");
       assert.equal(await applied.locator(".theory-target-tap").count(),16,"each Italian example fragment should remain independently pronounceable across all nine rows");
-      assert.ok((await body.locator(".theory-subtopic-intro").innerText()).includes("-isc-"),"the -ire -isc- variant should be explained in the introductory paragraph");
+      assert.ok((await body.locator(".theory-topic-intro").innerText()).includes("-isc-"),"the -ire -isc- variant should be explained in the introductory paragraph");
        assert.equal(await body.locator(".theory-conjugation-note").count(),0,"the present-tense explanation should not remain in a special footnote callout");
     }
     if(check.title==="Avere: expresar edad y posesión") {
@@ -498,7 +511,7 @@ try {
       assert.deepEqual(await conjugation.locator("tbody tr").evaluateAll(rows=>rows.map(row=>[row.cells[1].innerText.trim(),row.cells[2].innerText.trim()])),[["faccio","vado"],["fai","vai"],["fa","va"],["fa","va"],["facciamo","andiamo"],["fate","andate"],["fanno","vanno"]],"Fare and andare conjugations should include the formal Lei forms");
     }
     if(check.title==="Artículos y adjetivos") {
-      const paragraphSizes=await body.locator(".theory-subtopic-intro, .theory-content-section > p").evaluateAll(nodes=>nodes.map(el=>getComputedStyle(el).fontSize));
+      const paragraphSizes=await body.locator(".theory-topic-intro, .theory-content-section > p").evaluateAll(nodes=>nodes.map(el=>getComputedStyle(el).fontSize));
       const tableTextSizes=await body.locator("table tbody td, table tbody td *").evaluateAll(nodes=>nodes.map(el=>getComputedStyle(el).fontSize));
       assert.ok(paragraphSizes.length>0 && paragraphSizes.every(size=>size==="15px"),"Articles and Adjectives paragraphs should use the defined 15px body size");
       assert.ok(tableTextSizes.length>0 && tableTextSizes.every(size=>size==="15px"),"Articles and Adjectives table text and nested content should match paragraphs at 15px");
@@ -517,7 +530,7 @@ try {
     }
     if(check.title==="Futuro simple") {
       const futureTable=body.locator("table.theory-future-table");
-      assert.equal(await futureTable.count(),1,"future subtopic should expose one concise endings table");
+      assert.equal(await futureTable.count(),1,"future topic should expose one concise endings table");
       assert.equal(await futureTable.locator("thead th").count(),2,"future endings should use one shared termination column because all three conjugations use the same endings");
       assert.deepEqual((await futureTable.locator("thead th").allInnerTexts()).map(value=>value.trim().toLowerCase()),["pronombre","terminación"],"future table should identify pronoun and shared ending");
       assert.equal(await futureTable.locator("tbody tr").count(),6,"future table should contain the six grammatical persons");
@@ -528,7 +541,7 @@ try {
       assert.deepEqual((await futureExamples.locator("thead th").allInnerTexts()).map(value=>value.trim().toLowerCase()),["italiano","español"],"future examples should preserve the standard bilingual table headings");
       assert.ok((await futureExamples.innerText()).replace(/\s+/g," ").includes("parlare → io parlerò"),"future examples should show the infinitive-to-conjugated-form transformation");
       assert.equal(await futureExamples.locator(".theory-target-tap").count(),16,"each future example fragment should remain independently pronounceable across all nine rows");
-      const futureIntro=(await body.locator(".theory-subtopic-intro").innerText()).replace(/\s+/g," ");
+      const futureIntro=(await body.locator(".theory-topic-intro").innerText()).replace(/\s+/g," ");
       assert.ok(futureIntro.includes("parlare → parler-"),"future stem formation should be explained in the introductory paragraph");
       assert.equal(futureIntro.includes("En A1"),false,"the future introduction should not contain curriculum-level commentary");
       assert.ok(futureIntro.length<280,"the future introduction should stay focused on meaning and formation");
@@ -582,9 +595,9 @@ try {
     }
     if(check.title==="Pasado (passato prossimo)") {
       const pastTables=body.locator("table.theory-past-table");
-      assert.equal(await pastTables.count(),3,"past subtopic should retain its participle formation, frequent participles and auxiliary/example tables");
+      assert.equal(await pastTables.count(),3,"past topic should retain its participle formation, frequent participles and auxiliary/example tables");
       assert.deepEqual(await pastTables.evaluateAll(tables=>tables.map(table=>getComputedStyle(table).tableLayout)),["auto","auto","auto"],"all Passato prossimo tables should distribute columns automatically from intrinsic content needs");
-      const pastIntro=(await body.locator(".theory-subtopic-intro").innerText()).replace(/\s+/g," ");
+      const pastIntro=(await body.locator(".theory-topic-intro").innerText()).replace(/\s+/g," ");
       assert.ok(["avere","essere","transitivos","movimiento"].every(term=>pastIntro.toLocaleLowerCase().includes(term)),"the introduction should explain when to use avere and essere");
       const auxiliaryExamples=body.locator("table.theory-past-auxiliary-table");
       assert.equal(await auxiliaryExamples.count(),1,"the auxiliary table should be moved into the examples section");
@@ -612,10 +625,10 @@ try {
   for (let unitIndex=3;unitIndex<await unitRows.count();unitIndex++) {
     await unitRows.nth(unitIndex).click();
     const laterTopics=page.locator("#theory-tree .theory-tree-topic");
-    assert.ok(await laterTopics.count()>0,"later units must retain their planned subtopic titles");
+    assert.ok(await laterTopics.count()>0,"later units must retain their planned topic titles");
     for (let topicIndex=0;topicIndex<await laterTopics.count();topicIndex++) {
       const laterTitle=await laterTopics.nth(topicIndex).locator(".theory-tree-topic-name").innerText();
-      await laterTopics.nth(topicIndex).click();      assert.ok((await page.locator("#theory-title").innerText()).toLocaleLowerCase().includes(laterTitle.split(" (")[0].toLocaleLowerCase()),"later-unit subtopic title must be preserved");
+      await laterTopics.nth(topicIndex).click();      assert.ok((await page.locator("#theory-title").innerText()).toLocaleLowerCase().includes(laterTitle.split(" (")[0].toLocaleLowerCase()),"later-unit topic title must be preserved");
       assert.equal((await page.locator("#theory-description").innerText()).trim(),"","Units 3–6 must contain no lesson text or residual data");
       assert.equal(await page.locator("#theory-description table").count(),0,"Units 3–6 must contain no residual tables");
       await page.locator("#theory-back").click();
@@ -634,14 +647,14 @@ try {
   assert.ok(["Gramática","Vocabulario","Expresiones"].some(label => categoryHeading.includes(label)), "category label should remain readable next to its new line icon");
   assert.equal(await page.locator("#theory-tree .theory-tree-unit.is-expanded .theory-unit-row").evaluate(el => getComputedStyle(el).backgroundColor), "rgb(220, 236, 231)", "expanded unit cells should use the alternate active color");
   assert.equal(await page.locator("#theory-tree .theory-unit-number").first().evaluate(el => getComputedStyle(el).color), "rgb(38, 59, 56)", "unit numbering should use the alternate neutral text color");
-  assert.equal(await page.locator("#theory-tree .theory-unit-name").first().evaluate(el => getComputedStyle(el).color), "rgb(57, 135, 122)", "unit title should use the alternate subtopic color");
+  assert.equal(await page.locator("#theory-tree .theory-unit-name").first().evaluate(el => getComputedStyle(el).color), "rgb(57, 135, 122)", "unit title should use the alternate topic color");
   assert.equal(await page.locator("#theory-tree .theory-unit-number").first().getAttribute("style"), "color:var(--unit-number-color,#263e59)!important;-webkit-text-fill-color:var(--unit-number-color,#263e59)", "unit numbering must use a theme-aware color token");
   assert.equal(await page.locator("#theory-tree .theory-unit-name").first().getAttribute("style"), "color:var(--unit-name-color,#315b85)!important;-webkit-text-fill-color:var(--unit-name-color,#315b85)", "unit name must use a theme-aware color token");
-  assert.equal(await page.locator("#theory-tree .theory-unit-name").first().evaluate(el => getComputedStyle(el).color), "rgb(57, 135, 122)", "unit titles should use the alternate subtopic color");
+  assert.equal(await page.locator("#theory-tree .theory-unit-name").first().evaluate(el => getComputedStyle(el).color), "rgb(57, 135, 122)", "unit titles should use the alternate topic color");
   assert.equal(await page.locator("#theory-tree").evaluate(el => getComputedStyle(el).rowGap), "0px", "unit list should not add extra row gaps");
   assert.equal(await page.locator("#theory-tree .theory-tree-unit").first().evaluate(el => getComputedStyle(el).marginBottom), "2px", "spacing between units should be compact");
   // Content-specific assertions above cover Unit 1; category navigation is tested in its dedicated flow.
-  assert.equal(await page.locator("#theory-breadcrumb").innerText(), "A1 · Principiante > Datos personales y entorno", "breadcrumb should identify the expanded unit");
+  assert.equal(await page.locator("#theory-breadcrumb").innerText(), "A1 · Principiante > Unidad 2 · Datos personales y entorno", "breadcrumb should identify the expanded unit");
    assert.equal(await page.locator(".theory-detail-topbar #theory-back").count(), 1, "back arrow should sit in the left slot of the top row");
    assert.equal(await page.locator(".theory-detail-topbar .section-detail-title").innerText(), "Teoría", "detail header should identify the section");
    assert.equal(await page.locator(".theory-detail-topbar #theory-audio-toggle").count(), 1, "detail header should include audio control");
@@ -650,7 +663,7 @@ try {
     assert.ok(paletteAudioPositions.paletteRight<=paletteAudioPositions.audioLeft && Math.abs(paletteAudioPositions.paletteTop-paletteAudioPositions.audioTop)<2,"palette icon should be visibly positioned immediately to the left of audio without overlap");
     const detailHeaderGeometry=await page.locator(".theory-detail-topbar").evaluate(el=>{const rect=el.getBoundingClientRect();const title=el.querySelector(".section-detail-title").getBoundingClientRect();const palette=el.querySelector("#appearance-toggle-detail").getBoundingClientRect();const audio=el.querySelector("#theory-audio-toggle").getBoundingClientRect();return {headerHeight:rect.height,titleCenter: title.left+title.width/2,viewportCenter:document.documentElement.clientWidth/2,paletteCenterY:palette.top+palette.height/2,audioCenterY:audio.top+audio.height/2,headerCenterY:rect.top+rect.height/2};});
     assert.equal(detailHeaderGeometry.headerHeight,48,"detail header must retain a fixed 48px height");
-    assert.ok(Math.abs(detailHeaderGeometry.titleCenter-detailHeaderGeometry.viewportCenter)<1,"section title must remain centered on the viewport when entering a subtopic");
+    assert.ok(Math.abs(detailHeaderGeometry.titleCenter-detailHeaderGeometry.viewportCenter)<1,"section title must remain centered on the viewport when entering a topic");
     assert.ok(Math.abs(detailHeaderGeometry.paletteCenterY-detailHeaderGeometry.headerCenterY)<1 && Math.abs(detailHeaderGeometry.audioCenterY-detailHeaderGeometry.headerCenterY)<1,"palette and audio controls must remain vertically centered in the fixed header");
     assert.equal(await page.locator("#appearance-toggle-detail").isVisible(), true, "palette icon should remain available in topic detail");
     await page.locator("#appearance-toggle-detail").click();
@@ -663,9 +676,9 @@ try {
     assert.equal(await page.locator("#appearance-toggle").count(),1,"global header should also expose the palette icon");
    assert.equal(await page.locator(".theory-detail-topbar #theory-breadcrumb").count(), 0, "hierarchy breadcrumb should not occupy the detail header");
    assert.ok(await page.locator("#theory-category").evaluate(el => el.parentElement.classList.contains("theory-topic-heading")), "category and title should align left in their own block");
-  assert.ok(await page.locator("#theory-counter").evaluate(el => el.parentElement.classList.contains("theory-route-row")), "subtopic counter should share the route row");
+  assert.ok(await page.locator("#theory-counter").evaluate(el => el.parentElement.classList.contains("theory-route-row")), "topic counter should share the route row");
   assert.equal(await page.locator(".theory-route-row #theory-counter").count(), 1, "counter should appear exactly once at the right of the route");
-  assert.equal(await page.locator(".theory-topic-title-row #theory-counter").count(), 0, "counter should no longer occupy the subtopic-title row");
+  assert.equal(await page.locator(".theory-topic-title-row #theory-counter").count(), 0, "counter should no longer occupy the topic-title row");
   assert.match(await page.locator("#theory-tree [data-category=" + '"vocabulary"' + "] .theory-tree-category-icon").innerText().catch(() => ""), /abc/i, "vocabulary icon should expose bilingual letter glyph");
    assert.ok(await page.locator("#theory-tree .theory-tree-category-icon svg").count() > 0, "category rows should use line icons rather than the former text glyphs");
   assert.equal(await page.locator("#theory-detail .back-control").count(), 1, "detail should contain exactly one back arrow");
