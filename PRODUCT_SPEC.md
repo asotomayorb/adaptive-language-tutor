@@ -77,7 +77,7 @@ La navegación vigente es:
 - Los temas se agrupan bajo su unidad y llevan un icono de categoría: Gramática, Vocabulario o Expresiones.
 - Solo una unidad puede estar expandida a la vez. Al abrir otra, la anterior se colapsa. Tocar la unidad abierta la colapsa.
 - La lista conserva las ramas abiertas, sin tarjetas altas ni conectores duplicados. Las unidades tienen un acento azul y una línea/borde lateral; los temas mantienen sangría e icono de categoría.
-- El encabezado de Teoría permanece fijo al desplazarse por la lista. La etapa y las unidades se desplazan normalmente.
+- El encabezado de Teoría permanece fijo al desplazarse por la lista. El nivel y las unidades se desplazan normalmente.
 - El título de sección mantiene un formato único en todas sus ubicaciones: Teoría en la jerarquía, Teoría dentro del detalle y Estadísticas. Alinear tamaño (24 px), peso, color, interlineado, espaciado y centrado; el cambio a detalle no debe reducir ni alterar visualmente el título.
 - Los títulos de etapa, unidad y tema mantienen una jerarquía tipográfica consistente; las filas son compactas, legibles y con área táctil adecuada.
 
@@ -141,7 +141,7 @@ Unidad 1 debe permanecer intacta durante cambios limitados a Unidad 2. Las Unida
 
 ## 6. Estética general
 
-- La paleta predeterminada es «Naranjo». La paleta «Verde» se conserva como alternativa seleccionable desde el icono de paleta situado arriba a la derecha, inmediatamente a la izquierda del audio en el encabezado global y en el detalle de Teoría. El selector es compacto y la selección persiste al recargar.
+- La paleta predeterminada es «Naranjo». Las paletas «Naranjo», «Verde» y «Azul» se seleccionan desde el icono de paleta situado inmediatamente a la izquierda del audio, tanto en la cabecera global como en el detalle de Teoría. El selector es compacto y la selección persiste al recargar.
 - Apariencia «Naranjo»: título y acciones principales **#A85C24**; tema **#B66A32**; fondo **#FBF7F2**; italiano pronunciable **#B66A32**; estado activo **#F5E6D8**; texto general **#3F332B**; encabezados de tabla **#F1E1D2** con texto **#70421F**. Las tablas de ejemplos usan acento lateral **#D18A38** y alternancia suave **#FFF8F0**.
 - Apariencia «Verde»: título **#245F59**; tema **#39877A**; fondo **#EAF3F0**; italiano pronunciable **#B66A32**; estado activo **#DCECE7**; texto general **#263B38**.
 - Apariencia «Azul»: título y acciones principales **#315B85**; tema **#315B85**; fondo **#F3F5F8**; italiano pronunciable **#286DA9**; estado activo **#E0EDF9**; texto general **#172B4D**. Se recupera como tercera opción y no sustituye Naranjo ni Verde.
@@ -300,3 +300,9 @@ Estos módulos permanecen temporalmente inaccesibles desde la navegación y en e
 - La jerarquía visible y documental es siempre **Nivel → Unidad → Tema**. No usar «subtema» en etiquetas, rutas, contadores, ayudas ni documentación vigente.
 - La ruta dentro de cada tema muestra el nivel y la unidad numerada al inicio del segmento de unidad.
 - Los iconos de categoría tienen colores semánticos constantes en el árbol y el detalle: ABC con a azul, b naranja y c verde; libro con azul medio; globos de diálogo con violeta. No aplicar filtros monocromáticos o escala de grises a estos iconos.
+
+
+### Nomenclatura e iconos de categoría (03-12-2026)
+- La jerarquía visible y documental es siempre **Nivel → Unidad → Tema**. No usar «subtema» en etiquetas, rutas, contadores, ayudas ni documentación vigente.
+- La ruta del detalle identifica el nivel y muestra el número de unidad al comienzo del segmento de unidad.
+- Los iconos mantienen colores semánticos constantes en el árbol y el detalle: ABC con a azul, b naranja y c verde; libro azul medio; globos de diálogo violeta. No aplicar filtros monocromáticos o escala de grises.
