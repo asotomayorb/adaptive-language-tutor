@@ -2231,13 +2231,13 @@ function renderItalianAppliedTopic(category, index, locale) {
   if (category === "Gramática" && index === 3) {
     const presentRows = [
       '<tr><th rowspan="2">Pronombre</th><th colspan="3">Terminaciones</th></tr>',
-      '<tr><th>-are</th><th>-ere</th><th>-ire</th></tr>',
+      '<tr><th>-are</th><th class="theory-ending-separator">-ere</th><th class="theory-ending-separator">-ire</th></tr>',
       '<tr><td>' + renderSpokenVariants("io") + '</td><td colspan="3">' + renderSpokenVariants("-o") + '</td></tr>',
       '<tr><td>' + renderSpokenVariants("tu") + '</td><td colspan="3">' + renderSpokenVariants("-i") + '</td></tr>',
-      '<tr><td>' + renderSpokenVariants("lui / lei") + '</td><td>' + renderSpokenVariants("-a") + '</td><td colspan="2">' + renderSpokenVariants("-e") + '</td></tr>',
+      '<tr><td>' + renderSpokenVariants("lui / lei") + '</td><td>' + renderSpokenVariants("-a") + '</td><td colspan="2" class="theory-ending-separator">' + renderSpokenVariants("-e") + '</td></tr>',
       '<tr><td>' + renderSpokenVariants("noi") + '</td><td colspan="3">' + renderSpokenVariants("-iamo") + '</td></tr>',
-      '<tr><td>' + renderSpokenVariants("voi") + '</td><td>' + renderSpokenVariants("-ate") + '</td><td>' + renderSpokenVariants("-ete") + '</td><td>' + renderSpokenVariants("-ite") + '</td></tr>',
-      '<tr><td>' + renderSpokenVariants("loro") + '</td><td>' + renderSpokenVariants("-ano") + '</td><td colspan="2">' + renderSpokenVariants("-ono") + '</td></tr>'
+      '<tr><td>' + renderSpokenVariants("voi") + '</td><td>' + renderSpokenVariants("-ate") + '</td><td class="theory-ending-separator">' + renderSpokenVariants("-ete") + '</td><td class="theory-ending-separator">' + renderSpokenVariants("-ite") + '</td></tr>',
+      '<tr><td>' + renderSpokenVariants("loro") + '</td><td>' + renderSpokenVariants("-ano") + '</td><td colspan="2" class="theory-ending-separator">' + renderSpokenVariants("-ono") + '</td></tr>'
     ];
     const appliedExamples = [
       ["parlare → io parlo","Yo hablo."],
