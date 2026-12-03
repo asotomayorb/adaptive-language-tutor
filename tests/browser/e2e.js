@@ -418,6 +418,10 @@ try {
     assert.ok(await body.locator("table").count()>0,"each Unit 3 topic should include a reference table");
     assert.equal(await body.locator(".speak-button").count(),0,"no Play or speaker buttons should appear in Unit 3");
     const content=(await body.innerText()).replace(/\s+/g," ");
+    const examplesTables=body.locator("table.theory-examples-table");
+    assert.ok(await examplesTables.count()<=1,"each subtopic should consolidate its examples into one bilingual table");
+    const exampleHeadings=(await body.locator("h3").allInnerTexts()).map(value=>value.trim());
+    assert.equal(exampleHeadings.some(value=>/^Ejemplos de\b/i.test(value)),false,"example sections should use the concise title Ejemplos");
 
     if(check.title==="Presente habitual") {
       const presentTable=body.locator("table.theory-present-endings-table");
@@ -443,17 +447,13 @@ try {
       const presentHeader=await presentTable.locator("thead th").first().evaluate(el=>({size:getComputedStyle(el).fontSize,weight:getComputedStyle(el).fontWeight,spacing:getComputedStyle(el).letterSpacing,transform:getComputedStyle(el).textTransform}));
       const commonHeader=await body.locator("table.theory-pronoun-table:not(.theory-present-endings-table) thead th").first().evaluate(el=>({size:getComputedStyle(el).fontSize,weight:getComputedStyle(el).fontWeight,spacing:getComputedStyle(el).letterSpacing,transform:getComputedStyle(el).textTransform}));
       assert.deepEqual(presentHeader,commonHeader,"present header typography should match the other tables");
-      assert.equal(await body.locator(".theory-conjugation-examples").evaluate(el=>getComputedStyle(el).backgroundColor),"rgba(0, 0, 0, 0)","examples should not sit inside a tinted card");
-      assert.equal(await body.locator(".theory-conjugation-examples").evaluate(el=>getComputedStyle(el).padding),"0px","examples wrapper should not add card padding");
-
-
       const separatorStyle=await presentTable.locator(".theory-ending-separator").first().evaluate(el=>getComputedStyle(el).borderLeftWidth);
       assert.equal(separatorStyle,"1px","Option A should use a single fine vertical separator");
 
       assert.equal(await presentTable.locator("tbody tr td:first-child .theory-target-tap").count(),7,"all person labels, including both forms of lui/lei, should remain individually pronounceable");
-      const applied=body.locator(".theory-conjugation-examples table.theory-examples-table");
-      assert.equal(await applied.count(),1,"applied examples should use the established Italian/Spanish table format");
-      assert.equal(await applied.locator("tbody tr").count(),6,"six applied examples should appear as table rows");
+      const applied=body.locator("table.theory-examples-table");
+      assert.equal(await applied.count(),1,"all present-tense examples should use one established Italian/Spanish table");
+      assert.equal(await applied.locator("tbody tr").count(),9,"the present examples table should combine conjugation and routine examples");
       assert.deepEqual((await applied.locator("thead th").allInnerTexts()).map(value=>value.trim().toLowerCase()),["italiano","español"],"applied examples should preserve the standard bilingual table headings");
       assert.ok((await applied.innerText()).replace(/\s+/g," ").includes("parlare → io parlo"),"examples should demonstrate infinitive-to-conjugated-form application");
       assert.equal(await applied.locator(".theory-target-tap").count(),13,"each Italian example fragment should remain independently pronounceable");
@@ -465,6 +465,10 @@ try {
       assert.equal(await conjugation.count(),1,"Avere should have a dedicated present-tense conjugation table");
       assert.deepEqual(await conjugation.locator("tbody tr").evaluateAll(rows=>rows.map(row=>row.cells[1].innerText.trim())),["ho","hai","ha","ha","abbiamo","avete","hanno"],"Avere conjugation should include informal and formal third person");
       assert.ok(content.includes("passato prossimo"),"Avere should be cross-referenced as an auxiliary in the past tense");
+      assert.equal(await examplesTables.count(),1,"Avere examples should be presented in one table");
+      assert.equal((await body.locator("h3").allInnerTexts()).some(value=>value.trim()==="Ejemplos"),true,"Avere examples should use the title Ejemplos");
+      const avereBodySizes=await conjugation.locator("tbody td, tbody td *").evaluateAll(nodes=>nodes.map(el=>getComputedStyle(el).fontSize));
+      assert.ok(avereBodySizes.length>0 && avereBodySizes.every(size=>size==="15px"),"Avere conjugation table body should use the same 15px size as Articles and Adjectives");
     }
     if(check.title==="Fare y andare: verbos frecuentes") {
       const conjugation=body.locator("table.theory-verb-conjugation-table");
@@ -496,8 +500,9 @@ try {
       assert.deepEqual((await futureTable.locator("thead th").allInnerTexts()).map(value=>value.trim().toLowerCase()),["pronombre","terminación"],"future table should identify pronoun and shared ending");
       assert.equal(await futureTable.locator("tbody tr").count(),6,"future table should contain the six grammatical persons");
       assert.deepEqual(await futureTable.locator("tbody tr").evaluateAll(rows=>rows.map(row=>row.cells[1].innerText.trim())),["-ò","-ai","-à","-emo","-ete","-anno"],"future endings should be listed once per person");
-      const futureExamples=body.locator(".theory-future-examples table.theory-examples-table");      assert.equal(await futureExamples.count(),1,"future applied examples should use the established Italian/Spanish table format");
-      assert.equal(await futureExamples.locator("tbody tr").count(),6,"six future application examples should appear as table rows");
+      const futureExamples=body.locator("table.theory-examples-table");
+      assert.equal(await futureExamples.count(),1,"all future examples should use one established Italian/Spanish table");
+      assert.equal(await futureExamples.locator("tbody tr").count(),9,"the future table should combine conjugation and contextual examples");
       assert.deepEqual((await futureExamples.locator("thead th").allInnerTexts()).map(value=>value.trim().toLowerCase()),["italiano","español"],"future examples should preserve the standard bilingual table headings");
       assert.ok((await futureExamples.innerText()).replace(/\s+/g," ").includes("parlare → io parlerò"),"future examples should show the infinitive-to-conjugated-form transformation");
       assert.equal(await futureExamples.locator(".theory-target-tap").count(),13,"each future example fragment should remain independently pronounceable");
