@@ -505,3 +505,11 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 - CI Tests (`npm run check` + `npm test`) aprobados en [47185428695](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47185428695); Browser E2E aprobado en [47185428653](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47185428653), ambos para el commit `073edbe02aee82b8a82afd6d5d52997e2989b62e`.
 - Render Preview LIVE: deploy `dep-dc8s5md11dhc73etf6ug`, mismo commit. Sin cambios de variables, dependencias ni comandos build/start.
 - Estado: [COMPLETADO: paleta e iconos implementados, CI/E2E aprobados y Render LIVE; revisión visual humana Android pendiente].
+
+
+## 03-12-2026 — Gradiente azul en encabezados e iconos de categorías
+- Checkpoint fijado por autorización del usuario: `checkpoint/palette-and-table-refinement-2026-12-01` apunta al HEAD anterior a esta iteración, `3aeac32dca74aea3bc8a3741eb8850d28a6159dc`. Se conserva como respaldo; la rama funcional sigue siendo única.
+- Solicitud: aplicar gradiente monocolor azul claro-oscuro a encabezados de tablas en Por defecto y consolidar un esquema de iconos distinto por categoría: ABC azul/naranja/verde, libro rojo y diálogo café.
+- Implementación: los encabezados de tablas Por defecto usan gradientes azules por columna; el mismo esquema de categorías se fuerza en árbol y detalle.
+- Archivos: `src/theory-polish.css`, `tests/browser/e2e.js`, `PRODUCT_SPEC.md`, `HUMAN_TEST_PLAN.md`, `PROJECT_STATUS.md` y `README.md`.
+- Estado: [PENDIENTE: ejecutar CI/E2E, confirmar Render LIVE y revisión visual Android].
