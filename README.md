@@ -218,3 +218,13 @@ Un checkpoint es un punto de respaldo concreto, no una rama de trabajo. La refer
 - Archivos modificados: `src/theory-polish.css`, `index.html`, `README.md`. La prueba E2E existente ya verifica fondo sólido, `background-image:none` y texto oscuro.
 - Validación: código enviado a la rama funcional; CI, despliegue LIVE y comprobación visual en Android quedan pendientes. No afirmar que el gradiente está corregido en producción hasta verificar el nuevo despliegue.
 - Estado: **[PENDIENTE: CI, Render LIVE y comprobación visual humana]**.
+
+
+## 03-12-2026 — Azul de fondo y texto en encabezados de tabla
+- Solicitud: una vez eliminado el gradiente, aplicar azul al fondo de cada celda de encabezado y un azul más oscuro al texto.
+- Implementación: fondo uniforme azul medio-claro `#A9C7E5` y texto azul oscuro `#12365A`; se mantiene `background-image:none` y la regla final de alta precedencia para todas las tablas de Teoría en «Por defecto».
+- Caché: hoja `src/theory-polish.css` versionada como `20261203-blue-cells-v3`.
+- Pruebas: `tests/browser/e2e.js` actualizado para exigir los nuevos colores y ausencia de gradiente.
+- Archivos modificados: `src/theory-polish.css`, `index.html`, `tests/browser/e2e.js`, `README.md`.
+- Validación: cambios enviados a GitHub; CI, Render LIVE y revisión visual Android pendientes.
+- Estado: **[PENDIENTE: CI, despliegue Render y verificación visual humana]**.
