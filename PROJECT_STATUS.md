@@ -1,9 +1,21 @@
 # Estado operativo del proyecto — Adaptive Language Tutor
 
-**Fecha de auditoría:** 27-11-2026  
+## Estado actual verificado (03-12-2026)
+- Rama funcional única: `feature/mobile-bottom-navigation`.
+- Checkpoint guardado por solicitud del usuario antes de esta iteración: referencia `checkpoint/palette-and-table-refinement-2026-12-01`, commit `c496af6985659b9e301e430064fd5d8590d5329d`. Se conserva sin sobrescribirlo con los cambios posteriores.
+- Teoría: todos los subtemas desarrollados usan el contenedor común, introducción, secciones de referencia, jerarquía tipográfica y reglas de tablas. Unidades 1–3 conservan sus contenidos; Unidades 4–6 siguen sin cuerpos didácticos.
+- Paleta principal restaurada como «Naranjo» en toda la aplicación; «Verde» continúa como alternativa persistente. Las tablas de ejemplos comparten acento lateral naranjo y alternancia suave; las tablas de referencia mantienen su formato común.
+- Validación para el código/pruebas `e7849c4e3bb7d6b66a422991c0a6fef8e6f07d18`: Tests aprobados [47135253390](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47135253390) y Browser E2E aprobado [47135253566](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47135253566).
+- Render Preview: interfaz Naranjo LIVE en deploy `dep-dc8oc8tpu2hs73dqt5gg`, commit `3749ffa9edaca0aedbfd5b6821dd9aa3c7d05b96`. El último commit de pruebas posterior no altera la interfaz; README y este documento volverán a desplegarse por auto-deploy.
+- No se modificaron dependencias, variables de entorno ni comandos de build/start (`npm install` / `npm start`).
+- Pendiente: revisión visual y táctil humana en Android de la estructura común, tablas y ambas paletas. CI/E2E no sustituye esta comprobación.
+- Las entradas históricas siguientes documentan iteraciones anteriores; para el estado vigente prevalece este resumen y el HEAD real.
+
+
+**Fecha de auditoría:** 03-12-2026  
 **Repositorio:** https://github.com/asotomayorb/adaptive-language-tutor  
 **Rama de desarrollo:** `feature/mobile-bottom-navigation`  
-**Rama de checkpoints:** `recovery/intermediate-theory-content` — conservar siempre.  
+**Referencia de checkpoint vigente:** `checkpoint/palette-and-table-refinement-2026-12-01`.  
 **Workspace Render:** My Workspace (`tea-dbus0u5g1s2s73coteeg`).  
 **Servicio Preview:** `adaptive-language-tutor-preview-5b3d` (`srv-dbus3hnf3r2c739j9ir0`).  
 **URL:** https://adaptive-language-tutor-preview-5b3d.onrender.com/
