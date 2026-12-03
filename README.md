@@ -10,7 +10,7 @@ Documentos operativos: [especificación de producto](PRODUCT_SPEC.md), [estado t
 - **Checkpoint anterior conservado:** `checkpoint/palette-and-table-refinement-2026-12-01`, commit `c496af6985659b9e301e430064fd5d8590d5329d`. No sobrescribirlo sin autorización.
 - **Jerarquía de Teoría:** **Nivel → Unidad → Tema**. La nomenclatura vigente es «tema»; no usar «subtema» en la interfaz.
 - **Contenido:** Unidades 1–3 desarrolladas; Unidades 4–6 mantienen títulos y jerarquía, pero sus cuerpos didácticos siguen vacíos.
-- **Paletas:** Naranjo (inicial), Verde y Azul. Las tres están disponibles desde el selector y su elección persiste al recargar.
+- **Paletas:** Por defecto (azul monocolor, inicial), Naranjo, Verde y Azul. Las cuatro están disponibles desde el selector y su elección persiste al recargar.
 - **Preview Render:** [adaptive-language-tutor-preview-5b3d.onrender.com](https://adaptive-language-tutor-preview-5b3d.onrender.com/). Servicio `srv-dbus3hnf3r2c739j9ir0`. [Dashboard Render](https://dashboard.render.com/web/srv-dbus3hnf3r2c739j9ir0).
 - **Validación del código:** `npm run check` + `npm test` aprobados [47149510358](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47149510358); Browser E2E aprobado [47149508690](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47149508690), ambos para el código `b6fb97771a5a8c71b12bad780301d9d331a15634`. Los commits posteriores actualizaron solo documentación y vuelven a ejecutar CI.
 
@@ -33,8 +33,8 @@ La navegación sigue estrictamente:
 Los colores semánticos son constantes en el árbol y en el detalle:
 
 - **Vocabulario:** letras a azul, b naranja y c verde.
-- **Gramática:** icono de libro azul medio.
-- **Expresiones:** globos de diálogo violetas.
+- **Gramática:** icono SVG de libro rojo.
+- **Expresiones:** globos de diálogo SVG color café.
 
 No aplicar filtros monocromáticos ni escala de grises a estos iconos.
 
@@ -67,15 +67,30 @@ Los tamaños se mantienen iguales en móvil y escritorio.
 - Ajustar texto entre palabras completas. No cortar, dividir, guionar ni desbordar palabras.
 - Usar scroll horizontal solo en el contenedor de la tabla cuando una etiqueta indivisible supere el ancho disponible; nunca desplazar horizontalmente la página.
 - Padding de todas las celdas: **8 px por lado**. Márgenes de tabla: **3,5 px arriba y 6 px abajo**.
-- Encabezados comunes: fondo `#F1E1D2`, texto `#70421F`.
+- Encabezados comunes en Naranjo, Verde y Azul: fondo `#F1E1D2`, texto `#70421F`; Por defecto usa encabezados azules `#DCE8F5` / `#24476A`.
 - Tablas normales de referencia sin acento lateral de ejemplos.
-- Todas las tablas de ejemplos usan acento lateral naranjo de **4 px** y alternancia suave `#FFF8F0`.
+- Las tablas de ejemplos usan acento lateral de **4 px** y alternancia suave; en Por defecto el acento y las filas alternas usan tonos azules.
 - Passato prossimo: tabla de ejemplos solo con Italiano / Español, sin columna «Uso».
 - No alterar contenido pedagógico cuando la tarea sea exclusivamente visual.
 
 ## 4. Paletas de color
 
-El selector ofrece las tres opciones siguientes. Naranjo es la selección inicial para usuarios sin preferencia guardada.
+El selector ofrece cuatro opciones en este orden: Por defecto, Naranjo, Verde y Azul. Por defecto es la selección inicial para usuarios sin preferencia guardada y usa una paleta azul monocolor.
+
+### Por defecto (azul monocolor)
+
+| Función | Color |
+|---|---|
+| Títulos principales y nivel del árbol | Azul oscuro `#24476A` |
+| Unidades y títulos secundarios | Azul medio `#315F8C` |
+| Fondo general | `#F3F6FA` |
+| Estado activo y unidad expandida | `#DCE8F5` |
+| Texto general | `#1D3048` |
+| Encabezados de tablas | `#DCE8F5` con texto `#24476A` |
+| Filas alternas de ejemplos | `#F0F5FA` |
+| Acento de ejemplos | `#6688AD` |
+
+La paleta usa únicamente tonos azules, con contraste más oscuro para el título del nivel y tonos más claros para unidades, tablas y estados activos.
 
 ### Naranjo
 
@@ -125,9 +140,9 @@ El control de paleta está inmediatamente a la izquierda del audio, tanto en la 
 
 | Archivo | Responsabilidad |
 |---|---|
-| `index.html` | Pantallas, navegación, selector de tres paletas y etiquetas accesibles |
+| `index.html` | Pantallas, navegación, selector de cuatro paletas y etiquetas accesibles |
 | `src/app.js` | Contenido italiano, jerarquía, rutas, renderizado de temas e iconos |
-| `src/styles.css` | Estilos generales, navegación y las tres paletas |
+| `src/styles.css` | Estilos generales, navegación y las cuatro paletas |
 | `src/theory-polish.css` | Tipografía, tablas e iconos de categorías |
 | `src/theory-polish.js` | Ajustes de presentación de Teoría |
 | `tests/browser/e2e.js` | Navegación, temas, rutas, iconos, tablas, paletas y pronunciación |
@@ -162,3 +177,12 @@ Render usa auto-deploy desde `feature/mobile-bottom-navigation`. No se requieren
 ## 8. Checkpoints
 
 Un checkpoint es un punto de respaldo concreto, no una rama de trabajo. Se conserva la referencia `checkpoint/palette-and-table-refinement-2026-12-01`; no sobrescribirla ni eliminarla sin autorización. La rama funcional sigue siendo únicamente `feature/mobile-bottom-navigation`.
+
+
+## 03-12-2026 — Paleta Por defecto azul monocolor e iconos de categorías
+- Solicitud: conservar Azul, Naranjo y Verde; añadir al principio del selector «Por defecto» en azul monocolor y cambiar el libro SVG a rojo y los globos de diálogo a café.
+- Implementación: Por defecto queda como selección inicial para usuarios sin preferencia; Naranjo, Verde y Azul se conservan. La nueva paleta usa azules tonales en jerarquía, encabezados/filas de tablas, estados activos y títulos; el nivel del árbol usa azul oscuro con texto blanco legible. Los iconos SVG de Gramática y Expresiones usan rojo y café; ABC mantiene sus letras multicolor.
+- Archivos: `index.html`, `src/app.js`, `src/styles.css`, `src/theory-polish.css`, `tests/browser/e2e.js`, `PRODUCT_SPEC.md`, `HUMAN_TEST_PLAN.md`, `PROJECT_STATUS.md` y `README.md`.
+- Tests: `npm run check` y `npm test` aprobados en [47185428695](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47185428695); Browser E2E aprobado en [47185428653](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47185428653), ambos para el commit de código `073edbe02aee82b8a82afd6d5d52997e2989b62e`.
+- Render Preview LIVE: deploy `dep-dc8s5md11dhc73etf6ug`, mismo commit de código. Auto-deploy habilitado; esta actualización documental también generará un deploy sin cambios de aplicación. Sin cambios de variables de entorno, dependencias ni comandos build/start.
+- Estado: [COMPLETADO: paleta e iconos implementados, CI/E2E aprobados y Render LIVE; revisión visual humana Android pendiente].
