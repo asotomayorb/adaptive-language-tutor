@@ -1969,7 +1969,7 @@ function applyColorTheme(theme, persist = false) {
     button.classList.toggle("selected", button.dataset.colorThemeChoice === selectedTheme);
     button.setAttribute("aria-pressed", String(button.dataset.colorThemeChoice === selectedTheme));
   });
-  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", selectedTheme === "verde" ? "#EAF3F0" : "#f3f5f8");
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", selectedTheme === "verde" ? "#EAF3F0" : "#FBF7F2");
   if (persist) {
     try { localStorage.setItem(colorThemeStorageKey, selectedTheme); } catch {}
   }
