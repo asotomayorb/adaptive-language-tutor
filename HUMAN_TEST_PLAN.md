@@ -463,3 +463,12 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 - Confirmar que replica la jerarquía de Por defecto en espectro naranja: títulos/nivel oscuros, unidades medios y estados activos/fondos de tablas claros.
 - Verificar que el Naranjo original, Verde, Azul y la selección inicial Por defecto no cambian; la nueva elección debe persistir al recargar.
 - Abrir temas de Vocabulario, Gramática y Expresiones: ABC conserva letras azul/naranja/verde; libro SVG rojo y globos SVG café, sin filtros monocromáticos.
+
+
+## Revisión de paletas y jerarquía del menú (04-12-2026)
+- [ ] Abrir el selector y confirmar que solo existen Por defecto, Verde y Azul, en ese orden; no deben aparecer Naranjo ni Naranjo monocolor.
+- [ ] En cada paleta, comparar el título de sección, la celda del nivel y las celdas de unidad: sección/nivel deben usar el tono más oscuro; la celda del nivel debe tener fondo oscuro y texto blanco; unidad debe tener fondo claro, número/flecha oscuros y título en tono medio.
+- [ ] Expandir una unidad y comprobar que los temas conservan el tono medio de la paleta, sin fondo de tarjeta propio; hover debe ser más claro que la unidad.
+- [ ] Comparar los mismos roles cromáticos entre Por defecto, Verde y Azul; la jerarquía semántica no debe cambiar al cambiar de paleta.
+- [ ] Confirmar que los iconos ABC siguen azul/naranja/verde, el libro SVG rojo y los globos SVG café.
+- [ ] Confirmar que una preferencia antigua guardada como Naranjo o Naranjo monocolor se convierte a Por defecto tras cargar la aplicación.
