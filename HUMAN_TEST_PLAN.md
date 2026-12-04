@@ -442,29 +442,6 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 - [ ] Comprobar que las reglas necesarias (terminaciones, elección del auxiliar y concordancia) siguen presentes y se entienden.
 
 
-## Revisión transversal de Teoría y paleta Naranjo (03-12-2026)
-- Recorrer todos los temas desarrollados de Unidades 1–3 y confirmar en cada uno: una introducción, secciones de referencia agrupadas, títulos internos uniformes, ejemplos bajo el título «Ejemplos» cuando correspondan y ausencia de contenedores/estilos excepcionales.
-- Confirmar la jerarquía común: título de sección 24 px, título de tema 22 px, títulos internos 17 px, introducciones/reglas/listas/celdas 15 px y encabezados de tablas 14 px.
-- Revisar que las tablas distribuyan columnas según el contenido, no corten palabras, mantengan padding de 8 px y usen scroll horizontal solo como último recurso.
-- Revisar todas las tablas de ejemplos: acento lateral naranjo de 4 px y alternancia suave de filas; tablas de referencia sin ese acento.
-- Confirmar que Naranjo es la paleta inicial y colorea cabeceras, jerarquía, navegación, acciones e italiano pronunciable. Cambiar a Verde, recargar y comprobar persistencia; volver a Naranjo.
-- Verificar que los controles de paleta permanezcan en la misma posición respecto del audio tanto en la cabecera general como en el detalle.
-
-
-## Verificación de cuatro paletas, jerarquía y categorías (03-12-2026)
-- Abrir el selector de colores y comprobar las cinco opciones en este orden: Por defecto, Naranjo monocolor, Naranjo, Verde y Azul. Por defecto debe ser la selección inicial de perfiles sin preferencia y persistir tras recargar.
-- En Por defecto comprobar azul monocolor, título de nivel en azul oscuro legible, unidades y estados activos en azules más claros, y encabezados de tablas con gradiente azul claro-oscuro. En Azul comprobar que se conserva la paleta azul anterior. Confirmar que Naranjo y Verde conservan sus colores anteriores.
-- Confirmar que la jerarquía visible se lee Nivel → Unidad → Tema, sin la nomenclatura anterior en títulos, contador o accesibilidad.
-- Abrir un tema de cada categoría y comprobar en árbol y detalle: ABC muestra a azul (#2F6E9E), b naranja (#D97736), c verde (#2E8B65); Gramática muestra el libro SVG rojo (#C62828); Expresiones muestra globos SVG café (#795548). Confirmar que cada categoría se distingue visualmente de la anterior.
-- Confirmar que la ruta del detalle muestra el nivel y, al comienzo del segmento de unidad, su número: «Nivel A1 > Unidad 2 · Datos personales y entorno».
-
-
-### Naranjo monocolor
-- Confirmar que replica la jerarquía de Por defecto en espectro naranja: títulos/nivel oscuros, unidades medios y estados activos/fondos de tablas claros.
-- Verificar que el Naranjo original, Verde, Azul y la selección inicial Por defecto no cambian; la nueva elección debe persistir al recargar.
-- Abrir temas de Vocabulario, Gramática y Expresiones: ABC conserva letras azul/naranja/verde; libro SVG rojo y globos SVG café, sin filtros monocromáticos.
-
-
 ## Revisión de paletas y jerarquía del menú (04-12-2026)
 - [ ] Abrir el selector y confirmar que solo existen Por defecto, Verde y Azul, en ese orden; no deben aparecer Naranjo ni Naranjo monocolor.
 - [ ] En cada paleta, comparar el título de sección, la celda del nivel y las celdas de unidad: sección/nivel deben usar el tono más oscuro; la celda del nivel debe tener fondo oscuro y texto blanco; unidad debe tener fondo claro, número/flecha oscuros y título en tono medio.
