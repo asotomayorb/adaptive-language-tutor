@@ -696,6 +696,7 @@ try {
   const vocabularyIconLetters=page.locator("#theory-category .theory-category-icon--vocabulary .abc-letter");
   assert.equal(await vocabularyIconLetters.count(),3,"vocabulary detail icon should show all three ABC letters");
   assert.deepEqual(await vocabularyIconLetters.evaluateAll(nodes=>nodes.map(el=>getComputedStyle(el).color)),["rgb(47, 110, 158)","rgb(217, 119, 54)","rgb(46, 139, 101)"],"ABC detail letters should use blue, orange and green respectively");
+  assert.deepEqual(await vocabularyIconLetters.evaluateAll(nodes=>nodes.map(el=>getComputedStyle(el).webkitTextFillColor)),["rgb(47, 110, 158)","rgb(217, 119, 54)","rgb(46, 139, 101)"],"ABC detail letters should visibly retain blue, orange and green text fill");
    assert.ok(await page.locator("#theory-tree .theory-tree-category-icon svg").count() > 0, "category rows should use line icons rather than the former text glyphs");
   assert.equal(await page.locator("#theory-detail .back-control").count(), 1, "detail should contain exactly one back arrow");
   // Use a developed Unit 1 topic for pronunciation interaction; Units 1–3 share the same tap-to-speak model.
