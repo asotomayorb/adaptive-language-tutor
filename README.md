@@ -258,3 +258,13 @@ Un checkpoint es un punto de respaldo concreto, no una rama de trabajo. La refer
 - Commits de código: CSS `1b26daf35fe4e71b1e17c46acf2714bce7692558`, E2E `9c2d283189674ebe51aeae8ff62e0f52fd1c8ff4`, caché `0cec2617ee9358c658e84e77e9fa1a37dc57bada`.
 - Render Preview: deploy de CSS `dep-dc9a0ke8bjmc738ldq6g` en actualización y deploy del commit de caché `dep-dc9a0ktpioos73bf97dg` en cola al registrar esta bitácora. CI/E2E no muestran ejecuciones para estos commits; revisión visual Android pendiente. Sin cambios de variables de entorno, dependencias ni comandos build/start.
 - Estado: **[PENDIENTE: confirmar Render LIVE, ejecutar CI/Browser E2E y revisar visualmente en Android]**.
+
+
+## 04-12-2026 — Corrección de celdas de terminaciones en Por defecto
+- Incidencia: el relleno azul claro no se veía en las celdas de terminaciones de presente y futuro. La cascada contenía reglas posteriores/específicas que mantenían fondos anteriores; en presente incluso había quedado asignado el tono naranja `#F5E6D8` bajo el tema `default`.
+- Corrección: se reemplazó el override genérico por selectores explícitos y de mayor especificidad sobre las tablas dentro de `.theory-table-scroll`. Las celdas de contenido de terminaciones en presente y futuro usan ahora `#EAF2FA`, azul claro de la paleta Por defecto. Los encabezados y las demás tablas no se modifican. Se incrementó la versión CSS a `20261204-ending-cells-blue-v7`.
+- Regresión E2E: verifica el color calculado `rgb(234, 242, 250)` en las celdas de ambas tablas.
+- Archivos modificados: `src/theory-polish.css`, `tests/browser/e2e.js`, `index.html`, `README.md`.
+- Commits: CSS `927b653fd61cca2d308489b781814ec91f3bdabb`, E2E `c77251dd129c9d1497098f0de0f215abe038b0c8`, versión de caché `2bfc743f9e51f6ce2d41c36e4b565bbcee79033f`.
+- CI: Tests run `47324524155` y Browser E2E `47324524201`, ambos en ejecución al registrar esta nota. Render Preview deploy `dep-dc9a4h3sb24c73e1vjm0` en cola. Sin cambios de variables de entorno, dependencias ni comandos build/start.
+- Estado: **[PENDIENTE: CI/E2E, Render LIVE y comprobación visual en Android]**.
