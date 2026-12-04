@@ -141,7 +141,9 @@ Unidad 1 debe permanecer intacta durante cambios limitados a Unidad 2. Las Unida
 
 ## 6. Estética general
 
-- El selector ofrece cuatro paletas, en este orden: «Por defecto», «Naranjo», «Verde» y «Azul». «Por defecto» es la selección inicial para usuarios sin preferencia guardada y usa una paleta azul monocolor. La selección persiste al recargar.
+- El selector ofrece cinco paletas, en este orden: «Por defecto», «Naranjo monocolor», «Naranjo», «Verde» y «Azul». «Por defecto» es la selección inicial para usuarios sin preferencia guardada y usa una paleta azul monocolor. La selección persiste al recargar.
+- «Naranjo monocolor» replica la jerarquía de Por defecto en tonos naranjas: título/nivel en naranja oscuro (#743D19), unidades en naranja medio (#A85C24), estados activos en naranja claro (#F5E6D8), fondos y bordes cálidos, y encabezados/celdas de terminaciones en tonos naranja claros. No modifica el Naranjo original.
+- Los iconos semánticos quedan excluidos de la transformación cromática: ABC mantiene a azul (#2F6E9E), b naranja (#D97736), c verde (#2E8B65); libro SVG rojo (#C62828) y globos SVG café (#795548).
 - Apariencia «Naranjo»: título y acciones principales **#A85C24**; tema **#B66A32**; fondo **#FBF7F2**; italiano pronunciable **#B66A32**; estado activo **#F5E6D8**; texto general **#3F332B**; encabezados de tabla **#F1E1D2** con texto **#70421F**. Las tablas de ejemplos usan acento lateral **#D18A38** y alternancia suave **#FFF8F0**.
 - Apariencia «Verde»: título **#245F59**; tema **#39877A**; fondo **#EAF3F0**; italiano pronunciable **#B66A32**; estado activo **#DCECE7**; texto general **#263B38**.
 - Apariencia «Azul»: título y acciones principales **#315B85**; tema **#315B85**; fondo **#F3F5F8**; italiano pronunciable **#286DA9**; estado activo **#E0EDF9**; texto general **#172B4D**. Se conserva como opción adicional.
