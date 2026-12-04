@@ -101,8 +101,10 @@ Ambas paletas conservan los mismos roles semánticos: título de sección y nive
 
 | Elemento | Color |
 |---|---|
-| Fondo del título de nivel | Igual al fondo de pantalla: `#EAF3F0` |
-| Texto del título de nivel | `#245F59` |
+| Fondo del título de sección «Teoría» | Igual al fondo de pantalla: `#EAF3F0` |
+| Texto del título de sección | `#245F59` |
+| Fondo de la celda del nivel | `#245F59` |
+| Texto de la celda del nivel | Blanco |
 | Fondo de unidad | `#DCECE7` |
 | Número/flecha de unidad | `#245F59` |
 | Título de unidad y tema | `#39877A` |
@@ -303,3 +305,13 @@ Un checkpoint es un punto de respaldo concreto, no una rama de trabajo. El check
 - Render Preview LIVE: deploy `dep-dc9gninb9u1s738i4qd0`, commit `c99d60258eb66a692a5e0715615391c51efe92da`. Sin cambios de variables de entorno, dependencias ni comandos build/start.
 - Revisión visual humana Android pendiente.
 - Estado: **[COMPLETADO: retiro de Azul, fondo de nivel Verde y jerarquía cromática de tablas implementados; Tests, Browser E2E y Render LIVE; revisión visual humana Android pendiente]**.
+
+
+## 04-12-2026 — Corrección de título de sección y nivel Verde
+- Solicitud: aclarar que el fondo integrado al fondo de pantalla corresponde al título de sección «Teoría»; la celda del nivel debe usar verde oscuro, replicando la jerarquía de Por defecto.
+- Corrección: título «Teoría» con fondo `#EAF3F0` y texto `#245F59`; celda «Nivel A1 · Principiante» con fondo `#245F59` y texto blanco. Unidades, temas y tablas verdes permanecen sin cambios.
+- Archivos modificados: `src/styles.css`, `index.html`, `tests/browser/e2e.js`, `PRODUCT_SPEC.md`, `HUMAN_TEST_PLAN.md`, `PROJECT_STATUS.md` y `README.md`.
+- Validación: Tests aprobados [47421961335](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47421961335); Browser E2E aprobado [47421961363](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47421961363), para el HEAD `0cabef11825a54b34b62846cb9acb7b246c8715d`.
+- Render Preview LIVE: deploy `dep-dc9ictdjp2es73fj4qt0`, commit `0cabef11825a54b34b62846cb9acb7b246c8715d`. Sin cambios de variables de entorno, dependencias ni comandos build/start.
+- Revisión visual humana Android pendiente.
+- Estado: **[COMPLETADO: separación correcta entre título de sección y celda del nivel; Tests, Browser E2E y Render LIVE; revisión visual humana Android pendiente]**.
