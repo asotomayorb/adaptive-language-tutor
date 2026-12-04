@@ -1,37 +1,317 @@
 # Adaptive Language Tutor
 
-Aplicación web de aprendizaje de idiomas con tutor conversacional de IA y modo local de respaldo.
+Aplicación mobile-first para aprender italiano desde el español mediante teoría contextual y seguimiento del aprendizaje.
 
-## Estado actual
+Documentos operativos: [especificación de producto](PRODUCT_SPEC.md), [estado técnico](PROJECT_STATUS.md) y [plan de prueba humana](HUMAN_TEST_PLAN.md).
 
-**Etapa 4 de 8: auditoría funcional y técnica en GitHub.** Gemini 3.5 Flash-Lite completó sesiones reales de 3 turnos en portugués brasileño (`pt-BR`) y francés (`fr-FR`), con 5 fragmentos de voz por idioma. Una sesión real adicional desde Chromium completó 3 turnos en francés, guardó el progreso y exportó el JSON. Tests y Browser E2E están aprobados. Se restringió el acceso a archivos públicos, se añadieron cabeceras de seguridad y se corrigieron los reintentos duplicados. Falta validar voces en dispositivos reales, completar la auditoría funcional y cerrar aspectos de seguridad antes de la prueba humana; no está listo para despliegue público.
+## 1. Estado actual
 
-**Próximo paso:** completar la cobertura de audio en todas las vistas, probar navegadores/dispositivos reales y cerrar los hallazgos de auditoría. El detalle de etapas, verificaciones y pendientes está en [PROJECT_STATUS.md](PROJECT_STATUS.md). El procedimiento de validación manual está preparado en [HUMAN_TEST_PLAN.md](HUMAN_TEST_PLAN.md).
+- **Rama funcional única:** `feature/mobile-bottom-navigation`. Aplicar los cambios directamente aquí; no crear ramas de trabajo adicionales.
+- **Checkpoint vigente recuperado:** `checkpoint/ending-cells-blue-2026-12-04`, commit `a6b6dec12dc503a4d874dcbd43806690602e3d5c`. Conserva los colores ABC del detalle y las celdas azules de terminaciones en Por defecto.
+- **Jerarquía de Teoría:** **Nivel → Unidad → Tema**. La nomenclatura vigente es «tema»; no usar «subtema» en la interfaz.
+- **Contenido:** Unidades 1–3 desarrolladas; Unidades 4–6 mantienen títulos y jerarquía, pero sus cuerpos didácticos siguen vacíos.
+- **Paletas:** Por defecto (inicial) y Verde. Azul, Naranjo y Naranjo monocolor fueron retiradas; las preferencias antiguas migran automáticamente a Por defecto.
+- **Preview Render:** [adaptive-language-tutor-preview-5b3d.onrender.com](https://adaptive-language-tutor-preview-5b3d.onrender.com/). Servicio `srv-dbus3hnf3r2c739j9ir0`. [Dashboard Render](https://dashboard.render.com/web/srv-dbus3hnf3r2c739j9ir0).
+- **Validación de esta iteración:** `npm run check` + `npm test` aprobados [47401340193](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47401340193). Browser E2E aprobado [47402237566](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47402237566), ambos para el código `c99d60258eb66a692a5e0715615391c51efe92da`.
 
-Rama de trabajo: `feature/ai-tutor-pedagogy` · [PR #2](https://github.com/asotomayorb/adaptive-language-tutor/pull/2).
+## 2. Jerarquía y navegación de Teoría
 
-## Arquitectura
+La navegación sigue estrictamente:
 
-- Frontend: `index.html`, `src/app.js`, `src/styles.css`.
-- Backend y API: `server/index.js`.
-- Adaptadores IA: `server/provider.js`.
-- Prompt y esquema: `server/prompts.js`.
-- Cliente IA: `src/core/tutor-client.js`.
-- Pedagogía, contenidos y progreso local: `src/core/`, `src/content/`.
-- Pruebas: `tests/`.
+**Nivel → Unidad → Tema**
 
-## Ejecución local
+- El encabezado del árbol identifica el nivel (por ejemplo, «Nivel A1 · Principiante»).
+- Las unidades se numeran con números arábigos; los temas no llevan numeración propia.
+- Gramática, Vocabulario y Expresiones son categorías visuales de los temas, no niveles adicionales.
+- Solo una unidad puede estar expandida a la vez.
+- Al abrir un tema, la ruta aparece en una fila propia y muestra el número al comienzo del segmento de unidad. Ejemplo: **Nivel A1 > Unidad 2 · Datos personales y entorno**. El encabezado del árbol conserva el nombre completo «Nivel A1 · Principiante».
+- El contador de posición del tema permanece al extremo derecho de la ruta.
+- El detalle conserva retorno, categoría, título del tema, contenido y navegación Anterior/Siguiente.
 
-Requiere Node.js 20.6 o superior. Copiar `.env.example` a `.env`, configurar `AI_PROVIDER`, `AI_API_KEY` y `AI_MODEL` (y `AI_BASE_URL` si corresponde), y ejecutar:
+### Iconos de categorías
+
+Los colores semánticos son constantes en el árbol y en el detalle:
+
+- **Vocabulario:** letras a azul, b naranja y c verde.
+- **Gramática:** icono SVG de libro rojo.
+- **Expresiones:** globos de diálogo SVG color café.
+
+No aplicar filtros monocromáticos ni escala de grises a estos iconos.
+
+## 3. Reglas editoriales y de presentación
+
+Todos los temas desarrollados deben compartir:
+
+1. Introducción breve, directa y sin repeticiones ni comentarios curriculares innecesarios.
+2. Reglas y explicaciones agrupadas en bloques de referencia.
+3. Ejemplos aplicados después de las reglas y bajo el título «Ejemplos».
+4. Pronunciación italiana al tocar cada palabra, frase o variante; sin botones Play ni altavoces junto al texto.
+
+### Jerarquía tipográfica global
+
+| Elemento | Tamaño |
+|---|---:|
+| Título de sección | 24 px |
+| Ruta | 12 px |
+| Categoría | 11 px |
+| Título del tema | 22 px |
+| Títulos internos y «Ejemplos» | 17 px |
+| Introducciones, explicaciones, reglas, listas y cuerpo de tablas | 15 px |
+| Encabezados de tablas | 14 px |
+
+Los tamaños se mantienen iguales en móvil y escritorio.
+
+### Tablas
+
+- Distribución automática según contenido (`table-layout: auto`); no fijar anchos porcentuales ni columnas rígidas.
+- Ajustar texto entre palabras completas. No cortar, dividir, guionar ni desbordar palabras.
+- Usar scroll horizontal solo en el contenedor de la tabla cuando una etiqueta indivisible supere el ancho disponible; nunca desplazar horizontalmente la página.
+- Padding de todas las celdas: **8 px por lado**. Márgenes de tabla: **3,5 px arriba y 6 px abajo**.
+- Encabezados Por defecto: fondo azul sólido `#A9C7E5`, texto `#12365A`. En Verde: fondo `#DCECE7`, texto `#245F59`; terminaciones destacadas de presente/futuro también usan `#DCECE7`.
+- Tablas normales de referencia sin acento lateral de ejemplos.
+- Las tablas de ejemplos usan acento lateral de **4 px** y alternancia suave; en Por defecto el acento y las filas alternas usan tonos azules.
+- Passato prossimo: tabla de ejemplos solo con Italiano / Español, sin columna «Uso».
+- No alterar contenido pedagógico cuando la tarea sea exclusivamente visual.
+
+## 4. Paletas de color
+
+El selector ofrece dos opciones en este orden: Por defecto y Verde. Por defecto es la selección inicial. Azul, Naranjo y Naranjo monocolor ya no están disponibles; cualquier preferencia guardada con esos identificadores se migra automáticamente a Por defecto.
+
+### Jerarquía del menú
+
+Ambas paletas conservan los mismos roles semánticos: título de sección y nivel en el tono principal oscuro; unidad con fondo claro, número/flecha oscuros y título en tono medio; temas en tono medio sin tarjeta de fondo propia.
+
+### Por defecto
+
+| Elemento | Color |
+|---|---|
+| Título de sección y fondo de celda del nivel | `#24476A` |
+| Texto de celda del nivel | Blanco |
+| Fondo de unidad | `#DCE8F5` |
+| Número/flecha de unidad | `#24476A` |
+| Título de unidad y tema | `#315F8C` |
+| Fondo general | `#F3F6FA` |
+| Texto general | `#1D3048` |
+| Encabezados de tablas | `#A9C7E5`, texto `#12365A` |
+| Terminaciones de presente/futuro | `#EAF2FA` |
+| Filas alternas de ejemplos | `#F0F5FA` |
+| Acento de ejemplos | `#6688AD` |
+
+### Verde
+
+| Elemento | Color |
+|---|---|
+| Fondo del título de sección «Teoría» | Igual al fondo de pantalla: `#EAF3F0` |
+| Texto del título de sección | `#245F59` |
+| Fondo de la celda del nivel | `#245F59` |
+| Texto de la celda del nivel | Blanco |
+| Fondo de unidad | `#DCECE7` |
+| Número/flecha de unidad | `#245F59` |
+| Título de unidad y tema | `#39877A` |
+| Fondo general | `#EAF3F0` |
+| Texto general | `#263B38` |
+| Encabezados de tablas | `#DCECE7`, texto `#245F59` |
+| Terminaciones de presente/futuro | `#DCECE7`, texto `#245F59` |
+| Filas alternas de ejemplos | `#EAF3F0` / blanco |
+| Acento lateral de ejemplos | `#39877A` |
+
+Las tablas normales de referencia no reciben acento lateral de ejemplos. Los iconos conservan sus colores semánticos en ambas paletas: ABC azul/naranja/verde, libro SVG rojo y globos SVG café. La elección persiste al recargar.
+
+## 5. Alcance del producto
+
+- Idioma de origen: español (`es-CL`).
+- Idioma objetivo: italiano (`it-IT`), único idioma disponible.
+- Barra inferior: Ruta (bloqueada), Entrenamiento (bloqueado), selector central de Idiomas, Teoría y Estadísticas.
+- Ruta, Entrenamiento y tutor IA permanecen en espera. No reactivar ni eliminar su infraestructura sin una tarea específica.
+- El proyecto original de Replit permanece intacto.
+
+## 6. Mapa del repositorio
+
+| Archivo | Responsabilidad |
+|---|---|
+| `index.html` | Pantallas, navegación, selector de dos paletas y etiquetas accesibles |
+| `src/app.js` | Contenido italiano, jerarquía, rutas, renderizado de temas e iconos |
+| `src/styles.css` | Estilos generales, navegación y las dos paletas |
+| `src/theory-polish.css` | Tipografía, tablas e iconos de categorías |
+| `src/theory-polish.js` | Ajustes de presentación de Teoría |
+| `tests/browser/e2e.js` | Navegación, temas, rutas, iconos, tablas, paletas y pronunciación |
+| `PRODUCT_SPEC.md` | Requisitos funcionales, editoriales, pedagógicos y visuales |
+| `PROJECT_STATUS.md` | Estado técnico, commits, CI y despliegues |
+| `HUMAN_TEST_PLAN.md` | Comprobaciones visuales, táctiles y auditivas en dispositivo |
+
+## 7. Comandos y validación
+
+Requiere Node.js 20.6 o superior.
 
 ```bash
+npm ci
 npm start
+npm run check
+npm test
+npm run test:e2e
 ```
 
-La aplicación queda en `http://localhost:3000`. Desarrollo: `npm run dev`. Validación: `npm run check` y `npm test`. Para una sesión real de diagnóstico del proveedor, inicia el servidor con las variables privadas configuradas y ejecuta `npm run test:provider-live` en otra terminal. El smoke test realiza una sesión corta de tres turnos y no imprime respuestas ni credenciales.
+La aplicación queda disponible en `http://localhost:3000`; desarrollo: `npm run dev`.
 
-Nunca subir claves API al repositorio. Para pruebas iniciales con proveedores externos, usar datos ficticios.
+Antes de cerrar cambios:
+1. Ejecutar `npm run check`, `npm test` y Browser E2E.
+2. Asociar cada resultado al HEAD exacto.
+3. Verificar el deploy LIVE y el commit de Render.
+4. Realizar revisión visual/táctil/auditiva en Android; CI/E2E no la sustituye.
+5. Actualizar `PRODUCT_SPEC.md`, `PROJECT_STATUS.md` y `HUMAN_TEST_PLAN.md` si cambia una regla o comportamiento.
+6. Editar este README una sola vez al final de cada iteración, registrando solicitud, archivos, validación, deploy y estado.
 
-## Replit
+Render usa auto-deploy desde `feature/mobile-bottom-navigation`. No se requieren cambios de variables de entorno, dependencias ni comandos build/start para la iteración de paletas, jerarquía e iconos.
 
-Replit queda aplazado hasta que las etapas de auditoría, proveedor real y prueba humana estén aprobadas. El desarrollo y las correcciones se realizan primero en GitHub.
+## 8. Checkpoints
+
+Un checkpoint es un punto de respaldo concreto, no una rama de trabajo. El checkpoint recuperado `checkpoint/ending-cells-blue-2026-12-04` apunta a `a6b6dec12dc503a4d874dcbd43806690602e3d5c`. Por autorización del usuario, se fijó además `checkpoint/palettes-three-retained-2026-12-04` sobre `4be3ad257d83010fb7066c8b1f0142d9605a1c45`, como respaldo previo al retiro de Azul y los ajustes de tablas verdes. La rama funcional sigue siendo únicamente `feature/mobile-bottom-navigation`.
+
+
+## 03-12-2026 — Paleta Por defecto azul monocolor e iconos de categorías
+- Solicitud: conservar Azul, Naranjo y Verde; añadir al principio del selector «Por defecto» en azul monocolor y cambiar el libro SVG a rojo y los globos de diálogo a café.
+- Implementación: Por defecto queda como selección inicial para usuarios sin preferencia; Naranjo, Verde y Azul se conservan. La nueva paleta usa azules tonales en jerarquía, encabezados/filas de tablas, estados activos y títulos; el nivel del árbol usa azul oscuro con texto blanco legible. Los iconos SVG de Gramática y Expresiones usan rojo y café; ABC mantiene sus letras multicolor.
+- Archivos: `index.html`, `src/app.js`, `src/styles.css`, `src/theory-polish.css`, `tests/browser/e2e.js`, `PRODUCT_SPEC.md`, `HUMAN_TEST_PLAN.md`, `PROJECT_STATUS.md` y `README.md`.
+- Tests: `npm run check` y `npm test` aprobados en [47185428695](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47185428695); Browser E2E aprobado en [47185428653](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47185428653), ambos para el commit de código `073edbe02aee82b8a82afd6d5d52997e2989b62e`.
+- Render Preview LIVE: deploy `dep-dc8s5md11dhc73etf6ug`, mismo commit de código. Auto-deploy habilitado; esta actualización documental también generará un deploy sin cambios de aplicación. Sin cambios de variables de entorno, dependencias ni comandos build/start.
+- Estado: [COMPLETADO: paleta e iconos implementados, CI/E2E aprobados y Render LIVE; revisión visual humana Android pendiente].
+
+
+## 03-12-2026 — Gradiente azul en encabezados e iconos de categorías
+- Checkpoint fijado por autorización del usuario: `checkpoint/palette-and-table-refinement-2026-12-01` apunta al estado previo `3aeac32dca74aea3bc8a3741eb8850d28a6159dc`; el punto anterior `c496af6985659b9e301e430064fd5d8590d5329d` queda registrado.
+- Solicitud: aplicar gradiente monocolor azul claro-oscuro a encabezados de tablas en Por defecto y consolidar un esquema de iconos distinto por categoría: ABC azul/naranja/verde, libro rojo y diálogo café.
+- Implementación: encabezados de tablas Por defecto con gradientes azules por columna; el esquema de categorías se fuerza en árbol y detalle.
+- Archivos: `src/theory-polish.css`, `tests/browser/e2e.js`, `PRODUCT_SPEC.md`, `HUMAN_TEST_PLAN.md`, `PROJECT_STATUS.md` y `README.md`.
+- Tests: `npm run check` + `npm test` aprobados [47200446706](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47200446706); Browser E2E aprobado [47200446616](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47200446616), ambos para el código `45495649025888911baa8b665cd2e2f3fbdd1219`.
+- Render Preview LIVE: deploy `dep-dc8tclv2jvos73clcdq0`, mismo commit de código. Sin cambios de variables de entorno, dependencias ni comandos build/start.
+- Estado: [COMPLETADO: gradientes e iconos implementados, CI/E2E aprobados y Render LIVE; revisión visual humana Android pendiente].
+
+## 03-12-2026 — Corrección de encabezados Por defecto
+- Solicitud: sustituir el gradiente azul anterior por un único azul sólido en todos los encabezados de tabla de la paleta «Por defecto», con texto azul más oscuro.
+- Implementación: se elimina visualmente la variación por columna mediante una regla final de precedencia en `src/theory-polish.css`. Se conservan los colores de iconos ya acordados: A `#2F6E9E`, B `#D97736`, C `#2E8B65`, Gramática `#C62828` y Expresiones `#795548`.
+- Archivos modificados: `src/theory-polish.css`, `README.md`.
+- Render: la rama `feature/mobile-bottom-navigation` tiene auto-deploy habilitado; el cambio CSS genera despliegue automático. Sin cambios de variables de entorno, dependencias ni comandos build/start.
+- Estado: **[PENDIENTE: validar CI y despliegue, y realizar revisión visual/táctil en Android]**.
+
+## 03-12-2026 — Aplicación efectiva de Por defecto (encabezados sólidos)
+- Incidencia reportada: la paleta Por defecto seguía mostrando encabezados con gradiente pese al cambio CSS anterior.
+- Corrección: selector reforzado sobre todas las tablas de Teoría; se fuerza `background-color:#BFD4EA`, `background-image:none` y texto `#17365A`. Se añadió versión a la URL de `theory-polish.css` para invalidar caché del navegador. E2E ahora exige fondo sólido uniforme, sin imagen de gradiente, y texto azul oscuro.
+- Archivos modificados: `src/theory-polish.css`, `index.html`, `tests/browser/e2e.js`, `README.md`.
+- Estado: **[PENDIENTE: CI y despliegue Render; confirmar visualmente en Android tras recargar la app]**.
+
+
+## 03-12-2026 — Eliminación definitiva del gradiente en encabezados
+- Causa identificada: una regla antigua de gradiente tenía mayor especificidad CSS que el override sólido añadido anteriormente; por eso seguía prevaleciendo aunque existiera `background-image:none` en una regla menos específica.
+- Corrección: se retiraron las reglas antiguas que aplicaban gradientes por columna y se añadió una regla final con especificidad superior para `thead`, `tr` y `th`, tanto en tablas normales como dentro de contenedores con scroll. Fondo uniforme `#BFD4EA`, texto `#17365A`, sin imagen de fondo.
+- Caché: se versionó nuevamente `src/theory-polish.css` en `index.html` para forzar la descarga de la hoja corregida.
+- Archivos modificados: `src/theory-polish.css`, `index.html`, `README.md`. La prueba E2E existente ya verifica fondo sólido, `background-image:none` y texto oscuro.
+- Validación: código enviado a la rama funcional; CI, despliegue LIVE y comprobación visual en Android quedan pendientes. No afirmar que el gradiente está corregido en producción hasta verificar el nuevo despliegue.
+- Estado: **[PENDIENTE: CI, Render LIVE y comprobación visual humana]**.
+
+
+## 03-12-2026 — Azul de fondo y texto en encabezados de tabla
+- Solicitud: una vez eliminado el gradiente, aplicar azul al fondo de cada celda de encabezado y un azul más oscuro al texto.
+- Implementación: fondo uniforme azul medio-claro `#A9C7E5` y texto azul oscuro `#12365A`; se mantiene `background-image:none` y la regla final de alta precedencia para todas las tablas de Teoría en «Por defecto».
+- Caché: hoja `src/theory-polish.css` versionada como `20261203-blue-cells-v3`.
+- Pruebas: `tests/browser/e2e.js` actualizado para exigir los nuevos colores y ausencia de gradiente.
+- Archivos modificados: `src/theory-polish.css`, `index.html`, `tests/browser/e2e.js`, `README.md`.
+- Validación: cambios enviados a GitHub; CI, Render LIVE y revisión visual Android pendientes.
+- Estado: **[PENDIENTE: CI, despliegue Render y verificación visual humana]**.
+
+## 03-12-2026 — Prioridad CSS del fondo azul Por defecto
+- Incidencia: el encabezado seguía mostrando el color de otra paleta porque una regla compartida posterior tenía mayor especificidad que el override azul anterior.
+- Corrección: se añadió al final de la hoja una regla «Por defecto» con la misma especificidad que la regla compartida, aplicable a tablas con scroll y tablas dentro de secciones. Fondo sólido `#A9C7E5` y texto `#12365A`; sin gradiente.
+- Caché: `index.html` ahora carga `theory-polish.css?v=20261203-blue-cells-v4`.
+- Prueba: Browser E2E ya comprueba el fondo `rgb(169, 199, 229)`, texto `rgb(18, 54, 90)` e imagen de fondo `none`; se conserva esa aserción como regresión.
+- Archivos modificados: `src/theory-polish.css`, `index.html`, `README.md`.
+- Validación: commits de código `fa397e0ded0cf251e265398860de66a797009cd9` y `4b18aa5702ce9a642817419389a334be8d6126d9`. CI, despliegue Render y comprobación visual Android pendientes.
+- Estado: **[PENDIENTE: CI, Render LIVE y revisión visual en Android]**.
+
+## 04-12-2026 — Checkpoint de paleta y colores ABC en detalle de tema
+- Checkpoint fijado por autorización del usuario: la referencia `checkpoint/palette-and-table-refinement-2026-12-01` se actualizó al commit validado `fa397e0ded0cf251e265398860de66a797009cd9`, que contiene la corrección de encabezados azules Por defecto. En ese punto CI y Browser E2E aprobaron y Render lo desplegó LIVE antes de los despliegues posteriores.
+- Solicitud nueva: aplicar al icono ABC dentro del tema abierto los mismos colores que ya aparecen en la jerarquía: A azul `#2F6E9E`, B naranja `#D97736`, C verde `#2E8B65`.
+- Causa: el `-webkit-text-fill-color` heredado desde el encabezado de categoría podía ocultar los colores individuales aunque `color` estuviera definido. Se añadieron reglas de alta especificidad y relleno de texto explícito en la vista de detalle.
+- Regresión E2E: además de comprobar `color`, ahora comprueba `webkitTextFillColor` de las tres letras dentro de `#theory-category`.
+- Archivos modificados: `src/theory-polish.css`, `index.html`, `tests/browser/e2e.js`, `README.md`.
+- Commits de código: CSS `7288ad150fc10289f0a08908eb5bd889a317a838`, caché `69f9e34925b4698af84751daa4ab31ba09f5b4d6`, prueba `adc88d1fa7a6c3a4ad4e1848de86dab7e7c5fe00`.
+- Validación: CI y Browser E2E para el último commit aún en ejecución; Render Preview en despliegue automático. Revisión visual humana Android pendiente. Sin cambios de variables de entorno, dependencias ni comandos build/start.
+- Estado: **[PENDIENTE: CI/E2E, Render LIVE y verificación visual en Android]**.
+
+
+## 04-12-2026 — Checkpoint ABC y celdas azules de terminaciones
+- Checkpoint fijado por autorización del usuario: `checkpoint/abc-colors-topic-detail-2026-12-04` apunta al commit `86728d9d34859504c4489e1842f8a347f7c031a2`. Ese punto incluye los colores ABC dentro del detalle del tema; Render confirmó su deploy LIVE `dep-dc93lqjv73ms73frti20`.
+- Solicitud: en la paleta Por defecto, colorear de azul claro las celdas de contenido de las columnas de terminaciones, sin cambiar los encabezados.
+- Implementación: fondo `#EAF2FA` en celdas de terminaciones de presente, futuro, reglas de adjetivos y ejemplos de adjetivos. Los encabezados quedan fuera de los selectores. Se versionó la hoja CSS para invalidar caché.
+- Regresión E2E: aserciones de color para las cuatro tablas.
+- Archivos modificados: `src/theory-polish.css`, `tests/browser/e2e.js`, `index.html`, `README.md`.
+- Commits de código: CSS `1b26daf35fe4e71b1e17c46acf2714bce7692558`, E2E `9c2d283189674ebe51aeae8ff62e0f52fd1c8ff4`, caché `0cec2617ee9358c658e84e77e9fa1a37dc57bada`.
+- Render Preview: deploy de CSS `dep-dc9a0ke8bjmc738ldq6g` en actualización y deploy del commit de caché `dep-dc9a0ktpioos73bf97dg` en cola al registrar esta bitácora. CI/E2E no muestran ejecuciones para estos commits; revisión visual Android pendiente. Sin cambios de variables de entorno, dependencias ni comandos build/start.
+- Estado: **[PENDIENTE: confirmar Render LIVE, ejecutar CI/Browser E2E y revisar visualmente en Android]**.
+
+
+## 04-12-2026 — Corrección de celdas de terminaciones en Por defecto
+- Incidencia: el relleno azul claro no se veía en las celdas de terminaciones de presente y futuro. La cascada contenía reglas posteriores/específicas que mantenían fondos anteriores; en presente incluso había quedado asignado el tono naranja `#F5E6D8` bajo el tema `default`.
+- Corrección: se reemplazó el override genérico por selectores explícitos y de mayor especificidad sobre las tablas dentro de `.theory-table-scroll`. Las celdas de contenido de terminaciones en presente y futuro usan ahora `#EAF2FA`, azul claro de la paleta Por defecto. Los encabezados y las demás tablas no se modifican. Se incrementó la versión CSS a `20261204-ending-cells-blue-v7`.
+- Regresión E2E: verifica el color calculado `rgb(234, 242, 250)` en las celdas de ambas tablas.
+- Archivos modificados: `src/theory-polish.css`, `tests/browser/e2e.js`, `index.html`, `README.md`.
+- Commits: CSS `927b653fd61cca2d308489b781814ec91f3bdabb`, E2E `c77251dd129c9d1497098f0de0f215abe038b0c8`, versión de caché `2bfc743f9e51f6ce2d41c36e4b565bbcee79033f`.
+- CI: Tests run `47324524155` y Browser E2E `47324524201`, ambos en ejecución al registrar esta nota. Render Preview deploy `dep-dc9a4h3sb24c73e1vjm0` en cola. Sin cambios de variables de entorno, dependencias ni comandos build/start.
+- Estado: **[PENDIENTE: CI/E2E, Render LIVE y comprobación visual en Android]**.
+
+
+## 04-12-2026 — Corrección de clave de paleta en celdas de terminaciones
+- Incidencia confirmada por el usuario: el cambio anterior no se reflejaba. La causa no era solo la cascada: la aplicación asigna a Por defecto el atributo real `data-color-theme="por-defecto"`, mientras que el selector CSS añadido apuntaba a `data-color-theme="default"` (Naranjo). Por eso nunca se activaba para la paleta azul monocolor.
+- Corrección: los selectores de las celdas de contenido de presente y futuro ahora apuntan a `por-defecto` y mantienen el azul claro `#EAF2FA`; los encabezados permanecen excluidos. Se actualizó la versión de caché CSS a `20261204-ending-cells-blue-v8`.
+- Regresión E2E: antes de comprobar las celdas, la prueba selecciona explícitamente Por defecto. La ejecución anterior había dejado activa la paleta Verde, lo que produjo una aserción engañosa con fondo verde.
+- Archivos modificados: `src/theory-polish.css`, `tests/browser/e2e.js`, `index.html`, `README.md`.
+- Commits de código: CSS `602420e5911da713cb52b84a9f05deefadf25c08`, E2E `f813af4a2f88fe980d36955a7f96ff3a0a0fc630`, caché `64fc3232deacaecb884aa8f9f0d9f4ac9f84ce05`.
+- Validación: Tests aprobados para el commit `64fc3232deacaecb884aa8f9f0d9f4ac9f84ce05`; Browser E2E aún en ejecución al registrar esta nota. Render deploy CSS `dep-dc9a6d67bikc73f41al0` en actualización y deploy de versión `dep-dc9a6dm8hq8s73ddsarg` en cola. Sin cambios de variables de entorno, dependencias ni comandos build/start.
+- Estado: **[PENDIENTE: Browser E2E, Render LIVE y comprobación visual Android]**.
+
+
+## 04-12-2026 — Recuperación del checkpoint por pérdida del icono ABC
+- Incidencia: el usuario reportó que el icono SVG ABC dejó de mostrarse correctamente tras los cambios de jerarquía y paletas.
+- Acción: se restauró la rama funcional `feature/mobile-bottom-navigation` al checkpoint autorizado `a6b6dec12dc503a4d874dcbd43806690602e3d5c` (`checkpoint/ending-cells-blue-2026-12-04`). Se recupera el estado que ya contenía los colores ABC del detalle y las celdas azules de terminaciones.
+- Archivos funcionales: restaurados íntegramente al árbol del checkpoint; esta bitácora actualiza únicamente `README.md`.
+- Validación: recuperación de referencia GitHub confirmada. Tests/E2E y nuevo deploy Render pendientes; auto-deploy está habilitado.
+- Estado: **[PENDIENTE: validar CI/E2E y confirmar Render LIVE y SVG ABC en Android]**.
+
+
+## 04-12-2026 — Nueva paleta Naranjo monocolor
+- Solicitud: añadir una paleta monocolor naranja que replique «Por defecto» en su jerarquía tonal, trasladando los colores azules al espectro naranja y conservando los colores semánticos de los iconos SVG.
+- Implementación: nueva opción «Naranjo monocolor» inmediatamente después de «Por defecto». Conserva sin cambios la paleta Naranjo original, Verde, Azul y la selección inicial Por defecto. La elección persiste al recargar. Se aplican tonos naranja diferenciados a nivel/títulos, unidades, estados activos, navegación, controles, tablas, terminaciones y ejemplos. ABC mantiene letras azul/naranja/verde; libro SVG rojo y diálogo SVG café.
+- Archivos modificados: `index.html`, `src/app.js`, `src/styles.css`, `src/theory-polish.css`, `tests/browser/e2e.js`, `PRODUCT_SPEC.md`, `HUMAN_TEST_PLAN.md`, `PROJECT_STATUS.md` y `README.md`.
+- Validación final para el commit `baf37f79b1e3d77576fef2c98e2808e24f359b28`: Tests (`npm run check` + `npm test`) aprobados en [47383629359](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47383629359); Browser E2E aprobado en [47383629453](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47383629453).
+- Render Preview LIVE: deploy `dep-dc9f6qm7bikc739jm3gg`, commit de código `baf37f79b1e3d77576fef2c98e2808e24f359b28`. Sin cambios de variables de entorno, dependencias ni comandos build/start.
+- Revisión visual humana en Android pendiente.
+- Estado: **[COMPLETADO: implementación, persistencia, Tests, Browser E2E y Render LIVE; pendiente revisión visual humana en Android]**.
+
+
+## 04-12-2026 — Retiro de paletas naranjas y normalización de jerarquía
+- Solicitud: eliminar las paletas naranjas y revisar las celdas del menú de jerarquías para conservar en Verde y Azul la misma relación cromática que en Por defecto.
+- Implementación: el selector conserva solo Por defecto, Verde y Azul. Preferencias antiguas `default` y `naranjo-monocolor` migran a Por defecto. En las tres paletas se normalizan los roles: título de sección y nivel en el tono más oscuro; celda de nivel con texto blanco; unidad con fondo claro, número/flecha oscuros y título medio; temas en tono medio sin fondo de tarjeta. Se actualizó la versión de caché CSS. Los colores semánticos de ABC, libro y diálogo permanecen intactos.
+- Archivos modificados: `index.html`, `src/app.js`, `src/styles.css`, `tests/browser/e2e.js`, `PRODUCT_SPEC.md`, `PROJECT_STATUS.md`, `HUMAN_TEST_PLAN.md` y `README.md`.
+- Validación para el estado final `4be3ad257d83010fb7066c8b1f0142d9605a1c45`: Tests aprobados [47392862847](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47392862847); Browser E2E aprobado [47392863131](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47392863131).
+- Render Preview LIVE: deploy `dep-dc9futlg1s2s73cggvig`, commit `4be3ad257d83010fb7066c8b1f0142d9605a1c45`. Sin cambios de variables de entorno, dependencias ni comandos build/start.
+- Revisión visual humana en Android pendiente.
+- Estado: **[COMPLETADO: retiro de paletas, migración de preferencias, jerarquía unificada, Tests/E2E aprobados y Render LIVE; revisión visual Android pendiente]**.
+
+## 04-12-2026 — Retiro de Azul y jerarquía de tablas Verde
+- Checkpoint fijado por autorización del usuario: `checkpoint/palettes-three-retained-2026-12-04` → `4be3ad257d83010fb7066c8b1f0142d9605a1c45`.
+- Solicitud: retirar Azul; en Verde igualar el fondo del título de nivel con el fondo de pantalla; aplicar jerarquía cromática a tablas, especialmente presente y futuro.
+- Implementación: selector con Por defecto y Verde; preferencias antiguas `azul`, `default` y naranjas migran a Por defecto. Encabezado de nivel Verde `#EAF3F0` con texto `#245F59`. Tablas Verde: encabezados `#DCECE7`/texto `#245F59`, acento de ejemplos `#39877A`, filas alternas `#EAF3F0`/blanco y celdas de terminaciones de presente/futuro `#DCECE7`.
+- Archivos modificados: `index.html`, `src/app.js`, `src/styles.css`, `src/theory-polish.css`, `tests/browser/e2e.js`, `PRODUCT_SPEC.md`, `PROJECT_STATUS.md`, `HUMAN_TEST_PLAN.md` y `README.md`.
+- Tests: `npm run check` y `npm test` aprobados [47402237139](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47402237139); Browser E2E aprobado [47402237566](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47402237566), ambos para el código `c99d60258eb66a692a5e0715615391c51efe92da`.
+- Render Preview LIVE: deploy `dep-dc9gninb9u1s738i4qd0`, commit `c99d60258eb66a692a5e0715615391c51efe92da`. Sin cambios de variables de entorno, dependencias ni comandos build/start.
+- Revisión visual humana Android pendiente.
+- Estado: **[COMPLETADO: retiro de Azul, fondo de nivel Verde y jerarquía cromática de tablas implementados; Tests, Browser E2E y Render LIVE; revisión visual humana Android pendiente]**.
+
+
+## 04-12-2026 — Corrección de título de sección y nivel Verde
+- Solicitud: aclarar que el fondo integrado al fondo de pantalla corresponde al título de sección «Teoría»; la celda del nivel debe usar verde oscuro, replicando la jerarquía de Por defecto.
+- Corrección: título «Teoría» con fondo `#EAF3F0` y texto `#245F59`; celda «Nivel A1 · Principiante» con fondo `#245F59` y texto blanco. Unidades, temas y tablas verdes permanecen sin cambios.
+- Archivos modificados: `src/styles.css`, `index.html`, `tests/browser/e2e.js`, `PRODUCT_SPEC.md`, `HUMAN_TEST_PLAN.md`, `PROJECT_STATUS.md` y `README.md`.
+- Validación: Tests aprobados [47421961335](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47421961335); Browser E2E aprobado [47421961363](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47421961363), para el HEAD `0cabef11825a54b34b62846cb9acb7b246c8715d`.
+- Render Preview LIVE: deploy `dep-dc9ictdjp2es73fj4qt0`, commit `0cabef11825a54b34b62846cb9acb7b246c8715d`. Sin cambios de variables de entorno, dependencias ni comandos build/start.
+- Revisión visual humana Android pendiente.
+- Estado: **[COMPLETADO: separación correcta entre título de sección y celda del nivel; Tests, Browser E2E y Render LIVE; revisión visual humana Android pendiente]**.
