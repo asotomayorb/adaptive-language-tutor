@@ -174,7 +174,7 @@ try {
   await page.reload({waitUntil:"networkidle"});
   assert.equal(await page.locator("body").getAttribute("data-color-theme"),"verde","green palette should persist after reload");
   await page.locator("#theory-tree .theory-unit-row").first().click();
-  await checkHierarchyPalette({levelBg:"rgb(234, 243, 240)",levelText:"rgb(36, 95, 89)",unitBg:"rgb(220, 236, 231)",unitNumber:"rgb(36, 95, 89)",unitName:"rgb(57, 135, 122)",topicName:"rgb(57, 135, 122)",label:"Verde after reload"});
+  await checkHierarchyPalette({levelBg:"rgb(36, 95, 89)",levelText:"rgb(255, 255, 255)",unitBg:"rgb(220, 236, 231)",unitNumber:"rgb(36, 95, 89)",unitName:"rgb(57, 135, 122)",topicName:"rgb(57, 135, 122)",label:"Verde after reload"});
   await page.evaluate(()=>localStorage.setItem("adaptive-language-tutor.color-theme","azul"));
   await page.reload({waitUntil:"networkidle"});
   assert.equal(await page.locator("body").getAttribute("data-color-theme"),"por-defecto","retired blue preferences should migrate to Por defecto");
