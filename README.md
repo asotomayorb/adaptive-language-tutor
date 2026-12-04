@@ -268,3 +268,13 @@ Un checkpoint es un punto de respaldo concreto, no una rama de trabajo. La refer
 - Commits: CSS `927b653fd61cca2d308489b781814ec91f3bdabb`, E2E `c77251dd129c9d1497098f0de0f215abe038b0c8`, versión de caché `2bfc743f9e51f6ce2d41c36e4b565bbcee79033f`.
 - CI: Tests run `47324524155` y Browser E2E `47324524201`, ambos en ejecución al registrar esta nota. Render Preview deploy `dep-dc9a4h3sb24c73e1vjm0` en cola. Sin cambios de variables de entorno, dependencias ni comandos build/start.
 - Estado: **[PENDIENTE: CI/E2E, Render LIVE y comprobación visual en Android]**.
+
+
+## 04-12-2026 — Corrección de clave de paleta en celdas de terminaciones
+- Incidencia confirmada por el usuario: el cambio anterior no se reflejaba. La causa no era solo la cascada: la aplicación asigna a Por defecto el atributo real `data-color-theme="por-defecto"`, mientras que el selector CSS añadido apuntaba a `data-color-theme="default"` (Naranjo). Por eso nunca se activaba para la paleta azul monocolor.
+- Corrección: los selectores de las celdas de contenido de presente y futuro ahora apuntan a `por-defecto` y mantienen el azul claro `#EAF2FA`; los encabezados permanecen excluidos. Se actualizó la versión de caché CSS a `20261204-ending-cells-blue-v8`.
+- Regresión E2E: antes de comprobar las celdas, la prueba selecciona explícitamente Por defecto. La ejecución anterior había dejado activa la paleta Verde, lo que produjo una aserción engañosa con fondo verde.
+- Archivos modificados: `src/theory-polish.css`, `tests/browser/e2e.js`, `index.html`, `README.md`.
+- Commits de código: CSS `602420e5911da713cb52b84a9f05deefadf25c08`, E2E `f813af4a2f88fe980d36955a7f96ff3a0a0fc630`, caché `64fc3232deacaecb884aa8f9f0d9f4ac9f84ce05`.
+- Validación: Tests aprobados para el commit `64fc3232deacaecb884aa8f9f0d9f4ac9f84ce05`; Browser E2E aún en ejecución al registrar esta nota. Render deploy CSS `dep-dc9a6d67bikc73f41al0` en actualización y deploy de versión `dep-dc9a6dm8hq8s73ddsarg` en cola. Sin cambios de variables de entorno, dependencias ni comandos build/start.
+- Estado: **[PENDIENTE: Browser E2E, Render LIVE y comprobación visual Android]**.
