@@ -163,6 +163,12 @@ try {
   await page.locator("#theory-tree .theory-unit-row").first().click();
   const semanticIcons = await page.locator("#theory-tree .theory-category-icon--grammar svg, #theory-tree .theory-category-icon--expressions svg").evaluateAll(nodes => nodes.map(node => getComputedStyle(node).stroke));
   assert.ok(semanticIcons.length >= 2 && semanticIcons.includes("rgb(198, 40, 40)") && semanticIcons.includes("rgb(121, 85, 72)"), "orange monochrome must preserve red grammar and coffee expression SVG colors");
+  const unitRowsForAbc = page.locator("#theory-tree .theory-unit-row");
+  let abcCount = await page.locator("#theory-tree .vocabulary-abc-glyph .abc-letter").count();
+  for (let i = 0; i < await unitRowsForAbc.count() && !abcCount; i++) {
+    await unitRowsForAbc.nth(i).click();
+    abcCount = await page.locator("#theory-tree .vocabulary-abc-glyph .abc-letter").count();
+  }
   const abcColors = await page.locator("#theory-tree .vocabulary-abc-glyph .abc-letter").evaluateAll(nodes => [...new Set(nodes.map(node => getComputedStyle(node).color))].sort());
   assert.deepEqual(abcColors, ["rgb(217, 119, 54)", "rgb(46, 139, 101)", "rgb(47, 110, 158)"], "orange monochrome must preserve the semantic ABC letter colors");
   await page.reload({ waitUntil: "networkidle" });
