@@ -706,7 +706,7 @@ try {
   const categoryHeading = (await page.locator("#theory-category").textContent()).trim();
   assert.ok(["Gramática","Vocabulario","Expresiones"].some(label => categoryHeading.includes(label)), "category label should remain readable next to its new line icon");
   assert.equal(await page.locator("#theory-tree .theory-tree-unit.is-expanded .theory-unit-row").evaluate(el => getComputedStyle(el).backgroundColor), "rgb(220, 236, 231)", "expanded unit cells should use the alternate active color");
-  assert.equal(await page.locator("#theory-tree .theory-unit-number").first().evaluate(el => getComputedStyle(el).color), "rgb(38, 59, 56)", "unit numbering should use the alternate neutral text color");
+  assert.equal(await page.locator("#theory-tree .theory-unit-number").first().evaluate(el => getComputedStyle(el).color), "rgb(36, 95, 89)", "unit numbering should use the dark green hierarchy color");
   assert.equal(await page.locator("#theory-tree .theory-unit-name").first().evaluate(el => getComputedStyle(el).color), "rgb(57, 135, 122)", "unit title should use the alternate topic color");
   assert.equal(await page.locator("#theory-tree .theory-unit-number").first().getAttribute("style"), "color:var(--unit-number-color,#263e59)!important;-webkit-text-fill-color:var(--unit-number-color,#263e59)", "unit numbering must use a theme-aware color token");
   assert.equal(await page.locator("#theory-tree .theory-unit-name").first().getAttribute("style"), "color:var(--unit-name-color,#315b85)!important;-webkit-text-fill-color:var(--unit-name-color,#315b85)", "unit name must use a theme-aware color token");
