@@ -1963,7 +1963,7 @@ function closeSessionAndReturn() {
 const colorThemePicker = $("color-theme-picker");
 const colorThemeStorageKey = "adaptive-language-tutor.color-theme";
 function applyColorTheme(theme, persist = false) {
-  const selectedTheme = ["por-defecto","verde","azul"].includes(theme) ? theme : "default";
+  const selectedTheme = ["por-defecto","naranjo-monocolor","verde","azul"].includes(theme) ? theme : "default";
   document.body.dataset.colorTheme = selectedTheme;
   document.querySelectorAll("[data-color-theme-choice]").forEach(button => {
     button.classList.toggle("selected", button.dataset.colorThemeChoice === selectedTheme);
