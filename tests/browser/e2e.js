@@ -168,8 +168,9 @@ try {
   await page.locator('[data-color-theme-choice="verde"]').click();
   assert.equal(await page.locator("body").getAttribute("data-color-theme"),"verde","green palette should activate");
   assert.equal(await page.locator("body").evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(234, 243, 240)","green palette should retain its page background");
+  assert.equal(await page.locator("#screen-theory > .screen-heading h1").evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(234, 243, 240)","green Theory section title background should match the page background");
   assert.equal(await page.locator("#screen-theory > .screen-heading h1").evaluate(el=>getComputedStyle(el).color),"rgb(36, 95, 89)","green section title should remain dark green");
-  await checkHierarchyPalette({levelBg:"rgb(234, 243, 240)",levelText:"rgb(36, 95, 89)",unitBg:"rgb(220, 236, 231)",unitNumber:"rgb(36, 95, 89)",unitName:"rgb(57, 135, 122)",topicName:"rgb(57, 135, 122)",label:"Verde"});
+  await checkHierarchyPalette({levelBg:"rgb(36, 95, 89)",levelText:"rgb(255, 255, 255)",unitBg:"rgb(220, 236, 231)",unitNumber:"rgb(36, 95, 89)",unitName:"rgb(57, 135, 122)",topicName:"rgb(57, 135, 122)",label:"Verde"});
   await page.reload({waitUntil:"networkidle"});
   assert.equal(await page.locator("body").getAttribute("data-color-theme"),"verde","green palette should persist after reload");
   await page.locator("#theory-tree .theory-unit-row").first().click();
