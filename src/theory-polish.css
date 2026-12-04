@@ -963,8 +963,8 @@ body[data-color-theme="por-defecto"] #screen-theory #theory-description .theory-
 
 
 /* Verde: jerarquía cromática completa de tablas, paralela a Por defecto. */
-body[data-color-theme="verde"] #screen-theory #theory-description .theory-content-section table thead th,
-body[data-color-theme="verde"] #screen-theory #theory-description .theory-table-scroll>table thead th{
+body[data-color-theme="verde"] #screen-theory #theory-description .theory-content-section table[class] thead th,
+body[data-color-theme="verde"] #screen-theory #theory-description .theory-table-scroll>table[class] thead th{
   background:#DCECE7!important;background-image:none!important;color:#245F59!important;-webkit-text-fill-color:#245F59!important;
 }
 body[data-color-theme="verde"] #screen-theory #theory-description .theory-table-scroll>table.theory-examples-table,
