@@ -10,7 +10,7 @@ Documentos operativos: [especificación de producto](PRODUCT_SPEC.md), [estado t
 - **Checkpoint vigente recuperado:** `checkpoint/ending-cells-blue-2026-12-04`, commit `a6b6dec12dc503a4d874dcbd43806690602e3d5c`. Conserva los colores ABC del detalle y las celdas azules de terminaciones en Por defecto.
 - **Jerarquía de Teoría:** **Nivel → Unidad → Tema**. La nomenclatura vigente es «tema»; no usar «subtema» en la interfaz.
 - **Contenido:** Unidades 1–3 desarrolladas; Unidades 4–6 mantienen títulos y jerarquía, pero sus cuerpos didácticos siguen vacíos.
-- **Paletas:** Por defecto (azul monocolor, inicial), Naranjo, Verde y Azul. Las cuatro están disponibles desde el selector y su elección persiste al recargar.
+- **Paletas:** Por defecto (azul monocolor, inicial), Naranjo monocolor, Naranjo, Verde y Azul. Las cinco están disponibles desde el selector y su elección persiste al recargar.
 - **Preview Render:** [adaptive-language-tutor-preview-5b3d.onrender.com](https://adaptive-language-tutor-preview-5b3d.onrender.com/). Servicio `srv-dbus3hnf3r2c739j9ir0`. [Dashboard Render](https://dashboard.render.com/web/srv-dbus3hnf3r2c739j9ir0).
 - **Validación del código actual:** `npm run check` + `npm test` aprobados [47200446706](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47200446706); Browser E2E aprobado [47200446616](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47200446616), ambos para `45495649025888911baa8b665cd2e2f3fbdd1219`.
 
@@ -75,7 +75,7 @@ Los tamaños se mantienen iguales en móvil y escritorio.
 
 ## 4. Paletas de color
 
-El selector ofrece cuatro opciones en este orden: Por defecto, Naranjo, Verde y Azul. Por defecto es la selección inicial para usuarios sin preferencia guardada y usa una paleta azul monocolor.
+El selector ofrece cinco opciones en este orden: Por defecto, Naranjo monocolor, Naranjo, Verde y Azul. Por defecto es la selección inicial para usuarios sin preferencia guardada y usa una paleta azul monocolor.
 
 ### Por defecto (azul monocolor)
 
@@ -91,6 +91,25 @@ El selector ofrece cuatro opciones en este orden: Por defecto, Naranjo, Verde y 
 | Acento de ejemplos | `#6688AD` |
 
 La paleta usa únicamente tonos azules, con contraste más oscuro para el título del nivel y tonos más claros para unidades, tablas y estados activos.
+
+### Naranjo monocolor
+
+Variante adicional que replica la jerarquía tonal de Por defecto en el espectro naranja. No altera la paleta Naranjo original.
+
+| Función | Color |
+|---|---|
+| Títulos principales y nivel del árbol | Naranja oscuro `#743D19` |
+| Unidades y títulos secundarios | Naranja medio `#A85C24` |
+| Fondo general | `#FBF7F2` |
+| Estado activo y unidad expandida | `#F5E6D8` |
+| Hover | `#FCF0E5` |
+| Texto general | `#3F332B` |
+| Encabezados de tablas | Naranja claro `#E8B77F`, texto `#65320F` |
+| Celdas de terminaciones | `#FFF0DF` |
+| Filas alternas de ejemplos | `#FBF3EA` |
+| Acento de ejemplos | `#D18A38` |
+
+Los iconos conservan sus colores semánticos en todas las paletas: ABC con letras azul/naranja/verde, libro SVG rojo y globos SVG café. No aplicar filtros monocromáticos ni escala de grises.
 
 ### Naranjo
 
@@ -286,3 +305,13 @@ Un checkpoint es un punto de respaldo concreto, no una rama de trabajo. El check
 - Archivos funcionales: restaurados íntegramente al árbol del checkpoint; esta bitácora actualiza únicamente `README.md`.
 - Validación: recuperación de referencia GitHub confirmada. Tests/E2E y nuevo deploy Render pendientes; auto-deploy está habilitado.
 - Estado: **[PENDIENTE: validar CI/E2E y confirmar Render LIVE y SVG ABC en Android]**.
+
+
+## 04-12-2026 — Nueva paleta Naranjo monocolor
+- Solicitud: añadir una paleta monocolor naranja que replique «Por defecto» en su jerarquía tonal, trasladando los colores azules al espectro naranja y conservando los colores semánticos de los iconos SVG.
+- Implementación: nueva opción «Naranjo monocolor» inmediatamente después de «Por defecto». Conserva sin cambios la paleta Naranjo original, Verde, Azul y la selección inicial Por defecto. La elección persiste al recargar. Se aplican tonos naranja diferenciados a nivel/títulos, unidades, estados activos, navegación, controles, tablas, terminaciones y ejemplos. ABC mantiene letras azul/naranja/verde; libro SVG rojo y diálogo SVG café.
+- Archivos modificados: `index.html`, `src/app.js`, `src/styles.css`, `src/theory-polish.css`, `tests/browser/e2e.js`, `PRODUCT_SPEC.md`, `HUMAN_TEST_PLAN.md`, `PROJECT_STATUS.md` y `README.md`.
+- Validación final para el commit `baf37f79b1e3d77576fef2c98e2808e24f359b28`: Tests (`npm run check` + `npm test`) aprobados en [47383629359](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47383629359); Browser E2E aprobado en [47383629453](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47383629453).
+- Render Preview LIVE: deploy `dep-dc9f6qm7bikc739jm3gg`, commit de código `baf37f79b1e3d77576fef2c98e2808e24f359b28`. Sin cambios de variables de entorno, dependencias ni comandos build/start.
+- Revisión visual humana en Android pendiente.
+- Estado: **[COMPLETADO: implementación, persistencia, Tests, Browser E2E y Render LIVE; pendiente revisión visual humana en Android]**.
