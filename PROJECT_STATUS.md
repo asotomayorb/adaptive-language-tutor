@@ -4,7 +4,7 @@
 - Rama funcional única: `feature/mobile-bottom-navigation`.
 - Checkpoint fijado con autorización del usuario: `checkpoint/palette-and-table-refinement-2026-12-01` apunta al estado anterior a esta iteración, `3aeac32dca74aea3bc8a3741eb8850d28a6159dc`. El punto previo `c496af6985659b9e301e430064fd5d8590d5329d` queda documentado como respaldo anterior.
 - Jerarquía de Teoría: **Nivel → Unidad → Tema**; la ruta muestra el nivel y la unidad numerada al comienzo del segmento de unidad.
-- Paletas disponibles: Por defecto (inicial) y Verde. Azul, Naranjo y Naranjo monocolor retiradas; preferencias guardadas antiguas migran a Por defecto. Naranjo y Naranjo monocolor retiradas; preferencias guardadas antiguas migran a Por defecto.
+- Paletas disponibles: Por defecto (inicial) y Verde. Azul, Naranjo y Naranjo monocolor retiradas; preferencias guardadas antiguas migran a Por defecto.
 - Encabezados de tablas Por defecto: azul sólido. En Verde: jerarquía tonal verde para encabezados, ejemplos y terminaciones de presente/futuro.
 - Iconos de categorías en árbol y detalle: ABC con a azul `#2F6E9E`, b naranja `#D97736`, c verde `#2E8B65`; libro rojo `#C62828`; globos café `#795548`.
 - Contenido: Unidades 1–3 desarrolladas; Unidades 4–6 conservan títulos y jerarquía, sin cuerpos didácticos.
