@@ -938,3 +938,15 @@ body[data-color-theme="por-defecto"] #screen-theory #theory-description .theory-
   color:#12365A!important;
   -webkit-text-fill-color:#12365A!important;
 }
+
+/* ABC inside the opened topic: reset inherited WebKit text fill from #theory-category.
+   The hierarchy already colors these letters; detail needs explicit text-fill too. */
+#screen-theory .theory-topic-heading #theory-category .theory-category-icon--vocabulary .vocabulary-abc-glyph .abc-letter-a{
+  color:#2F6E9E!important;-webkit-text-fill-color:#2F6E9E!important;
+}
+#screen-theory .theory-topic-heading #theory-category .theory-category-icon--vocabulary .vocabulary-abc-glyph .abc-letter-b{
+  color:#D97736!important;-webkit-text-fill-color:#D97736!important;
+}
+#screen-theory .theory-topic-heading #theory-category .theory-category-icon--vocabulary .vocabulary-abc-glyph .abc-letter-c{
+  color:#2E8B65!important;-webkit-text-fill-color:#2E8B65!important;
+}
