@@ -10,9 +10,9 @@ Documentos operativos: [especificación de producto](PRODUCT_SPEC.md), [estado t
 - **Checkpoint vigente recuperado:** `checkpoint/ending-cells-blue-2026-12-04`, commit `a6b6dec12dc503a4d874dcbd43806690602e3d5c`. Conserva los colores ABC del detalle y las celdas azules de terminaciones en Por defecto.
 - **Jerarquía de Teoría:** **Nivel → Unidad → Tema**. La nomenclatura vigente es «tema»; no usar «subtema» en la interfaz.
 - **Contenido:** Unidades 1–3 desarrolladas; Unidades 4–6 mantienen títulos y jerarquía, pero sus cuerpos didácticos siguen vacíos.
-- **Paletas:** Por defecto (azul monocolor, inicial), Naranjo monocolor, Naranjo, Verde y Azul. Las cinco están disponibles desde el selector y su elección persiste al recargar.
+- **Paletas:** Por defecto (inicial), Verde y Azul. Naranjo y Naranjo monocolor fueron retiradas; las preferencias antiguas por cualquiera de ellas migran automáticamente a Por defecto.
 - **Preview Render:** [adaptive-language-tutor-preview-5b3d.onrender.com](https://adaptive-language-tutor-preview-5b3d.onrender.com/). Servicio `srv-dbus3hnf3r2c739j9ir0`. [Dashboard Render](https://dashboard.render.com/web/srv-dbus3hnf3r2c739j9ir0).
-- **Validación del código actual:** `npm run check` + `npm test` aprobados [47200446706](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47200446706); Browser E2E aprobado [47200446616](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47200446616), ambos para `45495649025888911baa8b665cd2e2f3fbdd1219`.
+- **Validación del código actual:** `npm run check` + `npm test` aprobados [47392862847](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47392862847); Browser E2E aprobado [47392863131](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47392863131), ambos para el estado final `4be3ad257d83010fb7066c8b1f0142d9605a1c45`.
 
 ## 2. Jerarquía y navegación de Teoría
 
@@ -67,7 +67,7 @@ Los tamaños se mantienen iguales en móvil y escritorio.
 - Ajustar texto entre palabras completas. No cortar, dividir, guionar ni desbordar palabras.
 - Usar scroll horizontal solo en el contenedor de la tabla cuando una etiqueta indivisible supere el ancho disponible; nunca desplazar horizontalmente la página.
 - Padding de todas las celdas: **8 px por lado**. Márgenes de tabla: **3,5 px arriba y 6 px abajo**.
-- Encabezados comunes en Naranjo, Verde y Azul: fondo `#F1E1D2`, texto `#70421F`; Por defecto usa gradiente monocolor azul claro-oscuro (`#EAF2FA` → `#BFD3E8`) con texto `#24476A`.
+- Encabezados comunes en Verde y Azul: fondo `#F1E1D2`, texto `#70421F`; Por defecto usa fondo azul sólido `#A9C7E5` y texto `#12365A`.
 - Tablas normales de referencia sin acento lateral de ejemplos.
 - Las tablas de ejemplos usan acento lateral de **4 px** y alternancia suave; en Por defecto el acento y las filas alternas usan tonos azules.
 - Passato prossimo: tabla de ejemplos solo con Italiano / Español, sin columna «Uso».
@@ -75,77 +75,59 @@ Los tamaños se mantienen iguales en móvil y escritorio.
 
 ## 4. Paletas de color
 
-El selector ofrece cinco opciones en este orden: Por defecto, Naranjo monocolor, Naranjo, Verde y Azul. Por defecto es la selección inicial para usuarios sin preferencia guardada y usa una paleta azul monocolor.
+El selector ofrece tres opciones en este orden: Por defecto, Verde y Azul. Por defecto es la selección inicial para usuarios sin preferencia guardada. Las paletas Naranjo y Naranjo monocolor ya no están disponibles; cualquier preferencia guardada con esos identificadores se migra a Por defecto.
 
-### Por defecto (azul monocolor)
+### Jerarquía cromática del menú
 
-| Función | Color |
+Las tres paletas conservan la misma jerarquía semántica:
+
+- **Título de sección:** tono más oscuro de la paleta.
+- **Nivel:** celda con fondo del tono más oscuro y texto blanco.
+- **Unidad:** celda con fondo claro; numeración y flecha en tono oscuro; título en tono medio.
+- **Tema:** título en tono medio, sin tarjeta de fondo propia. El estado hover usa un fondo más claro que la unidad.
+
+### Por defecto
+
+| Elemento | Color |
 |---|---|
-| Títulos principales y nivel del árbol | Azul oscuro `#24476A` |
-| Unidades y títulos secundarios | Azul medio `#315F8C` |
+| Título de sección y fondo de celda del nivel | Azul oscuro `#24476A` |
+| Texto de celda del nivel | Blanco |
+| Fondo de unidad | `#DCE8F5` |
+| Número y flecha de unidad | `#24476A` |
+| Título de unidad y tema | `#315F8C` |
 | Fondo general | `#F3F6FA` |
-| Estado activo y unidad expandida | `#DCE8F5` |
 | Texto general | `#1D3048` |
-| Encabezados de tablas | Gradiente azul claro-oscuro `#EAF2FA` → `#BFD3E8`, texto `#24476A` |
+| Encabezados de tablas | Azul sólido `#A9C7E5`, texto `#12365A` |
 | Filas alternas de ejemplos | `#F0F5FA` |
 | Acento de ejemplos | `#6688AD` |
 
-La paleta usa únicamente tonos azules, con contraste más oscuro para el título del nivel y tonos más claros para unidades, tablas y estados activos.
-
-### Naranjo monocolor
-
-Variante adicional que replica la jerarquía tonal de Por defecto en el espectro naranja. No altera la paleta Naranjo original.
-
-| Función | Color |
-|---|---|
-| Títulos principales y nivel del árbol | Naranja oscuro `#743D19` |
-| Unidades y títulos secundarios | Naranja medio `#A85C24` |
-| Fondo general | `#FBF7F2` |
-| Estado activo y unidad expandida | `#F5E6D8` |
-| Hover | `#FCF0E5` |
-| Texto general | `#3F332B` |
-| Encabezados de tablas | Naranja claro `#E8B77F`, texto `#65320F` |
-| Celdas de terminaciones | `#FFF0DF` |
-| Filas alternas de ejemplos | `#FBF3EA` |
-| Acento de ejemplos | `#D18A38` |
-
-Los iconos conservan sus colores semánticos en todas las paletas: ABC con letras azul/naranja/verde, libro SVG rojo y globos SVG café. No aplicar filtros monocromáticos ni escala de grises.
-
-### Naranjo
-
-| Función | Color |
-|---|---|
-| Títulos y acciones principales | `#A85C24` |
-| Temas e italiano pronunciable | `#B66A32` |
-| Fondo general | `#FBF7F2` |
-| Estado activo | `#F5E6D8` |
-| Texto general | `#3F332B` |
-| Encabezado de tabla | `#F1E1D2` |
-| Acento de ejemplos | `#D18A38` |
-
 ### Verde
 
-| Función | Color |
+| Elemento | Color |
 |---|---|
-| Título | `#245F59` |
-| Tema | `#39877A` |
-| Fondo | `#EAF3F0` |
-| Italiano pronunciable | `#B66A32` |
-| Estado activo | `#DCECE7` |
+| Título de sección y fondo de celda del nivel | Verde oscuro `#245F59` |
+| Texto de celda del nivel | Blanco |
+| Fondo de unidad | `#DCECE7` |
+| Número y flecha de unidad | `#245F59` |
+| Título de unidad y tema | `#39877A` |
+| Fondo general | `#EAF3F0` |
 | Texto general | `#263B38` |
+| Encabezados de tablas | `#F1E1D2`, texto `#70421F` |
 
 ### Azul
 
-| Función | Color |
+| Elemento | Color |
 |---|---|
-| Títulos y acciones principales | `#315B85` |
-| Tema | `#315B85` |
-| Fondo | `#F3F5F8` |
-| Italiano pronunciable | `#286DA9` |
-| Estado activo | `#E0EDF9` |
+| Título de sección y fondo de celda del nivel | Azul oscuro `#315B85` |
+| Texto de celda del nivel | Blanco |
+| Fondo de unidad | `#E0EDF9` |
+| Número y flecha de unidad | `#263E59` |
+| Título de unidad y tema | `#315B85` |
+| Fondo general | `#F3F5F8` |
 | Texto general | `#172B4D` |
+| Encabezados de tablas | `#F1E1D2`, texto `#70421F` |
 
-El control de paleta está inmediatamente a la izquierda del audio, tanto en la cabecera global como en el detalle de Teoría. La elección persiste al recargar. Cambiar de paleta no modifica la jerarquía, tipografía ni contenido.
+Los iconos conservan sus colores semánticos en todas las paletas: ABC con letras azul/naranja/verde, libro SVG rojo y globos SVG café. No aplicar filtros monocromáticos ni escala de grises. La elección persiste al recargar y cambiar de paleta no modifica la jerarquía, tipografía ni contenido.
 
 ## 5. Alcance del producto
 
@@ -159,9 +141,9 @@ El control de paleta está inmediatamente a la izquierda del audio, tanto en la 
 
 | Archivo | Responsabilidad |
 |---|---|
-| `index.html` | Pantallas, navegación, selector de cuatro paletas y etiquetas accesibles |
+| `index.html` | Pantallas, navegación, selector de tres paletas y etiquetas accesibles |
 | `src/app.js` | Contenido italiano, jerarquía, rutas, renderizado de temas e iconos |
-| `src/styles.css` | Estilos generales, navegación y las cuatro paletas |
+| `src/styles.css` | Estilos generales, navegación y las tres paletas |
 | `src/theory-polish.css` | Tipografía, tablas e iconos de categorías |
 | `src/theory-polish.js` | Ajustes de presentación de Teoría |
 | `tests/browser/e2e.js` | Navegación, temas, rutas, iconos, tablas, paletas y pronunciación |
@@ -315,3 +297,13 @@ Un checkpoint es un punto de respaldo concreto, no una rama de trabajo. El check
 - Render Preview LIVE: deploy `dep-dc9f6qm7bikc739jm3gg`, commit de código `baf37f79b1e3d77576fef2c98e2808e24f359b28`. Sin cambios de variables de entorno, dependencias ni comandos build/start.
 - Revisión visual humana en Android pendiente.
 - Estado: **[COMPLETADO: implementación, persistencia, Tests, Browser E2E y Render LIVE; pendiente revisión visual humana en Android]**.
+
+
+## 04-12-2026 — Retiro de paletas naranjas y normalización de jerarquía
+- Solicitud: eliminar las paletas naranjas y revisar las celdas del menú de jerarquías para conservar en Verde y Azul la misma relación cromática que en Por defecto.
+- Implementación: el selector conserva solo Por defecto, Verde y Azul. Preferencias antiguas `default` y `naranjo-monocolor` migran a Por defecto. En las tres paletas se normalizan los roles: título de sección y nivel en el tono más oscuro; celda de nivel con texto blanco; unidad con fondo claro, número/flecha oscuros y título medio; temas en tono medio sin fondo de tarjeta. Se actualizó la versión de caché CSS. Los colores semánticos de ABC, libro y diálogo permanecen intactos.
+- Archivos modificados: `index.html`, `src/app.js`, `src/styles.css`, `tests/browser/e2e.js`, `PRODUCT_SPEC.md`, `PROJECT_STATUS.md`, `HUMAN_TEST_PLAN.md` y `README.md`.
+- Validación para el estado final `4be3ad257d83010fb7066c8b1f0142d9605a1c45`: Tests aprobados [47392862847](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47392862847); Browser E2E aprobado [47392863131](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47392863131).
+- Render Preview LIVE: deploy `dep-dc9futlg1s2s73cggvig`, commit `4be3ad257d83010fb7066c8b1f0142d9605a1c45`. Sin cambios de variables de entorno, dependencias ni comandos build/start.
+- Revisión visual humana en Android pendiente.
+- Estado: **[COMPLETADO: retiro de paletas, migración de preferencias, jerarquía unificada, Tests/E2E aprobados y Render LIVE; revisión visual Android pendiente]**.
