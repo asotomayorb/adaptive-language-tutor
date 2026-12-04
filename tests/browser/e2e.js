@@ -509,6 +509,13 @@ try {
       const endingBackgrounds=await presentTable.locator("tbody td:not(:first-child)").evaluateAll(cells=>[...new Set(cells.map(cell=>getComputedStyle(cell).backgroundColor))]);
       assert.equal(endingBackgrounds.length,1,"all present-tense ending cells should share one background");
       assert.deepEqual(endingBackgrounds,["rgb(234, 242, 250)"],"present-tense ending content cells should use the light-blue default palette");
+      await page.locator("#appearance-toggle-detail").click();
+      await page.locator('[data-color-theme-choice="naranjo-monocolor"]').click();
+      assert.equal(await presentTable.locator("tbody td:not(:first-child)").first().evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(255, 240, 223)","orange monochrome should map ending cells to a pale orange");
+      const orangeHeaderStyle=await presentTable.locator("thead th").first().evaluate(el=>({background:getComputedStyle(el).backgroundColor,image:getComputedStyle(el).backgroundImage,color:getComputedStyle(el).color}));
+      assert.deepEqual(orangeHeaderStyle,{background:"rgb(232, 183, 127)",image:"none",color:"rgb(101, 50, 15)"},"orange monochrome should use a solid orange header with dark text");
+      await page.locator("#appearance-toggle-detail").click();
+      await page.locator('[data-color-theme-choice="por-defecto"]').click();
       const presentHeader=await presentTable.locator("thead th").first().evaluate(el=>({size:getComputedStyle(el).fontSize,weight:getComputedStyle(el).fontWeight,spacing:getComputedStyle(el).letterSpacing,transform:getComputedStyle(el).textTransform}));
       const commonHeader=await body.locator("table.theory-pronoun-table:not(.theory-present-endings-table) thead th").first().evaluate(el=>({size:getComputedStyle(el).fontSize,weight:getComputedStyle(el).fontWeight,spacing:getComputedStyle(el).letterSpacing,transform:getComputedStyle(el).textTransform}));
       assert.deepEqual(presentHeader,commonHeader,"present header typography should match the other tables");
