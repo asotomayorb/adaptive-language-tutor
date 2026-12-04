@@ -492,7 +492,7 @@ try {
       assert.deepEqual((await hourExamples.locator("thead th").allInnerTexts()).map(value=>value.trim().toLowerCase()),["italiano","español"],"La hora should use the standard bilingual example headings");
     }
     if(check.title==="Presente habitual") {
-      await page.locator("#appearance-toggle").click();
+      await page.locator("#appearance-toggle-detail").click();
       await page.locator('[data-color-theme-choice="por-defecto"]').click();
       assert.equal(await page.locator("body").getAttribute("data-color-theme"),"por-defecto","ending-cell color checks should run under Por defecto");
       const presentTable=body.locator("table.theory-present-endings-table");
