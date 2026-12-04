@@ -449,3 +449,13 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 - [ ] Comparar los mismos roles cromáticos entre Por defecto, Verde y Azul; la jerarquía semántica no debe cambiar al cambiar de paleta.
 - [ ] Confirmar que los iconos ABC siguen azul/naranja/verde, el libro SVG rojo y los globos SVG café.
 - [ ] Confirmar que una preferencia antigua guardada como Naranjo o Naranjo monocolor se convierte a Por defecto tras cargar la aplicación.
+
+
+## Revisión de dos paletas y tablas verdes (04-12-2026)
+- [ ] Confirmar que el selector muestra solo Por defecto y Verde.
+- [ ] Confirmar que una preferencia guardada como Azul migra a Por defecto al iniciar.
+- [ ] En Verde, comprobar que el fondo de la celda del título de nivel coincide exactamente con el fondo de pantalla (#EAF3F0), manteniendo el texto verde oscuro.
+- [ ] En tablas de Verde, comprobar encabezados verde claro (#DCECE7) con texto verde oscuro (#245F59).
+- [ ] En presente y futuro, comprobar que las celdas de terminaciones destacadas usan el tono de énfasis #DCECE7.
+- [ ] En tablas de ejemplos, comprobar acento lateral verde (#39877A) y alternancia de filas verde muy claro/blanco.
+- [ ] Comprobar que Por defecto conserva sin cambios sus colores y que los iconos ABC, libro y diálogo mantienen sus colores semánticos.
