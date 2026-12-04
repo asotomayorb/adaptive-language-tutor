@@ -106,7 +106,7 @@ async function assertTheoryTypography(page, body) {
     assert.ok(metrics.headers.length > 0 && metrics.headers.every(v => v[0]==="14px" && v[1]==="8px" && v[2]===expectedHorizontalPadding && v[3]==="8px" && v[4]===expectedHorizontalPadding), "table headers should use 8px padding on every side");
     const activeTheme=await page.locator("body").getAttribute("data-color-theme");
     const expectedHeaderColors=activeTheme==="por-defecto"?["rgb(169, 199, 229)","rgb(18, 54, 90)"]:["rgb(220, 236, 231)","rgb(36, 95, 89)"];
-    assert.ok(metrics.headers.every(v => v[6]===expectedHeaderColors[0] && v[7]===expectedHeaderColors[1]), "every table header should use the active palette's uniform background and text color");
+    assert.ok(metrics.headers.every(v => v[6]===expectedHeaderColors[0] && v[7]===expectedHeaderColors[1]), "table header colors mismatch: "+JSON.stringify({activeTheme,expectedHeaderColors,actual:metrics.headers.map(v=>[v[6],v[7]])}));
     const invalidCells=metrics.cells.filter(cell => cell.fontSize!=="15px" || cell.padding.join("|")!==`8px|${expectedHorizontalPadding}|8px|${expectedHorizontalPadding}` || cell.children.some(child=>child.fontSize!=="15px" || child.fontWeight!==(child.isItalian?"750":"400")));
     assert.equal(invalidCells.length,0,"table body typography/padding mismatch: "+JSON.stringify(invalidCells));
     const wordFlow=await tables.nth(i).locator("th,td").evaluateAll(cells=>cells.map(cell=>({wrap:getComputedStyle(cell).overflowWrap,word:getComputedStyle(cell).wordBreak,hyphens:getComputedStyle(cell).hyphens})));
