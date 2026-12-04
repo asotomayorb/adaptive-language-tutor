@@ -247,3 +247,14 @@ Un checkpoint es un punto de respaldo concreto, no una rama de trabajo. La refer
 - Commits de código: CSS `7288ad150fc10289f0a08908eb5bd889a317a838`, caché `69f9e34925b4698af84751daa4ab31ba09f5b4d6`, prueba `adc88d1fa7a6c3a4ad4e1848de86dab7e7c5fe00`.
 - Validación: CI y Browser E2E para el último commit aún en ejecución; Render Preview en despliegue automático. Revisión visual humana Android pendiente. Sin cambios de variables de entorno, dependencias ni comandos build/start.
 - Estado: **[PENDIENTE: CI/E2E, Render LIVE y verificación visual en Android]**.
+
+
+## 04-12-2026 — Checkpoint ABC y celdas azules de terminaciones
+- Checkpoint fijado por autorización del usuario: `checkpoint/abc-colors-topic-detail-2026-12-04` apunta al commit `86728d9d34859504c4489e1842f8a347f7c031a2`. Ese punto incluye los colores ABC dentro del detalle del tema; Render confirmó su deploy LIVE `dep-dc93lqjv73ms73frti20`.
+- Solicitud: en la paleta Por defecto, colorear de azul claro las celdas de contenido de las columnas de terminaciones, sin cambiar los encabezados.
+- Implementación: fondo `#EAF2FA` en celdas de terminaciones de presente, futuro, reglas de adjetivos y ejemplos de adjetivos. Los encabezados quedan fuera de los selectores. Se versionó la hoja CSS para invalidar caché.
+- Regresión E2E: aserciones de color para las cuatro tablas.
+- Archivos modificados: `src/theory-polish.css`, `tests/browser/e2e.js`, `index.html`, `README.md`.
+- Commits de código: CSS `1b26daf35fe4e71b1e17c46acf2714bce7692558`, E2E `9c2d283189674ebe51aeae8ff62e0f52fd1c8ff4`, caché `0cec2617ee9358c658e84e77e9fa1a37dc57bada`.
+- Render Preview: deploy de CSS `dep-dc9a0ke8bjmc738ldq6g` en actualización y deploy del commit de caché `dep-dc9a0ktpioos73bf97dg` en cola al registrar esta bitácora. CI/E2E no muestran ejecuciones para estos commits; revisión visual Android pendiente. Sin cambios de variables de entorno, dependencias ni comandos build/start.
+- Estado: **[PENDIENTE: confirmar Render LIVE, ejecutar CI/Browser E2E y revisar visualmente en Android]**.
