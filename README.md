@@ -228,3 +228,12 @@ Un checkpoint es un punto de respaldo concreto, no una rama de trabajo. La refer
 - Archivos modificados: `src/theory-polish.css`, `index.html`, `tests/browser/e2e.js`, `README.md`.
 - Validación: cambios enviados a GitHub; CI, Render LIVE y revisión visual Android pendientes.
 - Estado: **[PENDIENTE: CI, despliegue Render y verificación visual humana]**.
+
+## 03-12-2026 — Prioridad CSS del fondo azul Por defecto
+- Incidencia: el encabezado seguía mostrando el color de otra paleta porque una regla compartida posterior tenía mayor especificidad que el override azul anterior.
+- Corrección: se añadió al final de la hoja una regla «Por defecto» con la misma especificidad que la regla compartida, aplicable a tablas con scroll y tablas dentro de secciones. Fondo sólido `#A9C7E5` y texto `#12365A`; sin gradiente.
+- Caché: `index.html` ahora carga `theory-polish.css?v=20261203-blue-cells-v4`.
+- Prueba: Browser E2E ya comprueba el fondo `rgb(169, 199, 229)`, texto `rgb(18, 54, 90)` e imagen de fondo `none`; se conserva esa aserción como regresión.
+- Archivos modificados: `src/theory-polish.css`, `index.html`, `README.md`.
+- Validación: commits de código `fa397e0ded0cf251e265398860de66a797009cd9` y `4b18aa5702ce9a642817419389a334be8d6126d9`. CI, despliegue Render y comprobación visual Android pendientes.
+- Estado: **[PENDIENTE: CI, Render LIVE y revisión visual en Android]**.
