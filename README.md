@@ -7,7 +7,7 @@ Documentos operativos: [especificación de producto](PRODUCT_SPEC.md), [estado t
 ## 1. Estado actual
 
 - **Rama funcional única:** `feature/mobile-bottom-navigation`. Aplicar los cambios directamente aquí; no crear ramas de trabajo adicionales.
-- **Checkpoint fijado por autorización del usuario:** `checkpoint/palette-and-table-refinement-2026-12-01`, commit `3aeac32dca74aea3bc8a3741eb8850d28a6159dc`. El punto previo `c496af6985659b9e301e430064fd5d8590d5329d` queda registrado como respaldo anterior.
+- **Checkpoint vigente recuperado:** `checkpoint/ending-cells-blue-2026-12-04`, commit `a6b6dec12dc503a4d874dcbd43806690602e3d5c`. Conserva los colores ABC del detalle y las celdas azules de terminaciones en Por defecto.
 - **Jerarquía de Teoría:** **Nivel → Unidad → Tema**. La nomenclatura vigente es «tema»; no usar «subtema» en la interfaz.
 - **Contenido:** Unidades 1–3 desarrolladas; Unidades 4–6 mantienen títulos y jerarquía, pero sus cuerpos didácticos siguen vacíos.
 - **Paletas:** Por defecto (azul monocolor, inicial), Naranjo, Verde y Azul. Las cuatro están disponibles desde el selector y su elección persiste al recargar.
@@ -176,7 +176,7 @@ Render usa auto-deploy desde `feature/mobile-bottom-navigation`. No se requieren
 
 ## 8. Checkpoints
 
-Un checkpoint es un punto de respaldo concreto, no una rama de trabajo. La referencia vigente `checkpoint/palette-and-table-refinement-2026-12-01` apunta a `3aeac32dca74aea3bc8a3741eb8850d28a6159dc`; el estado previo `c496af6985659b9e301e430064fd5d8590d5329d` se conserva registrado como checkpoint anterior. La rama funcional sigue siendo únicamente `feature/mobile-bottom-navigation`.
+Un checkpoint es un punto de respaldo concreto, no una rama de trabajo. El checkpoint recuperado `checkpoint/ending-cells-blue-2026-12-04` apunta a `a6b6dec12dc503a4d874dcbd43806690602e3d5c`. La rama funcional sigue siendo únicamente `feature/mobile-bottom-navigation`.
 
 
 ## 03-12-2026 — Paleta Por defecto azul monocolor e iconos de categorías
@@ -278,3 +278,11 @@ Un checkpoint es un punto de respaldo concreto, no una rama de trabajo. La refer
 - Commits de código: CSS `602420e5911da713cb52b84a9f05deefadf25c08`, E2E `f813af4a2f88fe980d36955a7f96ff3a0a0fc630`, caché `64fc3232deacaecb884aa8f9f0d9f4ac9f84ce05`.
 - Validación: Tests aprobados para el commit `64fc3232deacaecb884aa8f9f0d9f4ac9f84ce05`; Browser E2E aún en ejecución al registrar esta nota. Render deploy CSS `dep-dc9a6d67bikc73f41al0` en actualización y deploy de versión `dep-dc9a6dm8hq8s73ddsarg` en cola. Sin cambios de variables de entorno, dependencias ni comandos build/start.
 - Estado: **[PENDIENTE: Browser E2E, Render LIVE y comprobación visual Android]**.
+
+
+## 04-12-2026 — Recuperación del checkpoint por pérdida del icono ABC
+- Incidencia: el usuario reportó que el icono SVG ABC dejó de mostrarse correctamente tras los cambios de jerarquía y paletas.
+- Acción: se restauró la rama funcional `feature/mobile-bottom-navigation` al checkpoint autorizado `a6b6dec12dc503a4d874dcbd43806690602e3d5c` (`checkpoint/ending-cells-blue-2026-12-04`). Se recupera el estado que ya contenía los colores ABC del detalle y las celdas azules de terminaciones.
+- Archivos funcionales: restaurados íntegramente al árbol del checkpoint; esta bitácora actualiza únicamente `README.md`.
+- Validación: recuperación de referencia GitHub confirmada. Tests/E2E y nuevo deploy Render pendientes; auto-deploy está habilitado.
+- Estado: **[PENDIENTE: validar CI/E2E y confirmar Render LIVE y SVG ABC en Android]**.
