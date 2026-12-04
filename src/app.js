@@ -1963,7 +1963,7 @@ function closeSessionAndReturn() {
 const colorThemePicker = $("color-theme-picker");
 const colorThemeStorageKey = "adaptive-language-tutor.color-theme";
 function applyColorTheme(theme, persist = false) {
-  const selectedTheme = ["por-defecto","naranjo-monocolor","verde","azul"].includes(theme) ? theme : "default";
+  const selectedTheme = ["por-defecto","verde","azul"].includes(theme) ? theme : "por-defecto";
   document.body.dataset.colorTheme = selectedTheme;
   document.querySelectorAll("[data-color-theme-choice]").forEach(button => {
     button.classList.toggle("selected", button.dataset.colorThemeChoice === selectedTheme);
@@ -1974,7 +1974,8 @@ function applyColorTheme(theme, persist = false) {
     try { localStorage.setItem(colorThemeStorageKey, selectedTheme); } catch {}
   }
 }
-applyColorTheme(localStorage.getItem(colorThemeStorageKey) || "por-defecto");
+const savedColorTheme = localStorage.getItem(colorThemeStorageKey);
+applyColorTheme(savedColorTheme || "por-defecto", Boolean(savedColorTheme && !["por-defecto","verde","azul"].includes(savedColorTheme)));
 function openColorThemePicker() {
   if (colorThemePicker && !colorThemePicker.open) colorThemePicker.showModal();
 }
