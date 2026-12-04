@@ -952,10 +952,10 @@ body[data-color-theme="por-defecto"] #screen-theory #theory-description .theory-
 }
 
 
-/* 04-12-2026: light-blue content cells for every grammatical ending column in Por defecto. */
-body[data-color-theme="default"] #screen-theory #theory-description table.theory-present-endings-table tbody td:not(:first-child),
-body[data-color-theme="default"] #screen-theory #theory-description table.theory-future-endings-table tbody td:last-child,
-body[data-color-theme="default"] #screen-theory #theory-description table.adjective-rules-table tbody td:first-child,
-body[data-color-theme="default"] #screen-theory #theory-description table.adjective-examples-table tbody td:first-child{
+/* 04-12-2026: Por defecto uses the blue counterpart of the Naranjo ending-cell fill. */
+body[data-color-theme="default"] #screen-theory #theory-description .theory-table-scroll>table.theory-present-endings-table tbody tr td:not(:first-child),
+body[data-color-theme="default"] #screen-theory #theory-description .theory-table-scroll>table.theory-future-endings-table tbody tr td:last-child{
+  background:#EAF2FA!important;
   background-color:#EAF2FA!important;
+  background-image:none!important;
 }
