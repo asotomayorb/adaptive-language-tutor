@@ -311,3 +311,9 @@ Estos módulos permanecen temporalmente inaccesibles desde la navegación y en e
 
 
 - Verde — tablas: encabezados con fondo #DCECE7 y texto #245F59; ejemplos con acento lateral #39877A y filas alternas #EAF3F0/blanco. Las celdas de terminaciones del presente y futuro usan #DCECE7 con texto #245F59 para destacar las formas clave. Mantener tablas de referencia sin acento lateral y no modificar el contenido didáctico.
+
+ 
+### Jerarquía de títulos en paleta Verde (04-12-2026)
+- El título de sección «Teoría» usa fondo igual al fondo de pantalla `#EAF3F0` y texto `#245F59`.
+- La celda del nivel (`Nivel A1 · Principiante`) usa el tono principal oscuro `#245F59` con texto blanco, replicando la jerarquía de Por defecto.
+- Las unidades conservan fondo claro `#DCECE7`, número/flecha `#245F59` y título `#39877A`; los temas conservan el tono medio `#39877A`.
