@@ -26,8 +26,8 @@ async function waitForServer() {
 
 async function assertExampleTableScheme(body) {
   const activeTheme=await body.page().locator("body").getAttribute("data-color-theme");
-  const expectedAccent=activeTheme==="por-defecto"?"rgb(102, 136, 173)":activeTheme==="azul"?"rgb(49, 91, 133)":"rgb(209, 138, 56)";
-  const expectedEven=activeTheme==="por-defecto"?"rgb(240, 245, 250)":"rgb(255, 248, 240)";
+  const expectedAccent=activeTheme==="por-defecto"?"rgb(102, 136, 173)":"rgb(57, 135, 122)";
+  const expectedEven=activeTheme==="por-defecto"?"rgb(240, 245, 250)":"rgb(234, 243, 240)";
   const tables=body.locator("table.theory-examples-table, table.adjective-examples-table");
   for(let i=0;i<await tables.count();i++){
     const table=tables.nth(i);
@@ -151,13 +151,13 @@ try {
   await page.reload({ waitUntil: "networkidle" });
   assert.equal(await page.locator("body").getAttribute("data-color-theme"), "verde", "the selected palette should persist after reload");
   await page.locator("#appearance-toggle").click();
-  assert.equal(await page.locator("#color-theme-picker [data-color-theme-choice]").count(),3,"only Por defecto, Verde and Azul should remain available");
-  assert.deepEqual(await page.locator("#color-theme-picker [data-color-theme-choice]").evaluateAll(nodes=>nodes.map(node=>node.dataset.colorThemeChoice)),["por-defecto","verde","azul"],"palette order should be Por defecto, Verde, Azul");
+  assert.equal(await page.locator("#color-theme-picker [data-color-theme-choice]").count(),2,"only Por defecto and Verde should remain available");
+  assert.deepEqual(await page.locator("#color-theme-picker [data-color-theme-choice]").evaluateAll(nodes=>nodes.map(node=>node.dataset.colorThemeChoice)),["por-defecto","verde"],"palette order should be Por defecto, Verde");
   await page.locator('[data-color-theme-choice="por-defecto"]').click();
   await page.locator("#theory-tree .theory-unit-row").first().click();
-  const checkHierarchyPalette = async ({levelBg,unitBg,unitNumber,unitName,topicName,label}) => {
+  const checkHierarchyPalette = async ({levelBg,levelText="rgb(255, 255, 255)",unitBg,unitNumber,unitName,topicName,label}) => {
     assert.equal(await page.locator("#theory-level-heading").evaluate(el=>getComputedStyle(el).backgroundColor),levelBg,label+" level cell should use the deepest palette color");
-    assert.equal(await page.locator("#theory-level-heading").evaluate(el=>getComputedStyle(el).color),"rgb(255, 255, 255)",label+" level title should retain white contrast");
+    assert.equal(await page.locator("#theory-level-heading").evaluate(el=>getComputedStyle(el).color),levelText,label+" level title should retain palette contrast");
     assert.equal(await page.locator("#theory-tree .theory-unit-row").first().evaluate(el=>getComputedStyle(el).backgroundColor),unitBg,label+" unit cell should use the lighter hierarchy color");
     assert.equal(await page.locator("#theory-tree .theory-unit-number").first().evaluate(el=>getComputedStyle(el).color),unitNumber,label+" unit number should use the dark hierarchy color");
     assert.equal(await page.locator("#theory-tree .theory-unit-name").first().evaluate(el=>getComputedStyle(el).color),unitName,label+" unit title should use the medium hierarchy color");
@@ -169,19 +169,15 @@ try {
   assert.equal(await page.locator("body").getAttribute("data-color-theme"),"verde","green palette should activate");
   assert.equal(await page.locator("body").evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(234, 243, 240)","green palette should retain its page background");
   assert.equal(await page.locator("#screen-theory > .screen-heading h1").evaluate(el=>getComputedStyle(el).color),"rgb(36, 95, 89)","green section title should remain dark green");
-  await checkHierarchyPalette({levelBg:"rgb(36, 95, 89)",unitBg:"rgb(220, 236, 231)",unitNumber:"rgb(36, 95, 89)",unitName:"rgb(57, 135, 122)",topicName:"rgb(57, 135, 122)",label:"Verde"});
+  await checkHierarchyPalette({levelBg:"rgb(234, 243, 240)",levelText:"rgb(36, 95, 89)",unitBg:"rgb(220, 236, 231)",unitNumber:"rgb(36, 95, 89)",unitName:"rgb(57, 135, 122)",topicName:"rgb(57, 135, 122)",label:"Verde"});
   await page.reload({waitUntil:"networkidle"});
   assert.equal(await page.locator("body").getAttribute("data-color-theme"),"verde","green palette should persist after reload");
   await page.locator("#theory-tree .theory-unit-row").first().click();
-  await checkHierarchyPalette({levelBg:"rgb(36, 95, 89)",unitBg:"rgb(220, 236, 231)",unitNumber:"rgb(36, 95, 89)",unitName:"rgb(57, 135, 122)",topicName:"rgb(57, 135, 122)",label:"Verde after reload"});
-  await page.locator("#appearance-toggle").click();
-  await page.locator('[data-color-theme-choice="azul"]').click();
-  assert.equal(await page.locator("body").getAttribute("data-color-theme"),"azul","blue palette should activate");
-  assert.equal(await page.locator("body").evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(243, 245, 248)","blue palette should retain its page background");
-  assert.equal(await page.locator("#screen-theory > .screen-heading h1").evaluate(el=>getComputedStyle(el).color),"rgb(49, 91, 133)","blue section title should remain blue");
-  await checkHierarchyPalette({levelBg:"rgb(49, 91, 133)",unitBg:"rgb(224, 237, 249)",unitNumber:"rgb(38, 62, 89)",unitName:"rgb(49, 91, 133)",topicName:"rgb(49, 91, 133)",label:"Azul"});
+  await checkHierarchyPalette({levelBg:"rgb(234, 243, 240)",levelText:"rgb(36, 95, 89)",unitBg:"rgb(220, 236, 231)",unitNumber:"rgb(36, 95, 89)",unitName:"rgb(57, 135, 122)",topicName:"rgb(57, 135, 122)",label:"Verde after reload"});
+  await page.evaluate(()=>localStorage.setItem("adaptive-language-tutor.color-theme","azul"));
   await page.reload({waitUntil:"networkidle"});
-  assert.equal(await page.locator("body").getAttribute("data-color-theme"),"azul","blue palette should persist after reload");
+  assert.equal(await page.locator("body").getAttribute("data-color-theme"),"por-defecto","retired blue preferences should migrate to Por defecto");
+  assert.equal(await page.evaluate(()=>localStorage.getItem("adaptive-language-tutor.color-theme")),"por-defecto","migrated blue preference should be persisted");
   await page.evaluate(()=>localStorage.setItem("adaptive-language-tutor.color-theme","naranjo-monocolor"));
   await page.reload({waitUntil:"networkidle"});
   assert.equal(await page.locator("body").getAttribute("data-color-theme"),"por-defecto","retired orange preferences should migrate to Por defecto");
@@ -533,7 +529,11 @@ try {
       assert.deepEqual(endingBackgrounds,["rgb(234, 242, 250)"],"present-tense ending content cells should use the light-blue default palette");
       await page.locator("#appearance-toggle-detail").click();
       await page.locator('[data-color-theme-choice="verde"]').click();
-      assert.equal(await page.locator("body").getAttribute("data-color-theme"),"verde","remaining alternate palette should remain selectable from detail");
+      assert.equal(await page.locator("body").getAttribute("data-color-theme"),"verde","green palette should remain selectable from detail");
+      const greenPresentHeader=await presentTable.locator("thead th").first().evaluate(el=>({background:getComputedStyle(el).backgroundColor,color:getComputedStyle(el).color,image:getComputedStyle(el).backgroundImage}));
+      assert.deepEqual(greenPresentHeader,{background:"rgb(220, 236, 231)",color:"rgb(36, 95, 89)",image:"none"},"present table header should use the green hierarchy");
+      const greenPresentCells=await presentTable.locator("tbody td:not(:first-child)").evaluateAll(cells=>[...new Set(cells.map(el=>getComputedStyle(el).backgroundColor))]);
+      assert.deepEqual(greenPresentCells,["rgb(220, 236, 231)"],"present endings should use the green emphasis surface");
       await page.locator("#appearance-toggle-detail").click();
       await page.locator('[data-color-theme-choice="por-defecto"]').click();
       const presentHeader=await presentTable.locator("thead th").first().evaluate(el=>({size:getComputedStyle(el).fontSize,weight:getComputedStyle(el).fontWeight,spacing:getComputedStyle(el).letterSpacing,transform:getComputedStyle(el).textTransform}));
