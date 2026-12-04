@@ -141,13 +141,13 @@ Unidad 1 debe permanecer intacta durante cambios limitados a Unidad 2. Las Unida
 
 ## 6. Estética general
 
-- El selector ofrece tres paletas, en este orden: «Por defecto», «Verde» y «Azul». «Por defecto» es la selección inicial para usuarios sin preferencia guardada. Naranjo y Naranjo monocolor se retiraron; las preferencias antiguas por cualquiera de ellas migran automáticamente a Por defecto.
-- Jerarquía cromática común: título de sección y nivel usan el tono más oscuro; la celda del nivel tiene fondo oscuro y texto blanco; las unidades usan una superficie clara, numeración/flecha oscuras y título en tono medio; los temas mantienen el tono medio sin tarjeta de fondo. Por defecto: nivel #24476A, unidad #DCE8F5, número #24476A y títulos de unidad/tema #315F8C. Verde: nivel #245F59, unidad #DCECE7, número #245F59 y títulos de unidad/tema #39877A. Azul: nivel #315B85, unidad #E0EDF9, número #263E59 y títulos de unidad/tema #315B85.
+- El selector ofrece dos paletas, en este orden: «Por defecto» y «Verde». «Por defecto» es la selección inicial para usuarios sin preferencia guardada. Naranjo y Naranjo monocolor se retiraron; las preferencias antiguas por cualquiera de ellas migran automáticamente a Por defecto.
+- Jerarquía cromática común: título de sección y nivel usan el tono más oscuro; la celda del nivel tiene fondo oscuro y texto blanco; las unidades usan una superficie clara, numeración/flecha oscuras y título en tono medio; los temas mantienen el tono medio sin tarjeta de fondo. Por defecto: nivel #24476A, unidad #DCE8F5, número #24476A y títulos de unidad/tema #315F8C. Verde: fondo de nivel igual al fondo de pantalla #EAF3F0 con texto #245F59, unidad #DCECE7, número #245F59 y títulos de unidad/tema #39877A.
 - Los iconos semánticos quedan excluidos de la transformación cromática: ABC mantiene a azul (#2F6E9E), b naranja (#D97736), c verde (#2E8B65); libro SVG rojo (#C62828) y globos SVG café (#795548).
 - Apariencia «Verde»: título y nivel #245F59; unidad #DCECE7; título de unidad/tema #39877A; fondo #EAF3F0; italiano pronunciable #B66A32; texto general #263B38.
-- Apariencia «Azul»: título de sección y títulos de unidad/tema #315B85; nivel #315B85; unidad #E0EDF9; fondo #F3F5F8; italiano pronunciable #286DA9; texto general #172B4D.
+- La paleta Azul fue retirada; las preferencias guardadas con `azul` migran a Por defecto.
 - Apariencia «Por defecto»: título de sección y nivel #24476A; unidades y títulos secundarios #315F8C; fondo #F3F6FA; estados activos #DCE8F5; texto #1D3048; encabezados de tablas azul claro #BFD3E8 con texto #24476A; filas alternas de ejemplos #F0F5FA y acento #6688AD.
-- Las tres paletas se aplican por función a todas las pantallas, niveles, unidades y temas, sin alterar jerarquía, tipografía ni contenido.
+- Las dos paletas se aplican por función a todas las pantallas, niveles, unidades y temas, sin alterar jerarquía, tipografía ni contenido.
 - Mobile-first, limpia, clara y minimalista. Evitar desplazamiento horizontal de página.
 - Fondo claro, tipografía común y tamaños legibles; no copiar el tema oscuro de capturas de referencia.
 - El texto italiano se distingue visualmente del español y se pronuncia tocando directamente cada fragmento; no se añaden controles de reproducción junto al texto.
@@ -308,3 +308,6 @@ Estos módulos permanecen temporalmente inaccesibles desde la navegación y en e
 - La jerarquía visible y documental es siempre **Nivel → Unidad → Tema**. No usar «subtema» en etiquetas, rutas, contadores, ayudas ni documentación vigente.
 - La ruta del detalle identifica el nivel y muestra el número de unidad al comienzo del segmento de unidad.
 - Los iconos mantienen colores semánticos constantes en el árbol y el detalle: ABC con a azul (**#2F6E9E**), b naranja (**#D97736**) y c verde (**#2E8B65**); libro SVG rojo (**#C62828**); globos de diálogo SVG café (**#795548**). Cada categoría debe distinguirse de las demás y no se aplican filtros monocromáticos ni escala de grises.
+
+
+- Verde — tablas: encabezados con fondo #DCECE7 y texto #245F59; ejemplos con acento lateral #39877A y filas alternas #EAF3F0/blanco. Las celdas de terminaciones del presente y futuro usan #DCECE7 con texto #245F59 para destacar las formas clave. Mantener tablas de referencia sin acento lateral y no modificar el contenido didáctico.
