@@ -4,14 +4,14 @@
 - Rama funcional única: `feature/mobile-bottom-navigation`.
 - Checkpoint fijado con autorización del usuario: `checkpoint/palette-and-table-refinement-2026-12-01` apunta al estado anterior a esta iteración, `3aeac32dca74aea3bc8a3741eb8850d28a6159dc`. El punto previo `c496af6985659b9e301e430064fd5d8590d5329d` queda documentado como respaldo anterior.
 - Jerarquía de Teoría: **Nivel → Unidad → Tema**; la ruta muestra el nivel y la unidad numerada al comienzo del segmento de unidad.
-- Paletas disponibles: Por defecto (inicial), Verde y Azul. Naranjo y Naranjo monocolor retiradas; preferencias guardadas antiguas migran a Por defecto.
-- Encabezados de tablas en Por defecto: gradientes monocolor azul claro-oscuro.
+- Paletas disponibles: Por defecto (inicial) y Verde. Azul, Naranjo y Naranjo monocolor retiradas; preferencias guardadas antiguas migran a Por defecto. Naranjo y Naranjo monocolor retiradas; preferencias guardadas antiguas migran a Por defecto.
+- Encabezados de tablas Por defecto: azul sólido. En Verde: jerarquía tonal verde para encabezados, ejemplos y terminaciones de presente/futuro.
 - Iconos de categorías en árbol y detalle: ABC con a azul `#2F6E9E`, b naranja `#D97736`, c verde `#2E8B65`; libro rojo `#C62828`; globos café `#795548`.
 - Contenido: Unidades 1–3 desarrolladas; Unidades 4–6 conservan títulos y jerarquía, sin cuerpos didácticos.
 - Tests `npm run check` + `npm test` aprobados [47200446706](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47200446706); Browser E2E aprobado [47200446616](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47200446616), ambos para el commit `45495649025888911baa8b665cd2e2f3fbdd1219`.
 - Render Preview LIVE: deploy `dep-dc8tclv2jvos73clcdq0`, commit `45495649025888911baa8b665cd2e2f3fbdd1219`.
 - Sin cambios de dependencias, variables de entorno ni comandos build/start.
-- Pendiente: revisión visual y táctil humana en Android de las tres paletas restantes y su jerarquía de menú.
+- Pendiente: revisión visual y táctil humana en Android de las dos paletas restantes y su jerarquía de menú.
 - Las entradas históricas siguientes documentan iteraciones anteriores; para el estado vigente prevalece este resumen y el HEAD real.
 
 
@@ -484,3 +484,12 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 - Archivos: `src/theory-polish.css`, `tests/browser/e2e.js`, `PRODUCT_SPEC.md`, `HUMAN_TEST_PLAN.md`, `PROJECT_STATUS.md` y `README.md`.
 - CI Tests [47200446706](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47200446706) y Browser E2E [47200446616](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47200446616) aprobados para `45495649025888911baa8b665cd2e2f3fbdd1219`; Render Preview LIVE en `dep-dc8tclv2jvos73clcdq0`.
 - Estado: [COMPLETADO: gradientes e iconos implementados, CI/E2E aprobados y Render LIVE; revisión visual humana Android pendiente].
+
+
+## 04-12-2026 — Retiro de Azul y jerarquía de tablas Verde
+- Solicitud: fijar el checkpoint anterior; retirar Azul; igualar el fondo de la celda del título de nivel Verde al fondo de pantalla; aplicar jerarquía tonal Verde a tablas, con énfasis en presente y futuro.
+- Implementación: selector reducido a Por defecto y Verde; las preferencias antiguas `azul`, `default` y naranjas migran a Por defecto. El encabezado de nivel Verde usa el mismo fondo `#EAF3F0` que la pantalla y texto `#245F59`. Tablas Verde: encabezados `#DCECE7`/texto `#245F59`, acento lateral de ejemplos `#39877A`, alternancia `#EAF3F0`/blanco y celdas de terminaciones de presente/futuro `#DCECE7`.
+- Checkpoint fijado con autorización: `checkpoint/palettes-three-retained-2026-12-04` apunta al commit validado anterior `4be3ad257d83010fb7066c8b1f0142d9605a1c45`.
+- Archivos de esta iteración: `index.html`, `src/app.js`, `src/styles.css`, `src/theory-polish.css`, `tests/browser/e2e.js`, `PRODUCT_SPEC.md`, `PROJECT_STATUS.md`, `HUMAN_TEST_PLAN.md` y `README.md`.
+- Validación de esta iteración: pendiente CI/E2E y Render LIVE; revisión visual humana Android pendiente.
+- Estado: **[PENDIENTE: ejecutar y corregir Tests/Browser E2E, confirmar Render LIVE y revisión visual Android]**.
