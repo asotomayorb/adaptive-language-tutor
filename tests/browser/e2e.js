@@ -25,6 +25,9 @@ async function waitForServer() {
 
 
 async function assertExampleTableScheme(body) {
+  const activeTheme=await body.page().locator("body").getAttribute("data-color-theme");
+  const expectedAccent=activeTheme==="por-defecto"?"rgb(102, 136, 173)":activeTheme==="azul"?"rgb(49, 91, 133)":"rgb(209, 138, 56)";
+  const expectedEven=activeTheme==="por-defecto"?"rgb(240, 245, 250)":activeTheme==="naranjo-monocolor"?"rgb(251, 243, 234)":"rgb(255, 248, 240)";
   const tables=body.locator("table.theory-examples-table, table.adjective-examples-table");
   for(let i=0;i<await tables.count();i++){
     const table=tables.nth(i);
@@ -36,8 +39,8 @@ async function assertExampleTableScheme(body) {
     }));
     assert.equal(metrics.width,"4px","every example table in every topic should use the Option 1 left accent");
     assert.equal(metrics.style,"solid","example accent should be a solid edge");
-    assert.equal(metrics.color,"rgb(209, 138, 56)","every examples table should use the shared Naranjo accent");
-    if(metrics.even) assert.equal(metrics.even,"rgb(255, 248, 240)","example tables should use a subtle alternating row tint");
+    assert.equal(metrics.color,expectedAccent,"every examples table should use the accent of the active palette");
+    if(metrics.even) assert.equal(metrics.even,expectedEven,"example tables should use the active palette's subtle alternating row tint");
   }
 }
 
