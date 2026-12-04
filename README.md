@@ -10,9 +10,9 @@ Documentos operativos: [especificación de producto](PRODUCT_SPEC.md), [estado t
 - **Checkpoint vigente recuperado:** `checkpoint/ending-cells-blue-2026-12-04`, commit `a6b6dec12dc503a4d874dcbd43806690602e3d5c`. Conserva los colores ABC del detalle y las celdas azules de terminaciones en Por defecto.
 - **Jerarquía de Teoría:** **Nivel → Unidad → Tema**. La nomenclatura vigente es «tema»; no usar «subtema» en la interfaz.
 - **Contenido:** Unidades 1–3 desarrolladas; Unidades 4–6 mantienen títulos y jerarquía, pero sus cuerpos didácticos siguen vacíos.
-- **Paletas:** Por defecto (inicial), Verde y Azul. Naranjo y Naranjo monocolor fueron retiradas; las preferencias antiguas por cualquiera de ellas migran automáticamente a Por defecto.
+- **Paletas:** Por defecto (inicial) y Verde. Azul, Naranjo y Naranjo monocolor fueron retiradas; las preferencias antiguas migran automáticamente a Por defecto.
 - **Preview Render:** [adaptive-language-tutor-preview-5b3d.onrender.com](https://adaptive-language-tutor-preview-5b3d.onrender.com/). Servicio `srv-dbus3hnf3r2c739j9ir0`. [Dashboard Render](https://dashboard.render.com/web/srv-dbus3hnf3r2c739j9ir0).
-- **Validación del código actual:** `npm run check` + `npm test` aprobados [47392862847](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47392862847); Browser E2E aprobado [47392863131](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47392863131), ambos para el estado final `4be3ad257d83010fb7066c8b1f0142d9605a1c45`.
+- **Validación de esta iteración:** `npm run check` + `npm test` aprobados [47401340193](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47401340193). Browser E2E [47401340283](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47401340283) sigue en ejecución al registrar esta actualización.
 
 ## 2. Jerarquía y navegación de Teoría
 
@@ -67,7 +67,7 @@ Los tamaños se mantienen iguales en móvil y escritorio.
 - Ajustar texto entre palabras completas. No cortar, dividir, guionar ni desbordar palabras.
 - Usar scroll horizontal solo en el contenedor de la tabla cuando una etiqueta indivisible supere el ancho disponible; nunca desplazar horizontalmente la página.
 - Padding de todas las celdas: **8 px por lado**. Márgenes de tabla: **3,5 px arriba y 6 px abajo**.
-- Encabezados comunes en Verde y Azul: fondo `#F1E1D2`, texto `#70421F`; Por defecto usa fondo azul sólido `#A9C7E5` y texto `#12365A`.
+- Encabezados Por defecto: fondo azul sólido `#A9C7E5`, texto `#12365A`. En Verde: fondo `#DCECE7`, texto `#245F59`; terminaciones destacadas de presente/futuro también usan `#DCECE7`.
 - Tablas normales de referencia sin acento lateral de ejemplos.
 - Las tablas de ejemplos usan acento lateral de **4 px** y alternancia suave; en Por defecto el acento y las filas alternas usan tonos azules.
 - Passato prossimo: tabla de ejemplos solo con Italiano / Español, sin columna «Uso».
@@ -75,29 +75,25 @@ Los tamaños se mantienen iguales en móvil y escritorio.
 
 ## 4. Paletas de color
 
-El selector ofrece tres opciones en este orden: Por defecto, Verde y Azul. Por defecto es la selección inicial para usuarios sin preferencia guardada. Las paletas Naranjo y Naranjo monocolor ya no están disponibles; cualquier preferencia guardada con esos identificadores se migra a Por defecto.
+El selector ofrece dos opciones en este orden: Por defecto y Verde. Por defecto es la selección inicial. Azul, Naranjo y Naranjo monocolor ya no están disponibles; cualquier preferencia guardada con esos identificadores se migra automáticamente a Por defecto.
 
-### Jerarquía cromática del menú
+### Jerarquía del menú
 
-Las tres paletas conservan la misma jerarquía semántica:
-
-- **Título de sección:** tono más oscuro de la paleta.
-- **Nivel:** celda con fondo del tono más oscuro y texto blanco.
-- **Unidad:** celda con fondo claro; numeración y flecha en tono oscuro; título en tono medio.
-- **Tema:** título en tono medio, sin tarjeta de fondo propia. El estado hover usa un fondo más claro que la unidad.
+Ambas paletas conservan los mismos roles semánticos: título de sección y nivel en el tono principal oscuro; unidad con fondo claro, número/flecha oscuros y título en tono medio; temas en tono medio sin tarjeta de fondo propia.
 
 ### Por defecto
 
 | Elemento | Color |
 |---|---|
-| Título de sección y fondo de celda del nivel | Azul oscuro `#24476A` |
+| Título de sección y fondo de celda del nivel | `#24476A` |
 | Texto de celda del nivel | Blanco |
 | Fondo de unidad | `#DCE8F5` |
-| Número y flecha de unidad | `#24476A` |
+| Número/flecha de unidad | `#24476A` |
 | Título de unidad y tema | `#315F8C` |
 | Fondo general | `#F3F6FA` |
 | Texto general | `#1D3048` |
-| Encabezados de tablas | Azul sólido `#A9C7E5`, texto `#12365A` |
+| Encabezados de tablas | `#A9C7E5`, texto `#12365A` |
+| Terminaciones de presente/futuro | `#EAF2FA` |
 | Filas alternas de ejemplos | `#F0F5FA` |
 | Acento de ejemplos | `#6688AD` |
 
@@ -105,29 +101,19 @@ Las tres paletas conservan la misma jerarquía semántica:
 
 | Elemento | Color |
 |---|---|
-| Título de sección y fondo de celda del nivel | Verde oscuro `#245F59` |
-| Texto de celda del nivel | Blanco |
+| Fondo del título de nivel | Igual al fondo de pantalla: `#EAF3F0` |
+| Texto del título de nivel | `#245F59` |
 | Fondo de unidad | `#DCECE7` |
-| Número y flecha de unidad | `#245F59` |
+| Número/flecha de unidad | `#245F59` |
 | Título de unidad y tema | `#39877A` |
 | Fondo general | `#EAF3F0` |
 | Texto general | `#263B38` |
-| Encabezados de tablas | `#F1E1D2`, texto `#70421F` |
+| Encabezados de tablas | `#DCECE7`, texto `#245F59` |
+| Terminaciones de presente/futuro | `#DCECE7`, texto `#245F59` |
+| Filas alternas de ejemplos | `#EAF3F0` / blanco |
+| Acento lateral de ejemplos | `#39877A` |
 
-### Azul
-
-| Elemento | Color |
-|---|---|
-| Título de sección y fondo de celda del nivel | Azul oscuro `#315B85` |
-| Texto de celda del nivel | Blanco |
-| Fondo de unidad | `#E0EDF9` |
-| Número y flecha de unidad | `#263E59` |
-| Título de unidad y tema | `#315B85` |
-| Fondo general | `#F3F5F8` |
-| Texto general | `#172B4D` |
-| Encabezados de tablas | `#F1E1D2`, texto `#70421F` |
-
-Los iconos conservan sus colores semánticos en todas las paletas: ABC con letras azul/naranja/verde, libro SVG rojo y globos SVG café. No aplicar filtros monocromáticos ni escala de grises. La elección persiste al recargar y cambiar de paleta no modifica la jerarquía, tipografía ni contenido.
+Las tablas normales de referencia no reciben acento lateral de ejemplos. Los iconos conservan sus colores semánticos en ambas paletas: ABC azul/naranja/verde, libro SVG rojo y globos SVG café. La elección persiste al recargar.
 
 ## 5. Alcance del producto
 
@@ -141,9 +127,9 @@ Los iconos conservan sus colores semánticos en todas las paletas: ABC con letra
 
 | Archivo | Responsabilidad |
 |---|---|
-| `index.html` | Pantallas, navegación, selector de tres paletas y etiquetas accesibles |
+| `index.html` | Pantallas, navegación, selector de dos paletas y etiquetas accesibles |
 | `src/app.js` | Contenido italiano, jerarquía, rutas, renderizado de temas e iconos |
-| `src/styles.css` | Estilos generales, navegación y las tres paletas |
+| `src/styles.css` | Estilos generales, navegación y las dos paletas |
 | `src/theory-polish.css` | Tipografía, tablas e iconos de categorías |
 | `src/theory-polish.js` | Ajustes de presentación de Teoría |
 | `tests/browser/e2e.js` | Navegación, temas, rutas, iconos, tablas, paletas y pronunciación |
@@ -177,7 +163,7 @@ Render usa auto-deploy desde `feature/mobile-bottom-navigation`. No se requieren
 
 ## 8. Checkpoints
 
-Un checkpoint es un punto de respaldo concreto, no una rama de trabajo. El checkpoint recuperado `checkpoint/ending-cells-blue-2026-12-04` apunta a `a6b6dec12dc503a4d874dcbd43806690602e3d5c`. La rama funcional sigue siendo únicamente `feature/mobile-bottom-navigation`.
+Un checkpoint es un punto de respaldo concreto, no una rama de trabajo. El checkpoint recuperado `checkpoint/ending-cells-blue-2026-12-04` apunta a `a6b6dec12dc503a4d874dcbd43806690602e3d5c`. Por autorización del usuario, se fijó además `checkpoint/palettes-three-retained-2026-12-04` sobre `4be3ad257d83010fb7066c8b1f0142d9605a1c45`, como respaldo previo al retiro de Azul y los ajustes de tablas verdes. La rama funcional sigue siendo únicamente `feature/mobile-bottom-navigation`.
 
 
 ## 03-12-2026 — Paleta Por defecto azul monocolor e iconos de categorías
@@ -307,3 +293,13 @@ Un checkpoint es un punto de respaldo concreto, no una rama de trabajo. El check
 - Render Preview LIVE: deploy `dep-dc9futlg1s2s73cggvig`, commit `4be3ad257d83010fb7066c8b1f0142d9605a1c45`. Sin cambios de variables de entorno, dependencias ni comandos build/start.
 - Revisión visual humana en Android pendiente.
 - Estado: **[COMPLETADO: retiro de paletas, migración de preferencias, jerarquía unificada, Tests/E2E aprobados y Render LIVE; revisión visual Android pendiente]**.
+
+## 04-12-2026 — Retiro de Azul y jerarquía de tablas Verde
+- Checkpoint fijado por autorización del usuario: `checkpoint/palettes-three-retained-2026-12-04` → `4be3ad257d83010fb7066c8b1f0142d9605a1c45`.
+- Solicitud: retirar Azul; en Verde igualar el fondo del título de nivel con el fondo de pantalla; aplicar jerarquía cromática a tablas, especialmente presente y futuro.
+- Implementación: selector con Por defecto y Verde; preferencias antiguas `azul`, `default` y naranjas migran a Por defecto. Encabezado de nivel Verde `#EAF3F0` con texto `#245F59`. Tablas Verde: encabezados `#DCECE7`/texto `#245F59`, acento de ejemplos `#39877A`, filas alternas `#EAF3F0`/blanco y celdas de terminaciones de presente/futuro `#DCECE7`.
+- Archivos modificados: `index.html`, `src/app.js`, `src/styles.css`, `src/theory-polish.css`, `tests/browser/e2e.js`, `PRODUCT_SPEC.md`, `PROJECT_STATUS.md`, `HUMAN_TEST_PLAN.md` y `README.md`.
+- Tests: `npm run check` y `npm test` aprobados [47401340193](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47401340193). Browser E2E [47401340283](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47401340283) en ejecución al registrar.
+- Render Preview LIVE: deploy `dep-dc9gl52hfp6c73fk384g`, commit `f27198c75f95f329b475b3e4f98adf79e70262bd`. Sin cambios de variables de entorno, dependencias ni comandos build/start.
+- Revisión visual humana Android pendiente.
+- Estado: **[PENDIENTE: Browser E2E y revisión visual humana Android]**.
