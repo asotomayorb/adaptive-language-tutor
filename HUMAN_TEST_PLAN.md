@@ -459,3 +459,9 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 - [ ] En presente y futuro, comprobar que las celdas de terminaciones destacadas usan el tono de énfasis #DCECE7.
 - [ ] En tablas de ejemplos, comprobar acento lateral verde (#39877A) y alternancia de filas verde muy claro/blanco.
 - [ ] Comprobar que Por defecto conserva sin cambios sus colores y que los iconos ABC, libro y diálogo mantienen sus colores semánticos.
+
+ 
+## Corrección de títulos y nivel en paleta Verde (04-12-2026)
+- [ ] En Teoría, comprobar que el fondo del título de sección coincide con el fondo de pantalla (`#EAF3F0`) y el texto es `#245F59`.
+- [ ] Comprobar que la celda «Nivel A1 · Principiante» usa fondo verde oscuro `#245F59` y texto blanco.
+- [ ] Comprobar que unidades y temas mantienen sus tonos claros/medios y que Por defecto no cambia.
