@@ -12,7 +12,7 @@ Documentos operativos: [especificación de producto](PRODUCT_SPEC.md), [estado t
 - **Contenido:** Unidades 1–3 desarrolladas; Unidades 4–6 mantienen títulos y jerarquía, pero sus cuerpos didácticos siguen vacíos.
 - **Paletas:** Por defecto (inicial) y Verde. Azul, Naranjo y Naranjo monocolor fueron retiradas; las preferencias antiguas migran automáticamente a Por defecto.
 - **Preview Render:** [adaptive-language-tutor-preview-5b3d.onrender.com](https://adaptive-language-tutor-preview-5b3d.onrender.com/). Servicio `srv-dbus3hnf3r2c739j9ir0`. [Dashboard Render](https://dashboard.render.com/web/srv-dbus3hnf3r2c739j9ir0).
-- **Validación de esta iteración:** `npm run check` + `npm test` aprobados [47401340193](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47401340193). Browser E2E [47401340283](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47401340283) sigue en ejecución al registrar esta actualización.
+- **Validación de esta iteración:** `npm run check` + `npm test` aprobados [47401340193](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47401340193). Browser E2E aprobado [47402237566](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47402237566), ambos para el código `c99d60258eb66a692a5e0715615391c51efe92da`.
 
 ## 2. Jerarquía y navegación de Teoría
 
@@ -299,7 +299,7 @@ Un checkpoint es un punto de respaldo concreto, no una rama de trabajo. El check
 - Solicitud: retirar Azul; en Verde igualar el fondo del título de nivel con el fondo de pantalla; aplicar jerarquía cromática a tablas, especialmente presente y futuro.
 - Implementación: selector con Por defecto y Verde; preferencias antiguas `azul`, `default` y naranjas migran a Por defecto. Encabezado de nivel Verde `#EAF3F0` con texto `#245F59`. Tablas Verde: encabezados `#DCECE7`/texto `#245F59`, acento de ejemplos `#39877A`, filas alternas `#EAF3F0`/blanco y celdas de terminaciones de presente/futuro `#DCECE7`.
 - Archivos modificados: `index.html`, `src/app.js`, `src/styles.css`, `src/theory-polish.css`, `tests/browser/e2e.js`, `PRODUCT_SPEC.md`, `PROJECT_STATUS.md`, `HUMAN_TEST_PLAN.md` y `README.md`.
-- Tests: `npm run check` y `npm test` aprobados [47401340193](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47401340193). Browser E2E [47401340283](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47401340283) en ejecución al registrar.
-- Render Preview LIVE: deploy `dep-dc9gl52hfp6c73fk384g`, commit `f27198c75f95f329b475b3e4f98adf79e70262bd`. Sin cambios de variables de entorno, dependencias ni comandos build/start.
+- Tests: `npm run check` y `npm test` aprobados [47402237139](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47402237139); Browser E2E aprobado [47402237566](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47402237566), ambos para el código `c99d60258eb66a692a5e0715615391c51efe92da`.
+- Render Preview LIVE: deploy `dep-dc9gninb9u1s738i4qd0`, commit `c99d60258eb66a692a5e0715615391c51efe92da`. Sin cambios de variables de entorno, dependencias ni comandos build/start.
 - Revisión visual humana Android pendiente.
-- Estado: **[PENDIENTE: Browser E2E y revisión visual humana Android]**.
+- Estado: **[COMPLETADO: retiro de Azul, fondo de nivel Verde y jerarquía cromática de tablas implementados; Tests, Browser E2E y Render LIVE; revisión visual humana Android pendiente]**.
