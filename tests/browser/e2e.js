@@ -160,6 +160,7 @@ try {
   assert.equal(await page.locator("#theory-level-heading").evaluate(el => getComputedStyle(el).backgroundColor), "rgb(116, 61, 25)", "orange monochrome should use the deepest orange for the level heading");
   assert.equal(await page.locator(".nav-item.active").evaluate(el => getComputedStyle(el).backgroundColor), "rgb(245, 230, 216)", "orange monochrome should use a light orange active state");
   assert.equal(await page.locator(".nav-item.active").evaluate(el => getComputedStyle(el).color), "rgb(116, 61, 25)", "orange monochrome should keep active navigation text in deep orange");
+  await page.locator("#theory-tree .theory-unit-row").first().click();
   const semanticIcons = await page.locator("#theory-tree .theory-category-icon--grammar svg, #theory-tree .theory-category-icon--expressions svg").evaluateAll(nodes => nodes.map(node => getComputedStyle(node).stroke));
   assert.ok(semanticIcons.length >= 2 && semanticIcons.includes("rgb(198, 40, 40)") && semanticIcons.includes("rgb(121, 85, 72)"), "orange monochrome must preserve red grammar and coffee expression SVG colors");
   const abcColors = await page.locator("#theory-tree .vocabulary-abc-glyph .abc-letter").evaluateAll(nodes => [...new Set(nodes.map(node => getComputedStyle(node).color))].sort());
