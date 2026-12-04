@@ -1,17 +1,17 @@
 # Estado operativo del proyecto — Adaptive Language Tutor
 
-## Estado actual verificado (03-12-2026)
+## Estado actual verificado (04-12-2026)
 - Rama funcional única: `feature/mobile-bottom-navigation`.
-- Checkpoint fijado con autorización del usuario: `checkpoint/palette-and-table-refinement-2026-12-01` apunta al estado anterior a esta iteración, `3aeac32dca74aea3bc8a3741eb8850d28a6159dc`. El punto previo `c496af6985659b9e301e430064fd5d8590d5329d` queda documentado como respaldo anterior.
+- Checkpoint fijado con autorización del usuario: `checkpoint/palettes-three-retained-2026-12-04` apunta al estado previo `4be3ad257d83010fb7066c8b1f0142d9605a1c45`.
 - Jerarquía de Teoría: **Nivel → Unidad → Tema**; la ruta muestra el nivel y la unidad numerada al comienzo del segmento de unidad.
 - Paletas disponibles: Por defecto (inicial) y Verde. Azul, Naranjo y Naranjo monocolor retiradas; preferencias guardadas antiguas migran a Por defecto.
 - Encabezados de tablas Por defecto: azul sólido. En Verde: jerarquía tonal verde para encabezados, ejemplos y terminaciones de presente/futuro.
 - Iconos de categorías en árbol y detalle: ABC con a azul `#2F6E9E`, b naranja `#D97736`, c verde `#2E8B65`; libro rojo `#C62828`; globos café `#795548`.
 - Contenido: Unidades 1–3 desarrolladas; Unidades 4–6 conservan títulos y jerarquía, sin cuerpos didácticos.
-- Tests `npm run check` + `npm test` aprobados [47200446706](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47200446706); Browser E2E aprobado [47200446616](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47200446616), ambos para el commit `45495649025888911baa8b665cd2e2f3fbdd1219`.
-- Render Preview LIVE: deploy `dep-dc8tclv2jvos73clcdq0`, commit `45495649025888911baa8b665cd2e2f3fbdd1219`.
+- Tests `npm run check` + `npm test` aprobados [47402237139](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47402237139); Browser E2E aprobado [47402237566](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47402237566), ambos para el commit de código `c99d60258eb66a692a5e0715615391c51efe92da`.
+- Render Preview LIVE: deploy `dep-dc9gninb9u1s738i4qd0`, commit `c99d60258eb66a692a5e0715615391c51efe92da`.
 - Sin cambios de dependencias, variables de entorno ni comandos build/start.
-- Pendiente: revisión visual y táctil humana en Android de las dos paletas restantes y su jerarquía de menú.
+- Pendiente: revisión visual y táctil humana en Android de Por defecto y Verde, especialmente la jerarquía de tablas Verde y las terminaciones de presente/futuro.
 - Las entradas históricas siguientes documentan iteraciones anteriores; para el estado vigente prevalece este resumen y el HEAD real.
 
 
