@@ -1770,7 +1770,7 @@ body[data-color-theme="naranjo-monocolor"] #screen-theory .theory-tree-unit{bord
 body[data-color-theme="naranjo-monocolor"] #screen-theory .theory-tree-unit.is-expanded{border-left-color:#D18A38}
 body[data-color-theme="naranjo-monocolor"] #screen-theory .theory-tree-topic{color:#3F332B!important}
 body[data-color-theme="naranjo-monocolor"] #screen-theory .theory-tree-topic:hover{background:#FCF0E5!important}
-body[data-color-theme="naranjo-monocolor"] #screen-theory .theory-category-icon{color:#A85C24!important}
+body[data-color-theme="naranjo-monocolor"] #screen-theory .theory-category-icon{color:#A85C24!important;background:#F5E6D8!important}
 body[data-color-theme="naranjo-monocolor"] #screen-theory .theory-target-word,body[data-color-theme="naranjo-monocolor"] #screen-theory .theory-target-tap,body[data-color-theme="naranjo-monocolor"] #screen-theory .theory-speech-variant{color:#B66A32!important;-webkit-text-fill-color:#B66A32!important}
 body[data-color-theme="naranjo-monocolor"] #screen-theory .theory-detail-sticky-head,body[data-color-theme="naranjo-monocolor"] #screen-theory .theory-slide-footer{background:#FBF7F2!important}
 body[data-color-theme="naranjo-monocolor"] #screen-theory .theory-slide-footer{border-top-color:#E3C3A4!important}
