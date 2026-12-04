@@ -237,3 +237,13 @@ Un checkpoint es un punto de respaldo concreto, no una rama de trabajo. La refer
 - Archivos modificados: `src/theory-polish.css`, `index.html`, `README.md`.
 - Validación: commits de código `fa397e0ded0cf251e265398860de66a797009cd9` y `4b18aa5702ce9a642817419389a334be8d6126d9`. CI, despliegue Render y comprobación visual Android pendientes.
 - Estado: **[PENDIENTE: CI, Render LIVE y revisión visual en Android]**.
+
+## 04-12-2026 — Checkpoint de paleta y colores ABC en detalle de tema
+- Checkpoint fijado por autorización del usuario: la referencia `checkpoint/palette-and-table-refinement-2026-12-01` se actualizó al commit validado `fa397e0ded0cf251e265398860de66a797009cd9`, que contiene la corrección de encabezados azules Por defecto. En ese punto CI y Browser E2E aprobaron y Render lo desplegó LIVE antes de los despliegues posteriores.
+- Solicitud nueva: aplicar al icono ABC dentro del tema abierto los mismos colores que ya aparecen en la jerarquía: A azul `#2F6E9E`, B naranja `#D97736`, C verde `#2E8B65`.
+- Causa: el `-webkit-text-fill-color` heredado desde el encabezado de categoría podía ocultar los colores individuales aunque `color` estuviera definido. Se añadieron reglas de alta especificidad y relleno de texto explícito en la vista de detalle.
+- Regresión E2E: además de comprobar `color`, ahora comprueba `webkitTextFillColor` de las tres letras dentro de `#theory-category`.
+- Archivos modificados: `src/theory-polish.css`, `index.html`, `tests/browser/e2e.js`, `README.md`.
+- Commits de código: CSS `7288ad150fc10289f0a08908eb5bd889a317a838`, caché `69f9e34925b4698af84751daa4ab31ba09f5b4d6`, prueba `adc88d1fa7a6c3a4ad4e1848de86dab7e7c5fe00`.
+- Validación: CI y Browser E2E para el último commit aún en ejecución; Render Preview en despliegue automático. Revisión visual humana Android pendiente. Sin cambios de variables de entorno, dependencias ni comandos build/start.
+- Estado: **[PENDIENTE: CI/E2E, Render LIVE y verificación visual en Android]**.
