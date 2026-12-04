@@ -1671,15 +1671,7 @@ body[data-color-theme="verde"] #screen-theory .theory-tree-topic-name{color:#398
 body[data-color-theme="verde"] #screen-theory .theory-tree-topic{background:transparent!important;color:#39877A!important}
 body[data-color-theme="verde"] #screen-theory .theory-tree-topic:hover{background:#E4F1EC!important}
 
-body[data-color-theme="azul"] #screen-theory #theory-level-heading{background:#315B85!important;color:#fff!important}
-body[data-color-theme="azul"] #screen-theory .theory-tree-unit .theory-unit-row,
-body[data-color-theme="azul"] #screen-theory .theory-tree-unit.is-expanded .theory-unit-row{background:#E0EDF9!important;color:#263E59!important}
-body[data-color-theme="azul"] #screen-theory .theory-unit-number,
-body[data-color-theme="azul"] #screen-theory .theory-unit-chevron{color:#263E59!important;-webkit-text-fill-color:#263E59!important}
-body[data-color-theme="azul"] #screen-theory .theory-unit-name,
-body[data-color-theme="azul"] #screen-theory .theory-tree-topic-name{color:#315B85!important;-webkit-text-fill-color:#315B85!important}
-body[data-color-theme="azul"] #screen-theory .theory-tree-topic{background:transparent!important;color:#315B85!important}
-body[data-color-theme="azul"] #screen-theory .theory-tree-topic:hover{background:#EAF2FA!important}
+
 
 
 /* Paleta Verde: el encabezado de nivel se integra con el fondo de pantalla. */
