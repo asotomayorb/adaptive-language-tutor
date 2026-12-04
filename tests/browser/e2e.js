@@ -150,8 +150,10 @@ try {
   assert.equal(await page.locator("#screen-theory > .screen-heading h1").evaluate(el => getComputedStyle(el).color), "rgb(36, 95, 89)", "the alternate palette should apply the requested section-title color");
   await page.reload({ waitUntil: "networkidle" });
   assert.equal(await page.locator("body").getAttribute("data-color-theme"), "verde", "the selected palette should persist after reload");
+  await page.locator("#appearance-toggle").click();
   assert.equal(await page.locator("#color-theme-picker [data-color-theme-choice]").count(),3,"only Por defecto, Verde and Azul should remain available");
   assert.deepEqual(await page.locator("#color-theme-picker [data-color-theme-choice]").evaluateAll(nodes=>nodes.map(node=>node.dataset.colorThemeChoice)),["por-defecto","verde","azul"],"palette order should be Por defecto, Verde, Azul");
+  await page.locator('[data-color-theme-choice="por-defecto"]').click();
   await page.locator("#theory-tree .theory-unit-row").first().click();
   const checkHierarchyPalette = async ({levelBg,unitBg,unitNumber,unitName,topicName,label}) => {
     assert.equal(await page.locator("#theory-level-heading").evaluate(el=>getComputedStyle(el).backgroundColor),levelBg,label+" level cell should use the deepest palette color");
