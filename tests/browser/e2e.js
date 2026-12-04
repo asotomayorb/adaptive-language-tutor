@@ -593,6 +593,13 @@ try {
       assert.equal(await futureTable.locator("tbody tr").count(),6,"future table should contain the six grammatical persons");
       assert.deepEqual(await futureTable.locator("tbody tr").evaluateAll(rows=>rows.map(row=>row.cells[1].innerText.trim())),["-ò","-ai","-à","-emo","-ete","-anno"],"future endings should be listed once per person");
       assert.deepEqual(await futureTable.locator("tbody td:last-child").evaluateAll(cells=>[...new Set(cells.map(cell=>getComputedStyle(cell).backgroundColor))]),["rgb(234, 242, 250)"],"future ending content cells should use the light-blue default palette");
+      await page.locator("#appearance-toggle-detail").click();
+      await page.locator('[data-color-theme-choice="verde"]').click();
+      const greenFutureHeader=await futureTable.locator("thead th").first().evaluate(el=>({background:getComputedStyle(el).backgroundColor,color:getComputedStyle(el).color,image:getComputedStyle(el).backgroundImage}));
+      assert.deepEqual(greenFutureHeader,{background:"rgb(220, 236, 231)",color:"rgb(36, 95, 89)",image:"none"},"future table header should use the green hierarchy");
+      assert.deepEqual(await futureTable.locator("tbody td:last-child").evaluateAll(cells=>[...new Set(cells.map(cell=>getComputedStyle(cell).backgroundColor))]),["rgb(220, 236, 231)"],"future endings should use the green emphasis surface");
+      await page.locator("#appearance-toggle-detail").click();
+      await page.locator('[data-color-theme-choice="por-defecto"]').click();
       const futureExamples=body.locator("table.theory-examples-table");
       assert.equal(await futureExamples.count(),1,"all future examples should use one established Italian/Spanish table");
       assert.equal(await futureExamples.locator("tbody tr").count(),9,"the future table should combine conjugation and contextual examples");
