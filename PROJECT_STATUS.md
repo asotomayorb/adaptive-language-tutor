@@ -493,3 +493,11 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 - Archivos de esta iteración: `index.html`, `src/app.js`, `src/styles.css`, `src/theory-polish.css`, `tests/browser/e2e.js`, `PRODUCT_SPEC.md`, `PROJECT_STATUS.md`, `HUMAN_TEST_PLAN.md` y `README.md`.
 - Validación de esta iteración: pendiente CI/E2E y Render LIVE; revisión visual humana Android pendiente.
 - Estado: **[PENDIENTE: ejecutar y corregir Tests/Browser E2E, confirmar Render LIVE y revisión visual Android]**.
+
+ 
+## 04-12-2026 — Corrección de título de sección y fondo de nivel Verde
+- Solicitud: aclarar que el fondo integrado al fondo de pantalla corresponde al título de sección «Teoría», no al encabezado del nivel; el nivel debe recuperar el tono oscuro equivalente a Por defecto.
+- Corrección: título de sección Teoría con fondo `#EAF3F0` y texto `#245F59`; celda de nivel con fondo `#245F59` y texto blanco. Se mantienen los tonos de unidad/tema y las tablas verdes.
+- Archivos de código: `src/styles.css`, `index.html`, `tests/browser/e2e.js`. Documentación: `PRODUCT_SPEC.md`, `HUMAN_TEST_PLAN.md`, este archivo y `README.md`.
+- Validación automatizada y Render: pendiente.
+- Estado: [PENDIENTE: ejecutar Tests/Browser E2E, confirmar Render LIVE y revisar visualmente en Android].
