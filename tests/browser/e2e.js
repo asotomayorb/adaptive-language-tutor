@@ -528,8 +528,6 @@ try {
       assert.deepEqual(orangeHeaderStyle,{background:"rgb(232, 183, 127)",image:"none",color:"rgb(101, 50, 15)"},"orange monochrome should use a solid orange header with dark text");
       await page.locator("#appearance-toggle-detail").click();
       await page.locator('[data-color-theme-choice="por-defecto"]').click();
-      await page.locator("#appearance-toggle-detail").click();
-      await page.locator('[data-color-theme-choice="verde"]').click();
       const presentHeader=await presentTable.locator("thead th").first().evaluate(el=>({size:getComputedStyle(el).fontSize,weight:getComputedStyle(el).fontWeight,spacing:getComputedStyle(el).letterSpacing,transform:getComputedStyle(el).textTransform}));
       const commonHeader=await body.locator("table.theory-pronoun-table:not(.theory-present-endings-table) thead th").first().evaluate(el=>({size:getComputedStyle(el).fontSize,weight:getComputedStyle(el).fontWeight,spacing:getComputedStyle(el).letterSpacing,transform:getComputedStyle(el).textTransform}));
       assert.deepEqual(presentHeader,commonHeader,"present header typography should match the other tables");
@@ -643,6 +641,8 @@ try {
       const pastTables=body.locator("table.theory-past-table");
       const pastHeaders=await pastTables.locator("thead th").evaluateAll(cells=>cells.map(cell=>({text:cell.innerText.trim(),scrollWidth:cell.scrollWidth,clientWidth:cell.clientWidth})));
       assert.ok(pastHeaders.every(cell=>cell.text.length>0 && cell.scrollWidth<=cell.clientWidth+1),"Past table headings must not be clipped");
+      await page.locator("#appearance-toggle-detail").click();
+      await page.locator('[data-color-theme-choice="verde"]').click();
 
     }
     if(check.title==="Pasado (passato prossimo)") {
