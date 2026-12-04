@@ -1479,7 +1479,7 @@ body[data-color-theme="verde"] #screen-theory #theory-title,
 body[data-color-theme="verde"] #screen-theory .theory-unit-name,
 body[data-color-theme="verde"] #screen-theory .theory-tree-topic-name,
 body[data-color-theme="verde"] #screen-theory #theory-category{color:#39877A!important;-webkit-text-fill-color:#39877A!important}
-body[data-color-theme="verde"] #screen-theory #theory-level-heading{background:#DCECE7!important}
+body[data-color-theme="verde"] #screen-theory #theory-level-heading{background:#EAF3F0!important;color:#245F59!important;-webkit-text-fill-color:#245F59!important}
 body[data-color-theme="verde"] #screen-theory .theory-tree-unit.is-expanded .theory-unit-row{
   background:#DCECE7!important;color:#263B38!important;
 }
@@ -1537,7 +1537,7 @@ body[data-color-theme="verde"] .panel,
 body[data-color-theme="verde"] .choice-card{border-color:#DCECE7}
 body[data-color-theme="verde"] .nav-item.active,
 body[data-color-theme="verde"] .theory-tree-unit.is-expanded .theory-unit-row,
-body[data-color-theme="verde"] #theory-level-heading{background:#DCECE7!important}
+body[data-color-theme="verde"] #theory-level-heading{background:#EAF3F0!important;color:#245F59!important;-webkit-text-fill-color:#245F59!important}
 body[data-color-theme="verde"] .theory-target-word,
 body[data-color-theme="verde"] .theory-target-tap,
 body[data-color-theme="verde"] .theory-speech-variant{color:#B66A32!important;-webkit-text-fill-color:#B66A32!important}
@@ -1617,59 +1617,6 @@ body[data-color-theme="verde"] .theory-tree-topic{color:#263B38!important}
 }
 
 
-/* Paleta Azul — recuperación de la apariencia base histórica como tercera opción. */
-body[data-color-theme="azul"]{
-  background:#f3f5f8!important;color:#172b4d!important;
-  --unit-number-color:#263e59;--unit-name-color:#315b85;
-}
-body[data-color-theme="azul"] #app-shell,
-body[data-color-theme="azul"] .app-screen{color:#172b4d!important}
-body[data-color-theme="azul"] .topbar{border-bottom-color:#dfe4ec}
-body[data-color-theme="azul"] .brand-mark,
-body[data-color-theme="azul"] .primary,
-body[data-color-theme="azul"] .welcome-start{background:#183b66!important;color:#fff!important}
-body[data-color-theme="azul"] .eyebrow,
-body[data-color-theme="azul"] .app-screen>.screen-heading h1,
-body[data-color-theme="azul"] #screen-theory .section-detail-title,
-body[data-color-theme="azul"] #screen-theory #theory-title,
-body[data-color-theme="azul"] .summary-title{color:#315b85!important}
-body[data-color-theme="azul"] .nav-language{background:linear-gradient(145deg,#6684a8,#315b85)!important;box-shadow:0 7px 18px #315b8538}
-body[data-color-theme="azul"] .nav-item.active{background:#e0edf9!important;color:#286da9!important}
-body[data-color-theme="azul"] #screen-theory #theory-level-heading,
-body[data-color-theme="azul"] #screen-theory .theory-tree-unit.is-expanded .theory-unit-row{background:#e0edf9!important;color:#263e59!important}
-body[data-color-theme="azul"] #screen-theory .theory-unit-number{color:#263e59!important;-webkit-text-fill-color:#263e59!important}
-body[data-color-theme="azul"] #screen-theory .theory-unit-name,
-body[data-color-theme="azul"] #screen-theory .theory-tree-topic-name,
-body[data-color-theme="azul"] #screen-theory #theory-category{color:#315b85!important;-webkit-text-fill-color:#315b85!important}
-body[data-color-theme="azul"] #screen-theory .theory-unit-chevron,
-body[data-color-theme="azul"] #screen-theory .theory-category-icon{color:#286da9!important}
-body[data-color-theme="azul"] #screen-theory .theory-tree-unit{border-left-color:#d0deed}
-body[data-color-theme="azul"] #screen-theory .theory-tree-unit.is-expanded{border-left-color:#6684a8}
-body[data-color-theme="azul"] #screen-theory .theory-tree-topic:hover{background:#eaf2fa!important}
-body[data-color-theme="azul"] #screen-theory .theory-target-word,
-body[data-color-theme="azul"] #screen-theory .theory-target-tap{color:#286da9!important;-webkit-text-fill-color:#286da9!important}
-body[data-color-theme="azul"] #screen-theory .theory-detail-sticky-head,
-body[data-color-theme="azul"] #screen-theory .theory-slide-footer{background:#f3f5f8!important}
-body[data-color-theme="azul"] #screen-theory .theory-slide-footer{border-top-color:#dfe4ec!important}
-body[data-color-theme="azul"] .panel,
-body[data-color-theme="azul"] .choice-card,
-body[data-color-theme="azul"] .stat-card{border-color:#dfe4ec}
-body[data-color-theme="azul"] .secondary{background:#e5edf6!important;color:#263e59!important}
-body[data-color-theme="azul"] .icon-control:focus-visible,
-body[data-color-theme="azul"] .nav-item:focus-visible,
-body[data-color-theme="azul"] .theory-tree-topic:focus-visible,
-body[data-color-theme="azul"] .theory-unit-row:focus-visible{outline-color:#347fc5!important}
-body[data-color-theme="azul"] .progress-track div,
-body[data-color-theme="azul"] .progress-bar-column i,
-body[data-color-theme="azul"] .stats-horizontal-track span{background:#3988d0}
-body[data-color-theme="azul"] .stats-question-line{stroke:#3988d0;fill:none}
-body[data-color-theme="azul"] .stats-question-dot{stroke:#3988d0;fill:#3988d0}
-body[data-color-theme="azul"] .stats-accuracy-line{stroke:#315b85;fill:none}
-body[data-color-theme="azul"] .stats-accuracy-dot{stroke:#315b85;fill:#315b85}
-body[data-color-theme="azul"] .color-theme-options>button.selected{border-color:#347fc5;background:#eaf2fa}
-body[data-color-theme="azul"] .color-theme-options>button.selected .theme-choice-check{color:#315b85}
-.theme-swatch-blue{background:linear-gradient(135deg,#f3f5f8 50%,#315b85 50%)}
-
 /* Paleta Por defecto: azul monocolor con jerarquía tonal y tablas coordinadas. */
 body[data-color-theme="por-defecto"]{background:#F3F6FA!important;color:#1D3048!important;--unit-number-color:#24476A;--unit-name-color:#315F8C}
 body[data-color-theme="por-defecto"] #app-shell,body[data-color-theme="por-defecto"] .app-screen{color:#1D3048!important}
@@ -1702,7 +1649,7 @@ body[data-color-theme="por-defecto"] .color-theme-options>button.selected .theme
 
 
 
-/* Jerarquía del menú de Teoría: roles cromáticos equivalentes en las tres paletas. */
+/* Jerarquía del menú de Teoría: roles cromáticos equivalentes en Por defecto y Verde. */
 body[data-color-theme="por-defecto"] #screen-theory #theory-level-heading{background:#24476A!important;color:#fff!important}
 body[data-color-theme="por-defecto"] #screen-theory .theory-tree-unit .theory-unit-row,
 body[data-color-theme="por-defecto"] #screen-theory .theory-tree-unit.is-expanded .theory-unit-row{background:#DCE8F5!important;color:#24476A!important}
@@ -1714,7 +1661,7 @@ body[data-color-theme="por-defecto"] #screen-theory .theory-tree-topic{backgroun
 body[data-color-theme="por-defecto"] #screen-theory .theory-tree-topic:hover{background:#E8F0F8!important}
 
 body[data-color-theme="verde"]{--unit-number-color:#245F59!important;--unit-name-color:#39877A!important}
-body[data-color-theme="verde"] #screen-theory #theory-level-heading{background:#245F59!important;color:#fff!important}
+body[data-color-theme="verde"] #screen-theory #theory-level-heading{background:#EAF3F0!important;color:#245F59!important;-webkit-text-fill-color:#245F59!important}
 body[data-color-theme="verde"] #screen-theory .theory-tree-unit .theory-unit-row,
 body[data-color-theme="verde"] #screen-theory .theory-tree-unit.is-expanded .theory-unit-row{background:#DCECE7!important;color:#245F59!important}
 body[data-color-theme="verde"] #screen-theory .theory-unit-number,
@@ -1733,3 +1680,10 @@ body[data-color-theme="azul"] #screen-theory .theory-unit-name,
 body[data-color-theme="azul"] #screen-theory .theory-tree-topic-name{color:#315B85!important;-webkit-text-fill-color:#315B85!important}
 body[data-color-theme="azul"] #screen-theory .theory-tree-topic{background:transparent!important;color:#315B85!important}
 body[data-color-theme="azul"] #screen-theory .theory-tree-topic:hover{background:#EAF2FA!important}
+
+
+/* Paleta Verde: el encabezado de nivel se integra con el fondo de pantalla. */
+body[data-color-theme="verde"] #screen-theory #theory-level-heading,
+body[data-color-theme="verde"] #screen-theory #theory-level-heading *{
+  background-color:#EAF3F0!important;color:#245F59!important;-webkit-text-fill-color:#245F59!important;
+}
