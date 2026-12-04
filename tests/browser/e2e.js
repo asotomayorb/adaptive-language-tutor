@@ -27,7 +27,7 @@ async function waitForServer() {
 async function assertExampleTableScheme(body) {
   const activeTheme=await body.page().locator("body").getAttribute("data-color-theme");
   const expectedAccent=activeTheme==="por-defecto"?"rgb(102, 136, 173)":activeTheme==="azul"?"rgb(49, 91, 133)":"rgb(209, 138, 56)";
-  const expectedEven=activeTheme==="por-defecto"?"rgb(240, 245, 250)":activeTheme==="naranjo-monocolor"?"rgb(251, 243, 234)":"rgb(255, 248, 240)";
+  const expectedEven=activeTheme==="por-defecto"?"rgb(240, 245, 250)":"rgb(255, 248, 240)";
   const tables=body.locator("table.theory-examples-table, table.adjective-examples-table");
   for(let i=0;i<await tables.count();i++){
     const table=tables.nth(i);
@@ -105,7 +105,7 @@ async function assertTheoryTypography(page, body) {
     const expectedHorizontalPadding="8px";
     assert.ok(metrics.headers.length > 0 && metrics.headers.every(v => v[0]==="14px" && v[1]==="8px" && v[2]===expectedHorizontalPadding && v[3]==="8px" && v[4]===expectedHorizontalPadding), "table headers should use 8px padding on every side");
     const activeTheme=await page.locator("body").getAttribute("data-color-theme");
-    const expectedHeaderColors=activeTheme==="por-defecto"?["rgb(169, 199, 229)","rgb(18, 54, 90)"]:activeTheme==="naranjo-monocolor"?["rgb(232, 183, 127)","rgb(101, 50, 15)"]:["rgb(241, 225, 210)","rgb(112, 66, 31)"];
+    const expectedHeaderColors=activeTheme==="por-defecto"?["rgb(169, 199, 229)","rgb(18, 54, 90)"]:["rgb(241, 225, 210)","rgb(112, 66, 31)"];
     assert.ok(metrics.headers.every(v => v[6]===expectedHeaderColors[0] && v[7]===expectedHeaderColors[1]), "every table header should use the active palette's uniform background and text color");
     const invalidCells=metrics.cells.filter(cell => cell.fontSize!=="15px" || cell.padding.join("|")!==`8px|${expectedHorizontalPadding}|8px|${expectedHorizontalPadding}` || cell.children.some(child=>child.fontSize!=="15px" || child.fontWeight!==(child.isItalian?"750":"400")));
     assert.equal(invalidCells.length,0,"table body typography/padding mismatch: "+JSON.stringify(invalidCells));
@@ -191,8 +191,6 @@ try {
   assert.ok(semanticIcons.length>=2 && semanticIcons.includes("rgb(198, 40, 40)") && semanticIcons.includes("rgb(121, 85, 72)"),"retiring orange palettes must not alter semantic SVG colors");
   const abcColors=await page.locator("#theory-tree .vocabulary-abc-glyph .abc-letter").evaluateAll(nodes=>[...new Set(nodes.map(node=>getComputedStyle(node).color))].sort());
   assert.deepEqual(abcColors,["rgb(217, 119, 54)","rgb(46, 139, 101)","rgb(47, 110, 158)"],"ABC letters should keep their semantic colors");
-  await page.locator("#appearance-toggle").click();
-  await page.locator('[data-color-theme-choice="verde"]').click();
   assert.deepEqual(pageErrors, [], "the app should initialize without uncaught browser errors");
   await page.locator("#screen-theory").waitFor({ state: "visible" });
   const theoryHeadingTop = await page.locator("#screen-theory > .screen-heading").evaluate(el => el.getBoundingClientRect().top);
@@ -526,10 +524,8 @@ try {
       assert.equal(endingBackgrounds.length,1,"all present-tense ending cells should share one background");
       assert.deepEqual(endingBackgrounds,["rgb(234, 242, 250)"],"present-tense ending content cells should use the light-blue default palette");
       await page.locator("#appearance-toggle-detail").click();
-      await page.locator('[data-color-theme-choice="naranjo-monocolor"]').click();
-      assert.equal(await presentTable.locator("tbody td:not(:first-child)").first().evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(255, 240, 223)","orange monochrome should map ending cells to a pale orange");
-      const orangeHeaderStyle=await presentTable.locator("thead th").first().evaluate(el=>({background:getComputedStyle(el).backgroundColor,image:getComputedStyle(el).backgroundImage,color:getComputedStyle(el).color}));
-      assert.deepEqual(orangeHeaderStyle,{background:"rgb(232, 183, 127)",image:"none",color:"rgb(101, 50, 15)"},"orange monochrome should use a solid orange header with dark text");
+      await page.locator('[data-color-theme-choice="verde"]').click();
+      assert.equal(await page.locator("body").getAttribute("data-color-theme"),"verde","remaining alternate palette should remain selectable from detail");
       await page.locator("#appearance-toggle-detail").click();
       await page.locator('[data-color-theme-choice="por-defecto"]').click();
       const presentHeader=await presentTable.locator("thead th").first().evaluate(el=>({size:getComputedStyle(el).fontSize,weight:getComputedStyle(el).fontWeight,spacing:getComputedStyle(el).letterSpacing,transform:getComputedStyle(el).textTransform}));
