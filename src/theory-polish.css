@@ -814,7 +814,7 @@ body[data-color-theme="verde"] #screen-theory #theory-description table.theory-f
 #screen-theory #theory-description .theory-table-scroll>table.theory-present-endings-table thead th{
   font-size:14px!important;font-weight:700!important;letter-spacing:.5px!important;text-transform:uppercase!important;
 }
-body[data-color-theme="default"] #screen-theory #theory-description .theory-table-scroll>table.theory-present-endings-table tbody td:not(:first-child){background:#f2f6fb!important;}
+body[data-color-theme="por-defecto"] #screen-theory #theory-description .theory-table-scroll>table.theory-present-endings-table tbody td:not(:first-child){background:#f2f6fb!important;}
 body[data-color-theme="verde"] #screen-theory #theory-description .theory-table-scroll>table.theory-present-endings-table tbody td:not(:first-child){background:#EAF3F0!important;}
 #screen-theory #theory-description .theory-example.theory-conjugation-examples,
 #screen-theory #theory-description .theory-example.adjective-example-block{
@@ -953,8 +953,8 @@ body[data-color-theme="por-defecto"] #screen-theory #theory-description .theory-
 
 
 /* 04-12-2026: Por defecto uses the blue counterpart of the Naranjo ending-cell fill. */
-body[data-color-theme="default"] #screen-theory #theory-description .theory-table-scroll>table.theory-present-endings-table tbody tr td:not(:first-child),
-body[data-color-theme="default"] #screen-theory #theory-description .theory-table-scroll>table.theory-future-endings-table tbody tr td:last-child{
+body[data-color-theme="por-defecto"] #screen-theory #theory-description .theory-table-scroll>table.theory-present-endings-table tbody tr td:not(:first-child),
+body[data-color-theme="por-defecto"] #screen-theory #theory-description .theory-table-scroll>table.theory-future-endings-table tbody tr td:last-child{
   background:#EAF2FA!important;
   background-color:#EAF2FA!important;
   background-image:none!important;
