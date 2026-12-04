@@ -101,7 +101,9 @@ async function assertTheoryTypography(page, body) {
     assert.equal(await tables.nth(i).evaluate(el=>el.parentElement.classList.contains("theory-table-scroll")),true,"every Theory table must have its own overflow container; it should scroll only when its unbreakable words cannot fit");
     const expectedHorizontalPadding="8px";
     assert.ok(metrics.headers.length > 0 && metrics.headers.every(v => v[0]==="14px" && v[1]==="8px" && v[2]===expectedHorizontalPadding && v[3]==="8px" && v[4]===expectedHorizontalPadding), "table headers should use 8px padding on every side");
-    assert.ok(metrics.headers.every(v => v[6]==="rgb(241, 225, 210)" && v[7]==="rgb(112, 66, 31)"), "every table header should use the same slightly darker background and common text color");
+    const activeTheme=await page.locator("body").getAttribute("data-color-theme");
+    const expectedHeaderColors=activeTheme==="por-defecto"?["rgb(169, 199, 229)","rgb(18, 54, 90)"]:activeTheme==="naranjo-monocolor"?["rgb(232, 183, 127)","rgb(101, 50, 15)"]:["rgb(241, 225, 210)","rgb(112, 66, 31)"];
+    assert.ok(metrics.headers.every(v => v[6]===expectedHeaderColors[0] && v[7]===expectedHeaderColors[1]), "every table header should use the active palette's uniform background and text color");
     const invalidCells=metrics.cells.filter(cell => cell.fontSize!=="15px" || cell.padding.join("|")!==`8px|${expectedHorizontalPadding}|8px|${expectedHorizontalPadding}` || cell.children.some(child=>child.fontSize!=="15px" || child.fontWeight!==(child.isItalian?"750":"400")));
     assert.equal(invalidCells.length,0,"table body typography/padding mismatch: "+JSON.stringify(invalidCells));
     const wordFlow=await tables.nth(i).locator("th,td").evaluateAll(cells=>cells.map(cell=>({wrap:getComputedStyle(cell).overflowWrap,word:getComputedStyle(cell).wordBreak,hyphens:getComputedStyle(cell).hyphens})));
