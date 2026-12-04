@@ -959,3 +959,27 @@ body[data-color-theme="por-defecto"] #screen-theory #theory-description .theory-
   background-color:#EAF2FA!important;
   background-image:none!important;
 }
+
+/* Naranjo monocolor: equivalentes tonales de tablas Por defecto. */
+body[data-color-theme="naranjo-monocolor"] #screen-theory #theory-description .theory-content-section table thead th{background:#F5E6D8!important;color:#743D19!important;-webkit-text-fill-color:#743D19!important}
+body[data-color-theme="naranjo-monocolor"] #screen-theory #theory-description .theory-table-scroll>table.theory-examples-table,body[data-color-theme="naranjo-monocolor"] #screen-theory #theory-description .theory-table-scroll>table.adjective-examples-table,body[data-color-theme="naranjo-monocolor"] #screen-theory #theory-description .theory-example .theory-table-scroll>table{border-left-color:#D18A38!important}
+body[data-color-theme="naranjo-monocolor"] #screen-theory #theory-description .theory-table-scroll>table.theory-examples-table tbody tr:nth-child(even) td,body[data-color-theme="naranjo-monocolor"] #screen-theory #theory-description .theory-table-scroll>table.adjective-examples-table tbody tr:nth-child(even) td,body[data-color-theme="naranjo-monocolor"] #screen-theory #theory-description .theory-example .theory-table-scroll>table tbody tr:nth-child(even) td{background:#FBF3EA!important}
+body[data-color-theme="naranjo-monocolor"] #screen-theory #theory-description .theory-table-scroll>table.theory-examples-table tbody tr:nth-child(odd) td,body[data-color-theme="naranjo-monocolor"] #screen-theory #theory-description .theory-table-scroll>table.adjective-examples-table tbody tr:nth-child(odd) td,body[data-color-theme="naranjo-monocolor"] #screen-theory #theory-description .theory-example .theory-table-scroll>table tbody tr:nth-child(odd) td{background:#FFFFFF!important}
+body[data-color-theme="naranjo-monocolor"] #screen-theory #theory-description .theory-content-section table thead,
+body[data-color-theme="naranjo-monocolor"] #screen-theory #theory-description .theory-content-section table thead tr,
+body[data-color-theme="naranjo-monocolor"] #screen-theory #theory-description .theory-content-section table thead th,
+body[data-color-theme="naranjo-monocolor"] #screen-theory #theory-description .theory-table-scroll>table thead,
+body[data-color-theme="naranjo-monocolor"] #screen-theory #theory-description .theory-table-scroll>table thead tr,
+body[data-color-theme="naranjo-monocolor"] #screen-theory #theory-description .theory-table-scroll>table thead th{
+  background:#E8B77F!important;background-color:#E8B77F!important;background-image:none!important;
+  color:#65320F!important;-webkit-text-fill-color:#65320F!important;
+}
+body[data-color-theme="naranjo-monocolor"] #screen-theory #theory-description .theory-table-scroll>table[class] thead th,
+body[data-color-theme="naranjo-monocolor"] #screen-theory #theory-description .theory-content-section table[class] thead th{
+  background:#E8B77F!important;background-color:#E8B77F!important;background-image:none!important;
+  color:#65320F!important;-webkit-text-fill-color:#65320F!important;
+}
+body[data-color-theme="naranjo-monocolor"] #screen-theory #theory-description .theory-table-scroll>table.theory-present-endings-table tbody tr td:not(:first-child),
+body[data-color-theme="naranjo-monocolor"] #screen-theory #theory-description .theory-table-scroll>table.theory-future-endings-table tbody tr td:last-child{
+  background:#FFF0DF!important;background-color:#FFF0DF!important;background-image:none!important;
+}
