@@ -465,3 +465,9 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 - [ ] En Teoría, comprobar que el fondo del título de sección coincide con el fondo de pantalla (`#EAF3F0`) y el texto es `#245F59`.
 - [ ] Comprobar que la celda «Nivel A1 · Principiante» usa fondo verde oscuro `#245F59` y texto blanco.
 - [ ] Comprobar que unidades y temas mantienen sus tonos claros/medios y que Por defecto no cambia.
+
+
+## Ajustes de paleta Verde (05-12-2026)
+- [ ] Comprobar que toda la franja sticky del título «Teoría», incluidos los márgenes/espacios superior e inferior, tenga fondo `#EAF3F0` sin bandas de otro color.
+- [ ] Comprobar encabezados de tablas con fondo `#A8CEC4` y texto `#174B45`, tanto en tablas de presente como de futuro y tablas generales.
+- [ ] Confirmar que las celdas destacadas de terminaciones siguen en `#DCECE7`, y que Por defecto mantiene sus encabezados `#A9C7E5`/`#12365A`.
