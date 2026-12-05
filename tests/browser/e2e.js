@@ -168,7 +168,8 @@ try {
   await page.locator('[data-color-theme-choice="verde"]').click();
   assert.equal(await page.locator("body").getAttribute("data-color-theme"),"verde","green palette should activate");
   assert.equal(await page.locator("body").evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(234, 243, 240)","green palette should retain its page background");
-  assert.equal(await page.locator("#screen-theory > .screen-heading h1").evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(234, 243, 240)","green Theory section title background should match the page background");
+  assert.equal(await page.locator("#screen-theory > .screen-heading").evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(234, 243, 240)","green Theory sticky heading spacing should match the page background");
+   assert.equal(await page.locator("#screen-theory > .screen-heading h1").evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(234, 243, 240)","green Theory section title background should match the page background");
   assert.equal(await page.locator("#screen-theory > .screen-heading h1").evaluate(el=>getComputedStyle(el).color),"rgb(36, 95, 89)","green section title should remain dark green");
   await checkHierarchyPalette({levelBg:"rgb(36, 95, 89)",levelText:"rgb(255, 255, 255)",unitBg:"rgb(220, 236, 231)",unitNumber:"rgb(36, 95, 89)",unitName:"rgb(57, 135, 122)",topicName:"rgb(57, 135, 122)",label:"Verde"});
   await page.reload({waitUntil:"networkidle"});
@@ -532,7 +533,7 @@ try {
       await page.locator('[data-color-theme-choice="verde"]').click();
       assert.equal(await page.locator("body").getAttribute("data-color-theme"),"verde","green palette should remain selectable from detail");
       const greenPresentHeader=await presentTable.locator("thead th").first().evaluate(el=>({background:getComputedStyle(el).backgroundColor,color:getComputedStyle(el).color,image:getComputedStyle(el).backgroundImage}));
-      assert.deepEqual(greenPresentHeader,{background:"rgb(220, 236, 231)",color:"rgb(36, 95, 89)",image:"none"},"present table header should use the green hierarchy");
+      assert.deepEqual(greenPresentHeader,{background:"rgb(168, 206, 196)",color:"rgb(23, 75, 69)",image:"none"},"present table header should use the darker green hierarchy");
       const greenPresentCells=await presentTable.locator("tbody td:not(:first-child)").evaluateAll(cells=>[...new Set(cells.map(el=>getComputedStyle(el).backgroundColor))]);
       assert.deepEqual(greenPresentCells,["rgb(220, 236, 231)"],"present endings should use the green emphasis surface");
       await page.locator("#appearance-toggle-detail").click();
@@ -597,7 +598,7 @@ try {
       await page.locator("#appearance-toggle-detail").click();
       await page.locator('[data-color-theme-choice="verde"]').click();
       const greenFutureHeader=await futureTable.locator("thead th").first().evaluate(el=>({background:getComputedStyle(el).backgroundColor,color:getComputedStyle(el).color,image:getComputedStyle(el).backgroundImage}));
-      assert.deepEqual(greenFutureHeader,{background:"rgb(220, 236, 231)",color:"rgb(36, 95, 89)",image:"none"},"future table header should use the green hierarchy");
+      assert.deepEqual(greenFutureHeader,{background:"rgb(168, 206, 196)",color:"rgb(23, 75, 69)",image:"none"},"future table header should use the darker green hierarchy");
       assert.deepEqual(await futureTable.locator("tbody td:last-child").evaluateAll(cells=>[...new Set(cells.map(cell=>getComputedStyle(cell).backgroundColor))]),["rgb(220, 236, 231)"],"future endings should use the green emphasis surface");
       await page.locator("#appearance-toggle-detail").click();
       await page.locator('[data-color-theme-choice="por-defecto"]').click();
