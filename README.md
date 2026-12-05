@@ -67,7 +67,7 @@ Los tamaños se mantienen iguales en móvil y escritorio.
 - Ajustar texto entre palabras completas. No cortar, dividir, guionar ni desbordar palabras.
 - Usar scroll horizontal solo en el contenedor de la tabla cuando una etiqueta indivisible supere el ancho disponible; nunca desplazar horizontalmente la página.
 - Padding de todas las celdas: **8 px por lado**. Márgenes de tabla: **3,5 px arriba y 6 px abajo**.
-- Encabezados Por defecto: fondo azul sólido `#A9C7E5`, texto `#12365A`. En Verde: fondo `#DCECE7`, texto `#245F59`; terminaciones destacadas de presente/futuro también usan `#DCECE7`.
+- Encabezados Por defecto: fondo azul sólido `#A9C7E5`, texto `#12365A`. En Verde: fondo `#A8CEC4`, texto `#174B45`; terminaciones destacadas de presente/futuro también usan `#DCECE7`.
 - Tablas normales de referencia sin acento lateral de ejemplos.
 - Las tablas de ejemplos usan acento lateral de **4 px** y alternancia suave; en Por defecto el acento y las filas alternas usan tonos azules.
 - Passato prossimo: tabla de ejemplos solo con Italiano / Español, sin columna «Uso».
@@ -110,7 +110,7 @@ Ambas paletas conservan los mismos roles semánticos: título de sección y nive
 | Título de unidad y tema | `#39877A` |
 | Fondo general | `#EAF3F0` |
 | Texto general | `#263B38` |
-| Encabezados de tablas | `#DCECE7`, texto `#245F59` |
+| Encabezados de tablas | `#A8CEC4`, texto `#174B45` |
 | Terminaciones de presente/futuro | `#DCECE7`, texto `#245F59` |
 | Filas alternas de ejemplos | `#EAF3F0` / blanco |
 | Acento lateral de ejemplos | `#39877A` |
@@ -315,3 +315,16 @@ Un checkpoint es un punto de respaldo concreto, no una rama de trabajo. El check
 - Render Preview LIVE: deploy `dep-dc9ictdjp2es73fj4qt0`, commit `0cabef11825a54b34b62846cb9acb7b246c8715d`. Sin cambios de variables de entorno, dependencias ni comandos build/start.
 - Revisión visual humana Android pendiente.
 - Estado: **[COMPLETADO: separación correcta entre título de sección y celda del nivel; Tests, Browser E2E y Render LIVE; revisión visual humana Android pendiente]**.
+
+
+## 05-12-2026 — Checkpoint y refinamiento adicional de paleta Verde
+- Checkpoint fijado por autorización: `checkpoint/green-hierarchy-corrected-2026-12-05` → `5ffb65a5d4662272ac110dde781a60f2908636cf`. [Abrir checkpoint](https://github.com/asotomayorb/adaptive-language-tutor/tree/checkpoint/green-hierarchy-corrected-2026-12-05).
+- Solicitud: extender el fondo correcto del título de sección Teoría a los espacios superior e inferior; oscurecer los encabezados de tablas siguiendo la jerarquía tonal de Por defecto; explorar música clásica de fondo.
+- Implementación: franja sticky completa del título Teoría con fondo `#EAF3F0`; encabezados de tablas Verde con fondo medio `#A8CEC4` y texto `#174B45`. Se conservan celdas destacadas de presente/futuro `#DCECE7`, ejemplos, iconos y paleta Por defecto.
+- Música sugerida para evaluación: Bach «Air on the G String» (primera opción), Bach Prelude BWV 846, Satie «Gymnopédie No. 1», Debussy «Rêverie» y Chopin Prelude Op. 28 No. 4. Las composiciones son de dominio público, pero cada grabación debe contar con licencia compatible; la incorporación de audio queda pendiente de decisión.
+- Archivos modificados: `src/styles.css`, `src/theory-polish.css`, `index.html`, `tests/browser/e2e.js`, `PRODUCT_SPEC.md`, `PROJECT_STATUS.md`, `HUMAN_TEST_PLAN.md` y `README.md`.
+- Tests: `npm run check` + `npm test` aprobados en [47578563892](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47578563892), para el commit `dd3bcf14176d849718ff9d1b15f17deffb3870c6`.
+- Browser E2E: ejecución [47578563864](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47578563864) en curso al registrar esta nota; la ejecución previa detectó una expectativa de color antigua en la prueba compartida y se actualizó para el nuevo tono Verde.
+- Render Preview LIVE: deploy `dep-dca97he7bikc739kgi7g`, commit `dd3bcf14176d849718ff9d1b15f17deffb3870c6`. Sin cambios de variables de entorno, dependencias ni comandos build/start.
+- Revisión visual humana Android pendiente.
+- Estado: **[PENDIENTE: completar Browser E2E y revisión visual humana Android; cambios visuales y Render LIVE]**.
