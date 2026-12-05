@@ -328,3 +328,12 @@ Un checkpoint es un punto de respaldo concreto, no una rama de trabajo. El check
 - Render Preview LIVE: deploy `dep-dca97he7bikc739kgi7g`, commit `dd3bcf14176d849718ff9d1b15f17deffb3870c6`. Sin cambios de variables de entorno, dependencias ni comandos build/start.
 - Revisión visual humana Android pendiente.
 - Estado: **[PENDIENTE: completar Browser E2E y revisión visual humana Android; cambios visuales y Render LIVE]**.
+
+
+## 05-12-2026 — Checkpoint Verde y selección de grabación abierta de Bach
+- Checkpoint fijado por autorización del usuario: `checkpoint/green-hierarchy-corrected-2026-12-05-v2` → `487e28a0402f9206afc81b4067709bdaa69468d9`.
+- Solicitud: fijar el estado actual y buscar una grabación de «Air on the G String» con licencia abierta para evaluar música de fondo.
+- Investigación: se selecciona como candidata `Air (Bach).ogg`, grabación de 1920 de violín (Joel Belov) y piano (Robert Gayler), duración 4:20, publicada en Wikimedia Commons bajo Public Domain Mark 1.0. La ficha declara la grabación libre de restricciones conocidas de copyright y derechos conexos: https://commons.wikimedia.org/wiki/File:Air_(Bach).ogg
+- Decisión técnica: todavía no incorporar el audio al producto. La grabación es mono/antigua y debe escucharse para confirmar calidad y adecuación como música ambiental. Mantener atribución informativa a intérpretes y fuente aunque PDM no la exija.
+- Archivos funcionales modificados: ninguno. Este registro actualiza únicamente `README.md`.
+- Estado: **[PENDIENTE: escuchar y aprobar la grabación antes de integrarla; definir reproducción en segundo plano y controles]**.
