@@ -314,6 +314,11 @@ Estos módulos permanecen temporalmente inaccesibles desde la navegación y en e
 
  
 ### Jerarquía de títulos en paleta Verde (04-12-2026)
-- El título de sección «Teoría» usa fondo igual al fondo de pantalla `#EAF3F0` y texto `#245F59`.
+- El título de sección «Teoría» usa fondo igual al fondo de pantalla `#EAF3F0` y texto `#245F59`; toda la franja sticky, incluidos sus espacios superior e inferior, también usa `#EAF3F0`.
 - La celda del nivel (`Nivel A1 · Principiante`) usa el tono principal oscuro `#245F59` con texto blanco, replicando la jerarquía de Por defecto.
 - Las unidades conservan fondo claro `#DCECE7`, número/flecha `#245F59` y título `#39877A`; los temas conservan el tono medio `#39877A`.
+
+
+### Ajustes visuales Verde (05-12-2026)
+- La franja sticky del título de sección «Teoría» se colorea completa con `#EAF3F0`, incluidos los espacios alrededor del texto.
+- Encabezados de tablas: fondo medio `#A8CEC4` y texto oscuro `#174B45`, intermedio entre la superficie de unidad `#DCECE7` y el tono principal `#245F59`.
