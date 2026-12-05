@@ -501,3 +501,12 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 - Archivos de código: `src/styles.css`, `index.html`, `tests/browser/e2e.js`. Documentación: `PRODUCT_SPEC.md`, `HUMAN_TEST_PLAN.md`, este archivo y `README.md`.
 - Validación automatizada y Render: pendiente.
 - Estado: [PENDIENTE: ejecutar Tests/Browser E2E, confirmar Render LIVE y revisar visualmente en Android].
+
+
+## 05-12-2026 — Ajustes visuales adicionales de paleta Verde
+- Checkpoint fijado por autorización: `checkpoint/green-hierarchy-corrected-2026-12-05` apunta al estado anterior a esta iteración (`5ffb65a5d4662272ac110dde781a60f2908636cf`).
+- Solicitud: colorear también los espacios superior/inferior de la franja del título de sección Teoría y oscurecer los encabezados de tablas siguiendo la jerarquía tonal de Por defecto.
+- Implementación: fondo de toda la franja sticky `#EAF3F0`; encabezados de tablas `#A8CEC4` con texto `#174B45`. Se mantienen las celdas de terminaciones `#DCECE7`, ejemplos, iconos y paleta Por defecto.
+- Archivos de código: `src/styles.css`, `src/theory-polish.css`, `index.html`, `tests/browser/e2e.js`. Documentación: `PRODUCT_SPEC.md`, `HUMAN_TEST_PLAN.md`, este archivo y `README.md`.
+- Validación y Render: pendiente.
+- Estado: [PENDIENTE: ejecutar Tests/Browser E2E, confirmar Render LIVE y revisar visualmente en Android].
