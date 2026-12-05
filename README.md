@@ -347,3 +347,15 @@ Un checkpoint es un punto de respaldo concreto, no una rama de trabajo. El check
 - Decisión provisional: **seguir con la evaluación de candidatos modernos; no remasterizar ni integrar todavía la toma de 1920**. No hace falta ampliar indefinidamente la búsqueda antes de escuchar el WAV de 2020 y compararlo con la grabación de 2000.
 - Archivos funcionales modificados: ninguno. Este registro actualiza únicamente `README.md`.
 - Estado: **[PENDIENTE: escuchar y validar técnicamente el WAV de 2020; luego seleccionar y aprobar la pista antes de integrarla]**.
+
+
+## 05-12-2026 — Decisión de música de fondo: WAV de Bach (Kim Min-gi, 2020)
+- Solicitud: incorporar el WAV 2020 si su licencia lo permite; considerar MIDI solo si el WAV presenta impedimentos de derechos.
+- Decisión: **WAV preferido; MIDI descartado como sustituto**. El usuario ya escuchó el WAV y confirmó que la calidad sonora es excelente. MIDI no conserva la interpretación grabada: requiere transcribir notas y reconstruir el sonido con un instrumento virtual, con posibles pérdidas de timbre, articulación y expresividad.
+- Derechos: la ficha oficial de la Korean Copyright Commission identifica «Air On The G String», Kim Min-gi, creado el 02-12-2020, archivo original «Air On The G String.wav» y condición «CC BY»: https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?menuNo=200196&wrtSn=13284285. La ficha consultada no especifica expresamente la versión de CC BY; por ello no se atribuye una versión concreta. La licencia CC BY permite compartir y adaptar, incluso comercialmente, con atribución y cumplimiento de sus términos. Antes de distribuir el archivo en Lang se conservará la ficha y cualquier aviso/licencia que acompañe al WAV descargado.
+- Atribución prevista en Lang: «Air On The G String» — Kim Min-gi; fuente: Korean Copyright Commission / Gongu Madang; licencia: CC BY (versión según aviso original del recurso); enlace a la ficha oficial. Indicar si se realizan modificaciones técnicas al archivo.
+- Estado de integración: **[PENDIENTE: incorporar el archivo binario WAV original al repositorio y desarrollar el reproductor de música de fondo]**. El conector GitHub disponible permite editar archivos de texto, pero no descargar el WAV desde el portal ni adjuntar bytes binarios desde esta operación. No se ha creado un archivo de audio ficticio ni se ha integrado un enlace externo no verificado.
+- Siguiente paso necesario: adjuntar a esta conversación el WAV original descargado desde la ficha oficial. Después se añadirá al repositorio, se implementará reproducción de fondo con controles de pausa/volumen y apagada por defecto, se incluirá la atribución accesible y se validará en móvil/escritorio.
+- Archivos funcionales modificados: ninguno. Este registro actualiza únicamente `README.md`.
+- Render: no se ha generado despliegue funcional ni se requieren variables de entorno, dependencias o comandos build/start para esta etapa documental.
+- Estado: **[PENDIENTE: archivo WAV original necesario para completar integración y validación]**.
