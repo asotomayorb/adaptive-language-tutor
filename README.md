@@ -337,3 +337,13 @@ Un checkpoint es un punto de respaldo concreto, no una rama de trabajo. El check
 - Decisión técnica: todavía no incorporar el audio al producto. La grabación es mono/antigua y debe escucharse para confirmar calidad y adecuación como música ambiental. Mantener atribución informativa a intérpretes y fuente aunque PDM no la exija.
 - Archivos funcionales modificados: ninguno. Este registro actualiza únicamente `README.md`.
 - Estado: **[PENDIENTE: escuchar y aprobar la grabación antes de integrarla; definir reproducción en segundo plano y controles]**.
+
+
+## 05-12-2026 — Segunda evaluación de grabaciones de «Air on the G String»
+- Solicitud: buscar una grabación más reciente y de mejor calidad que la toma de 1920 seleccionada inicialmente; comparar seguir buscando frente a usar una versión digitalizada.
+- Candidato prioritario: «Air On The G String», Kim Min-gi, creado el 02-12-2020 y publicado por la Korean Copyright Commission en Gongu Madang. La ficha oficial declara licencia **CC BY**, identifica un archivo original WAV y permite reutilización con atribución: https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?menuNo=200196&wrtSn=13284285. Es la opción más prometedora para evaluación; aún falta escucharla y verificar frecuencia de muestreo, profundidad de bits, clipping y ruido.
+- Alternativa: «Air», United States Air Force Strings, dirigido por Keith H. Bland, grabado en mayo de 2000. Wikimedia Commons declara la interpretación de dominio público como obra del gobierno federal estadounidense; el Ogg publicado indica 158 kbps y existe transcodificación MP3 de 210 kbps: https://commons.wikimedia.org/wiki/File:Air.ogg.
+- Comparación: digitalizar/remasterizar la toma de 1920 puede reducir ruido y mejorar la presentación, pero no recuperar detalle ni rango dinámico que no quedaron registrados. La toma de 2000 ya es una alternativa más reciente; la grabación WAV de 2020 es preferible para probar primero, sujeto a escucha y comprobación técnica.
+- Decisión provisional: **seguir con la evaluación de candidatos modernos; no remasterizar ni integrar todavía la toma de 1920**. No hace falta ampliar indefinidamente la búsqueda antes de escuchar el WAV de 2020 y compararlo con la grabación de 2000.
+- Archivos funcionales modificados: ninguno. Este registro actualiza únicamente `README.md`.
+- Estado: **[PENDIENTE: escuchar y validar técnicamente el WAV de 2020; luego seleccionar y aprobar la pista antes de integrarla]**.
