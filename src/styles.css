@@ -1682,3 +1682,9 @@ body[data-color-theme="verde"] #screen-theory #theory-level-heading,
 body[data-color-theme="verde"] #screen-theory #theory-level-heading *{
   background-color:#245F59!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
 }
+
+
+/* Verde: el fondo de la franja sticky cubre también el espacio alrededor del título. */
+body[data-color-theme="verde"] #screen-theory>.screen-heading{
+  background:#EAF3F0!important;
+}
