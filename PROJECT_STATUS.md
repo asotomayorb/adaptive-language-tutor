@@ -508,5 +508,5 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 - Solicitud: colorear también los espacios superior/inferior de la franja del título de sección Teoría y oscurecer los encabezados de tablas siguiendo la jerarquía tonal de Por defecto.
 - Implementación: fondo de toda la franja sticky `#EAF3F0`; encabezados de tablas `#A8CEC4` con texto `#174B45`. Se mantienen las celdas de terminaciones `#DCECE7`, ejemplos, iconos y paleta Por defecto.
 - Archivos de código: `src/styles.css`, `src/theory-polish.css`, `index.html`, `tests/browser/e2e.js`. Documentación: `PRODUCT_SPEC.md`, `HUMAN_TEST_PLAN.md`, este archivo y `README.md`.
-- Validación y Render: pendiente.
-- Estado: [PENDIENTE: ejecutar Tests/Browser E2E, confirmar Render LIVE y revisar visualmente en Android].
+- Validación para el commit de código `dd3bcf14176d849718ff9d1b15f17deffb3870c6`: `npm run check` + `npm test` aprobados [47578563892]; Browser E2E aprobado [47578563864]. Render Preview LIVE, deploy `dep-dca97he7bikc739kgi7g`.
+- Estado: [COMPLETADO: ajustes de color implementados, Tests/Browser E2E aprobados y Render LIVE; revisión visual humana Android pendiente].
