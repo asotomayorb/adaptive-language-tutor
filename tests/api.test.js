@@ -230,7 +230,7 @@ test("server serves the background MP3 and supports media byte-range requests", 
   await withServer({ configured: false }, async base => {
     const full = await fetch(base + "/audio/air-on-the-g-string.mp3");
     assert.equal(full.status, 200);
-    assert.match(full.headers.get("content-type") || "", /^audio\\/mpeg/);
+    assert.match(full.headers.get("content-type") || "", /^audio\/mpeg/);
     assert.equal(full.headers.get("accept-ranges"), "bytes");
     assert.ok(Number(full.headers.get("content-length")) > 1000000, "the real background track should be served, not an HTML fallback");
     const firstBytes = await fetch(base + "/audio/air-on-the-g-string.mp3", { headers: { range: "bytes=0-9" } });
