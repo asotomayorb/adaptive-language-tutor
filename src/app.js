@@ -13,6 +13,11 @@ const volumeControl = $("audio-volume");
 const volumeOutput = $("audio-volume-value");
 const backgroundAudio = createBackgroundAudioController({
   audio: $("background-music"),
+  tracks: [
+    { title:"Roman Hoffstetter — Cuarteto Op. 3 n.º 5, II. Andante cantabile", src:"./audio/haydn-op-3-no-5-ii-andante-cantabile.mp3" },
+    { title:"J. S. Bach — Air on the G String", src:"./audio/air-on-the-g-string.mp3" }
+  ],
+  loopPlaylist: true,
   onStatus: status => {
     if (musicEnabledControl) musicEnabledControl.checked = status.enabled;
   }
