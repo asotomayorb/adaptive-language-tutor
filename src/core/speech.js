@@ -157,11 +157,9 @@ export function createSpeechController({
         synthesis.speak(utterance);
         onStatus({ enabled, supported, speaking:true, paused:false, locale:item.locale });
       };
-      beginPlayback();
       speakNext();
       return { spoken:true, count:requested.length };
     } catch (error) {
-      finishPlayback();
       onStatus({ enabled, supported, error:true });
       return { spoken:false, reason:"playback-error" };
     }
