@@ -79,7 +79,7 @@ export function createBackgroundAudioController({ audio, tracks = [], loopPlayli
     return true;
   }
   async function startAutoplay() {
-    if (!enabled || speechPaused || suspended || globalThis.document?.hidden) { sync({ pending:enabled && (speechPaused || suspended) }); return false; }
+    if (!enabled || speechPaused || globalThis.document?.hidden) { sync({ pending:enabled && speechPaused }); return false; }
     try {
       if (!currentTrack()?.src) loadCurrentTrack();
       configureAudioSession();
