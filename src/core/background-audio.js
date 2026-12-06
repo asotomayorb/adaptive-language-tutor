@@ -1,26 +1,23 @@
-export function createBackgroundAudioController({ audio, buttons = [] } = {}) {
-  const controls = buttons.filter(Boolean);
+export function createBackgroundAudioController({ audio, onStatus = () => {} } = {}) {
   if (!audio) {
-    return { isPlaying: () => false, toggle: async () => false, sync: () => {} };
+    return { isPlaying: () => false, setEnabled: async () => false, setVolume: () => 0, sync: () => {} };
   }
 
   audio.loop = true;
   audio.preload = "none";
-  if (typeof audio.volume === "number") audio.volume = 0.25;
+  let volume = 0.25;
+  try {
+    const stored = Number(globalThis.localStorage?.getItem("adaptive-language-tutor.audio.volume"));
+    if (Number.isFinite(stored)) volume = Math.max(0, Math.min(1, stored));
+  } catch {}
+  audio.volume = volume;
 
   function sync() {
-    const playing = !audio.paused;
-    controls.forEach(button => {
-      button.textContent = playing ? "♫" : "♪";
-      button.setAttribute("aria-pressed", String(playing));
-      button.setAttribute("aria-label", playing ? "Silenciar música de fondo" : "Activar música de fondo");
-      button.title = playing ? "Silenciar música" : "Activar música";
-      button.classList.toggle("music-off", !playing);
-    });
+    onStatus({ enabled: !audio.paused, volume });
   }
 
-  async function toggle() {
-    if (audio.paused) {
+  async function setEnabled(enabled) {
+    if (enabled) {
       try {
         await audio.play();
       } catch {
@@ -34,10 +31,17 @@ export function createBackgroundAudioController({ audio, buttons = [] } = {}) {
     return !audio.paused;
   }
 
+  function setVolume(value) {
+    volume = Math.max(0, Math.min(1, Number(value) || 0));
+    audio.volume = volume;
+    try { globalThis.localStorage?.setItem("adaptive-language-tutor.audio.volume", String(volume)); } catch {}
+    onStatus({ enabled: !audio.paused, volume });
+    return volume;
+  }
+
   audio.addEventListener?.("play", sync);
   audio.addEventListener?.("pause", sync);
-  controls.forEach(button => button.addEventListener("click", () => { void toggle(); }));
   sync();
 
-  return { isPlaying: () => !audio.paused, toggle, sync };
+  return { isPlaying: () => !audio.paused, setEnabled, setVolume, sync, get volume() { return volume; } };
 }
