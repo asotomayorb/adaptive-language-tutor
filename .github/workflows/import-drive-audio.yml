@@ -5,7 +5,7 @@ on:
     branches:
       - feature/mobile-bottom-navigation
     paths:
-      - .github/workflows/import-drive-audio.yml
+      - README.md
 
 permissions:
   contents: write
