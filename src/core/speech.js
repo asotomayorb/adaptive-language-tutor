@@ -17,8 +17,6 @@ export function createSpeechController({
   Utterance = globalThis.SpeechSynthesisUtterance,
   storage = globalThis.localStorage,
   onStatus = () => {},
-  onPlaybackStart = () => {},
-  onPlaybackEnd = () => {},
   preferenceKey = DEFAULT_PREFERENCE_KEY
 } = {}) {
   const supported = Boolean(synthesis && typeof synthesis.speak === "function" && Utterance);
@@ -38,17 +36,6 @@ export function createSpeechController({
   let listeningForVoices = false;
   let voiceWaitTimer = null;
   let playbackGeneration = 0;
-  let playbackActive = false;
-  function beginPlayback() {
-    if (playbackActive) return;
-    playbackActive = true;
-    try { onPlaybackStart(); } catch {}
-  }
-  function finishPlayback() {
-    if (!playbackActive) return;
-    playbackActive = false;
-    try { onPlaybackEnd(); } catch {}
-  }
   try { enabled = storage?.getItem(preferenceKey) !== "false"; } catch {}
 
   function getVoices() {
@@ -94,7 +81,7 @@ export function createSpeechController({
   function setEnabled(value) {
     enabled = Boolean(value);
     try { storage?.setItem(preferenceKey, String(enabled)); } catch {}
-    if (!enabled) { playbackGeneration += 1; pendingRequest = null; if (voiceWaitTimer) clearTimeout(voiceWaitTimer); voiceWaitTimer = null; cancelActivePlayback(); finishPlayback(); }
+    if (!enabled) { playbackGeneration += 1; pendingRequest = null; if (voiceWaitTimer) clearTimeout(voiceWaitTimer); voiceWaitTimer = null; cancelActivePlayback(); }
     onStatus({ enabled, supported, speaking:false, paused:false });
     return enabled;
   }
@@ -131,17 +118,15 @@ export function createSpeechController({
     // when Chrome does not expose a matching Voice object. Keep utterance.lang
     // explicit and let the OS select that language instead of suppressing audio.
     pendingRequest = null;
-    const guardedEnd = () => { if (generation === playbackGeneration) { onEnd?.(); if (generation === playbackGeneration) finishPlayback(); } };
+    const guardedEnd = () => { if (generation === playbackGeneration) onEnd?.(); };
     const guardedBoundary = event => { if (generation === playbackGeneration) onBoundary?.(event); };
     try {
       cancelActivePlayback();
       synthesis.resume?.();
-      beginPlayback();
       synthesis.speak(createUtterance(phrase, locale, guardedEnd, guardedBoundary));
       onStatus({ enabled, supported, speaking:true, paused:false, locale });
       return { spoken: true };
     } catch (error) {
-      finishPlayback();
       onStatus({ enabled, supported, error: true, locale });
       return { spoken: false, reason: "playback-error" };
     }
@@ -167,7 +152,7 @@ export function createSpeechController({
       const speakNext = () => {
         if (generation !== playbackGeneration || !enabled) return;
         const item = requested[index++];
-        if (!item) { finishPlayback(); onStatus({ enabled, supported, speaking:false, paused:false }); return; }
+        if (!item) { onStatus({ enabled, supported, speaking:false, paused:false }); return; }
         const utterance = createUtterance(item.text, item.locale, speakNext);
         synthesis.speak(utterance);
         onStatus({ enabled, supported, speaking:true, paused:false, locale:item.locale });
@@ -192,7 +177,7 @@ export function createSpeechController({
     try { synthesis.resume(); onStatus({ enabled, supported, speaking:true, paused:false }); return true; } catch { return false; }
   }
 
-  function stop() { playbackGeneration += 1; pendingRequest = null; if (voiceWaitTimer) clearTimeout(voiceWaitTimer); voiceWaitTimer = null; cancelActivePlayback(); finishPlayback(); onStatus({ enabled, supported, speaking:false, paused:false }); }
+  function stop() { playbackGeneration += 1; pendingRequest = null; if (voiceWaitTimer) clearTimeout(voiceWaitTimer); voiceWaitTimer = null; cancelActivePlayback(); onStatus({ enabled, supported, speaking:false, paused:false }); }
 
   onStatus({ enabled, supported });
   return {
