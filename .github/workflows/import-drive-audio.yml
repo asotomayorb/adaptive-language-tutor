@@ -1,6 +1,7 @@
 name: Import background audio from Drive
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - feature/mobile-bottom-navigation
