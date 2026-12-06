@@ -28,6 +28,7 @@ test("music starts with a usable default volume and can play/pause", async () =>
   const audio = makeAudio();
   const controller = createBackgroundAudioController({ audio, audioContextFactory: makeAudioContext });
   assert.equal(controller.isPlaying(), false);
+  assert.equal(controller.enabled, true);
   assert.equal(audio.loop, true);
   assert.equal(audio.preload, "auto");
   assert.equal(controller.volume, 0.25);
@@ -59,6 +60,7 @@ test("autoplay failure remains recoverable on a later user gesture", async () =>
   };
   const controller = createBackgroundAudioController({ audio });
   assert.equal(await controller.startAutoplay(), false);
+  assert.equal(controller.enabled, true, "autoplay rejection must not switch the requested setting OFF");
   blocked = false;
   assert.equal(await controller.setEnabled(true), true);
   assert.equal(controller.isPlaying(), true);
