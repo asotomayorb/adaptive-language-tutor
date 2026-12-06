@@ -12,21 +12,10 @@ function makeAudio() {
   };
 }
 
-function makeAudioContext() {
-  const gain = { gain: { value: 1 }, connect() {} };
-  return {
-    state: "running",
-    destination: {},
-    createMediaElementSource() { return { connect() {} }; },
-    createGain() { return gain; },
-    async resume() { this.state = "running"; },
-    gain
-  };
-}
 
 test("music starts with a usable default volume and can play/pause", async () => {
   const audio = makeAudio();
-  const controller = createBackgroundAudioController({ audio, audioContextFactory: makeAudioContext });
+  const controller = createBackgroundAudioController({ audio });
   assert.equal(controller.isPlaying(), false);
   assert.equal(controller.enabled, true);
   assert.equal(audio.loop, true);
@@ -40,14 +29,10 @@ test("music starts with a usable default volume and can play/pause", async () =>
 
 test("general volume maps linearly from 0 to 100 percent through Web Audio gain", () => {
   const audio = makeAudio();
-  let context;
-  const controller = createBackgroundAudioController({
-    audio,
-    audioContextFactory: () => (context = makeAudioContext())
-  });
+  const controller = createBackgroundAudioController({ audio });
   for (const [percent, expected] of [[0,0],[1,0.01],[25,0.25],[50,0.5],[62,0.62],[100,1]]) {
     assert.equal(controller.setVolume(percent / 100), expected);
-    assert.equal(context.gain.gain.value, expected);
+    assert.equal(audio.volume, expected);
   }
 });
 
@@ -71,7 +56,7 @@ test("volume zero is preserved rather than treated as a missing preference", () 
   globalThis.localStorage = { getItem: () => "0", setItem() {} };
   try {
     const audio = makeAudio();
-    const controller = createBackgroundAudioController({ audio, audioContextFactory: () => null });
+    const controller = createBackgroundAudioController({ audio });
     assert.equal(controller.volume, 0);
     assert.equal(audio.volume, 0);
   } finally {
