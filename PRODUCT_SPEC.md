@@ -36,7 +36,7 @@ Reglas:
 ### Cabecera y controles globales
 
 - Los títulos de sección se mantienen centrados, salvo las jerarquías y rótulos internos definidos para Teoría.
-- En pantallas principales se conserva un único selector de ajustes de audio por cabecera. Al desplegarlo muestra volumen general, música de fondo y lectura en voz alta (TTS), cada uno con control independiente.
+- En pantallas principales se conserva un único selector de ajustes de audio por cabecera. Al desplegarlo muestra volumen general, Música y Lectura en voz alta, cada uno con control independiente y sin textos explicativos secundarios. La música intenta iniciarse automáticamente; si el navegador bloquea autoplay, se reintenta en el primer gesto del usuario.
 - En el detalle de Teoría, la cabecera interna reúne retorno, título «Teoría» y el mismo selector unificado de ajustes de audio; no duplicar controles individuales.
 - Los controles icon-only requieren nombre accesible, foco visible y área táctil suficiente.
 - No mostrar estados internos de IA, mensajes de relleno ni subtítulos redundantes.
@@ -83,7 +83,7 @@ La navegación vigente es:
 
 ### Detalle de tema
 
-- La cabecera interna contiene retorno a la izquierda, «Teoría» centrado y el selector de ajustes de audio a la derecha. El desplegable ofrece volumen general, música de fondo y lectura en voz alta; el último habilita/deshabilita la pronunciación táctil sin sustituir el toque sobre el texto italiano.
+- La cabecera interna contiene retorno a la izquierda, «Teoría» centrado y el selector de ajustes de audio a la derecha. El desplegable ofrece volumen general, Música y Lectura en voz alta, sin subtítulos explicativos. La música intenta iniciarse automáticamente y se desbloquea con el primer gesto si el navegador restringe autoplay. El último control habilita/deshabilita la pronunciación táctil sin sustituir el toque sobre el texto italiano.
 - Debajo de la cabecera, la ruta breve Nivel > Unidad ocupa una fila propia; el segmento de unidad comienza con su número (por ejemplo, «Nivel A1 > Unidad 2 · Datos personales y entorno»). El contador de temas (por ejemplo, 3/4) se alinea al extremo derecho de esa misma fila, no junto al título del tema. La categoría e icono aparecen debajo de la ruta y el título del tema en la línea siguiente.
 - El bloque superior del detalle permanece fijo durante el desplazamiento; el contenido se desplaza debajo y no debe quedar oculto.
 - La flecha de retorno es el único control de regreso del detalle. Devuelve al árbol y conserva expandida la unidad de origen.
