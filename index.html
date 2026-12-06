@@ -151,9 +151,9 @@
 <dialog id="audio-settings" class="audio-settings-dialog" aria-labelledby="audio-settings-title">
   <div class="audio-settings-head"><div><span class="eyebrow">PREFERENCIAS</span><h2 id="audio-settings-title">Audio</h2></div><button id="audio-settings-close" class="icon-control" type="button" aria-label="Cerrar ajustes de audio">×</button></div>
   <label class="audio-volume-control" for="audio-volume"><span><strong>Volumen general</strong><output id="audio-volume-value" for="audio-volume">25%</output></span><input id="audio-volume" type="range" min="0" max="100" step="1" value="25"></label>
-  <div class="audio-setting-row"><span><strong>Música de fondo</strong><small>Reproduce música mientras estudias</small></span><label class="audio-switch"><input id="background-music-enabled" type="checkbox"><span aria-hidden="true"></span></label></div>
-  <div class="audio-setting-row"><span><strong>Lectura en voz alta</strong><small>Pronunciación y lectura de textos</small></span><label class="audio-switch"><input id="speech-enabled" type="checkbox" checked><span aria-hidden="true"></span></label></div>
+  <label class="audio-setting-row"><strong>Música</strong><span class="audio-switch"><input id="background-music-enabled" type="checkbox"><span aria-hidden="true"></span></span></label>
+  <label class="audio-setting-row"><strong>Lectura en voz alta</strong><span class="audio-switch"><input id="speech-enabled" type="checkbox" checked><span aria-hidden="true"></span></span></label>
 </dialog>
-<audio id="background-music" src="./audio/air-on-the-g-string.mp3" loop preload="none"></audio>
+<audio id="background-music" src="./audio/air-on-the-g-string.mp3" loop preload="auto"></audio>
 </body>
 </html>
