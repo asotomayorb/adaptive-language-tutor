@@ -24,7 +24,7 @@ export function createSpeechController({
   let enabled = true;
   let volume = 0.25;
   try {
-    const storedVolume = storage?.getItem("adaptive-language-tutor.audio.volume");
+    const storedVolume = storage?.getItem("adaptive-language-tutor.audio.volume.v2");
     if (storedVolume !== null && storedVolume !== undefined && storedVolume !== "") {
       const parsedVolume = Number(storedVolume);
       if (Number.isFinite(parsedVolume)) volume = Math.max(0, Math.min(1, parsedVolume));
@@ -183,7 +183,7 @@ export function createSpeechController({
     setVolume(value) {
       const numeric = Number(value);
       volume = Number.isFinite(numeric) ? Math.max(0, Math.min(1, numeric)) : 0;
-      try { storage?.setItem("adaptive-language-tutor.audio.volume", String(volume)); } catch {}
+      try { storage?.setItem("adaptive-language-tutor.audio.volume.v2", String(volume)); } catch {}
       return volume;
     },
     get volume() { return volume; },
