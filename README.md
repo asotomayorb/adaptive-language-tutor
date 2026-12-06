@@ -673,3 +673,15 @@ Un checkpoint es un punto de respaldo concreto, no una rama de trabajo. El check
 - Sin cambios de variables de entorno, dependencias ni comandos build/start.
 - Prueba real de Safari en iPhone pendiente: confirmar mezcla continua de música y TTS, inteligibilidad/naturalidad de la voz y distribución visual de iconos.
 - Estado: **[PENDIENTE: Browser E2E, Render LIVE y prueba humana en Safari iPhone]**.
+
+
+## 06-12-2026 — Pronunciación TTS completa en Safari iOS
+- Incidencia reportada: al pronunciar TTS, la música se reanudaba durante la locución y cortaba la pronunciación.
+- Corrección: Safari iOS pausa la música antes de invocar Web Speech y la reanuda solo cuando termina la frase o la secuencia completa. La recuperación automática queda bloqueada durante TTS; se conserva la pista, el volumen y la preferencia Música. Chrome mantiene la reproducción simultánea.
+- Se mantiene el estado TTS activo durante todos los segmentos de una secuencia; solo se marca como terminado al concluir el último. Los callbacks obsoletos no reanudan música. Una interacción real del usuario puede volver a iniciar la música después de salir de la página.
+- Archivos de código: `src/core/background-audio.js`, `src/core/speech.js`, `src/app.js`. Pruebas: `tests/core/background-audio.test.js`, `tests/core/speech.test.js`. Documentación: `PRODUCT_SPEC.md`, `HUMAN_TEST_PLAN.md`, `PROJECT_STATUS.md` y `README.md`.
+- Validación: `npm run check` y `npm test` aprobados en [47672825464](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47672825464). Browser E2E [47672825396](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47672825396) sigue en ejecución al registrar esta bitácora.
+- Render Preview: código funcional LIVE en deploy `dep-dcaoocsipgvc73al3vc0`, commit `8f6e9afc87f2c59c7fcbe197fda03e8418152090`. La sincronización documental está en curso.
+- Sin cambios de variables de entorno, dependencias ni comandos build/start.
+- Prueba física de Safari en iPhone pendiente: confirmar que la pronunciación completa termina antes de reanudar la música.
+- Estado: **[PENDIENTE: Browser E2E, sincronización documental Render y prueba real de Safari iPhone]**.
