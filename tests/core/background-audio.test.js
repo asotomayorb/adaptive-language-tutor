@@ -22,7 +22,7 @@ test("music starts with a usable default volume and can play/pause", async () =>
   assert.equal(controller.enabled, true);
   assert.equal(audio.loop, false, "the playlist controller, not the media element, advances tracks");
   assert.equal(audio.preload, "auto");
-  assert.equal(controller.volume, 0.25);
+  assert.equal(controller.volume, 0.08);
   assert.equal(await controller.setEnabled(true), true);
   assert.equal(controller.isPlaying(), true);
   assert.equal(await controller.setEnabled(false), false);
@@ -85,4 +85,24 @@ test("volume zero is preserved rather than treated as a missing preference", () 
     if (previous === undefined) delete globalThis.localStorage;
     else globalThis.localStorage = previous;
   }
+});
+
+test("music pauses during TTS and resumes the same playlist track afterwards", async () => {
+  const audio = makeAudio();
+  const controller = createBackgroundAudioController({ audio });
+  await controller.setEnabled(true);
+  const originalSource = audio.src;
+  assert.equal(controller.pauseForSpeech(), true);
+  assert.equal(audio.paused, true);
+  assert.equal(await controller.resumeAfterSpeech(), true);
+  assert.equal(audio.paused, false);
+  assert.equal(audio.src, originalSource);
+});
+
+test("music does not resume after TTS if it was already stopped", async () => {
+  const audio = makeAudio();
+  const controller = createBackgroundAudioController({ audio });
+  assert.equal(controller.pauseForSpeech(), false);
+  assert.equal(await controller.resumeAfterSpeech(), false);
+  assert.equal(audio.paused, true);
 });
