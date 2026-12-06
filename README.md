@@ -455,3 +455,14 @@ Un checkpoint es un punto de respaldo concreto, no una rama de trabajo. El check
 - Render: servicio `adaptive-language-tutor-preview-5b3d`; el deploy del commit de documentación `33f0b1f9e33ff92c4a714e9b9551c57ab0b0d6f8` estaba en curso al registrar esta nota. Sin cambios de variables de entorno, dependencias ni comandos build/start.
 - Validación: la ejecución local de pruebas no fue posible porque el entorno no pudo resolver GitHub; GitHub Actions no reportó runs para estos commits. La prueba E2E quedó añadida, no ejecutada. Prueba real en Android pendiente.
 - Estado: **[PENDIENTE: confirmar deploy LIVE del HEAD documental; ejecutar `npm run check`, `npm test` y Browser E2E; validar que Android/PWA pausa al salir y no emite audio en segundo plano]**.
+
+
+## 06-12-2026 — Selección de grabaciones para Vivaldi RV 93
+- Decisión del usuario: usar únicamente el movimiento II (Largo) y el III (Allegro), en ese orden.
+- Grabaciones seleccionadas para descargar: Darrell Jacobi, versiones sintetizadas/MIDI publicadas como MP3 en IMSLP: movimiento II Largo (4:17, archivo #154493) y movimiento III Allegro (2:09, archivo #154494). Ambas aparecen bajo Creative Commons Attribution 3.0 (CC BY 3.0), con el mismo intérprete y procedencia, por lo que mantienen coherencia sonora y permiten adaptación/distribución con atribución. Fuente y descargas: https://imslp.org/wiki/Chamber_Concerto_in_D_major,_RV_93_(Vivaldi,_Antonio). La página identifica expresamente los movimientos y sus licencias.
+- Se priorizan estas dos pistas sobre combinar una grabación de acordeones con otra sintetizada: la combinación habría sido tímbricamente inconsistente. Limitación aceptada: estas versiones son sintetizadas, no una interpretación acústica de laúd y cuerdas.
+- Orden de reproducción previsto: II. Largo → III. Allegro → volver al II. Largo, en bucle continuo. Son archivos separados; la aplicación puede implementarlo como playlist secuencial escuchando el evento de fin de pista. No se ha modificado aún el reproductor ni descargado/integrado los MP3.
+- Atribución mínima prevista: «Antonio Vivaldi, Concerto in D major RV 93, II. Largo / III. Allegro; interpretación sintetizada y archivos MP3: Darrell Jacobi; fuente IMSLP; licencia CC BY 3.0». Incluir enlace a la licencia https://creativecommons.org/licenses/by/3.0/ y señalar cualquier modificación de los archivos.
+- Nota: la composición de Vivaldi es de dominio público, pero la licencia aplicable a estos archivos es la indicada para cada grabación; conservar la atribución CC BY 3.0.
+- Archivos funcionales modificados: ninguno. Solo se actualiza este README para registrar la selección.
+- Estado: **[PENDIENTE: descargar ambos MP3 desde IMSLP, incorporarlos a audio/ y adaptar el reproductor a playlist secuencial en bucle; después ejecutar CI/E2E y prueba auditiva en Android]**.
