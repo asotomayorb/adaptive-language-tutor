@@ -1,4 +1,4 @@
-const VOLUME_KEY = "adaptive-language-tutor.audio.volume.v2";
+const VOLUME_KEY = "adaptive-language-tutor.audio.volume.v3";
 const MUSIC_ENABLED_KEY = "adaptive-language-tutor.audio.music.enabled";
 const DEFAULT_VOLUME = 0.08;
 
@@ -30,7 +30,8 @@ export function createBackgroundAudioController({ audio, tracks = [], loopPlayli
   audio.muted = false;
   let volume = readSavedVolume();
   let enabled = readStored(MUSIC_ENABLED_KEY, "true") !== "false";
-  let lastError = null;\n  let resumeAfterSpeech = false;
+  let lastError = null;
+  let resumeAfterSpeech = false;
 
   function currentTrack() { return playlist[currentTrackIndex] || null; }
   function sync(extra = {}) {
@@ -113,6 +114,17 @@ export function createBackgroundAudioController({ audio, tracks = [], loopPlayli
     setEnabled,
     setVolume,
     startAutoplay,
+    pauseForSpeech() {
+      resumeAfterSpeech = enabled && !audio.paused;
+      if (resumeAfterSpeech) audio.pause();
+      return resumeAfterSpeech;
+    },
+    async resumeAfterSpeech() {
+      if (!resumeAfterSpeech) return false;
+      resumeAfterSpeech = false;
+      if (!enabled) return false;
+      return startAutoplay();
+    },
     sync,
     get enabled() { return enabled; },
     get volume() { return volume; },
