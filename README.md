@@ -466,3 +466,11 @@ Un checkpoint es un punto de respaldo concreto, no una rama de trabajo. El check
 - Nota: la composición de Vivaldi es de dominio público, pero la licencia aplicable a estos archivos es la indicada para cada grabación; conservar la atribución CC BY 3.0.
 - Archivos funcionales modificados: ninguno. Solo se actualiza este README para registrar la selección.
 - Estado: **[PENDIENTE: descargar ambos MP3 desde IMSLP, incorporarlos a audio/ y adaptar el reproductor a playlist secuencial en bucle; después ejecutar CI/E2E y prueba auditiva en Android]**.
+
+
+## 06-12-2026 — Enlace alternativo de RV 93
+- Incidencia: el usuario no pudo abrir el enlace general de IMSLP para RV 93.
+- Alternativa verificada para II. Largo: archivo independiente de Paul De Bra en Wikimedia Commons, interpretación para conjunto de acordeones, 5:00, licencia CC BY 4.0: https://commons.wikimedia.org/wiki/File:Paul_De_Bra_-_Vivaldi%27s_Lute_Concerto_in_D_major,_RV_93_-_II._Largo_(Accordion_Orchestra).ogg. La ficha ofrece descarga del original OGG y confirma autoría/licencia. Es una alternativa tímbrica distinta a la versión sintetizada de Darrell Jacobi.
+- Para III. Allegro no se ha encontrado todavía una grabación separada equivalente en Wikimedia Commons con licencia abierta verificada. IMSLP conserva el MP3 de Darrell Jacobi (#154494, CC BY 3.0), pero el enlace general no funcionó para el usuario. No cambiar aún el catálogo ni mezclar grabaciones sin su aprobación.
+- Archivos funcionales modificados: ninguno. Registro documental únicamente.
+- Estado: **[PENDIENTE: confirmar si el usuario acepta el Largo de Paul De Bra y localizar un enlace accesible/licencia abierta para III. Allegro; después descargar e integrar la selección definitiva]**.
