@@ -509,9 +509,9 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 ## Audio en iPhone y Android
 
 1. Iniciar la playlist y confirmar que la música queda claramente por debajo de la voz TTS.
-2. Tocar una palabra o frase italiana: la música debe seguir sonando de forma continua mientras habla la voz, sin pausa ni reinicio.
-3. Reproducir una secuencia TTS de varias frases: la música debe continuar también entre frases, sin cortes ni cambios de pista.
-4. Repetir en Safari de iPhone y Chrome de Android; comprobar que activar/desactivar Lectura no modifica el estado de Música.
+2. En Safari de iPhone, tocar una palabra o frase italiana: la música debe pausarse antes de la voz, la pronunciación debe completarse sin cortes y la música debe reanudarse al terminar.
+3. Reproducir una secuencia TTS de varias frases: la música debe permanecer pausada durante toda la secuencia y reanudarse solo al terminar el último segmento.
+4. En Chrome de Android, confirmar que la música sigue mezclándose durante TTS. En ambos navegadores, activar/desactivar Música debe respetar la preferencia del usuario.
 5. Cambiar el volumen de música y recargar: debe persistir sin modificar el volumen TTS.
 
 
@@ -522,7 +522,7 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 
 
 ## 06-12-2026 — Correcciones de compatibilidad Safari (audio, TTS y barra inferior)
-- En Safari de iPhone, activar Música y tocar varias palabras/frases italianas. La música debe continuar mientras habla TTS y también entre locuciones. Si el sistema interrumpe el elemento, la recuperación debe reanudar la pista sin cambiarla ni habilitar Música si el usuario la apagó.
+- En Safari de iPhone, activar Música y tocar varias palabras/frases italianas. La música debe pausarse antes de TTS, la frase debe escucharse completa y la pista debe reanudarse al terminar. En secuencias, no debe reanudarse entre segmentos. Si Música está OFF o la página oculta, no debe reiniciarse.
 - Verificar que la página configura la sesión de audio como playback cuando `navigator.audioSession` existe; si no existe, el flujo debe continuar sin error.
 - Escuchar frases cortas y largas en italiano: Safari debe usar velocidad 0.84 y tono neutro; comprobar inteligibilidad y naturalidad. Chrome debe conservar su velocidad previa.
 - En Safari, cambiar de Teoría a Estadísticas y volver: la música debe continuar. Enviar Safari a segundo plano o cerrar la pestaña: la recuperación automática no debe reactivar la música.
