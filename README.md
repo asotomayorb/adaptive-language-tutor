@@ -147,8 +147,7 @@ Requiere Node.js 20.6 o superior.
 npm ci
 npm start
 npm run check
-npm testnpm run test:e2e
-```
+npm testnpm run test:e2e```
 
 La aplicación queda disponible en `http://localhost:3000`; desarrollo: `npm run dev`.
 
@@ -296,8 +295,7 @@ Un checkpoint es un punto de respaldo concreto, no una rama de trabajo. El check
 ## 04-12-2026 — Retiro de Azul y jerarquía de tablas Verde
 - Checkpoint fijado por autorización del usuario: `checkpoint/palettes-three-retained-2026-12-04` → `4be3ad257d83010fb7066c8b1f0142d9605a1c45`.
 - Solicitud: retirar Azul; en Verde igualar el fondo del título de nivel con el fondo de pantalla; aplicar jerarquía cromática a tablas, especialmente presente y futuro.- Implementación: selector con Por defecto y Verde; preferencias antiguas `azul`, `default` y naranjas migran a Por defecto. Encabezado de nivel Verde `#EAF3F0` con texto `#245F59`. Tablas Verde: encabezados `#DCECE7`/texto `#245F59`, acento de ejemplos `#39877A`, filas alternas `#EAF3F0`/blanco y celdas de terminaciones de presente/futuro `#DCECE7`.
-- Archivos modificados: `index.html`, `src/app.js`, `src/styles.css`, `src/theory-polish.css`, `tests/browser/e2e.js`, `PRODUCT_SPEC.md`, `PROJECT_STATUS.md`, `HUMAN_TEST_PLAN.md` y `README.md`.
-- Tests: `npm run check` y `npm test` aprobados [47402237139](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47402237139); Browser E2E aprobado [47402237566](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47402237566), ambos para el código `c99d60258eb66a692a5e0715615391c51efe92da`.
+- Archivos modificados: `index.html`, `src/app.js`, `src/styles.css`, `src/theory-polish.css`, `tests/browser/e2e.js`, `PRODUCT_SPEC.md`, `PROJECT_STATUS.md`, `HUMAN_TEST_PLAN.md` y `README.md`.- Tests: `npm run check` y `npm test` aprobados [47402237139](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47402237139); Browser E2E aprobado [47402237566](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47402237566), ambos para el código `c99d60258eb66a692a5e0715615391c51efe92da`.
 - Render Preview LIVE: deploy `dep-dc9gninb9u1s738i4qd0`, commit `c99d60258eb66a692a5e0715615391c51efe92da`. Sin cambios de variables de entorno, dependencias ni comandos build/start.
 - Revisión visual humana Android pendiente.
 - Estado: **[COMPLETADO: retiro de Azul, fondo de nivel Verde y jerarquía cromática de tablas implementados; Tests, Browser E2E y Render LIVE; revisión visual humana Android pendiente]**.
@@ -427,7 +425,6 @@ Un checkpoint es un punto de respaldo concreto, no una rama de trabajo. El check
 - Render Preview: el código con la corrección de servidor está LIVE en el deploy `dep-dcabvb376o4s73aj7g80` (commit `f9e3cb455565126e31519c7ccaab143309190a65`). Hay un redeploy posterior solo de pruebas/documentación en curso. Sin cambios de variables de entorno, dependencias ni comandos build/start.- Estado: **[PENDIENTE: confirmar ejecución de Tests/Browser E2E y realizar prueba auditiva real en Android; la corrección HTTP elimina el 404 del MP3, pero no acredita por sí sola la salida audible del dispositivo]**.
 
 ## 06-12-2026 — Reintento de música al primer gesto y propuesta por idioma
-
 - Solicitud: el audio ya se escucha, pero al abrir la aplicación no comienza hasta cambiar de sección.
 - Diagnóstico: el controlador ya intentaba autoplay al cargar y reintentaba en `pointerdown`; algunos navegadores móviles conceden la activación multimedia en el evento `click`. Por eso el primer toque podía no desbloquear el audio y la reproducción quedar pospuesta hasta una interacción posterior.
 - Cambio: se añade un reintento en fase de captura de `click`, además de `pointerdown` y teclado. Así, el primer clic/toque válido puede iniciar la música antes de que se ejecute la navegación. Se conserva el estado ON/OFF, el volumen y el reintento existente.
@@ -525,3 +522,13 @@ Un checkpoint es un punto de respaldo concreto, no una rama de trabajo. El check
 - No se descargó ni integró ningún archivo. No se modificó código funcional ni se cambió la selección musical de Lang.
 - Archivos modificados: únicamente `README.md`.
 - Estado: **[PENDIENTE: localizar una grabación acústica de RV 93, movimientos II y III, con descarga y licencia abierta/autorización expresa; no sustituir por otra obra ni integrar candidatos que no cumplan]**.
+
+## 06-12-2026 — Revisión ampliada de catálogos y grabaciones abiertas para RV 93
+- Se repitió la búsqueda en IMSLP, Wikimedia Commons, Internet Archive y catálogos discográficos usando el identificador RV 93 y los títulos de ambos movimientos. No apareció una grabación de II. Largo y III. Allegro que reúna simultáneamente interpretación acústica real de cuerdas, descarga del archivo y licencia abierta compatible con alojamiento/redistribución en Lang.
+- Confirmación de IMSLP: el único audio abierto no sintetizado sigue siendo el II. Largo de Paul De Bra para cuatro acordeones y acordeón bajo (CC BY 4.0); los archivos de Darrell Jacobi y las versiones de Finale/MIDI están clasificados explícitamente como sintetizados. La página no registra un III. Allegro acústico con licencia abierta. Fuente: https://imslp.org/wiki/Concerto_for_Lute_in_D_Major%2C_RV_93_%28Vivaldi%2C_Antonio%29.
+- Wikimedia Commons lista el mismo Largo de acordeones, sin una pista de cuerdas correspondiente para RV 93. Fuente: https://commons.wikimedia.org/wiki/Category:Audio_files_of_music_by_Antonio_Vivaldi.
+- Se encontró una grabación acústica reciente del II. Largo por Ensemble Marella (2025), con archilaúd, violín, cello, lirone y clave, pero está publicada en YouTube sin licencia abierta o autorización de redistribución identificada. Es válida como referencia de escucha, no como recurso integrable: https://www.youtube.com/watch?v=-7eIa8Yky48.
+- MusicBrainz documenta otras grabaciones acústicas comerciales del RV 93, incluyendo II. Largo de Göran Söllscher/Camerata Bern y grabaciones de conjuntos de cámara, pero no ofrece licencia de reutilización; no se consideran candidatas libres. Fuente: https://musicbrainz.org/work/4b8c6bb2-262d-351b-8069-d70d41765c7a.
+- Decisión: mantener sin cambios el requisito estricto. No sustituir por otra obra, no usar MIDI/síntesis y no integrar grabaciones comerciales. No se descargaron archivos.
+- Archivos modificados: únicamente `README.md`.
+- Estado: **[PENDIENTE: obtener permiso expreso de los titulares de una grabación acústica existente o localizar una nueva grabación de RV 93, ambos movimientos, publicada bajo CC0/CC BY u otra licencia que permita redistribución e incorporación en Lang]**.
