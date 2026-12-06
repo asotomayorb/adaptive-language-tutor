@@ -199,7 +199,6 @@ Un checkpoint es un punto de respaldo concreto, no una rama de trabajo. El check
 - Archivos modificados: `src/theory-polish.css`, `index.html`, `tests/browser/e2e.js`, `README.md`.
 - Estado: **[PENDIENTE: CI y despliegue Render; confirmar visualmente en Android tras recargar la app]**.
 
-
 ## 03-12-2026 — Eliminación definitiva del gradiente en encabezados
 - Causa identificada: una regla antigua de gradiente tenía mayor especificidad CSS que el override sólido añadido anteriormente; por eso seguía prevaleciendo aunque existiera `background-image:none` en una regla menos específica.
 - Corrección: se retiraron las reglas antiguas que aplicaban gradientes por columna y se añadió una regla final con especificidad superior para `thead`, `tr` y `th`, tanto en tablas normales como dentro de contenedores con scroll. Fondo uniforme `#BFD4EA`, texto `#17365A`, sin imagen de fondo.
@@ -397,8 +396,7 @@ Un checkpoint es un punto de respaldo concreto, no una rama de trabajo. El check
 - Estado: **[PENDIENTE: confirmar deploy LIVE del HEAD documental, ejecutar `npm run check`, `npm test` y Browser E2E, y realizar prueba humana de reproducción/volumen en Android]**.
 
 ## 06-12-2026 — Corrección de autoplay, volumen y selector de audio
-- Solicitud: hacer que Música se inicie automáticamente, permitir activarla manualmente si el navegador bloquea autoplay, corregir el volumen 0–100 % y simplificar el panel sin textos auxiliares.
-- Implementación: la pista intenta iniciarse al cargar; si el navegador bloquea reproducción audible, se reintenta en el primer gesto del usuario. Se conserva la activación manual y se evita que el gesto sobre el propio interruptor se consuma antes de su cambio de estado. La reproducción usa Web Audio `GainNode` cuando está disponible para aplicar ganancia lineal real en navegadores móviles; mantiene fallback a `audio.volume`. Se versionó la clave de persistencia a `adaptive-language-tutor.audio.volume.v2` para descartar valores cero heredados de la inicialización anterior. El valor predeterminado es 25 %.
+- Solicitud: hacer que Música se inicie automáticamente, permitir activarla manualmente si el navegador bloquea autoplay, corregir el volumen 0–100 % y simplificar el panel sin textos auxiliares.- Implementación: la pista intenta iniciarse al cargar; si el navegador bloquea reproducción audible, se reintenta en el primer gesto del usuario. Se conserva la activación manual y se evita que el gesto sobre el propio interruptor se consuma antes de su cambio de estado. La reproducción usa Web Audio `GainNode` cuando está disponible para aplicar ganancia lineal real en navegadores móviles; mantiene fallback a `audio.volume`. Se versionó la clave de persistencia a `adaptive-language-tutor.audio.volume.v2` para descartar valores cero heredados de la inicialización anterior. El valor predeterminado es 25 %.
 - Panel: etiquetas compactas «Volumen general», «Música» y «Lectura en voz alta», sin descripciones secundarias.
 - Pruebas: `npm run check` y `npm test` aprobados en GitHub Actions [47591817975](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47591817975); Browser E2E aprobado [47591817969](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47591817969), ambos para el commit de código `5182afaea9afef3715e5e0cf64804680ca5001c8`.
 - Render Preview LIVE: deploy `dep-dcabcngjp5vs73a50f2g`, commit `5182afaea9afef3715e5e0cf64804680ca5001c8`. No se requieren cambios de variables de entorno, dependencias ni comandos build/start.
@@ -474,3 +472,12 @@ Un checkpoint es un punto de respaldo concreto, no una rama de trabajo. El check
 - Para III. Allegro no se ha encontrado todavía una grabación separada equivalente en Wikimedia Commons con licencia abierta verificada. IMSLP conserva el MP3 de Darrell Jacobi (#154494, CC BY 3.0), pero el enlace general no funcionó para el usuario. No cambiar aún el catálogo ni mezclar grabaciones sin su aprobación.
 - Archivos funcionales modificados: ninguno. Registro documental únicamente.
 - Estado: **[PENDIENTE: confirmar si el usuario acepta el Largo de Paul De Bra y localizar un enlace accesible/licencia abierta para III. Allegro; después descargar e integrar la selección definitiva]**.
+
+## 06-12-2026 — Búsqueda de grabación orquestal/camerística para RV 93
+- Solicitud: encontrar una versión de Vivaldi RV 93 con sonido de orquesta o cuarteto/conjunto de cámara, preferiblemente utilizable como música ambiental de Lang.
+- Referencia de escucha: Tafelmusik Baroque Orchestra, con Lucas Harris (laúd) y cuerdas de época, publicó por separado II. Largo (https://www.youtube.com/watch?v=McdXjlVFg7s) y III. Allegro (https://www.youtube.com/watch?v=ytQOQeyKRv8). Es la coincidencia tímbrica más cercana a lo solicitado, pero los videos identifican copyright de Tafelmusik Media; no reutilizar en la app sin permiso/licencia.
+- Alternativa con licencia abierta: IMSLP registra una interpretación sintetizada por Finale de un arreglo de Stephen Fryer para 2 violines y cello, 8:29, CC BY-SA 4.0 (archivo #888541). Tiene timbre de conjunto de cámara, pero no es una grabación acústica y aparece como interpretación completa, no como archivos separados por movimiento. La licencia ShareAlike exige mantener la misma licencia en adaptaciones; revisar antes de integrarla.
+- En IMSLP también constan arreglos/partituras para 2 violines y viola, 2 violines y cello y violín/viola/cello, bajo CC BY-SA 4.0; son partituras, no grabaciones acústicas adicionales. El registro no muestra una versión libre, acústica y separada de los movimientos II y III para cuerdas.
+- Enlace de referencia: https://imslp.org/wiki/Chamber_Concerto_in_D_major,_RV_93_(Vivaldi,_Antonio).
+- Archivos funcionales modificados: ninguno. README actualizado como bitácora de investigación.
+- Estado: **[PENDIENTE: elegir entre priorizar el sonido acústico de Tafelmusik (requiere permiso) o la alternativa camerística sintetizada CC BY-SA 4.0; no integrar audio hasta definir la opción y sus condiciones de uso]**.
