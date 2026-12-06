@@ -22,6 +22,11 @@ export function createSpeechController({
     try { return findVoiceForLocale(synthesis?.getVoices?.() || [], locale); } catch { return null; }
   };
   let enabled = true;
+  let volume = 1;
+  try {
+    const storedVolume = Number(storage?.getItem("adaptive-language-tutor.audio.volume"));
+    if (Number.isFinite(storedVolume)) volume = Math.max(0, Math.min(1, storedVolume));
+  } catch {}
   let pendingRequest = null;
   let listeningForVoices = false;
   let voiceWaitTimer = null;
@@ -78,6 +83,7 @@ export function createSpeechController({
 
   function createUtterance(text, locale, onEnd, onBoundary) {
     const utterance = new Utterance(String(text || "").trim());
+    utterance.volume = volume;
     if (locale) utterance.lang = locale;
     let voices = [];
     try { voices = synthesis.getVoices?.() || []; } catch {}
@@ -171,6 +177,12 @@ export function createSpeechController({
     supported,
     get enabled() { return enabled; },
     setEnabled,
+    setVolume(value) {
+      volume = Math.max(0, Math.min(1, Number(value) || 0));
+      try { storage?.setItem("adaptive-language-tutor.audio.volume", String(volume)); } catch {}
+      return volume;
+    },
+    get volume() { return volume; },
     speak,
     speakSequence,
     pause,
