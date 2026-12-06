@@ -591,3 +591,12 @@ Un checkpoint es un punto de respaldo concreto, no una rama de trabajo. El check
 - Criterio de selección para Lang: comprobar en escucha real si el audio permanece en segundo plano a volumen bajo, sin reclamar atención durante lectura o pronunciación. La licencia de la composición no sustituye la de la grabación; conservar la ficha y atribución de cada fonograma. No se descargó ni integró ningún archivo.
 - Archivos funcionales modificados: ninguno. README actualizado únicamente como bitácora de investigación.
 - Estado: **[PENDIENTE: escuchar y seleccionar; después verificar atribución/licencia final, descargar e integrar solo el audio aprobado y validar reproducción en Android]**.
+
+
+## 06-12-2026 — Nuevas opciones clásicas para estudio
+- Gabriel Fauré, *Berceuse*, Op. 56 n.º 1: https://commons.wikimedia.org/wiki/File:Berceuse_by_Gabriel_Faur%C3%A9_op56_no1.ogg
+- Franz Liszt, *Consolation n.º 3*: https://commons.wikimedia.org/wiki/File:Franz_Liszt_-_Consolation_No._3,_Lento_placido.ogg
+- Ludwig van Beethoven, Sonata para piano n.º 8, II. Adagio cantabile: https://commons.wikimedia.org/wiki/File:Beethoven_-_Path%C3%A9tique_-_2e_mouvement_adagio_cantabile.ogg
+- Tomaso Albinoni, Concierto para dos oboes en Fa mayor, Op. 9 n.º 3, II. Adagio: https://commons.wikimedia.org/wiki/File:Albinoni_-_Concerto_for_2_Oboes_in_F_Major,_op._9_No._3_-_2._Adagio.ogg
+- Archivos funcionales modificados: ninguno; no se descargó ni integró audio.
+- Estado: **[PENDIENTE: escuchar y seleccionar]**.
