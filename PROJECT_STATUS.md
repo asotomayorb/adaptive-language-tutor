@@ -516,4 +516,7 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 - Se incorpora una playlist secuencial en loop: Hoffstetter, Op. 3 n.º 5, II. Andante cantabile → Bach, Air on the G String → repetición desde Hoffstetter.
 - La reproducción se gestiona con el evento `ended` del elemento de audio; el loop nativo se desactiva para repetir la lista completa.
 - El archivo MP3 de Hoffstetter se descarga desde la transcodificación de Wikimedia Commons CC0 1.0 mediante GitHub Actions. El workflow también conserva la importación actual de Bach desde Drive.
-- Estado: [PENDIENTE: confirmar importación del MP3, CI, Browser E2E, deploy Render y prueba auditiva humana Android].
+- MP3 incorporado en GitHub: `audio/haydn-op-3-no-5-ii-andante-cantabile.mp3` (6.82 MB), descargado desde Wikimedia Commons CC0 1.0 por GitHub Actions.
+- `npm run check` y `npm test` aprobados. La primera Browser E2E detectó una interferencia del diálogo modal en el test; se ajustó la interacción y la reejecución quedó en curso.
+- Render Preview LIVE con la playlist y ambos MP3 en deploy `dep-dcaeksthsj3c738c25mg`.
+- Estado: [PENDIENTE: confirmar Browser E2E y realizar prueba auditiva humana en Android].
