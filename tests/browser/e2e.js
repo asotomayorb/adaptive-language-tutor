@@ -140,9 +140,13 @@ try {
   await audioTrigger.click();
   const audioDialog = page.locator("#audio-settings");
   assert.equal(await audioDialog.isVisible(), true, "audio selector should expand its settings");
-  assert.equal(await page.locator("#background-music-enabled").isChecked(), false, "background music should start disabled");
+  assert.equal(await page.locator("#background-music-enabled").isChecked(), true, "background music should attempt to start automatically when browser policy permits");
   assert.equal(await page.locator("#speech-enabled").isChecked(), true, "spoken pronunciation should start enabled");
-  await page.locator("#background-music-enabled").check();
+  if (await page.locator("#background-music-enabled").isChecked()) {
+    assert.equal(await page.locator("#background-music").evaluate(audio => audio.paused), false, "automatic music playback should be active");
+  } else {
+    await page.locator("#background-music-enabled").check();
+  }
   assert.equal(await page.locator("#background-music").evaluate(audio => audio.paused), false, "music switch should start playback");
   assert.equal(await page.locator("#speech-enabled").isChecked(), true, "music playback must not disable spoken pronunciation");
   await page.locator("#background-music-enabled").uncheck();
