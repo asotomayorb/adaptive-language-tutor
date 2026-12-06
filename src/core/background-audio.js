@@ -18,7 +18,7 @@ function readSavedVolume() {
 export function createBackgroundAudioController({ audio, tracks = [], loopPlaylist = true, onStatus = () => {} } = {}) {
   if (!audio) return {
     isPlaying:() => false, setEnabled:async () => false, setVolume:() => 0,
-    startAutoplay:async () => false, pauseForSpeech:() => false, resumeAfterSpeech:async () => false, sync:() => {}, getCurrentTrack:() => null
+    startAutoplay:async () => false, sync:() => {}, getCurrentTrack:() => null
   };
 
   const playlist = Array.isArray(tracks) && tracks.length
@@ -31,7 +31,6 @@ export function createBackgroundAudioController({ audio, tracks = [], loopPlayli
   let volume = readSavedVolume();
   let enabled = readStored(MUSIC_ENABLED_KEY, "true") !== "false";
   let lastError = null;
-  let resumeAfterSpeech = false;
 
   function currentTrack() { return playlist[currentTrackIndex] || null; }
   function sync(extra = {}) {
@@ -114,17 +113,6 @@ export function createBackgroundAudioController({ audio, tracks = [], loopPlayli
     setEnabled,
     setVolume,
     startAutoplay,
-    pauseForSpeech() {
-      resumeAfterSpeech = enabled && !audio.paused;
-      if (resumeAfterSpeech) audio.pause();
-      return resumeAfterSpeech;
-    },
-    async resumeAfterSpeech() {
-      if (!resumeAfterSpeech) return false;
-      resumeAfterSpeech = false;
-      if (!enabled) return false;
-      return startAutoplay();
-    },
     sync,
     get enabled() { return enabled; },
     get volume() { return volume; },
