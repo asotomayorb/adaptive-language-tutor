@@ -519,3 +519,12 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 - En Por defecto, abrir un tema con tabla «Ejemplos» y comprobar que las filas alternas usan azul claro #E2ECF6, claramente distinto del fondo de pantalla #F3F6FA; las filas intermedias permanecen blancas.
 - Cambiar a Verde y comprobar que las filas alternas usan verde claro #DCECE7, claramente distinto del fondo de pantalla #EAF3F0; las filas intermedias permanecen blancas.
 - Repetir en tablas de ejemplos normales y de adjetivos. Confirmar que las tablas de referencia y las tablas de terminaciones no reciben este estilo.
+
+
+## 06-12-2026 — Correcciones de compatibilidad Safari (audio, TTS y barra inferior)
+- En Safari de iPhone, activar Música y tocar varias palabras/frases italianas. La música debe continuar mientras habla TTS y también entre locuciones. Si el sistema interrumpe el elemento, la recuperación debe reanudar la pista sin cambiarla ni habilitar Música si el usuario la apagó.
+- Verificar que la página configura la sesión de audio como playback cuando `navigator.audioSession` existe; si no existe, el flujo debe continuar sin error.
+- Escuchar frases cortas y largas en italiano: Safari debe usar velocidad 0.84 y tono neutro; comprobar inteligibilidad y naturalidad. Chrome debe conservar su velocidad previa.
+- En Safari, cambiar de Teoría a Estadísticas y volver: la música debe continuar. Enviar Safari a segundo plano o cerrar la pestaña: la recuperación automática no debe reactivar la música.
+- Revisar la barra inferior en iPhone: cinco posiciones equidistantes, cajas de icono uniformes de 32 px y el SVG del mapa dentro de una caja de 26 px, sin solaparse con el selector central ni desplazarse verticalmente.
+- Repetir la comprobación visual en Chrome Android para confirmar que la corrección no altera su distribución.
