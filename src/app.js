@@ -61,7 +61,6 @@ document.querySelectorAll(".audio-settings-trigger").forEach(trigger => {
 // Try audible autoplay on launch. If the browser blocks it, retry on the
 // first real user gesture, which is the earliest point mobile browsers allow.
 void backgroundAudio.startAutoplay();
-let autoplayGestureHandled = false;
 function unlockBackgroundAudio(event) {
   // Let the music switch's own change handler process its first activation.
   if (event?.target?.closest?.("#background-music-enabled, .audio-switch")) return;
@@ -73,7 +72,6 @@ document.addEventListener("pointerdown", unlockBackgroundAudio, { capture:true, 
 document.addEventListener("keydown", unlockBackgroundAudio, { capture:true });
 document.addEventListener("visibilitychange", () => {
   if (!document.hidden && !backgroundAudio.isPlaying()) {
-    autoplayGestureHandled = false;
     void backgroundAudio.startAutoplay();
   }
 });
