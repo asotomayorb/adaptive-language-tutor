@@ -480,3 +480,12 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 - Activar y desactivar Lectura en voz alta: debe controlar TTS sin iniciar ni detener la música.
 - Confirmar que la música permanece apagada al iniciar la aplicación y que los ajustes de volumen se conservan al recargar.
 - En Android, probar con el teléfono en silencio, con volumen multimedia bajo/alto, al bloquear/desbloquear la pantalla y al volver a la app; registrar si el navegador bloquea el inicio de audio o interrumpe la reproducción.
+
+
+## 06-12-2026 — Corrección de autoplay y volumen general
+- Al abrir la app, comprobar si la música inicia automáticamente. Si Android bloquea autoplay, tocar cualquier parte de la app y confirmar que la música comienza sin abrir el panel.
+- Abrir Audio y comprobar que Música refleja el estado real de reproducción; cambiarlo manualmente debe permitir activar y pausar la pista.
+- Mover Volumen general a 0, 1, 25, 50, 75 y 100 %. Verificar incremento lineal audible en Android y que 0 silencia sin pausar la pista.
+- Confirmar que el volumen general afecta a música y nuevas locuciones TTS.
+- Comprobar que el panel solo muestra «Volumen general», «Música» y «Lectura en voz alta», sin texto auxiliar debajo de los interruptores.
+- Repetir tras recargar y volver desde segundo plano; comprobar que el volumen persistido no salta ni se modifica solo.
