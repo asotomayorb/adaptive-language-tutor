@@ -102,7 +102,7 @@ export function createSpeechController({
 
   function speak(text, locale, { automatic = false, onEnd, onBoundary, allowSystemVoice = false } = {}) {
     const phrase = String(text || "").trim();
-    if (!phrase || !supported || (automatic && !enabled)) return { spoken: false, reason: "unavailable" };
+    if (!phrase || !supported || !enabled) return { spoken: false, reason: enabled ? "unavailable" : "disabled" };
     const generation = ++playbackGeneration;
     // Always set utterance.lang; when no Voice object is exposed, let the OS TTS
     // engine resolve that explicit locale rather than suppressing playback.
@@ -133,8 +133,8 @@ export function createSpeechController({
   function speakSequence(segments, { automatic = false, allowSystemVoice = false } = {}) {
     const requested = (Array.isArray(segments) ? segments : [])
       .filter(item => item && String(item.text || "").trim() && item.locale);
-    if (!requested.length || !supported || (automatic && !enabled)) {
-      return { spoken:false, reason:requested.length ? "unavailable" : "empty" };
+    if (!requested.length || !supported || !enabled) {
+      return { spoken:false, reason:!enabled ? "disabled" : requested.length ? "unavailable" : "empty" };
     }
     const generation = ++playbackGeneration;
     const voices = getVoices();
@@ -148,7 +148,7 @@ export function createSpeechController({
       synthesis.resume?.();
       let index = 0;
       const speakNext = () => {
-        if (generation !== playbackGeneration || (!enabled && automatic)) return;
+        if (generation !== playbackGeneration || !enabled) return;
         const item = requested[index++];
         if (!item) { onStatus({ enabled, supported, speaking:false, paused:false }); return; }
         const utterance = createUtterance(item.text, item.locale, speakNext);
