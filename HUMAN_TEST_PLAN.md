@@ -496,3 +496,12 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 - Cerrar la pestaña/app o navegar fuera de la página: el evento `pagehide` debe pausar la pista y no debe quedar audio en segundo plano.
 - Repetir en Android Chrome y como PWA instalada, con pantalla bloqueada y al cambiar a otra aplicación. Confirmar que no hay reproducción de fondo.
 - Confirmar que cambiar de sección dentro de la app no pausa la música; la restricción solo se aplica al abandonar el primer plano.
+
+
+## 06-12-2026 — Playlist de música ambiental
+- Confirmar que Música inicia con «Andante cantabile» de Hoffstetter (Op. 3 n.º 5, II).
+- Al terminar esa pista, comprobar que comienza «Air on the G String» de Bach sin intervención.
+- Al terminar Bach, comprobar que la reproducción vuelve a Hoffstetter y continúa en loop.
+- Desactivar Música durante cualquiera de las dos pistas: debe detener la reproducción y no avanzar mientras esté OFF.
+- Volver a activar Música: debe continuar desde la pista seleccionada, sin alterar el estado de Lectura ni el volumen general.
+- Repetir en Android Chrome y PWA instalada; comprobar la transición entre pistas y que no se produce un silencio prolongado.
