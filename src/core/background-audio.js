@@ -15,59 +15,35 @@ function readSavedVolume() {
   return Number.isFinite(value) ? Math.max(0, Math.min(1, value)) : DEFAULT_VOLUME;
 }
 
-export function createBackgroundAudioController({ audio, onStatus = () => {}, audioContextFactory = () => {
-  const AudioContextClass = globalThis.AudioContext || globalThis.webkitAudioContext;
-  return AudioContextClass ? new AudioContextClass() : null;
-} } = {}) {
+export function createBackgroundAudioController({ audio, onStatus = () => {} } = {}) {
   if (!audio) return { isPlaying:() => false, setEnabled:async () => false, setVolume:() => 0, startAutoplay:async () => false, sync:() => {} };
 
   audio.loop = true;
   audio.preload = "auto";
+  audio.muted = false;
   let volume = readSavedVolume();
   let enabled = readStored(MUSIC_ENABLED_KEY, "true") !== "false";
-  let audioContext = null, gainNode = null, contextSetupFailed = false;
+  let lastError = null;
 
-  function setupWebAudio() {
-    if (gainNode || contextSetupFailed) return gainNode;
-    try {
-      audioContext = audioContextFactory?.();
-      if (!audioContext) return null;
-      const source = audioContext.createMediaElementSource(audio);
-      gainNode = audioContext.createGain();
-      source.connect(gainNode);
-      gainNode.connect(audioContext.destination);
-      audio.volume = 1;
-      gainNode.gain.value = volume;
-      return gainNode;
-    } catch {
-      contextSetupFailed = true;
-      audioContext = null;
-      gainNode = null;
-      return null;
-    }
+  function sync(extra = {}) {
+    onStatus({ enabled, playing:!audio.paused, volume, pending:false, error:lastError, ...extra });
   }
   function applyVolume() {
-    const gain = setupWebAudio();
-    if (gain) gain.gain.value = volume;
-    else audio.volume = volume;
-  }
-  function sync(extra = {}) {
-    onStatus({ enabled, playing:!audio.paused, volume, pending:false, ...extra });
+    // Use the native media element volume. Routing through Web Audio can leave
+    // mobile playback silent when its AudioContext remains suspended.
+    audio.volume = volume;
   }
   async function startAutoplay() {
     if (!enabled) { sync(); return false; }
-    let playback;
     try {
-      setupWebAudio();
-      // Keep play() in the same gesture task; do not wait for AudioContext.resume().
-      playback = audio.paused ? audio.play() : Promise.resolve();
-      const resume = audioContext?.state === "suspended" ? audioContext.resume() : Promise.resolve();
-      await Promise.all([playback, resume]);
+      audio.muted = false;
+      if (audio.paused) await audio.play();
+      lastError = null;
       sync();
       return !audio.paused;
     } catch (error) {
-      // The requested ON state remains ON even when browser autoplay policy blocks sound.
-      sync({ pending:true, blocked:error?.name === "NotAllowedError", error:true });
+      lastError = error?.name || "playback-error";
+      sync({ pending:true, blocked:error?.name === "NotAllowedError" });
       return false;
     }
   }
@@ -76,11 +52,12 @@ export function createBackgroundAudioController({ audio, onStatus = () => {}, au
     try { globalThis.localStorage?.setItem(MUSIC_ENABLED_KEY, String(enabled)); } catch {}
     if (!enabled) {
       audio.pause();
+      lastError = null;
       sync();
       return false;
     }
-    void startAutoplay();
-    sync({ pending:true });
+    // Called directly from the switch's user-activation handler.
+    await startAutoplay();
     return true;
   }
   function setVolume(value) {
@@ -91,10 +68,14 @@ export function createBackgroundAudioController({ audio, onStatus = () => {}, au
     sync();
     return volume;
   }
-  audio.addEventListener?.("play", () => sync());
+  audio.addEventListener?.("play", () => { lastError = null; sync(); });
   audio.addEventListener?.("pause", () => sync());
-  audio.addEventListener?.("error", () => sync({ error:true, pending:false }));
+  audio.addEventListener?.("error", () => {
+    lastError = audio.error?.code ? "media-error-" + audio.error.code : "media-error";
+    sync({ error:true, pending:false });
+  });
   applyVolume();
+  try { audio.load?.(); } catch {}
   sync();
   return {
     isPlaying:() => !audio.paused,
@@ -104,6 +85,6 @@ export function createBackgroundAudioController({ audio, onStatus = () => {}, au
     sync,
     get enabled() { return enabled; },
     get volume() { return volume; },
-    get audioContextState() { return audioContext?.state || "unavailable"; }
+    get lastError() { return lastError; }
   };
 }
