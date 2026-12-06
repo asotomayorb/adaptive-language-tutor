@@ -498,3 +498,17 @@ Un checkpoint es un punto de respaldo concreto, no una rama de trabajo. El check
 - Fuente de la ficha musical: https://newmusicfriday.net/artist/orchestre-de-chambre-de-paris/; ficha comercial del fonograma: https://classical.music.apple.com/cg/recording/antonio-vivaldi-1678-pp48-1162479530.
 - Archivos funcionales modificados: ninguno. README actualizado como bitácora de revisión legal.
 - Estado: **[PENDIENTE: obtener licencia/autorización expresa o sustituir por una grabación acústica con licencia abierta verificable; no integrar el audio mientras tanto]**.
+
+
+## 06-12-2026 — Alternativa acústica libre de Vivaldi para música de fondo
+- Solicitud: localizar audio descargable de cuerdas reales, no sintetizadas, con licencia que permita incorporarlo y redistribuirlo desde Lang.
+- Hallazgo que sí cumple los requisitos técnicos y de licencia, aunque **no es RV 93**: Antonio Vivaldi, *Las cuatro estaciones — Invierno*, interpretación en vivo de John Harrison (violín), Robert Turizziani (director) y Wichita State University Chamber Players. Son archivos separados: II. Largo (2:12, OGG, 2.43 MB) y III. Allegro (3:13, OGG, 3.48 MB). La ficha confirma interpretación en vivo y sin editar, grabada el 6-02-2000; por tanto, no es MIDI ni render sintetizado.
+- Licencia de ambas grabaciones: Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0), concedida por el titular John Harrison y con permiso archivado por Wikimedia VRT. Permite copiar, distribuir y adaptar con atribución y compartir adaptaciones bajo la misma licencia. Para Lang, mantener los archivos de audio bajo CC BY-SA 4.0 y mostrar atribución/licencia; la licencia del audio no convierte automáticamente el código de la aplicación en CC BY-SA.
+- Descargas:
+  - II. Largo: https://commons.wikimedia.org/wiki/Special:Redirect/file/11_-_Vivaldi_Winter_mvt_2_Largo_-_John_Harrison_violin.ogg
+  - III. Allegro: https://commons.wikimedia.org/wiki/Special:Redirect/file/12_-_Vivaldi_Winter_mvt_3_Allegro_-_John_Harrison_violin.ogg
+  - Fichas y licencia: https://commons.wikimedia.org/wiki/File:11_-_Vivaldi_Winter_mvt_2_Largo_-_John_Harrison_violin.ogg y https://commons.wikimedia.org/wiki/File:12_-_Vivaldi_Winter_mvt_3_Allegro_-_John_Harrison_violin.ogg
+- Atribución sugerida: «Antonio Vivaldi, *The Four Seasons: Winter*, II. Largo / III. Allegro. Violín: John Harrison; dirección: Robert Turizziani; Wichita State University Chamber Players. Grabación en vivo, 6 de febrero de 2000. Fuente: Wikimedia Commons. Licencia CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/.»
+- Límite de la búsqueda: para el concierto RV 93 exacto no se encontró una grabación acústica de cuerdas con licencia abierta verificable; IMSLP solo registra una grabación CC BY 4.0 para acordeones y las opciones de cuerdas que aparecen están marcadas como sintetizadas. La alternativa anterior cumple cuerdas reales + descarga + licencia, pero sustituye RV 93 por *Invierno* de *Las cuatro estaciones*.
+- Archivos funcionales modificados: ninguno. README actualizado para registrar la fuente y las condiciones de reutilización; integración en Lang aún no realizada.
+- Estado: **[PENDIENTE: confirmar si se acepta sustituir RV 93 por estos movimientos de Invierno; si se aprueba, descargar los OGG, incorporarlos con atribución/licencia CC BY-SA 4.0 y validar reproducción en Android]**.
