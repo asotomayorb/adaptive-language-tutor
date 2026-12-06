@@ -1,47 +1,110 @@
-export function createBackgroundAudioController({ audio, onStatus = () => {} } = {}) {
+const VOLUME_KEY = "adaptive-language-tutor.audio.volume";
+const DEFAULT_VOLUME = 0.25;
+
+function readSavedVolume() {
+  try {
+    const stored = globalThis.localStorage?.getItem(VOLUME_KEY);
+    if (stored === null || stored === undefined || stored === "") return DEFAULT_VOLUME;
+    const value = Number(stored);
+    return Number.isFinite(value) ? Math.max(0, Math.min(1, value)) : DEFAULT_VOLUME;
+  } catch {
+    return DEFAULT_VOLUME;
+  }
+}
+
+export function createBackgroundAudioController({
+  audio,
+  onStatus = () => {},
+  audioContextFactory = () => {
+    const AudioContextClass = globalThis.AudioContext || globalThis.webkitAudioContext;
+    return AudioContextClass ? new AudioContextClass() : null;
+  }
+} = {}) {
   if (!audio) {
-    return { isPlaying: () => false, setEnabled: async () => false, setVolume: () => 0, sync: () => {} };
+    return { isPlaying: () => false, setEnabled: async () => false, setVolume: () => 0, startAutoplay: async () => false, sync: () => {} };
   }
 
   audio.loop = true;
-  audio.preload = "none";
-  let volume = 0.25;
-  try {
-    const stored = Number(globalThis.localStorage?.getItem("adaptive-language-tutor.audio.volume"));
-    if (Number.isFinite(stored)) volume = Math.max(0, Math.min(1, stored));
-  } catch {}
-  audio.volume = volume;
+  audio.preload = "auto";
+  let volume = readSavedVolume();
+  let audioContext = null;
+  let gainNode = null;
+  let mediaSource = null;
+  let contextSetupFailed = false;
 
-  function sync() {
-    onStatus({ enabled: !audio.paused, volume });
+  function setupWebAudio() {
+    if (gainNode || contextSetupFailed) return gainNode;
+    try {
+      audioContext = audioContextFactory?.();
+      if (!audioContext) return null;
+      mediaSource = audioContext.createMediaElementSource(audio);
+      gainNode = audioContext.createGain();
+      mediaSource.connect(gainNode);
+      gainNode.connect(audioContext.destination);
+      audio.volume = 1;
+      gainNode.gain.value = volume;
+      return gainNode;
+    } catch {
+      contextSetupFailed = true;
+      audioContext = null;
+      gainNode = null;
+      mediaSource = null;
+      return null;
+    }
+  }
+
+  function applyVolume() {
+    const gain = setupWebAudio();
+    if (gain) gain.gain.value = volume;
+    else audio.volume = volume;
+  }
+
+  function sync(extra = {}) {
+    onStatus({ enabled: !audio.paused, volume, pending: false, ...extra });
+  }
+
+  async function startAutoplay() {
+    try {
+      setupWebAudio();
+      if (audioContext?.state === "suspended") await audioContext.resume();
+      if (audio.paused) await audio.play();
+      sync();
+      return !audio.paused;
+    } catch (error) {
+      sync({ pending: true, blocked: error?.name === "NotAllowedError" });
+      return false;
+    }
   }
 
   async function setEnabled(enabled) {
-    if (enabled) {
-      try {
-        await audio.play();
-      } catch {
-        sync();
-        return false;
-      }
-    } else {
-      audio.pause();
-    }
+    if (enabled) return startAutoplay();
+    audio.pause();
     sync();
-    return !audio.paused;
+    return false;
   }
 
   function setVolume(value) {
-    volume = Math.max(0, Math.min(1, Number(value) || 0));
-    audio.volume = volume;
-    try { globalThis.localStorage?.setItem("adaptive-language-tutor.audio.volume", String(volume)); } catch {}
-    onStatus({ enabled: !audio.paused, volume });
+    const numeric = Number(value);
+    volume = Number.isFinite(numeric) ? Math.max(0, Math.min(1, numeric)) : 0;
+    applyVolume();
+    try { globalThis.localStorage?.setItem(VOLUME_KEY, String(volume)); } catch {}
+    sync();
     return volume;
   }
 
-  audio.addEventListener?.("play", sync);
-  audio.addEventListener?.("pause", sync);
+  audio.addEventListener?.("play", () => sync());
+  audio.addEventListener?.("pause", () => sync());
+  audio.addEventListener?.("error", () => sync({ error: true }));
+  applyVolume();
   sync();
 
-  return { isPlaying: () => !audio.paused, setEnabled, setVolume, sync, get volume() { return volume; } };
+  return {
+    isPlaying: () => !audio.paused,
+    setEnabled,
+    setVolume,
+    startAutoplay,
+    sync,
+    get volume() { return volume; },
+    get audioContextState() { return audioContext?.state || "unavailable"; }
+  };
 }
