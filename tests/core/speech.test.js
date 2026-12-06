@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createSpeechController } from "../../src/core/speech.js";
+import { createSpeechController, isSafariIOS } from "../../src/core/speech.js";
 
 function makeSpeech() {
   const spoken = [];
@@ -57,4 +57,28 @@ test("speech sequences continue through all utterances without external playback
   synthesis.spoken[0].onend();
   assert.equal(synthesis.spoken.length, 2);
   synthesis.spoken[1].onend();
+});
+
+
+test("Safari on iPhone uses a slower, steady Italian pronunciation rate", () => {
+  const synthesis = makeSpeech();
+  const controller = createSpeechController({
+    synthesis, Utterance, storage:{ getItem:() => null, setItem() {} },
+    userAgent:"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.7 Mobile/15E148 Safari/604.1"
+  });
+  controller.speak("Buongiorno, come stai?", "it-IT");
+  assert.equal(synthesis.spoken[0].rate, 0.84);
+  assert.equal(synthesis.spoken[0].pitch, 1);
+  assert.equal(isSafariIOS("Mozilla/5.0 (iPhone) AppleWebKit/605.1.15 Version/18 Safari/604.1"), true);
+  assert.equal(isSafariIOS("Mozilla/5.0 (iPhone) AppleWebKit/605.1.15 CriOS/130.0 Mobile Safari/604.1"), false);
+});
+
+test("Chrome keeps its existing default TTS rate", () => {
+  const synthesis = makeSpeech();
+  const controller = createSpeechController({
+    synthesis, Utterance, storage:{ getItem:() => null, setItem() {} },
+    userAgent:"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 CriOS/130.0 Mobile Safari/604.1"
+  });
+  controller.speak("Buongiorno", "it-IT");
+  assert.equal(synthesis.spoken[0].rate, 1);
 });
