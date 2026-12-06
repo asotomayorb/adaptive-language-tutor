@@ -107,7 +107,7 @@ export function createSpeechController({
     return enabled;
   }
 
-  function createUtterance(text, locale, onEnd, onBoundary, reportStatus = true) {
+  function createUtterance(text, locale, onEnd, onBoundary, reportStatus = true, isCurrent = () => true) {
     const utterance = new Utterance(String(text || "").trim());
     utterance.volume = volume;
     utterance.rate = rate;
@@ -119,9 +119,9 @@ export function createSpeechController({
     if (voice) onStatus({ enabled, supported });
     if (voice) utterance.voice = voice;
     else if (locale) onStatus({ enabled, supported, fallback: true, locale });
-    utterance.onerror = () => { if (reportStatus) onStatus({ enabled, supported, error:true, locale, speaking:false, paused:false }); onEnd?.(); };
+    utterance.onerror = () => { if (reportStatus && isCurrent()) onStatus({ enabled, supported, error:true, locale, speaking:false, paused:false }); onEnd?.(); };
     utterance.onboundary = event => onBoundary?.(event);
-    utterance.onend = () => { if (reportStatus) onStatus({ enabled, supported, speaking:false, paused:false }); onEnd?.(); };
+    utterance.onend = () => { if (reportStatus && isCurrent()) onStatus({ enabled, supported, speaking:false, paused:false }); onEnd?.(); };
     return utterance;
   }
 
@@ -151,11 +151,11 @@ export function createSpeechController({
         if (audioSession && audioSession.type !== "playback") audioSession.type = "playback";
       } catch {}
       onStatus({ enabled, supported, speaking:true, paused:false, locale });
-      synthesis.speak(createUtterance(phrase, locale, guardedEnd, guardedBoundary));
+      synthesis.speak(createUtterance(phrase, locale, guardedEnd, guardedBoundary, true, () => generation === playbackGeneration));
       return { spoken: true };
     } catch (error) {
-      onStatus({ enabled, supported, error: true, locale });
-      return { spoken: false, reason: "playback-error" };
+      onStatus({ enabled, supported, error:true, locale, speaking:false, paused:false });
+      return { spoken:false, reason:"playback-error" };
     }
   }
 
@@ -191,7 +191,7 @@ export function createSpeechController({
       speakNext();
       return { spoken:true, count:requested.length };
     } catch (error) {
-      onStatus({ enabled, supported, error:true });
+      onStatus({ enabled, supported, error:true, speaking:false, paused:false });
       return { spoken:false, reason:"playback-error" };
     }
   }
