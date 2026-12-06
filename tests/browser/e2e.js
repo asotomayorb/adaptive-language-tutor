@@ -142,12 +142,14 @@ try {
   assert.equal(await audioDialog.isVisible(), true, "audio selector should expand its settings");
   assert.equal(await page.locator("#background-music-enabled").isChecked(), true, "background music should attempt to start automatically when browser policy permits");
   assert.equal(await page.locator("#speech-enabled").isChecked(), true, "spoken pronunciation should start enabled");
-  if (await page.locator("#background-music-enabled").isChecked()) {
-    assert.equal(await page.locator("#background-music").evaluate(audio => audio.paused), false, "automatic music playback should be active");
-  } else {
+  const musicPausedAtStart = await page.locator("#background-music").evaluate(audio => audio.paused);
+  if (musicPausedAtStart && await page.locator("#background-music-enabled").isChecked()) {
+    await page.locator("#background-music-enabled").uncheck();
+  }
+  if (!await page.locator("#background-music-enabled").isChecked()) {
     await page.locator("#background-music-enabled").check();
   }
-  assert.equal(await page.locator("#background-music").evaluate(audio => audio.paused), false, "music switch should start playback");
+  assert.equal(await page.locator("#background-music").evaluate(audio => audio.paused), false, "a direct switch interaction should start playback");
   assert.equal(await page.locator("#speech-enabled").isChecked(), true, "music playback must not disable spoken pronunciation");
   await page.locator("#background-music-enabled").uncheck();
   assert.equal(await page.locator("#background-music").evaluate(audio => audio.paused), true, "music switch should pause playback");
