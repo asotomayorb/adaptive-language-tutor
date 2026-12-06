@@ -34,6 +34,7 @@ export function createBackgroundAudioController({ audio, tracks = [], loopPlayli
   let enabled = readStored(MUSIC_ENABLED_KEY, "true") !== "false";
   let lastError = null;
   let suspended = false;
+  let speechPaused = false;
   let resumeTimer = null;
   let resumeAttempts = 0;
   const resumeDelays = [180, 520, 1200];
@@ -51,7 +52,7 @@ export function createBackgroundAudioController({ audio, tracks = [], loopPlayli
     const delay = resumeDelays[resumeAttempts++];
     resumeTimer = setTimeout(async () => {
       resumeTimer = null;
-      if (!enabled || suspended || globalThis.document?.hidden || !audio.paused) return;
+      if (!enabled || suspended || speechPaused || globalThis.document?.hidden || !audio.paused) return;
       await startAutoplay();
       if (audio.paused) scheduleInterruptedPlaybackRecovery();
       else resumeAttempts = 0;
@@ -78,7 +79,7 @@ export function createBackgroundAudioController({ audio, tracks = [], loopPlayli
     return true;
   }
   async function startAutoplay() {
-    if (!enabled) { sync(); return false; }
+    if (!enabled || speechPaused || suspended || globalThis.document?.hidden) { sync({ pending:enabled && (speechPaused || suspended) }); return false; }
     try {
       if (!currentTrack()?.src) loadCurrentTrack();
       configureAudioSession();
@@ -160,9 +161,23 @@ export function createBackgroundAudioController({ audio, tracks = [], loopPlayli
       resumeAttempts = 0;
       if (!audio.paused) audio.pause();
     },
+    pauseForSpeech() {
+      if (!enabled) return false;
+      speechPaused = true;
+      clearResumeTimer();
+      resumeAttempts = 0;
+      if (!audio.paused) audio.pause();
+      return true;
+    },
+    resumeAfterSpeech() {
+      speechPaused = false;
+      if (!enabled || suspended || globalThis.document?.hidden) return Promise.resolve(false);
+      return startAutoplay();
+    },
     resumeFromBackground() {
       if (!enabled) return Promise.resolve(false);
       suspended = false;
+      if (speechPaused) return Promise.resolve(false);
       return startAutoplay();
     },
     startAutoplay,
