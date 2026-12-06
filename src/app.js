@@ -3,8 +3,13 @@ import { loadProgress, saveProgress, persistSession, getDueCards, gradeReview, g
 import { checkTutorHealth, requestTutorTurn } from "./core/tutor-client.js";
 import { escapeHTML } from "./core/html.js";
 import { createSpeechController } from "./core/speech.js";
+import { createBackgroundAudioController } from "./core/background-audio.js";
 
 const $ = id => document.getElementById(id);
+const backgroundAudio = createBackgroundAudioController({
+  audio: $("background-music"),
+  buttons: [ $("music-toggle"), $("session-music-toggle") ]
+});
 const languageDefinitions = {
   "Italiano": { id:"it-IT", label:"Italiano", locale:"it-IT", flag:"🇮🇹" }
 };
