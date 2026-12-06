@@ -39,7 +39,16 @@ export function createSpeechController({
   let voiceWaitTimer = null;
   let playbackGeneration = 0;
   let playbackActive = false;
-  function beginPlayback() {\n    if (playbackActive) return;\n    playbackActive = true;\n    try { onPlaybackStart(); } catch {}\n  }\n  function finishPlayback() {\n    if (!playbackActive) return;\n    playbackActive = false;\n    try { onPlaybackEnd(); } catch {}\n  }
+  function beginPlayback() {
+    if (playbackActive) return;
+    playbackActive = true;
+    try { onPlaybackStart(); } catch {}
+  }
+  function finishPlayback() {
+    if (!playbackActive) return;
+    playbackActive = false;
+    try { onPlaybackEnd(); } catch {}
+  }
   try { enabled = storage?.getItem(preferenceKey) !== "false"; } catch {}
 
   function getVoices() {
