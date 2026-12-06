@@ -640,3 +640,13 @@ Un checkpoint es un punto de respaldo concreto, no una rama de trabajo. El check
 - Render: el código de audio está LIVE en deploy `dep-dcaes3b76o4s73al1meg` (commit `c156e7073ddc985a83a69b0a0262c3a342b55bac`); el deploy de sincronización documental `dep-dcaesbsvvgqs73cn6o20` está en build.
 - Sin cambios de variables de entorno, dependencias ni comandos build/start.
 - **Estado: [PENDIENTE: Browser E2E, sincronización documental final en Render y prueba real en Safari de iPhone para confirmar reanudación de audio].**
+
+## 06-12-2026 — Música continua durante TTS
+
+- Solicitud: la música ambiental no debe detenerse al reproducir TTS.
+- Corrección: se eliminó la pausa/reanudación automática de música vinculada al inicio/final de TTS, incluidos los callbacks y métodos auxiliares. La música mantiene su reproducción y pista mientras el TTS habla; los volúmenes siguen independientes (música 8%, TTS 90%).
+- Archivos: `src/app.js`, `src/core/background-audio.js`, `src/core/speech.js`, `tests/core/background-audio.test.js`, `tests/core/speech.test.js`, `PRODUCT_SPEC.md`, `HUMAN_TEST_PLAN.md`, `PROJECT_STATUS.md` y `README.md`.
+- Tests y `npm run check`: aprobados [47613310171](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47613310171) para el código funcional. Browser E2E [47613310193](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47613310193) sigue en ejecución.
+- Render: código funcional LIVE en deploy `dep-dcaf5815gl4c73bff2f0`; el deploy documental `dep-dcaf5jcec2ms73ablvs0` está en build.
+- No requiere cambios de variables de entorno, dependencias ni comandos build/start.
+- **Estado: [PENDIENTE: Browser E2E, deploy documental LIVE y prueba simultánea en Safari de iPhone].**
