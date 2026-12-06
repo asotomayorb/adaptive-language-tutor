@@ -130,9 +130,21 @@ try {
     };
     Object.defineProperty(window, "speechSynthesis", { configurable: true, value: synth });
     window.SpeechSynthesisUtterance = class { constructor(text) { this.text = text; this.lang = ""; this.voice = null; } };
+    window.HTMLMediaElement.prototype.play = function() { Object.defineProperty(this, "paused", { configurable:true, value:false }); this.dispatchEvent(new Event("play")); return Promise.resolve(); };
+    window.HTMLMediaElement.prototype.pause = function() { Object.defineProperty(this, "paused", { configurable:true, value:true }); this.dispatchEvent(new Event("pause")); };
   });
 
   await page.goto(baseUrl, { waitUntil: "networkidle" });
+  const musicToggle = page.locator("#music-toggle");
+  assert.equal(await musicToggle.isVisible(), true, "the global header should expose an independent music control");
+  assert.equal(await musicToggle.getAttribute("aria-pressed"), "false", "background music should start disabled");
+  await musicToggle.click();
+  assert.equal(await musicToggle.getAttribute("aria-pressed"), "true", "music icon should activate playback");
+  assert.equal(await musicToggle.getAttribute("aria-label"), "Silenciar música de fondo", "active music control should offer mute");
+  assert.equal(await page.locator("#audio-toggle").getAttribute("aria-pressed"), "true", "music playback must not disable TTS");
+  await musicToggle.click();
+  assert.equal(await musicToggle.getAttribute("aria-pressed"), "false", "music icon should silence playback");
+  assert.equal(await page.locator("#audio-toggle").getAttribute("aria-pressed"), "true", "silencing music must leave TTS enabled");
   const appearanceToggle = page.locator("#appearance-toggle");
   assert.equal(await appearanceToggle.count(), 1, "the global header should expose a palette icon");
   assert.equal(await appearanceToggle.isVisible(), true, "the global palette icon should be visible");
