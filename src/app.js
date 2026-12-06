@@ -28,6 +28,8 @@ const languageDefinitions = {
 const catalogs = Object.fromEntries(Object.entries(languageDefinitions).map(([name,definition]) => [name, definition.catalog || { id:definition.id, label:definition.label, locale:definition.locale, exercises:[] }]));
 const speech = createSpeechController({ onStatus: updateAudioStatus });
 function updateAudioStatus(status) {
+  if (status.speaking === true) backgroundAudio.pauseForSpeech();
+  else if (status.speaking === false) void backgroundAudio.resumeAfterSpeech();
   if (speechEnabledControl) speechEnabledControl.checked = status.enabled;
   document.querySelectorAll(".audio-settings-trigger").forEach(toggle => {
     toggle.setAttribute("aria-label", status.enabled ? "Ajustes de audio; lectura en voz alta activada" : "Ajustes de audio; lectura en voz alta desactivada");
