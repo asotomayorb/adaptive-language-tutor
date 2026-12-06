@@ -118,3 +118,40 @@ test("background suspension prevents interruption recovery while the page is hid
   assert.equal(controller.isPlaying(), false);
   assert.equal(controller.enabled, true);
 });
+
+
+test("ambient music stays paused for the full TTS interval and resumes afterward", async () => {
+  const audio = makeAudio();
+  const controller = createBackgroundAudioController({ audio });
+  await controller.setEnabled(true);
+  assert.equal(controller.isPlaying(), true);
+  controller.pauseForSpeech();
+  assert.equal(controller.isPlaying(), false);
+  await new Promise(resolve => setTimeout(resolve, 240));
+  assert.equal(controller.isPlaying(), false, "interruption recovery must not restart music during speech");
+  assert.equal(await controller.resumeAfterSpeech(), true);
+  assert.equal(controller.isPlaying(), true);
+  assert.equal(controller.enabled, true);
+});
+
+test("speech completion does not resume music when the page is hidden", async () => {
+  const previous = globalThis.document;
+  globalThis.document = { hidden:false };
+  try {
+    const audio = makeAudio();
+    const controller = createBackgroundAudioController({ audio });
+    await controller.setEnabled(true);
+    controller.pauseForSpeech();
+    globalThis.document.hidden = true;
+    assert.equal(await controller.resumeAfterSpeech(), false);
+    assert.equal(controller.isPlaying(), false);
+    globalThis.document.hidden = false;
+    assert.equal(await controller.resumeFromBackground(), false, "the speech pause remains active until speech ends");
+    assert.equal(controller.isPlaying(), false);
+    assert.equal(await controller.resumeAfterSpeech(), true);
+    assert.equal(controller.isPlaying(), true);
+  } finally {
+    if (previous === undefined) delete globalThis.document;
+    else globalThis.document = previous;
+  }
+});
