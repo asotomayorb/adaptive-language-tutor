@@ -90,3 +90,20 @@ test("prefers an enhanced voice for the exact Italian locale when available", as
   const enhanced = { name:"Alice (Enhanced)", lang:"it-IT", localService:true };
   assert.equal(findVoiceForLocale([basic, enhanced], "it-IT"), enhanced);
 });
+
+
+test("speech sequence reports one continuous speaking interval", () => {
+  const synthesis = makeSpeech();
+  const statuses = [];
+  const controller = createSpeechController({
+    synthesis, Utterance, onStatus:status => statuses.push(status),
+    storage:{ getItem:() => null, setItem() {} }
+  });
+  controller.speakSequence([{text:"ciao",locale:"it-IT"},{text:"grazie",locale:"it-IT"}]);
+  assert.equal(statuses.filter(status => status.speaking === true).length, 1);
+  assert.equal(statuses.filter(status => status.speaking === false).length, 0);
+  synthesis.spoken[0].onend();
+  assert.equal(statuses.filter(status => status.speaking === false).length, 0);
+  synthesis.spoken[1].onend();
+  assert.equal(statuses.filter(status => status.speaking === false).length, 1);
+});
