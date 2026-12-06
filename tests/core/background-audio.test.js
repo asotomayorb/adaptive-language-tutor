@@ -27,7 +27,7 @@ test("music starts with a usable default volume and can play/pause", async () =>
   assert.equal(controller.isPlaying(), false);
 });
 
-test("general volume maps linearly from 0 to 100 percent through Web Audio gain", () => {
+test("general volume maps linearly from 0 to 100 percent through native media volume", () => {
   const audio = makeAudio();
   const controller = createBackgroundAudioController({ audio });
   for (const [percent, expected] of [[0,0],[1,0.01],[25,0.25],[50,0.5],[62,0.62],[100,1]]) {
