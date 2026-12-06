@@ -530,3 +530,13 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 - Persistencia: claves independientes y versionadas para que el volumen ambiental reducido se aplique también a usuarios existentes.
 - Archivos de implementación: `src/core/background-audio.js`, `src/core/speech.js`, `src/app.js`, `index.html`; pruebas: `tests/core/background-audio.test.js`, `tests/core/speech.test.js`; documentación: `PRODUCT_SPEC.md`, `HUMAN_TEST_PLAN.md`, `PROJECT_STATUS.md` y `README.md`.
 - Validación automatizada y Render pendientes; prueba física en Safari de iPhone pendiente.
+
+## 06-12-2026 — Música continua durante TTS
+
+- Solicitud: la música ambiental no debe detenerse al reproducir pronunciación TTS.
+- Corrección: se eliminó la integración que pausaba la música al iniciar TTS y la reanudaba al finalizar. Se retiraron los métodos de pausa/reanudación por voz y los callbacks de ciclo de vida que los activaban. Música y TTS quedan desacoplados; se mantienen sus volúmenes independientes (música 8%, TTS 90%).
+- Pruebas: actualizadas para verificar que el controlador de música no depende del ciclo TTS y que las secuencias de voz continúan normalmente.
+- Archivos: `src/app.js`, `src/core/background-audio.js`, `src/core/speech.js`, `tests/core/background-audio.test.js`, `tests/core/speech.test.js`, `PRODUCT_SPEC.md`, `HUMAN_TEST_PLAN.md` y `README.md`.
+- Validación automatizada y Browser E2E pendientes; prueba física en Safari de iPhone pendiente.
+- Render auto-deploy desde `feature/mobile-bottom-navigation`; no requiere variables de entorno, dependencias ni cambios de build/start.
+- Estado: **[PENDIENTE: CI, Browser E2E, Render LIVE y prueba de reproducción simultánea en Safari de iPhone]**.
