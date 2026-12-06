@@ -26,7 +26,7 @@ La barra fija contiene cinco posiciones, en este orden:
 5. Estadísticas — disponible.
 
 Reglas:
-- La barra ocupa una sola fila en móvil. Los accesos de sección usan solo iconos, sin etiquetas debajo.
+- La barra ocupa una sola fila en móvil. Los accesos de sección usan solo iconos, sin etiquetas debajo. Cada icono usa una caja estable de 32 px y los SVG internos un tamaño explícito de 26 px, sin depender de dimensiones intrínsecas del navegador.
 - El selector central de idioma es visualmente mayor y destacado; no cuenta como una sección de contenido.
 - No mostrar la barra inferior en actividades a pantalla completa.
 - Ruta y Entrenamiento no deben abrirse desde la interfaz mientras estén bloqueados; no borrar sus módulos internos.
@@ -49,6 +49,8 @@ Reglas:
 - Si en el futuro se decide incorporar otro idioma, se reconstruirá desde cero replicando los criterios pedagógicos, editoriales y de presentación validados para italiano; no se reactivarán versiones antiguas.
 - Las consignas auxiliares, reglas, traducciones y explicaciones se presentan en español. El contenido que se aprende, produce o escucha se presenta en italiano.
 - En Teoría, la lectura automática está desactivada. El usuario activa la pronunciación manual del fragmento italiano.
+- En Safari de iOS, configurar `navigator.audioSession.type = "playback"` cuando la API esté disponible, para reducir interrupciones del audio de la página al iniciar Web Speech. Si Safari pausa el elemento de música mientras la página sigue visible y Música continúa ON, reintentar la reproducción con espera limitada; suspender esa recuperación al ocultar o cerrar la página.
+- La pronunciación en Safari de iOS usa velocidad TTS 0.84 y tono neutro 1.0 para favorecer inteligibilidad; Chrome conserva su velocidad predeterminada. Usar solo voces del locale exacto o compatible; nunca sustituir italiano por español. La calidad final también depende de las voces instaladas en el dispositivo.
 - Todo texto italiano visible en Teoría se pronuncia tocándolo directamente; no se muestran botones Play, iconos de altavoz ni controles alternativos, tampoco en frases largas. Cada palabra o variante separada por «/», guion u otro separador es un objetivo táctil independiente y usa `it-IT`. El texto español nunca es objetivo de pronunciación italiana.
 - No reproducir traducciones españolas como si fueran italiano ni sustituir la voz objetivo por una voz española.
 - Al retroceder o cambiar de sección, detener TTS y cancelar locuciones pendientes.
