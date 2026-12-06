@@ -1,4 +1,6 @@
-const DEFAULT_PREFERENCE_KEY = "adaptive-language-tutor.audio.auto";\nconst SPEECH_VOLUME_KEY = "adaptive-language-tutor.audio.speech-volume.v1";\nconst DEFAULT_SPEECH_VOLUME = 0.9;
+const DEFAULT_PREFERENCE_KEY = "adaptive-language-tutor.audio.auto";
+const SPEECH_VOLUME_KEY = "adaptive-language-tutor.audio.speech-volume.v1";
+const DEFAULT_SPEECH_VOLUME = 0.9;
 
 export function findVoiceForLocale(voices, locale) {
   if (!Array.isArray(voices) || !locale) return null;
@@ -15,6 +17,8 @@ export function createSpeechController({
   Utterance = globalThis.SpeechSynthesisUtterance,
   storage = globalThis.localStorage,
   onStatus = () => {},
+  onPlaybackStart = () => {},
+  onPlaybackEnd = () => {},
   preferenceKey = DEFAULT_PREFERENCE_KEY
 } = {}) {
   const supported = Boolean(synthesis && typeof synthesis.speak === "function" && Utterance);
@@ -22,9 +26,9 @@ export function createSpeechController({
     try { return findVoiceForLocale(synthesis?.getVoices?.() || [], locale); } catch { return null; }
   };
   let enabled = true;
-  let volume = 0.25;
+  let volume = DEFAULT_SPEECH_VOLUME;
   try {
-    const storedVolume = storage?.getItem("adaptive-language-tutor.audio.volume.v2");
+    const storedVolume = storage?.getItem(SPEECH_VOLUME_KEY);
     if (storedVolume !== null && storedVolume !== undefined && storedVolume !== "") {
       const parsedVolume = Number(storedVolume);
       if (Number.isFinite(parsedVolume)) volume = Math.max(0, Math.min(1, parsedVolume));
@@ -33,7 +37,8 @@ export function createSpeechController({
   let pendingRequest = null;
   let listeningForVoices = false;
   let voiceWaitTimer = null;
-  let playbackGeneration = 0;\n  let playbackActive = false;\n  function beginPlayback() {\n    if (playbackActive) return;\n    playbackActive = true;\n    try { onPlaybackStart(); } catch {}\n  }\n  function finishPlayback() {\n    if (!playbackActive) return;\n    playbackActive = false;\n    try { onPlaybackEnd(); } catch {}\n  }
+  let playbackGeneration = 0;
+  let playbackActive = false;\n  function beginPlayback() {\n    if (playbackActive) return;\n    playbackActive = true;\n    try { onPlaybackStart(); } catch {}\n  }\n  function finishPlayback() {\n    if (!playbackActive) return;\n    playbackActive = false;\n    try { onPlaybackEnd(); } catch {}\n  }
   try { enabled = storage?.getItem(preferenceKey) !== "false"; } catch {}
 
   function getVoices() {
