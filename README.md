@@ -404,3 +404,12 @@ Un checkpoint es un punto de respaldo concreto, no una rama de trabajo. El check
 - Render Preview LIVE: deploy `dep-dcabcngjp5vs73a50f2g`, commit `5182afaea9afef3715e5e0cf64804680ca5001c8`. No se requieren cambios de variables de entorno, dependencias ni comandos build/start.
 - Archivos modificados: `src/core/background-audio.js`, `src/core/speech.js`, `src/app.js`, `index.html`, `src/styles.css`, `tests/core/background-audio.test.js`, `tests/browser/e2e.js`, `PRODUCT_SPEC.md`, `HUMAN_TEST_PLAN.md` y `README.md`.
 - Estado: **[PENDIENTE: prueba auditiva humana en Android para confirmar volumen real y autoplay en el navegador/dispositivo; el navegador puede exigir el primer toque para permitir audio audible]**.
+
+
+## 06-12-2026 — Corrección de estados Música y Lectura
+- Solicitud: corregir el selector Música (no permanecía en ON ni reproducía), hacer que Lectura en OFF silencie toda salida TTS y acortar su etiqueta.
+- Implementación: Música conserva un estado ON/OFF solicitado independiente de si el navegador logra reproducir; queda ON por defecto, intenta autoplay, mantiene ON ante bloqueos temporales y persiste la preferencia. OFF pausa y persiste. La reproducción se reintenta al activar el control o al primer gesto disponible. Lectura ahora bloquea tanto TTS automático como manual mientras está OFF; el control se etiqueta «Lectura».
+- Pruebas: `npm run check` y `npm test` aprobados en GitHub Actions [47592573067](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47592573067). Browser E2E [47592573058](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47592573058) seguía en ejecución al registrar esta nota.
+- Archivos: `src/core/background-audio.js`, `src/core/speech.js`, `src/app.js`, `index.html`, `tests/core/background-audio.test.js`, `tests/speech.test.js`, `tests/core/speech.test.js`, `PRODUCT_SPEC.md`, `HUMAN_TEST_PLAN.md` y `README.md`.
+- Render Preview: despliegue del código `38a0598af0fd7435502f19a3c6ff547dd2cf94e8` en curso al registrar esta nota. Sin cambios de variables de entorno, dependencias ni comandos build/start.
+- Estado: **[PENDIENTE: confirmar Browser E2E y Render LIVE; después probar sonido real y el selector en Android]**.
