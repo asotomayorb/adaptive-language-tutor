@@ -28,14 +28,16 @@ const MIME_TYPES = {
   ".svg": "image/svg+xml",
   ".png": "image/png",
   ".jpg": "image/jpeg",
-  ".ico": "image/x-icon"
+  ".ico": "image/x-icon",
+  ".mp3": "audio/mpeg"
 };
 
-async function serveStatic(pathname, response) {
+async function serveStatic(pathname, response, request) {
   let decoded;
   try { decoded = decodeURIComponent(pathname); }
   catch { return send(response, 400, { error: "Invalid URL path." }); }
   let filePath;
+  let isAudio = false;
   if (decoded === "/" || decoded === "/index.html") {
     filePath = resolve(ROOT, "index.html");
   } else if (decoded.startsWith("/src/")) {
@@ -43,16 +45,50 @@ async function serveStatic(pathname, response) {
     if (!filePath.startsWith(PUBLIC_SRC_ROOT + sep) || !PUBLIC_ASSET_EXTENSIONS.has(extname(filePath))) {
       return send(response, 404, { error: "Not found." });
     }
+  } else if (decoded.startsWith("/audio/")) {
+    filePath = resolve(ROOT, decoded.slice(1));
+    const publicAudioRoot = resolve(ROOT, "audio");
+    if (!filePath.startsWith(publicAudioRoot + sep) || extname(filePath).toLowerCase() !== ".mp3") {
+      return send(response, 404, { error: "Not found." });
+    }
+    isAudio = true;
   } else {
     return send(response, 404, { error: "Not found." });
   }
   try {
     const content = await readFile(filePath);
-    response.writeHead(200, {
-      "content-type": MIME_TYPES[extname(filePath)] || "application/octet-stream",
-      "cache-control": "no-cache",
+    const headers = {
+      "content-type": MIME_TYPES[extname(filePath).toLowerCase()] || "application/octet-stream",
+      "cache-control": isAudio ? "public, max-age=3600" : "no-cache",
       ...SECURITY_HEADERS
-    });
+    };
+    if (isAudio) {
+      headers["accept-ranges"] = "bytes";
+      const range = request?.headers?.range;
+      if (range) {
+        const match = /^bytes=(\\d*)-(\\d*)$/.exec(range);
+        if (!match || (!match[1] && !match[2])) {
+          response.writeHead(416, { ...headers, "content-range": `bytes */${content.length}` });
+          return response.end();
+        }
+        let start = match[1] ? Number(match[1]) : Math.max(0, content.length - Number(match[2]));
+        let end = match[2] && match[1] ? Number(match[2]) : content.length - 1;
+        if (!Number.isSafeInteger(start) || !Number.isSafeInteger(end) || start < 0 || end < start || start >= content.length) {
+          response.writeHead(416, { ...headers, "content-range": `bytes */${content.length}` });
+          return response.end();
+        }
+        end = Math.min(end, content.length - 1);
+        const chunk = content.subarray(start, end + 1);
+        response.writeHead(206, {
+          ...headers,
+          "content-length": chunk.length,
+          "content-range": `bytes ${start}-${end}/${content.length}`
+        });
+        return response.end(chunk);
+      }
+      headers["content-length"] = content.length;
+    }
+    response.writeHead(200, headers);
     response.end(content);
   } catch {
     send(response, 404, { error: "Not found." });
@@ -159,7 +195,7 @@ export function createAppServer(aiProvider = provider) {
         activeTutorRequests -= 1;
       }
     }
-    if (request.method === "GET") return serveStatic(url.pathname, response);
+    if (request.method === "GET") return serveStatic(url.pathname, response, request);
     return send(response, 404, { error: "Not found." });
   });
 }
