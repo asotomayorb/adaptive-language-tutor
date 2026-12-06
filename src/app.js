@@ -57,6 +57,24 @@ document.querySelectorAll(".audio-settings-trigger").forEach(trigger => {
     if (!audioSettings?.open) audioSettings?.showModal();
   });
 });
+
+// Try audible autoplay on launch. If the browser blocks it, retry on the
+// first real user gesture, which is the earliest point mobile browsers allow.
+void backgroundAudio.startAutoplay();
+let autoplayGestureHandled = false;
+function unlockBackgroundAudio() {
+  if (autoplayGestureHandled || backgroundAudio.isPlaying()) return;
+  autoplayGestureHandled = true;
+  void backgroundAudio.startAutoplay();
+}
+document.addEventListener("pointerdown", unlockBackgroundAudio, { capture:true, passive:true });
+document.addEventListener("keydown", unlockBackgroundAudio, { capture:true });
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden && !backgroundAudio.isPlaying()) {
+    autoplayGestureHandled = false;
+    void backgroundAudio.startAutoplay();
+  }
+});
 $("audio-settings-close")?.addEventListener("click", () => audioSettings?.close());
 musicEnabledControl?.addEventListener("change", () => {
   void backgroundAudio.setEnabled(musicEnabledControl.checked).then(enabled => {
@@ -73,7 +91,7 @@ function updateMasterVolume(value) {
 volumeControl?.addEventListener("input", () => updateMasterVolume(volumeControl.value));
 const initialVolume = Math.round(backgroundAudio.volume * 100);
 if (volumeControl) volumeControl.value = String(initialVolume);
-updateMasterVolume(initialVolume);
+if (volumeOutput) volumeOutput.value = initialVolume + "%";
 function speakerButton(text, locale) {
   const spokenLocale = locale || session?.config?.languageLocale || catalog?.locale || "und";
   return '<button class="speak-button" type="button" data-speak="' + escapeHTML(text) + '" data-locale="' + escapeHTML(spokenLocale) + '" aria-label="Escuchar en ' + escapeHTML(spokenLocale) + '" title="Escuchar (' + escapeHTML(spokenLocale) + ')">▶</button>';
