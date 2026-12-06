@@ -65,8 +65,8 @@ let autoplayGestureHandled = false;
 function unlockBackgroundAudio(event) {
   // Let the music switch's own change handler process its first activation.
   if (event?.target?.closest?.("#background-music-enabled, .audio-switch")) return;
-  if (autoplayGestureHandled || backgroundAudio.isPlaying()) return;
-  autoplayGestureHandled = true;
+  if (!backgroundAudio.enabled || backgroundAudio.isPlaying()) return;
+  // Retry on each user gesture while the browser has not started the track.
   void backgroundAudio.startAutoplay();
 }
 document.addEventListener("pointerdown", unlockBackgroundAudio, { capture:true, passive:true });
