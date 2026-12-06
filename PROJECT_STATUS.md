@@ -552,3 +552,15 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 - Validación: CI, Browser E2E, Render LIVE y revisión visual Android pendientes.
 - Sin cambios de variables de entorno, dependencias ni comandos build/start.
 - Estado: **[PENDIENTE: CI/E2E, Render LIVE y comprobación visual humana de ambas paletas]**.
+
+
+## 06-12-2026 — Compatibilidad Safari: audio, pronunciación TTS y barra inferior
+- Checkpoint fijado por autorización antes de los cambios: `checkpoint/safari-audio-tts-nav-2026-12-06`.
+- Solicitud: corregir en Safari la detención de música durante TTS, la voz italiana demasiado rápida/robótica y la distribución incorrecta de SVG en la barra inferior.
+- Diagnóstico: Safari/iOS puede interrumpir elementos multimedia al activar Web Speech; el TTS usaba la velocidad predeterminada de cada motor sin ajuste específico para iOS. El SVG del mapa no tenía dimensiones explícitas y heredaba el tamaño intrínseco del elemento SVG.
+- Implementación: se configura `navigator.audioSession.type = "playback"` cuando existe; el reproductor recupera interrupciones de pausa mientras la página permanece visible y Música sigue ON, con reintentos limitados y suspensión al ocultar la página. Safari iOS usa rate 0.84 y pitch 1; Chrome mantiene rate 1. La barra inferior usa cajas de icono de 32 px y SVG de 26 px.
+- Archivos de código/pruebas: `src/core/audio-session.js`, `src/core/background-audio.js`, `src/core/speech.js`, `src/app.js`, `src/styles.css`, `tests/core/audio-session.test.js`, `tests/core/background-audio.test.js`, `tests/core/speech.test.js`, `tests/browser/e2e.js`.
+- Documentación: `PRODUCT_SPEC.md`, `HUMAN_TEST_PLAN.md`, `PROJECT_STATUS.md` y `README.md`.
+- Validación: CI, Browser E2E y Render LIVE pendientes. La prueba física de audio y layout en Safari iPhone sigue siendo obligatoria; no se puede confirmar sin dispositivo.
+- Sin cambios de variables de entorno, dependencias ni comandos build/start.
+- Estado: **[PENDIENTE: CI/E2E, Render LIVE y prueba real de Safari iPhone para confirmar mezcla de audio y calidad TTS]**.
