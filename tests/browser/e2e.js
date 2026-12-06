@@ -142,6 +142,24 @@ try {
   });
 
   await page.goto(baseUrl, { waitUntil: "networkidle" });
+  const navLayout = await page.locator(".bottom-nav").evaluate(nav => {
+    const children=[...nav.children];
+    const items=[...nav.querySelectorAll(".nav-item")];
+    const centers=children.map(item=>{const r=item.getBoundingClientRect();return r.left+r.width/2;});
+    const iconBoxes=items.map(item=>{
+      const icon=item.querySelector(".nav-icon");
+      const rect=icon.getBoundingClientRect();
+      const svg=icon.querySelector("svg");
+      const svgRect=svg?.getBoundingClientRect();
+      return {width:rect.width,height:rect.height,svgWidth:svgRect?.width ?? null,svgHeight:svgRect?.height ?? null,svgContained:!svg || (svgRect.left>=rect.left-1 && svgRect.right<=rect.right+1 && svgRect.top>=rect.top-1 && svgRect.bottom<=rect.bottom+1)};
+    });
+    return {count:children.length,centers,iconBoxes};
+  });
+  assert.equal(navLayout.count,5,"bottom navigation must retain five evenly distributed slots");
+  const centerGaps=navLayout.centers.slice(1).map((center,index)=>center-navLayout.centers[index]);
+  assert.ok(centerGaps.every(gap=>Math.abs(gap-centerGaps[0])<2),"bottom navigation slots must be evenly distributed");
+  assert.ok(navLayout.iconBoxes.every(box=>box.width===32 && box.height===32),"all navigation icons must use a fixed 32px box");
+  assert.ok(navLayout.iconBoxes.every(box=>box.svgWidth===null || (box.svgWidth===26 && box.svgHeight===26 && box.svgContained)),"inline SVG must have fixed dimensions and remain inside its icon box");
   const backgroundMusic = page.locator("#background-music");
   assert.ok((await backgroundMusic.getAttribute("src"))?.includes("haydn-op-3-no-5-ii-andante-cantabile.mp3"), "the playlist controller should set Haydn as the initial source");
   assert.equal(await backgroundMusic.evaluate(audio => audio.loop), false, "playlist looping must advance complete tracks rather than repeat only one track");
