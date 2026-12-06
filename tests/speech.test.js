@@ -53,7 +53,7 @@ test("speech uses the requested locale and matching voice", () => {
   assert.equal(mock.spoken[0].voice.name, "Brazilian Portuguese");
 });
 
-test("automatic speech respects saved preference but manual playback remains available", () => {
+test("OFF blocks automatic and manual speech until explicitly re-enabled", () => {
   const mock = speechMock([{ name:"English", lang:"en-US" }]);
   const saved = new Map([["adaptive-language-tutor.audio.auto", "false"]]);
   const controller = createSpeechController({
@@ -63,7 +63,7 @@ test("automatic speech respects saved preference but manual playback remains ava
   });
   assert.equal(controller.enabled, false);
   assert.equal(controller.speak("Hello", "en", { automatic: true }).spoken, false);
-  assert.equal(controller.speak("Hello", "en").spoken, true);
+  assert.equal(controller.speak("Hello", "en").spoken, false);
   controller.setEnabled(true);
   assert.equal(saved.get("adaptive-language-tutor.audio.auto"), "true");
   assert.equal(controller.speak("Hello", "en", { automatic: true }).spoken, true);
