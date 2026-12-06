@@ -82,3 +82,11 @@ test("Chrome keeps its existing default TTS rate", () => {
   controller.speak("Buongiorno", "it-IT");
   assert.equal(synthesis.spoken[0].rate, 1);
 });
+
+
+test("prefers an enhanced voice for the exact Italian locale when available", async () => {
+  const { findVoiceForLocale } = await import("../../src/core/speech.js");
+  const basic = { name:"Italian compact", lang:"it-IT", localService:true };
+  const enhanced = { name:"Alice (Enhanced)", lang:"it-IT", localService:true };
+  assert.equal(findVoiceForLocale([basic, enhanced], "it-IT"), enhanced);
+});
