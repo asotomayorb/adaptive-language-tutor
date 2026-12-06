@@ -443,3 +443,15 @@ Un checkpoint es un punto de respaldo concreto, no una rama de trabajo. El check
 - Propuesta de producto: permitir seleccionar música según el idioma objetivo, manteniendo una pista por idioma y una opción de música desactivada. Para italiano se propone `Caro mio ben` (aria clásica en italiano, publicación original ca. 1785, partitura de dominio público). La composición es de dominio público; la grabación concreta debe verificarse por separado antes de incorporarla. Esta selección musical todavía no está implementada.
 - Sin cambios de variables de entorno, dependencias ni comandos build/start.
 - Estado: **[PENDIENTE: confirmar CI/Browser E2E y Render LIVE; después verificar en Android que el primer toque de inicio desbloquee el audio. La política del navegador puede seguir impidiendo reproducción audible sin interacción previa.]**
+
+## 06-12-2026 — Checkpoint de audio y música solo en primer plano
+- Checkpoint fijado antes de esta iteración: rama `checkpoint/audio-first-click-2026-12-06`, basada en el commit `f8f797b4d3ac28752e9071c69258e8bbad3b0a32`. Conserva el estado previo del reintento de audio al primer clic y su documentación.
+- Solicitud: escoger música italiana instrumental y agradable para acompañamiento; detener música al abandonar la aplicación y no permitir reproducción en segundo plano.
+- Música italiana seleccionada como catálogo recomendado (sin incorporar aún grabaciones): Vivaldi, Largo del Concierto para laúd RV 93; Boccherini, Minuetto del Quinteto Op. 11 n.º 5; Corelli, Pastorale del Concerto Grosso Op. 6 n.º 8; Vivaldi, Largo de Invierno de Las cuatro estaciones; Tarantella napolitana tradicional para pausas. Se exige verificar licencia de cada grabación, separada del dominio público de la composición.
+- Implementación: `src/app.js` pausa el elemento de música cuando `document.hidden` pasa a true y ante `pagehide`. Al volver al primer plano, reanuda solo si Música sigue habilitada. No se pausa al cambiar de sección dentro de la app.
+- E2E actualizado: simula ocultar/mostrar la página y `pagehide`, comprueba pausa inmediata y reanudación condicionada a Música ON.
+- Especificación: `PRODUCT_SPEC.md` define reproducción solo en primer plano y el criterio de selección italiana. Prueba humana: `HUMAN_TEST_PLAN.md` añade verificaciones Android Chrome/PWA, cambio de app, bloqueo de pantalla y cierre.
+- Archivos modificados: `src/app.js`, `tests/browser/e2e.js`, `PRODUCT_SPEC.md`, `HUMAN_TEST_PLAN.md` y `README.md`.
+- Render: servicio `adaptive-language-tutor-preview-5b3d`; el deploy del commit de documentación `33f0b1f9e33ff92c4a714e9b9551c57ab0b0d6f8` estaba en curso al registrar esta nota. Sin cambios de variables de entorno, dependencias ni comandos build/start.
+- Validación: la ejecución local de pruebas no fue posible porque el entorno no pudo resolver GitHub; GitHub Actions no reportó runs para estos commits. La prueba E2E quedó añadida, no ejecutada. Prueba real en Android pendiente.
+- Estado: **[PENDIENTE: confirmar deploy LIVE del HEAD documental; ejecutar `npm run check`, `npm test` y Browser E2E; validar que Android/PWA pausa al salir y no emite audio en segundo plano]**.
