@@ -432,3 +432,14 @@ Un checkpoint es un punto de respaldo concreto, no una rama de trabajo. El check
 - Archivos modificados: `server/index.js`, `tests/api.test.js` y este `README.md`.
 - Render Preview: el código con la corrección de servidor está LIVE en el deploy `dep-dcabvb376o4s73aj7g80` (commit `f9e3cb455565126e31519c7ccaab143309190a65`). Hay un redeploy posterior solo de pruebas/documentación en curso. Sin cambios de variables de entorno, dependencias ni comandos build/start.
 - Estado: **[PENDIENTE: confirmar ejecución de Tests/Browser E2E y realizar prueba auditiva real en Android; la corrección HTTP elimina el 404 del MP3, pero no acredita por sí sola la salida audible del dispositivo]**.
+
+## 06-12-2026 — Reintento de música al primer gesto y propuesta por idioma
+
+- Solicitud: el audio ya se escucha, pero al abrir la aplicación no comienza hasta cambiar de sección.
+- Diagnóstico: el controlador ya intentaba autoplay al cargar y reintentaba en `pointerdown`; algunos navegadores móviles conceden la activación multimedia en el evento `click`. Por eso el primer toque podía no desbloquear el audio y la reproducción quedar pospuesta hasta una interacción posterior.
+- Cambio: se añade un reintento en fase de captura de `click`, además de `pointerdown` y teclado. Así, el primer clic/toque válido puede iniciar la música antes de que se ejecute la navegación. Se conserva el estado ON/OFF, el volumen y el reintento existente.
+- Prueba E2E: el navegador simula el bloqueo de autoplay y solo concede reproducción tras un clic; se comprueba que la música comienza con ese primer clic sin cambiar de sección.
+- Archivos modificados: `src/app.js` y `tests/browser/e2e.js`.
+- Propuesta de producto: permitir seleccionar música según el idioma objetivo, manteniendo una pista por idioma y una opción de música desactivada. Para italiano se propone `Caro mio ben` (aria clásica en italiano, publicación original ca. 1785, partitura de dominio público). La composición es de dominio público; la grabación concreta debe verificarse por separado antes de incorporarla. Esta selección musical todavía no está implementada.
+- Sin cambios de variables de entorno, dependencias ni comandos build/start.
+- Estado: **[PENDIENTE: confirmar CI/Browser E2E y Render LIVE; después verificar en Android que el primer toque de inicio desbloquee el audio. La política del navegador puede seguir impidiendo reproducción audible sin interacción previa.]**
