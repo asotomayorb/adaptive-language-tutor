@@ -1,4 +1,4 @@
-name: Import background audio from Drive
+name: Import background music playlist
 
 on:
   workflow_dispatch:
@@ -60,14 +60,39 @@ jobs:
           target.write_bytes(data)
           print(f"MP3 validado: {target} ({len(data)} bytes)")
           PY
-      - name: Commit audio asset
+      - name: Download and validate Hoffstetter MP3 from Wikimedia Commons
+        run: |
+          python - <<'PY'
+          import urllib.request
+          from pathlib import Path
+
+          url = "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/c8/2-06Ii.AndanteCantabile.ogg/2-06Ii.AndanteCantabile.ogg.mp3"
+          request = urllib.request.Request(url, headers={"User-Agent":"AdaptiveLanguageTutor/1.0 (public-domain-audio-import)"})
+          with urllib.request.urlopen(request, timeout=90) as response:
+              data = response.read()
+
+          if len(data) < 1024 * 1024:
+              raise SystemExit(f"Descarga de Wikimedia demasiado pequeña ({len(data)} bytes); no se guardará.")
+          valid = data.startswith(b"ID3") or any(
+              data[i] == 0xFF and (data[i+1] & 0xE0) == 0xE0
+              for i in range(min(len(data)-1, 8192))
+          )
+          if not valid:
+              raise SystemExit("El archivo de Wikimedia no parece ser MP3; se cancela el commit.")
+
+          target = Path("audio/haydn-op-3-no-5-ii-andante-cantabile.mp3")
+          target.parent.mkdir(parents=True, exist_ok=True)
+          target.write_bytes(data)
+          print(f"MP3 CC0 validado: {target} ({len(data)} bytes)")
+          PY
+      - name: Commit audio assets
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add audio/air-on-the-g-string.mp3
+          git add audio/air-on-the-g-string.mp3 audio/haydn-op-3-no-5-ii-andante-cantabile.mp3
           if git diff --cached --quiet; then
             echo "El audio ya está actualizado; no hay cambios."
             exit 0
           fi
-          git commit -m "assets: add background Bach MP3"
+          git commit -m "assets: add CC0 Hoffstetter MP3 to background playlist"
           git push origin HEAD:feature/mobile-bottom-navigation
