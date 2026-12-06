@@ -1,4 +1,4 @@
-const VOLUME_KEY = "adaptive-language-tutor.audio.volume";
+const VOLUME_KEY = "adaptive-language-tutor.audio.volume.v2";
 const DEFAULT_VOLUME = 0.25;
 
 function readSavedVolume() {
