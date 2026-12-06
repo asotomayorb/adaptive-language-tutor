@@ -198,7 +198,6 @@ Un checkpoint es un punto de respaldo concreto, no una rama de trabajo. El check
 - Corrección: selector reforzado sobre todas las tablas de Teoría; se fuerza `background-color:#BFD4EA`, `background-image:none` y texto `#17365A`. Se añadió versión a la URL de `theory-polish.css` para invalidar caché del navegador. E2E ahora exige fondo sólido uniforme, sin imagen de gradiente, y texto azul oscuro.
 - Archivos modificados: `src/theory-polish.css`, `index.html`, `tests/browser/e2e.js`, `README.md`.
 - Estado: **[PENDIENTE: CI y despliegue Render; confirmar visualmente en Android tras recargar la app]**.
-
 ## 03-12-2026 — Eliminación definitiva del gradiente en encabezados
 - Causa identificada: una regla antigua de gradiente tenía mayor especificidad CSS que el override sólido añadido anteriormente; por eso seguía prevaleciendo aunque existiera `background-image:none` en una regla menos específica.
 - Corrección: se retiraron las reglas antiguas que aplicaban gradientes por columna y se añadió una regla final con especificidad superior para `thead`, `tr` y `th`, tanto en tablas normales como dentro de contenedores con scroll. Fondo uniforme `#BFD4EA`, texto `#17365A`, sin imagen de fondo.
@@ -397,8 +396,7 @@ Un checkpoint es un punto de respaldo concreto, no una rama de trabajo. El check
 
 ## 06-12-2026 — Corrección de autoplay, volumen y selector de audio
 - Solicitud: hacer que Música se inicie automáticamente, permitir activarla manualmente si el navegador bloquea autoplay, corregir el volumen 0–100 % y simplificar el panel sin textos auxiliares.- Implementación: la pista intenta iniciarse al cargar; si el navegador bloquea reproducción audible, se reintenta en el primer gesto del usuario. Se conserva la activación manual y se evita que el gesto sobre el propio interruptor se consuma antes de su cambio de estado. La reproducción usa Web Audio `GainNode` cuando está disponible para aplicar ganancia lineal real en navegadores móviles; mantiene fallback a `audio.volume`. Se versionó la clave de persistencia a `adaptive-language-tutor.audio.volume.v2` para descartar valores cero heredados de la inicialización anterior. El valor predeterminado es 25 %.
-- Panel: etiquetas compactas «Volumen general», «Música» y «Lectura en voz alta», sin descripciones secundarias.
-- Pruebas: `npm run check` y `npm test` aprobados en GitHub Actions [47591817975](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47591817975); Browser E2E aprobado [47591817969](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47591817969), ambos para el commit de código `5182afaea9afef3715e5e0cf64804680ca5001c8`.
+- Panel: etiquetas compactas «Volumen general», «Música» y «Lectura en voz alta», sin descripciones secundarias.- Pruebas: `npm run check` y `npm test` aprobados en GitHub Actions [47591817975](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47591817975); Browser E2E aprobado [47591817969](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47591817969), ambos para el commit de código `5182afaea9afef3715e5e0cf64804680ca5001c8`.
 - Render Preview LIVE: deploy `dep-dcabcngjp5vs73a50f2g`, commit `5182afaea9afef3715e5e0cf64804680ca5001c8`. No se requieren cambios de variables de entorno, dependencias ni comandos build/start.
 - Archivos modificados: `src/core/background-audio.js`, `src/core/speech.js`, `src/app.js`, `index.html`, `src/styles.css`, `tests/core/background-audio.test.js`, `tests/browser/e2e.js`, `PRODUCT_SPEC.md`, `HUMAN_TEST_PLAN.md` y `README.md`.
 - Estado: **[PENDIENTE: prueba auditiva humana en Android para confirmar volumen real y autoplay en el navegador/dispositivo; el navegador puede exigir el primer toque para permitir audio audible]**.
@@ -481,3 +479,12 @@ Un checkpoint es un punto de respaldo concreto, no una rama de trabajo. El check
 - Enlace de referencia: https://imslp.org/wiki/Chamber_Concerto_in_D_major,_RV_93_(Vivaldi,_Antonio).
 - Archivos funcionales modificados: ninguno. README actualizado como bitácora de investigación.
 - Estado: **[PENDIENTE: elegir entre priorizar el sonido acústico de Tafelmusik (requiere permiso) o la alternativa camerística sintetizada CC BY-SA 4.0; no integrar audio hasta definir la opción y sus condiciones de uso]**.
+
+## 06-12-2026 — Búsqueda de grabación acústica libre para RV 93
+- Solicitud: localizar una versión descargable de RV 93 interpretada por cuerdas/orquesta real, no sintetizada, con licencia que permita incorporarla como música de fondo en Lang.
+- Hallazgo musical: New Music Friday lista los movimientos II. Largo y III. Allegro interpretados por Thibault Cauvin y Julien Masmondet con la Orchestre de chambre de Paris, con botones PLAY/DOWNLOAD: https://newmusicfriday.net/artist/orchestre-de-chambre-de-paris/. Es una grabación acústica que coincide con la instrumentación buscada.
+- Restricción de derechos: la ficha no expone una licencia abierta ni permiso explícito para reutilizar o redistribuir el audio. Por tanto, no se considera «libre» en sentido jurídico ni se descarga/incluye en Lang sin autorización. Apple Music identifica la misma interpretación como ℗/grabación comercial; la disponibilidad de un botón DOWNLOAD por sí sola no concede derechos de reutilización.
+- IMSLP sigue sin registrar una grabación acústica de cuerdas libre para RV 93: la única grabación con CC BY 4.0 listada es la de acordeones; la de cuerdas para 2 violines y cello está expresamente marcada como sintetizada (Finale), CC BY-SA 4.0.
+- Fuentes: New Music Friday (ficha de artista y pistas); Apple Music Classical (ficha de grabación comercial); IMSLP (inventario de grabaciones y licencias).
+- Archivos funcionales modificados: ninguno. README actualizado como bitácora de búsqueda.
+- Estado: **[PENDIENTE: conseguir autorización/licencia explícita de la grabación de Orchestre de chambre de Paris o encontrar otra grabación acústica de RV 93 con licencia CC0/CC BY compatible; no integrar audio sin verificar derechos]**.
