@@ -1,0 +1,72 @@
+name: Import background audio from Drive
+
+on:
+  push:
+    branches:
+      - feature/mobile-bottom-navigation
+    paths:
+      - .github/workflows/import-drive-audio.yml
+
+permissions:
+  contents: write
+
+jobs:
+  import-audio:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feature/mobile-bottom-navigation
+          fetch-depth: 0
+      - name: Download and validate MP3
+        env:
+          DRIVE_FILE_ID: 1P03CeTAiWI9Oj6rA4WQFoIg-vn5XFTkh
+        run: |
+          python - <<'PY'
+          import http.cookiejar, re, urllib.parse, urllib.request
+          from pathlib import Path
+
+          file_id = "1P03CeTAiWI9Oj6rA4WQFoIg-vn5XFTkh"
+          cookies = http.cookiejar.CookieJar()
+          opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(cookies))
+          url = "https://drive.google.com/uc?export=download&id=" + urllib.parse.quote(file_id)
+          response = opener.open(url, timeout=90)
+          data = response.read()
+
+          if response.headers.get_content_type() == "text/html" or data.lstrip().lower().startswith((b"<!doctype html", b"<html")):
+              page = data.decode("utf-8", "ignore")
+              token = next((c.value for c in cookies if c.name.startswith("download_warning")), None)
+              if not token:
+                  match = re.search(r'name="confirm" value="([^"]+)"', page)
+                  token = match.group(1) if match else None
+              if not token:
+                  raise SystemExit("Google Drive devolvió una página HTML; no se pudo obtener el archivo público.")
+              confirm_url = url + "&confirm=" + urllib.parse.quote(token)
+              response = opener.open(confirm_url, timeout=90)
+              data = response.read()
+
+          if len(data) < 1024:
+              raise SystemExit(f"Descarga demasiado pequeña ({len(data)} bytes); no se guardará.")
+          if data.startswith(b"ID3"):
+              valid = True
+          else:
+              valid = any(data[i] == 0xFF and (data[i+1] & 0xE0) == 0xE0 for i in range(min(len(data)-1, 8192)))
+          if not valid:
+              raise SystemExit("El contenido descargado no parece ser MP3; se cancela el commit.")
+
+          target = Path("audio/air-on-the-g-string.mp3")
+          target.parent.mkdir(parents=True, exist_ok=True)
+          target.write_bytes(data)
+          print(f"MP3 validado: {target} ({len(data)} bytes)")
+          PY
+      - name: Commit audio asset
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add audio/air-on-the-g-string.mp3
+          if git diff --cached --quiet; then
+            echo "El audio ya está actualizado; no hay cambios."
+            exit 0
+          fi
+          git commit -m "assets: add background Bach MP3"
+          git push origin HEAD:feature/mobile-bottom-navigation
