@@ -15,27 +15,46 @@ function readSavedVolume() {
   return Number.isFinite(value) ? Math.max(0, Math.min(1, value)) : DEFAULT_VOLUME;
 }
 
-export function createBackgroundAudioController({ audio, onStatus = () => {} } = {}) {
-  if (!audio) return { isPlaying:() => false, setEnabled:async () => false, setVolume:() => 0, startAutoplay:async () => false, sync:() => {} };
+export function createBackgroundAudioController({ audio, tracks = [], loopPlaylist = true, onStatus = () => {} } = {}) {
+  if (!audio) return {
+    isPlaying:() => false, setEnabled:async () => false, setVolume:() => 0,
+    startAutoplay:async () => false, sync:() => {}, getCurrentTrack:() => null
+  };
 
-  audio.loop = true;
+  const playlist = Array.isArray(tracks) && tracks.length
+    ? tracks.filter(track => track?.src)
+    : [{ src:audio.currentSrc || audio.src || "", title:"" }];
+  let currentTrackIndex = 0;
+  audio.loop = false; // The controller loops the complete playlist, not each file.
   audio.preload = "auto";
   audio.muted = false;
   let volume = readSavedVolume();
   let enabled = readStored(MUSIC_ENABLED_KEY, "true") !== "false";
   let lastError = null;
 
+  function currentTrack() { return playlist[currentTrackIndex] || null; }
   function sync(extra = {}) {
-    onStatus({ enabled, playing:!audio.paused, volume, pending:false, error:lastError, ...extra });
+    onStatus({
+      enabled, playing:!audio.paused, volume, pending:false, error:lastError,
+      track:currentTrack(), trackIndex:currentTrackIndex, trackCount:playlist.length,
+      ...extra
+    });
   }
   function applyVolume() {
-    // Use the native media element volume. Routing through Web Audio can leave
-    // mobile playback silent when its AudioContext remains suspended.
+    // Use native media volume; Web Audio can leave mobile playback silent.
     audio.volume = volume;
+  }
+  function loadCurrentTrack() {
+    const track = currentTrack();
+    if (!track?.src) return false;
+    audio.src = track.src;
+    try { audio.load?.(); } catch {}
+    return true;
   }
   async function startAutoplay() {
     if (!enabled) { sync(); return false; }
     try {
+      if (!currentTrack()?.src) loadCurrentTrack();
       audio.muted = false;
       if (audio.paused) await audio.play();
       lastError = null;
@@ -46,6 +65,17 @@ export function createBackgroundAudioController({ audio, onStatus = () => {} } =
       sync({ pending:true, blocked:error?.name === "NotAllowedError" });
       return false;
     }
+  }
+  async function advanceTrack() {
+    if (!enabled || !playlist.length) return false;
+    if (currentTrackIndex + 1 >= playlist.length) {
+      if (!loopPlaylist) { sync(); return false; }
+      currentTrackIndex = 0;
+    } else {
+      currentTrackIndex += 1;
+    }
+    loadCurrentTrack();
+    return startAutoplay();
   }
   async function setEnabled(value) {
     enabled = Boolean(value);
@@ -70,12 +100,13 @@ export function createBackgroundAudioController({ audio, onStatus = () => {} } =
   }
   audio.addEventListener?.("play", () => { lastError = null; sync(); });
   audio.addEventListener?.("pause", () => sync());
+  audio.addEventListener?.("ended", () => { void advanceTrack(); });
   audio.addEventListener?.("error", () => {
     lastError = audio.error?.code ? "media-error-" + audio.error.code : "media-error";
     sync({ error:true, pending:false });
   });
   applyVolume();
-  try { audio.load?.(); } catch {}
+  if (playlist.length) loadCurrentTrack();
   sync();
   return {
     isPlaying:() => !audio.paused,
@@ -85,6 +116,7 @@ export function createBackgroundAudioController({ audio, onStatus = () => {} } =
     sync,
     get enabled() { return enabled; },
     get volume() { return volume; },
-    get lastError() { return lastError; }
+    get lastError() { return lastError; },
+    getCurrentTrack:currentTrack
   };
 }
