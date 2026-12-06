@@ -628,3 +628,15 @@ Un checkpoint es un punto de respaldo concreto, no una rama de trabajo. El check
 - Validación: `npm run check` y `npm test` aprobados en commit `86f89e8a1c7297b41db6051d91c1da0d8f3797f6`. Browser E2E falló por una interacción de prueba con el diálogo de audio; se corrigió para usar el evento de apertura sin interceptación del modal y se está reejecutando en commit `6c3863829d395f19fcbc95a8816b8779173fc367`.
 - Render Preview: la versión funcional con playlist y ambos MP3 está LIVE en deploy `dep-dcaeksthsj3c738c25mg` (commit `c2911ff4a41d60383f03a5e626b295a155ed35df`). El commit posterior modifica solo la prueba E2E.
 - Estado: **[PENDIENTE: confirmar Browser E2E y realizar prueba auditiva humana en Android; no se requieren cambios de variables de entorno, dependencias ni comandos build/start]**.
+
+## 06-12-2026 — Volumen de música y continuidad del TTS en iPhone
+
+- Checkpoint fijado por autorización antes de los cambios: `checkpoint/classical-playlist-2026-12-06`, creado desde el estado funcional con la playlist Hoffstetter → Bach en loop.
+- Solicitud: reducir la música ambiental respecto del TTS y corregir la interrupción de la música al aplicar TTS en iPhone.
+- Implementación: volumen inicial de música 8% y TTS 90%, con preferencias independientes. El control de volumen se denomina «Volumen de música» y solo afecta la playlist. Se usa una clave versionada nueva para aplicar el nivel reducido también a usuarios existentes.
+- En Safari/iOS y otros navegadores, la música se pausa durante la locución y se reanuda al terminar; en secuencias permanece pausada hasta el final y conserva la pista actual. No se reanuda si estaba apagada.
+- Archivos modificados: `src/core/background-audio.js`, `src/core/speech.js`, `src/app.js`, `index.html`, `tests/core/background-audio.test.js`, `tests/core/speech.test.js`, `PRODUCT_SPEC.md`, `PROJECT_STATUS.md`, `HUMAN_TEST_PLAN.md` y `README.md`.
+- Tests unitarios y `npm run check`: aprobados en [47611736217](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47611736217). Browser E2E [47611736189](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47611736189) sigue en ejecución al actualizar esta bitácora.
+- Render: el código de audio está LIVE en deploy `dep-dcaes3b76o4s73al1meg` (commit `c156e7073ddc985a83a69b0a0262c3a342b55bac`); el deploy de sincronización documental `dep-dcaesbsvvgqs73cn6o20` está en build.
+- Sin cambios de variables de entorno, dependencias ni comandos build/start.
+- **Estado: [PENDIENTE: Browser E2E, sincronización documental final en Render y prueba real en Safari de iPhone para confirmar reanudación de audio].**
