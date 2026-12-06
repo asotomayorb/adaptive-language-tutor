@@ -146,6 +146,20 @@ try {
   assert.equal(await audioTrigger.isVisible(), true, "the global header should expose one unified audio selector");
   await audioTrigger.click();
   assert.equal(await page.locator("#background-music").evaluate(audio => audio.paused), false, "the first click after blocked launch autoplay should unlock background music without requiring section navigation");
+  await page.evaluate(() => {
+    Object.defineProperty(document, "hidden", { configurable:true, value:true });
+    document.dispatchEvent(new Event("visibilitychange"));
+  });
+  assert.equal(await page.locator("#background-music").evaluate(audio => audio.paused), true, "background music must pause as soon as the app becomes hidden");
+  await page.evaluate(() => {
+    Object.defineProperty(document, "hidden", { configurable:true, value:false });
+    document.dispatchEvent(new Event("visibilitychange"));
+  });
+  assert.equal(await page.locator("#background-music").evaluate(audio => audio.paused), false, "background music may resume after the app returns to the foreground when enabled");
+  await page.evaluate(() => window.dispatchEvent(new Event("pagehide")));
+  assert.equal(await page.locator("#background-music").evaluate(audio => audio.paused), true, "pagehide must stop background music when the app is left");
+  await audioTrigger.click();
+  assert.equal(await page.locator("#background-music").evaluate(audio => audio.paused), false, "a foreground user interaction may restart music after returning from pagehide");
   const audioDialog = page.locator("#audio-settings");
   assert.equal(await audioDialog.isVisible(), true, "audio selector should expand its settings");
   assert.equal(await page.locator("#background-music-enabled").isChecked(), true, "background music should attempt to start automatically when browser policy permits");
