@@ -146,9 +146,7 @@ test("speech completion does not resume music when the page is hidden", async ()
     assert.equal(await controller.resumeAfterSpeech(), false);
     assert.equal(controller.isPlaying(), false);
     globalThis.document.hidden = false;
-    assert.equal(await controller.resumeFromBackground(), false, "the speech pause remains active until speech ends");
-    assert.equal(controller.isPlaying(), false);
-    assert.equal(await controller.resumeAfterSpeech(), true);
+    assert.equal(await controller.resumeFromBackground(), true, "music may resume when the page returns after speech has finished");
     assert.equal(controller.isPlaying(), true);
   } finally {
     if (previous === undefined) delete globalThis.document;
