@@ -5,26 +5,48 @@ import { createBackgroundAudioController } from "../../src/core/background-audio
 function makeAudio() {
   const listeners = {};
   return {
-    paused: true, loop: false, preload: "", volume: 1,
+    paused: true, loop: false, preload: "", volume: 1, src: "",
     addEventListener(name, fn) { listeners[name] = fn; },
+    load() { this.loadCount = (this.loadCount || 0) + 1; },
     async play() { this.paused = false; listeners.play?.(); },
-    pause() { this.paused = true; listeners.pause?.(); }
+    pause() { this.paused = true; listeners.pause?.(); },
+    async finishTrack() { this.paused = true; await listeners.ended?.(); },
+    listeners
   };
 }
-
 
 test("music starts with a usable default volume and can play/pause", async () => {
   const audio = makeAudio();
   const controller = createBackgroundAudioController({ audio });
   assert.equal(controller.isPlaying(), false);
   assert.equal(controller.enabled, true);
-  assert.equal(audio.loop, true);
+  assert.equal(audio.loop, false, "the playlist controller, not the media element, advances tracks");
   assert.equal(audio.preload, "auto");
   assert.equal(controller.volume, 0.25);
   assert.equal(await controller.setEnabled(true), true);
   assert.equal(controller.isPlaying(), true);
   assert.equal(await controller.setEnabled(false), false);
   assert.equal(controller.isPlaying(), false);
+});
+
+test("playlist plays Haydn before Bach and loops back to the first track", async () => {
+  const audio = makeAudio();
+  const tracks = [
+    { title:"Hoffstetter — Op. 3 No. 5, II. Andante cantabile", src:"./audio/haydn-op-3-no-5-ii-andante-cantabile.mp3" },
+    { title:"Bach — Air on the G String", src:"./audio/air-on-the-g-string.mp3" }
+  ];
+  const controller = createBackgroundAudioController({ audio, tracks, loopPlaylist:true });
+  assert.equal(audio.src, tracks[0].src, "the playlist must begin with the selected Haydn recording");
+  assert.equal(controller.getCurrentTrack().title, tracks[0].title);
+  await controller.setEnabled(true);
+  await audio.finishTrack();
+  assert.equal(audio.src, tracks[1].src, "Bach must follow Haydn");
+  assert.equal(controller.getCurrentTrack().title, tracks[1].title);
+  assert.equal(controller.isPlaying(), true, "the next track should start automatically");
+  await audio.finishTrack();
+  assert.equal(audio.src, tracks[0].src, "the playlist must loop from Bach back to Haydn");
+  assert.equal(controller.getCurrentTrack().title, tracks[0].title);
+  assert.equal(controller.isPlaying(), true);
 });
 
 test("general volume maps linearly from 0 to 100 percent through native media volume", () => {
