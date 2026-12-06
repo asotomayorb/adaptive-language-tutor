@@ -653,7 +653,7 @@ Un checkpoint es un punto de respaldo concreto, no una rama de trabajo. El check
 
 
 ## 06-12-2026 — Contraste de filas alternas en tablas de ejemplos
-- Checkpoint fijado por autorización del usuario: checkpoint/examples-row-contrast-2026-12-06, respaldo del estado previo a esta corrección (commit 1bdb0803b0c25aad8d68ae6681feeab09dae12dd).
+- Checkpoint fijado por autorización del usuario: checkpoint/examples-row-contrast-2026-12-06, respaldo del estado previo a esta corrección (commit 77accf5b5d814adbcfb94783f46e0fbdd2866ad9).
 - Solicitud: diferenciar claramente las filas alternas de ejemplos del fondo general en ambas paletas.
 - Corrección: Por defecto usa #E2ECF6 frente al fondo #F3F6FA; Verde usa #DCECE7 frente al fondo #EAF3F0. Las filas intermedias permanecen blancas. El cambio se limita a tablas de ejemplos normales y de adjetivos; no modifica tablas de referencia ni terminaciones.
 - Archivos modificados: src/theory-polish.css, tests/browser/e2e.js, PRODUCT_SPEC.md, HUMAN_TEST_PLAN.md, PROJECT_STATUS.md y README.md.
