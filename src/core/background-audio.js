@@ -1,3 +1,5 @@
+import { configureAudioSession } from "./audio-session.js";
+
 const VOLUME_KEY = "adaptive-language-tutor.audio.volume.v3";
 const MUSIC_ENABLED_KEY = "adaptive-language-tutor.audio.music.enabled";
 const DEFAULT_VOLUME = 0.08;
@@ -31,6 +33,30 @@ export function createBackgroundAudioController({ audio, tracks = [], loopPlayli
   let volume = readSavedVolume();
   let enabled = readStored(MUSIC_ENABLED_KEY, "true") !== "false";
   let lastError = null;
+  let suspended = false;
+  let resumeTimer = null;
+  let resumeAttempts = 0;
+  const resumeDelays = [180, 520, 1200];
+
+  function clearResumeTimer() {
+    if (resumeTimer) clearTimeout(resumeTimer);
+    resumeTimer = null;
+  }
+  function scheduleInterruptedPlaybackRecovery() {
+    if (!enabled || suspended || globalThis.document?.hidden || resumeTimer || !audio.paused) return;
+    if (resumeAttempts >= resumeDelays.length) {
+      sync({ pending:true, interrupted:true });
+      return;
+    }
+    const delay = resumeDelays[resumeAttempts++];
+    resumeTimer = setTimeout(async () => {
+      resumeTimer = null;
+      if (!enabled || suspended || globalThis.document?.hidden || !audio.paused) return;
+      await startAutoplay();
+      if (audio.paused) scheduleInterruptedPlaybackRecovery();
+      else resumeAttempts = 0;
+    }, delay);
+  }
 
   function currentTrack() { return playlist[currentTrackIndex] || null; }
   function sync(extra = {}) {
@@ -55,6 +81,7 @@ export function createBackgroundAudioController({ audio, tracks = [], loopPlayli
     if (!enabled) { sync(); return false; }
     try {
       if (!currentTrack()?.src) loadCurrentTrack();
+      configureAudioSession();
       audio.muted = false;
       if (audio.paused) await audio.play();
       lastError = null;
@@ -81,11 +108,16 @@ export function createBackgroundAudioController({ audio, tracks = [], loopPlayli
     enabled = Boolean(value);
     try { globalThis.localStorage?.setItem(MUSIC_ENABLED_KEY, String(enabled)); } catch {}
     if (!enabled) {
+      clearResumeTimer();
+      resumeAttempts = 0;
       audio.pause();
       lastError = null;
       sync();
       return false;
     }
+    suspended = false;
+    clearResumeTimer();
+    resumeAttempts = 0;
     // Called directly from the switch's user-activation handler.
     await startAutoplay();
     return true;
@@ -98,8 +130,18 @@ export function createBackgroundAudioController({ audio, tracks = [], loopPlayli
     sync();
     return volume;
   }
-  audio.addEventListener?.("play", () => { lastError = null; sync(); });
-  audio.addEventListener?.("pause", () => sync());
+  audio.addEventListener?.("play", () => {
+    lastError = null;
+    clearResumeTimer();
+    resumeAttempts = 0;
+    sync();
+  });
+  audio.addEventListener?.("pause", () => {
+    sync();
+    // iOS Safari can pause page media when Web Speech starts. Retry while the
+    // page remains visible and the user's Music setting is still ON.
+    scheduleInterruptedPlaybackRecovery();
+  });
   audio.addEventListener?.("ended", () => { void advanceTrack(); });
   audio.addEventListener?.("error", () => {
     lastError = audio.error?.code ? "media-error-" + audio.error.code : "media-error";
@@ -112,6 +154,17 @@ export function createBackgroundAudioController({ audio, tracks = [], loopPlayli
     isPlaying:() => !audio.paused,
     setEnabled,
     setVolume,
+    suspend() {
+      suspended = true;
+      clearResumeTimer();
+      resumeAttempts = 0;
+      if (!audio.paused) audio.pause();
+    },
+    resumeFromBackground() {
+      if (!enabled) return Promise.resolve(false);
+      suspended = false;
+      return startAutoplay();
+    },
     startAutoplay,
     sync,
     get enabled() { return enabled; },
