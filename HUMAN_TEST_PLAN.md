@@ -471,3 +471,12 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 - [ ] Comprobar que toda la franja sticky del título «Teoría», incluidos los márgenes/espacios superior e inferior, tenga fondo `#EAF3F0` sin bandas de otro color.
 - [ ] Comprobar encabezados de tablas con fondo `#A8CEC4` y texto `#174B45`, tanto en tablas de presente como de futuro y tablas generales.
 - [ ] Confirmar que las celdas destacadas de terminaciones siguen en `#DCECE7`, y que Por defecto mantiene sus encabezados `#A9C7E5`/`#12365A`.
+
+
+## 05-12-2026 — Prueba humana de ajustes unificados de audio
+- Abrir el selector Audio desde Teoría, Entrenamiento y cabecera principal: debe existir un solo icono visible por pantalla activa y desplegar el mismo panel.
+- Comprobar que Volumen general modifica tanto la música como el volumen de la lectura en voz alta.
+- Activar y desactivar Música de fondo: debe iniciar/pausar la pista sin cambiar el estado de Lectura en voz alta.
+- Activar y desactivar Lectura en voz alta: debe controlar TTS sin iniciar ni detener la música.
+- Confirmar que la música permanece apagada al iniciar la aplicación y que los ajustes de volumen se conservan al recargar.
+- En Android, probar con el teléfono en silencio, con volumen multimedia bajo/alto, al bloquear/desbloquear la pantalla y al volver a la app; registrar si el navegador bloquea el inicio de audio o interrumpe la reproducción.
