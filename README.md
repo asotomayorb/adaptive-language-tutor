@@ -488,3 +488,13 @@ Un checkpoint es un punto de respaldo concreto, no una rama de trabajo. El check
 - Fuentes: New Music Friday (ficha de artista y pistas); Apple Music Classical (ficha de grabación comercial); IMSLP (inventario de grabaciones y licencias).
 - Archivos funcionales modificados: ninguno. README actualizado como bitácora de búsqueda.
 - Estado: **[PENDIENTE: conseguir autorización/licencia explícita de la grabación de Orchestre de chambre de Paris o encontrar otra grabación acústica de RV 93 con licencia CC0/CC BY compatible; no integrar audio sin verificar derechos]**.
+
+
+## 06-12-2026 — Revisión legal de New Music Friday para Vivaldi RV 93
+- Solicitud: comprobar si la descarga de los movimientos II. Largo y III. Allegro de la interpretación de Thibault Cauvin, Julien Masmondet y Orchestre de chambre de Paris cumple el requisito para incorporarla como música de fondo en Lang.
+- Revisión: New Music Friday muestra botones PLAY/DOWNLOAD, pero la ficha consultada no identifica licencia Creative Commons, dominio público, autorización de sincronización/reutilización ni permiso para redistribuir los archivos. La grabación pertenece al álbum comercial *The Vivaldi Album* (Sony Classical, 2016); Apple Music identifica expresamente el fonograma como ℗ 2016 SME France.
+- Criterio jurídico: la composición de Vivaldi está en dominio público, pero la interpretación y el fonograma son derechos separados. Descargar una copia no concede por sí mismo permiso para copiarla, alojarla, incorporarla ni transmitirla desde Lang. Referencia general: U.S. Copyright Office, https://www.copyright.gov/register/sr-definition.html y https://www.copyright.gov/engage/docs/recording.pdf.
+- Conclusión: **NO CUMPLE el requisito legal acreditado actualmente**. No integrar ni distribuir esta grabación. Solo reconsiderar si el titular de los derechos (probablemente Sony Music Entertainment France y/o los titulares contractuales correspondientes) concede por escrito una licencia que cubra reproducción dentro de la app, alojamiento/redistribución del archivo y alcance territorial/temporal pertinente.
+- Fuente de la ficha musical: https://newmusicfriday.net/artist/orchestre-de-chambre-de-paris/; ficha comercial del fonograma: https://classical.music.apple.com/cg/recording/antonio-vivaldi-1678-pp48-1162479530.
+- Archivos funcionales modificados: ninguno. README actualizado como bitácora de revisión legal.
+- Estado: **[PENDIENTE: obtener licencia/autorización expresa o sustituir por una grabación acústica con licencia abierta verificable; no integrar el audio mientras tanto]**.
