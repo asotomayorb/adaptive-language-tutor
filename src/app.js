@@ -2,7 +2,7 @@ import { createSession, recordAnswer, recordTutorEvaluation, evaluateAnswer, bui
 import { loadProgress, saveProgress, persistSession, getDueCards, gradeReview, getProgressStats } from "./core/storage.js";
 import { checkTutorHealth, requestTutorTurn } from "./core/tutor-client.js";
 import { escapeHTML } from "./core/html.js";
-import { createSpeechController } from "./core/speech.js";
+import { createSpeechController, isSafariIOS } from "./core/speech.js";
 import { createBackgroundAudioController } from "./core/background-audio.js";
 
 const $ = id => document.getElementById(id);
@@ -28,8 +28,8 @@ const languageDefinitions = {
 const catalogs = Object.fromEntries(Object.entries(languageDefinitions).map(([name,definition]) => [name, definition.catalog || { id:definition.id, label:definition.label, locale:definition.locale, exercises:[] }]));
 const speech = createSpeechController({ onStatus: updateAudioStatus });
 function updateAudioStatus(status) {
-  if (status.speaking === true) backgroundAudio.pauseForSpeech();
-  else if (status.speaking === false) void backgroundAudio.resumeAfterSpeech();
+  if (isSafariIOS() && status.speaking === true) backgroundAudio.pauseForSpeech();
+  else if (isSafariIOS() && status.speaking === false) void backgroundAudio.resumeAfterSpeech();
   if (speechEnabledControl) speechEnabledControl.checked = status.enabled;
   document.querySelectorAll(".audio-settings-trigger").forEach(toggle => {
     toggle.setAttribute("aria-label", status.enabled ? "Ajustes de audio; lectura en voz alta activada" : "Ajustes de audio; lectura en voz alta desactivada");
