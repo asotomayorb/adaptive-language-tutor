@@ -66,8 +66,13 @@ export function createBackgroundAudioController({
   async function startAutoplay() {
     try {
       setupWebAudio();
-      if (audioContext?.state === "suspended") await audioContext.resume();
-      if (audio.paused) await audio.play();
+      // Invoke play() synchronously in the user-gesture task before awaiting
+      // AudioContext.resume(); otherwise mobile browsers may lose activation.
+      const playback = audio.paused ? audio.play() : Promise.resolve();
+      const contextResume = audioContext?.state === "suspended"
+        ? audioContext.resume()
+        : Promise.resolve();
+      await Promise.all([playback, contextResume]);
       sync();
       return !audio.paused;
     } catch (error) {
