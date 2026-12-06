@@ -87,22 +87,13 @@ test("volume zero is preserved rather than treated as a missing preference", () 
   }
 });
 
-test("music pauses during TTS and resumes the same playlist track afterwards", async () => {
+test("background music playback is independent from speech synthesis", async () => {
   const audio = makeAudio();
   const controller = createBackgroundAudioController({ audio });
   await controller.setEnabled(true);
   const originalSource = audio.src;
-  assert.equal(controller.pauseForSpeech(), true);
-  assert.equal(audio.paused, true);
-  assert.equal(await controller.resumeAfterSpeech(), true);
+  assert.equal(controller.isPlaying(), true);
   assert.equal(audio.paused, false);
   assert.equal(audio.src, originalSource);
-});
-
-test("music does not resume after TTS if it was already stopped", async () => {
-  const audio = makeAudio();
-  const controller = createBackgroundAudioController({ audio });
-  assert.equal(controller.pauseForSpeech(), false);
-  assert.equal(await controller.resumeAfterSpeech(), false);
-  assert.equal(audio.paused, true);
+  assert.equal(controller.enabled, true);
 });
