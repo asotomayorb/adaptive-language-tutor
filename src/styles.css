@@ -1727,3 +1727,72 @@ body[data-color-theme="verde"] #screen-theory>.screen-heading{
 .audio-setting-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 0 0;cursor:pointer}
 .audio-setting-row>strong{font-size:14px;font-weight:650}
 .audio-setting-row small{display:none!important}
+
+
+/* Stable icon boxes prevent Safari's intrinsic SVG sizing from shifting nav items. */
+.bottom-nav {
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  align-items:center;
+  justify-items:stretch;
+}
+.bottom-nav .nav-item {
+  display:grid;
+  grid-template-rows:32px;
+  place-items:center;
+  align-content:center;
+  min-width:0;
+  min-height:54px;
+  padding:0;
+  line-height:1;
+  -webkit-appearance:none;
+  appearance:none;
+}
+.bottom-nav .nav-icon {
+  display:grid;
+  place-items:center;
+  width:32px;
+  height:32px;
+  min-width:32px;
+  min-height:32px;
+  margin:0;
+  font-size:25px;
+  line-height:1;
+  flex:0 0 32px;
+}
+.bottom-nav .nav-icon svg {
+  display:block;
+  width:26px;
+  height:26px;
+  max-width:26px;
+  max-height:26px;
+  overflow:visible;
+  flex:none;
+}
+.bottom-nav .nav-item.active .nav-icon {
+  font-size:25px;
+  transform:none;
+}
+.bottom-nav .nav-language {
+  display:grid;
+  place-items:center;
+  justify-self:center;
+  align-self:center;
+  flex:none;
+}
+.bottom-nav .language-globe {
+  display:grid;
+  place-items:center;
+  width:34px;
+  height:34px;
+  line-height:1;
+}
+.bottom-nav .selected-language-flag {
+  display:grid;
+  place-items:center;
+  line-height:1;
+}
+@media(max-width:380px) {
+  .bottom-nav { padding-left:max(5px,env(safe-area-inset-left)); padding-right:max(5px,env(safe-area-inset-right)); }
+  .bottom-nav .nav-icon { width:30px; height:30px; min-width:30px; min-height:30px; }
+  .bottom-nav .nav-icon svg { width:24px; height:24px; max-width:24px; max-height:24px; }
+}
