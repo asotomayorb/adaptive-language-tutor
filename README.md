@@ -386,3 +386,12 @@ Un checkpoint es un punto de respaldo concreto, no una rama de trabajo. El check
 - Archivos modificados: `.github/workflows/import-drive-audio.yml`, `audio/air-on-the-g-string.mp3`, `src/core/background-audio.js`, `tests/core/background-audio.test.js`, `src/app.js`, `index.html`, `src/styles.css`, `tests/browser/e2e.js`, `README.md`.
 - Render: no se requieren nuevas variables de entorno, dependencias ni cambios en comandos build/start.
 - Estado: **[PENDIENTE: prueba humana del sonido y de los controles en móvil/escritorio antes de considerar cerrada la integración]**.
+
+## 06-12-2026 — Selector unificado de audio y volumen general
+- Solicitud: corregir la experiencia de música de fondo y reunir los controles de audio en un único selector desplegable con volumen general, música de fondo y lectura en voz alta.
+- Implementación: se sustituyeron los botones separados de TTS y música por un icono SVG de ajustes de audio en la cabecera principal, detalle de Teoría y sesión. El panel contiene «Volumen general» (0–100 %), «Música de fondo» y «Lectura en voz alta». El volumen se aplica a la pista y a cada locución TTS; se conserva en el dispositivo. Música inicia desactivada y su interruptor no modifica el estado de TTS. Se retiró un listener legado de Teoría que habría provocado un error al iniciar el módulo.
+- Audio: se conserva `audio/air-on-the-g-string.mp3` en bucle; los errores de `play()` mantienen el control sincronizado y permiten detectar bloqueos del navegador.
+- Pruebas añadidas/actualizadas: Browser E2E cubre apertura del selector, estado inicial, independencia música/TTS, pausa/reanudación, volumen y activación/desactivación de lectura. El E2E no se ha ejecutado en esta operación; tampoco se ha comprobado la salida física de audio en Android.
+- Archivos modificados: `index.html`, `src/app.js`, `src/styles.css`, `src/core/background-audio.js`, `src/core/speech.js`, `tests/browser/e2e.js`, `PRODUCT_SPEC.md`, `HUMAN_TEST_PLAN.md` y `README.md`.
+- Render: auto-deploy desde `feature/mobile-bottom-navigation`; no se requieren cambios de variables de entorno, dependencias ni comandos build/start (`npm install` / `npm start`).
+- Estado: **[PENDIENTE: confirmar deploy LIVE del HEAD documental, ejecutar `npm run check`, `npm test` y Browser E2E, y realizar prueba humana de reproducción/volumen en Android]**.
