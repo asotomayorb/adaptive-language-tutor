@@ -1,6 +1,6 @@
 const VOLUME_KEY = "adaptive-language-tutor.audio.volume.v2";
 const MUSIC_ENABLED_KEY = "adaptive-language-tutor.audio.music.enabled";
-const DEFAULT_VOLUME = 0.25;
+const DEFAULT_VOLUME = 0.08;
 
 function readStored(key, fallback) {
   try {
@@ -30,7 +30,7 @@ export function createBackgroundAudioController({ audio, tracks = [], loopPlayli
   audio.muted = false;
   let volume = readSavedVolume();
   let enabled = readStored(MUSIC_ENABLED_KEY, "true") !== "false";
-  let lastError = null;
+  let lastError = null;\n  let resumeAfterSpeech = false;
 
   function currentTrack() { return playlist[currentTrackIndex] || null; }
   function sync(extra = {}) {
