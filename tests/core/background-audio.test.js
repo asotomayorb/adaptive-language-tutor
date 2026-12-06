@@ -97,3 +97,24 @@ test("background music playback is independent from speech synthesis", async () 
   assert.equal(audio.src, originalSource);
   assert.equal(controller.enabled, true);
 });
+
+
+test("music recovers when iOS Safari interrupts its media element during TTS", async () => {
+  const audio = makeAudio();
+  const controller = createBackgroundAudioController({ audio });
+  await controller.setEnabled(true);
+  audio.pause();
+  await new Promise(resolve => setTimeout(resolve, 240));
+  assert.equal(controller.enabled, true);
+  assert.equal(controller.isPlaying(), true);
+});
+
+test("background suspension prevents interruption recovery while the page is hidden", async () => {
+  const audio = makeAudio();
+  const controller = createBackgroundAudioController({ audio });
+  await controller.setEnabled(true);
+  controller.suspend();
+  await new Promise(resolve => setTimeout(resolve, 240));
+  assert.equal(controller.isPlaying(), false);
+  assert.equal(controller.enabled, true);
+});
