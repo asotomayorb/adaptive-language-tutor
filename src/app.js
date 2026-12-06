@@ -26,7 +26,11 @@ const languageDefinitions = {
   "Italiano": { id:"it-IT", label:"Italiano", locale:"it-IT", flag:"🇮🇹" }
 };
 const catalogs = Object.fromEntries(Object.entries(languageDefinitions).map(([name,definition]) => [name, definition.catalog || { id:definition.id, label:definition.label, locale:definition.locale, exercises:[] }]));
-const speech = createSpeechController({\n  onStatus: updateAudioStatus,\n  onPlaybackStart: () => backgroundAudio.pauseForSpeech(),\n  onPlaybackEnd: () => { void backgroundAudio.resumeAfterSpeech(); }\n});
+const speech = createSpeechController({
+  onStatus: updateAudioStatus,
+  onPlaybackStart: () => backgroundAudio.pauseForSpeech(),
+  onPlaybackEnd: () => { void backgroundAudio.resumeAfterSpeech(); }
+});
 function updateAudioStatus(status) {
   if (speechEnabledControl) speechEnabledControl.checked = status.enabled;
   document.querySelectorAll(".audio-settings-trigger").forEach(toggle => {
