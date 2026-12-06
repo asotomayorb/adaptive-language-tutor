@@ -376,3 +376,13 @@ Un checkpoint es un punto de respaldo concreto, no una rama de trabajo. El check
 - Los controles actuales de audio siguen siendo exclusivamente TTS; no se implementó el reproductor ambiental ni se alteró el TTS. La implementación y pruebas del icono independiente quedan pendientes hasta confirmar el archivo.
 - Archivos modificados: `.github/workflows/import-drive-audio.yml`, `README.md`.
 - Estado: **[PENDIENTE: completar y verificar la descarga desde Drive; después implementar y probar el control independiente de música]**.
+
+
+## 05-12-2026 — Importación confirmada e integración del control de música
+- La GitHub Action `Import background audio from Drive` terminó con `success` (run #2). Se verificó que `audio/air-on-the-g-string.mp3` existe en esta rama y que su contenido comienza con cabecera ID3. El enlace manual de ejecución no era necesario: la actualización del README disparó la importación automáticamente.
+- Se implementó un control de música ambiental separado de los controles TTS. Empieza apagado, activa/reanuda la pista al pulsarlo, la pausa/silencia al volver a pulsarlo y mantiene sincronizados los iconos del encabezado principal y de la sesión. El volumen inicial está fijado al 25%; la pista se reproduce en bucle.
+- Se añadieron pruebas unitarias del controlador y una prueba E2E de navegador que simula play/pause y comprueba que el estado TTS permanece activo al silenciar la música. No se ha validado todavía la salida de audio física en un dispositivo móvil/escritorio real.
+- Validación GitHub Actions: `npm run check` y `npm test` completados con `success`; `npm run test:e2e` completado con `success` (run #2071).
+- Archivos modificados: `.github/workflows/import-drive-audio.yml`, `audio/air-on-the-g-string.mp3`, `src/core/background-audio.js`, `tests/core/background-audio.test.js`, `src/app.js`, `index.html`, `src/styles.css`, `tests/browser/e2e.js`, `README.md`.
+- Render: no se requieren nuevas variables de entorno, dependencias ni cambios en comandos build/start.
+- Estado: **[PENDIENTE: prueba humana del sonido y de los controles en móvil/escritorio antes de considerar cerrada la integración]**.
