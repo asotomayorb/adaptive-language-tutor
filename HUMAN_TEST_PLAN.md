@@ -509,7 +509,7 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 ## Audio en iPhone y Android
 
 1. Iniciar la playlist y confirmar que la música queda claramente por debajo de la voz TTS.
-2. Tocar una palabra o frase italiana: la música debe pausarse mientras habla la voz y reanudarse al terminar, sin reiniciar la pista.
-3. Reproducir una secuencia TTS de varias frases: la música debe permanecer pausada entre frases y volver solo al finalizar la secuencia completa.
-4. Repetir en Safari de iPhone y Chrome de Android; comprobar también que apagar Música durante una locución evita que vuelva a iniciarse al terminar el TTS.
+2. Tocar una palabra o frase italiana: la música debe seguir sonando de forma continua mientras habla la voz, sin pausa ni reinicio.
+3. Reproducir una secuencia TTS de varias frases: la música debe continuar también entre frases, sin cortes ni cambios de pista.
+4. Repetir en Safari de iPhone y Chrome de Android; comprobar que activar/desactivar Lectura no modifica el estado de Música.
 5. Cambiar el volumen de música y recargar: debe persistir sin modificar el volumen TTS.
