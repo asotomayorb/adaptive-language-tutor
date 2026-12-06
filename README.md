@@ -367,3 +367,12 @@ Un checkpoint es un punto de respaldo concreto, no una rama de trabajo. El check
 - Bloqueo de integración: la conexión GitHub disponible permite crear/actualizar archivos de texto y blobs de texto/base64, pero no ofrece transferencia directa del archivo binario adjunto desde el almacenamiento de esta conversación. No se ha creado un MP3 falso ni un puntero que aparente contener el audio. Para completar la subida sin adjuntarlo de nuevo al chat, hace falta una URL de descarga directa accesible (por ejemplo, enlace compartido de Drive) o una carga web directa a GitHub.
 - Archivos funcionales modificados: ninguno. No se implementó ni probó todavía el control de música; la revisión confirma que los iconos actuales son de TTS.
 - Estado: **[PENDIENTE: transferir el MP3 binario al repositorio y después implementar/probar el botón independiente de música (silenciar/reanudar), sin alterar TTS]**.
+
+
+## 05-12-2026 — Enlace de Drive recibido para transferencia del MP3
+- El usuario compartió un enlace de Google Drive para el MP3. No hay una conexión/acción de Google Drive disponible en este entorno para leer el archivo directamente.
+- Se añadió `.github/workflows/import-drive-audio.yml`, que intenta descargar el archivo por su ID compartido, valida que el contenido sea MP3 y solo entonces lo incorpora como `audio/air-on-the-g-string.mp3`. El flujo se activa con esta actualización del README y no se vuelve a activar por el commit del audio.
+- La transferencia aún no está confirmada: depende de que el archivo de Drive permita descarga pública. Si Google devuelve una página de acceso o confirmación no manejable, el flujo falla sin guardar contenido inválido.
+- Los controles actuales de audio siguen siendo exclusivamente TTS; no se implementó el reproductor ambiental ni se alteró el TTS. La implementación y pruebas del icono independiente quedan pendientes hasta confirmar el archivo.
+- Archivos modificados: `.github/workflows/import-drive-audio.yml`, `README.md`.
+- Estado: **[PENDIENTE: completar y verificar la descarga desde Drive; después implementar y probar el control independiente de música]**.
