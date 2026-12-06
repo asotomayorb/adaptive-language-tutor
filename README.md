@@ -147,8 +147,7 @@ Requiere Node.js 20.6 o superior.
 npm ci
 npm start
 npm run check
-npm test
-npm run test:e2e
+npm testnpm run test:e2e
 ```
 
 La aplicación queda disponible en `http://localhost:3000`; desarrollo: `npm run dev`.
@@ -296,8 +295,7 @@ Un checkpoint es un punto de respaldo concreto, no una rama de trabajo. El check
 
 ## 04-12-2026 — Retiro de Azul y jerarquía de tablas Verde
 - Checkpoint fijado por autorización del usuario: `checkpoint/palettes-three-retained-2026-12-04` → `4be3ad257d83010fb7066c8b1f0142d9605a1c45`.
-- Solicitud: retirar Azul; en Verde igualar el fondo del título de nivel con el fondo de pantalla; aplicar jerarquía cromática a tablas, especialmente presente y futuro.
-- Implementación: selector con Por defecto y Verde; preferencias antiguas `azul`, `default` y naranjas migran a Por defecto. Encabezado de nivel Verde `#EAF3F0` con texto `#245F59`. Tablas Verde: encabezados `#DCECE7`/texto `#245F59`, acento de ejemplos `#39877A`, filas alternas `#EAF3F0`/blanco y celdas de terminaciones de presente/futuro `#DCECE7`.
+- Solicitud: retirar Azul; en Verde igualar el fondo del título de nivel con el fondo de pantalla; aplicar jerarquía cromática a tablas, especialmente presente y futuro.- Implementación: selector con Por defecto y Verde; preferencias antiguas `azul`, `default` y naranjas migran a Por defecto. Encabezado de nivel Verde `#EAF3F0` con texto `#245F59`. Tablas Verde: encabezados `#DCECE7`/texto `#245F59`, acento de ejemplos `#39877A`, filas alternas `#EAF3F0`/blanco y celdas de terminaciones de presente/futuro `#DCECE7`.
 - Archivos modificados: `index.html`, `src/app.js`, `src/styles.css`, `src/theory-polish.css`, `tests/browser/e2e.js`, `PRODUCT_SPEC.md`, `PROJECT_STATUS.md`, `HUMAN_TEST_PLAN.md` y `README.md`.
 - Tests: `npm run check` y `npm test` aprobados [47402237139](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47402237139); Browser E2E aprobado [47402237566](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47402237566), ambos para el código `c99d60258eb66a692a5e0715615391c51efe92da`.
 - Render Preview LIVE: deploy `dep-dc9gninb9u1s738i4qd0`, commit `c99d60258eb66a692a5e0715615391c51efe92da`. Sin cambios de variables de entorno, dependencias ni comandos build/start.
@@ -426,8 +424,7 @@ Un checkpoint es un punto de respaldo concreto, no una rama de trabajo. El check
 - Corrección: se habilitó la publicación segura de archivos MP3 bajo `/audio/*`, con MIME `audio/mpeg`, soporte de solicitudes HTTP Range (206/416) y cabeceras `Accept-Ranges` / `Content-Range`, necesarias para la reproducción multimedia. Se mantiene la lógica independiente de Música y Lectura y el volumen nativo.
 - Prueba añadida en `tests/api.test.js`: comprueba la entrega del MP3 real, su tipo MIME, longitud y respuestas de rangos válidos e inválidos.
 - Archivos modificados: `server/index.js`, `tests/api.test.js` y este `README.md`.
-- Render Preview: el código con la corrección de servidor está LIVE en el deploy `dep-dcabvb376o4s73aj7g80` (commit `f9e3cb455565126e31519c7ccaab143309190a65`). Hay un redeploy posterior solo de pruebas/documentación en curso. Sin cambios de variables de entorno, dependencias ni comandos build/start.
-- Estado: **[PENDIENTE: confirmar ejecución de Tests/Browser E2E y realizar prueba auditiva real en Android; la corrección HTTP elimina el 404 del MP3, pero no acredita por sí sola la salida audible del dispositivo]**.
+- Render Preview: el código con la corrección de servidor está LIVE en el deploy `dep-dcabvb376o4s73aj7g80` (commit `f9e3cb455565126e31519c7ccaab143309190a65`). Hay un redeploy posterior solo de pruebas/documentación en curso. Sin cambios de variables de entorno, dependencias ni comandos build/start.- Estado: **[PENDIENTE: confirmar ejecución de Tests/Browser E2E y realizar prueba auditiva real en Android; la corrección HTTP elimina el 404 del MP3, pero no acredita por sí sola la salida audible del dispositivo]**.
 
 ## 06-12-2026 — Reintento de música al primer gesto y propuesta por idioma
 
@@ -520,3 +517,11 @@ Un checkpoint es un punto de respaldo concreto, no una rama de trabajo. El check
 - Fuentes revisadas: IMSLP https://imslp.org/wiki/Chamber_Concerto_in_D_major,_RV_93_(Vivaldi,_Antonio); Wikimedia Commons https://commons.wikimedia.org/wiki/Category:Audio_files_of_music_by_Antonio_Vivaldi; Apple Music Classical https://classical.music.apple.com/us/recording/antonio-vivaldi-1678-pp48-1872842112; Qobuz https://www.qobuz.com/us-en/album/beyond-vivaldi-lute-concertos-evangelina-mascardi-estrovagante-and-riccardo-doni/jkv8qymd4sr3n; Presto Music https://www.prestomusic.com/classical/products/7958463--vivaldi-concertos-and-trios-for-lute-and-strings.
 - Archivos funcionales modificados: ninguno. No descargar ni integrar pistas comerciales; no sustituir RV 93 por otra obra.
 - Estado: **[PENDIENTE: encontrar una grabación acústica de RV 93, movimientos II y III, con descarga directa y licencia CC0/CC BY u otra autorización expresa que permita incorporar y redistribuir los archivos en Lang]**.
+
+## 06-12-2026 — Nueva verificación de candidatos acústicos para RV 93
+- Alcance: exclusivamente RV 93, movimientos II. Largo y III. Allegro; interpretación acústica real de cuerdas, descarga y licencia que permita incorporar y redistribuir ambos archivos en Lang. Se mantienen excluidos otros repertorios, MIDI/sintetizadores y fonogramas comerciales sin autorización.
+- Resultado: no se encontró un candidato que cumpla simultáneamente los requisitos. La ficha actualizada de IMSLP continúa identificando el único Largo abierto de Paul De Bra como interpretación de cuatro acordeones (CC BY 4.0), y las opciones de cuerdas de Darrell Jacobi y Finale como sintetizadas/MIDI (CC BY 3.0 y CC BY-SA 4.0 respectivamente). No ofrece un III. Allegro acústico con licencia compatible. Fuente: https://imslp.org/wiki/Concerto_for_Lute_in_D_Major%2C_RV_93_%28Vivaldi%2C_Antonio%29.
+- Se descartó también la nueva pista de Doseedo para II. Largo: aunque la ficha describe violín, cello y contrabajo y atribuye al render derechos de uso, identifica expresamente una «AI orchestra» que genera la interpretación desde la partitura; no es una grabación acústica de músicos. Fuente: https://doseedo.com/explore/vivaldi-rv-93-lute-concerto-in-d-major-2-largo.
+- No se descargó ni integró ningún archivo. No se modificó código funcional ni se cambió la selección musical de Lang.
+- Archivos modificados: únicamente `README.md`.
+- Estado: **[PENDIENTE: localizar una grabación acústica de RV 93, movimientos II y III, con descarga y licencia abierta/autorización expresa; no sustituir por otra obra ni integrar candidatos que no cumplan]**.
