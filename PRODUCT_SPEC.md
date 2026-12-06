@@ -51,7 +51,9 @@ Reglas:
 - En Teoría, la lectura automática está desactivada. El usuario activa la pronunciación manual del fragmento italiano.
 - Todo texto italiano visible en Teoría se pronuncia tocándolo directamente; no se muestran botones Play, iconos de altavoz ni controles alternativos, tampoco en frases largas. Cada palabra o variante separada por «/», guion u otro separador es un objetivo táctil independiente y usa `it-IT`. El texto español nunca es objetivo de pronunciación italiana.
 - No reproducir traducciones españolas como si fueran italiano ni sustituir la voz objetivo por una voz española.
-- Al retroceder o cambiar de sección, detener audio y cancelar reproducciones pendientes.
+- Al retroceder o cambiar de sección, detener TTS y cancelar locuciones pendientes.
+- La música ambiental solo puede reproducirse mientras la aplicación está en primer plano. Al recibir `visibilitychange` con `document.hidden === true` o el evento `pagehide`, pausar inmediatamente la pista; nunca mantener audio en segundo plano. Al volver al primer plano, reanudar solo si Música sigue habilitada.
+- La selección musical futura puede organizarse por idioma objetivo. Para italiano se priorizan piezas instrumentales italianas, tranquilas y sin voz: Vivaldi (Largo del Concierto para laúd RV 93; Largo de Invierno de Las cuatro estaciones), Boccherini (Minuetto del Quinteto Op. 11 n.º 5), Corelli (Pastorale del Concerto Grosso Op. 6 n.º 8) y una Tarantella napolitana para momentos más animados. Composición de dominio público no implica que cualquier grabación lo sea; verificar por separado la licencia del máster/interpretación.
 - En los módulos futuros de Ruta y Entrenamiento, las consignas auxiliares usan `es-CL` y el contenido objetivo usa `it-IT`.
 - Si no hay una voz compatible, no asignar la voz de otro idioma. En Android/Chrome, gestionar la carga de voces y validar el sonido real en dispositivo; una llamada TTS sin error no demuestra que se haya oído.
 
