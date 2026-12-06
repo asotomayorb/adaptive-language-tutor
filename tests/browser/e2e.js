@@ -142,6 +142,14 @@ try {
   });
 
   await page.goto(baseUrl, { waitUntil: "networkidle" });
+  const backgroundMusic = page.locator("#background-music");
+  assert.ok((await backgroundMusic.getAttribute("src")) === null, "the playlist controller should own the active audio source");
+  assert.equal(await backgroundMusic.evaluate(audio => audio.loop), false, "playlist looping must advance complete tracks rather than repeat only one track");
+  assert.ok(await backgroundMusic.evaluate(audio => audio.src.endsWith("/audio/haydn-op-3-no-5-ii-andante-cantabile.mp3")), "Haydn must be the first background track");
+  await backgroundMusic.evaluate(audio => audio.dispatchEvent(new Event("ended")));
+  assert.ok(await backgroundMusic.evaluate(audio => audio.src.endsWith("/audio/air-on-the-g-string.mp3")), "Bach must follow Haydn");
+  await backgroundMusic.evaluate(audio => audio.dispatchEvent(new Event("ended")));
+  assert.ok(await backgroundMusic.evaluate(audio => audio.src.endsWith("/audio/haydn-op-3-no-5-ii-andante-cantabile.mp3")), "the playlist must loop back to Haydn after Bach");
   const audioTrigger = page.locator("#audio-settings-toggle");
   assert.equal(await audioTrigger.isVisible(), true, "the global header should expose one unified audio selector");
   await audioTrigger.click();
