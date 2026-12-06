@@ -413,3 +413,12 @@ Un checkpoint es un punto de respaldo concreto, no una rama de trabajo. El check
 - Archivos: `src/core/background-audio.js`, `src/core/speech.js`, `src/app.js`, `index.html`, `tests/core/background-audio.test.js`, `tests/speech.test.js`, `tests/core/speech.test.js`, `PRODUCT_SPEC.md`, `HUMAN_TEST_PLAN.md` y `README.md`.
 - Render Preview: despliegue del código `38a0598af0fd7435502f19a3c6ff547dd2cf94e8` en curso al registrar esta nota. Sin cambios de variables de entorno, dependencias ni comandos build/start.
 - Estado: **[PENDIENTE: confirmar Browser E2E y Render LIVE; después probar sonido real y el selector en Android]**.
+
+
+## 06-12-2026 — Corrección de reproducción de música ambiental
+- Solicitud: la música de fondo seguía sin reproducirse.
+- Diagnóstico y corrección: se eliminó la ruta Web Audio (AudioContext/GainNode), que podía dejar el elemento multimedia conectado a un contexto suspendido y producir silencio en móviles. La pista ahora usa directamente el elemento HTML audio y su volumen nativo 0–100 %. Se conserva el estado ON/OFF solicitado, se carga explícitamente el recurso MP3 y se reintenta la reproducción en cada gesto del usuario mientras siga habilitada y pausada. El interruptor ON ejecuta play() directamente desde su evento de cambio.
+- Pruebas actualizadas: control de volumen nativo y prueba E2E que primero intenta autoplay y después fuerza la activación mediante interacción directa con el selector.
+- Archivos: src/core/background-audio.js, src/app.js, tests/core/background-audio.test.js, tests/browser/e2e.js y README.md.
+- Render: despliegue automático desde feature/mobile-bottom-navigation; sin cambios de variables de entorno, dependencias ni comandos build/start.
+- Estado: **[PENDIENTE: confirmar GitHub Actions y Render LIVE; validar reproducción audible real en Android]**.
