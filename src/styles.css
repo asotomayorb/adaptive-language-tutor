@@ -1688,3 +1688,9 @@ body[data-color-theme="verde"] #screen-theory #theory-level-heading *{
 body[data-color-theme="verde"] #screen-theory>.screen-heading{
   background:#EAF3F0!important;
 }
+
+
+/* Independent background-music control; TTS controls remain unchanged. */
+.music-toggle{font-size:20px;font-weight:750;color:#2f665e}
+.music-toggle.music-off{color:#718096;opacity:.82}
+.music-toggle:focus-visible{outline:3px solid #8bbdb3;outline-offset:2px}
