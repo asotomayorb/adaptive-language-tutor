@@ -605,3 +605,14 @@ Un checkpoint es un punto de respaldo concreto, no una rama de trabajo. El check
 - Alexander Borodin, Cuarteto de cuerda n.º 1 en La mayor, II. Andante con moto. Musopen String Quartet, FLAC, 8:38; grabación y composición declaradas de dominio público. Archivo FLAC de alta calidad, con transcodificación MP3 disponible en Commons. https://commons.wikimedia.org/wiki/File:Borodin_-_String_Quartet_No._1_in_A_major_-_II._Andante_con_moto_(Musopen_String_Quartet).flac
 - Archivos funcionales modificados: ninguno; no se descargó ni integró audio.
 - Estado: **[PENDIENTE: escuchar y seleccionar]**.
+
+
+## 06-12-2026 — Más alternativas clásicas acústicas para acompañamiento
+- Solicitud: continuar ampliando las opciones en Wikimedia Commons, sin repetir candidatos anteriores y manteniendo grabaciones descargables con licencia reutilizable.
+- Wolfgang Amadeus Mozart, Cuarteto para flauta n.º 1 en Re mayor, K. 285, II. Adagio. Felix Skowronek y Philadelphia Quartet; OGG, 2:29, CC BY-SA 2.0. https://commons.wikimedia.org/wiki/File:Wolfgang_Amadeus_Mozart_-_Flute_Quartet_No._1_in_D_Major_-_2._Adagio.ogg
+- Antonio Vivaldi, Concierto para oboe y orquesta en Do mayor, F. VII n.º 6, II. Andante. Advent Chamber Orchestra con Edino Biaggi (oboe); OGG, 3:23, CC BY-SA 2.0. https://commons.wikimedia.org/wiki/File:Vivaldi_-_Concerto_for_Oboe_and_Orchestra_in_C_major_F7-6_-_2._Andante.ogg
+- Johann Sebastian Bach, Concierto italiano en Fa mayor, BWV 971, II. Andante. Martha Goldstein (clave); OGG, 5:30, Open Audio License intercambiable con CC BY-SA 2.0. https://commons.wikimedia.org/wiki/File:Johann_Sebastian_Bach_-_Italian_Concerto_-_F_Major_-_Andante.ogg
+- Robert Schumann, Andante y variaciones, variaciones 6–10. Neal y Nancy O'Doan (dos pianos), Carter Enyeart y Toby Saks (cellos), Christopher Leuba (corno); OGG, 6:21, Open Audio License intercambiable con CC BY-SA 2.0. https://commons.wikimedia.org/wiki/File:Robert_Schumann_-_Andante_and_Variations_-_Variations_06-10.ogg
+- Nota de selección: Mozart y Vivaldi aportan música de cámara con melodía de flauta/oboe; Bach es clave solo y Schumann combina piano, cello y corno. Conviene escuchar a volumen bajo para decidir cuáles quedan realmente en segundo plano.
+- Archivos funcionales modificados: ninguno; no se descargó ni integró audio.
+- Estado: **[PENDIENTE: escuchar y seleccionar]**.
