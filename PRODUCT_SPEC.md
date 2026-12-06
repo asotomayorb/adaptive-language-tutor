@@ -338,5 +338,5 @@ Estos módulos permanecen temporalmente inaccesibles desde la navegación y en e
 
 - La playlist de música clásica conserva el orden Hoffstetter → Bach y repite la lista completa.
 - La música ambiental usa un volumen inicial independiente del TTS (8% frente a 90%); el control «Volumen de música» solo modifica la música.
-- La música debe continuar reproduciéndose sin pausas, reinicios ni cambios de pista al iniciar o terminar una locución TTS, tanto en frases individuales como en secuencias. El TTS no debe controlar el estado del reproductor de música.
+- En Chrome y navegadores que permiten mezcla, la música continúa durante TTS. En Safari de iOS, por la interrupción de voz observada al reanudar medios simultáneamente, la música se pausa antes de iniciar TTS y se reanuda solo cuando termina la frase o secuencia completa; conserva la pista y el ajuste Música. Nunca debe reanudarse entre segmentos de una secuencia ni mientras la página está oculta.
 - El volumen de música se guarda con una clave versionada nueva para aplicar el nivel ambiental reducido a instalaciones existentes; el volumen TTS se guarda de forma independiente.
