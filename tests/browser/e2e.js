@@ -662,6 +662,16 @@ try {
       await page.locator("#appearance-toggle-detail").click();
       await page.locator('[data-color-theme-choice="por-defecto"]').click();
       const futureExamples=body.locator("table.theory-examples-table");
+      const defaultExampleRowColors=await futureExamples.locator("tbody tr").evaluateAll(rows=>rows.map(row=>getComputedStyle(row.cells[0]).backgroundColor));
+      assert.deepEqual([...new Set(defaultExampleRowColors.filter((_,index)=>index%2===1))],["rgb(226, 236, 246)"],"default palette example alternate rows should be visibly blue against the page background");
+      assert.deepEqual([...new Set(defaultExampleRowColors.filter((_,index)=>index%2===0))],["rgb(255, 255, 255)"],"default palette example base rows should remain white");
+      await page.locator("#appearance-toggle-detail").click();
+      await page.locator('[data-color-theme-choice="verde"]').click();
+      const greenExampleRowColors=await futureExamples.locator("tbody tr").evaluateAll(rows=>rows.map(row=>getComputedStyle(row.cells[0]).backgroundColor));
+      assert.deepEqual([...new Set(greenExampleRowColors.filter((_,index)=>index%2===1))],["rgb(220, 236, 231)"],"green palette example alternate rows should be visibly green against the page background");
+      assert.deepEqual([...new Set(greenExampleRowColors.filter((_,index)=>index%2===0))],["rgb(255, 255, 255)"],"green palette example base rows should remain white");
+      await page.locator("#appearance-toggle-detail").click();
+      await page.locator('[data-color-theme-choice="por-defecto"]').click();
       assert.equal(await futureExamples.count(),1,"all future examples should use one established Italian/Spanish table");
       assert.equal(await futureExamples.locator("tbody tr").count(),9,"the future table should combine conjugation and contextual examples");
       assert.deepEqual((await futureExamples.locator("thead th").allInnerTexts()).map(value=>value.trim().toLowerCase()),["italiano","español"],"future examples should preserve the standard bilingual table headings");
