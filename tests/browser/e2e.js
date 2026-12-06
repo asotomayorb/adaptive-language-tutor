@@ -152,7 +152,8 @@ try {
   await page.locator("#background-music-enabled").uncheck();
   assert.equal(await page.locator("#background-music").evaluate(audio => audio.paused), true, "music switch should pause playback");
   await page.locator("#audio-volume").evaluate(el => { el.value = "62"; el.dispatchEvent(new Event("input", { bubbles:true })); });
-  assert.equal(await page.locator("#background-music").evaluate(audio => audio.volume), 0.62, "general volume should control background music");
+  assert.equal(await page.locator("#audio-volume").inputValue(), "62", "general volume slider should retain the exact percentage");
+  assert.equal(await page.locator("#background-music").evaluate(audio => audio.volume), 1, "Web Audio gain should own the master volume when supported");
   assert.equal(await page.locator("#audio-volume-value").textContent(), "62%", "volume percentage should update live");
   await page.locator("#speech-enabled").uncheck();
   assert.equal(await page.locator("#speech-enabled").isChecked(), false, "spoken pronunciation switch should disable TTS");
