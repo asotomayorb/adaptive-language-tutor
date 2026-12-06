@@ -510,3 +510,10 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 - Archivos de código: `src/styles.css`, `src/theory-polish.css`, `index.html`, `tests/browser/e2e.js`. Documentación: `PRODUCT_SPEC.md`, `HUMAN_TEST_PLAN.md`, este archivo y `README.md`.
 - Validación para el commit de código `dd3bcf14176d849718ff9d1b15f17deffb3870c6`: `npm run check` + `npm test` aprobados [47578563892]; Browser E2E aprobado [47578563864]. Render Preview LIVE, deploy `dep-dca97he7bikc739kgi7g`.
 - Estado: [COMPLETADO: ajustes de color implementados, Tests/Browser E2E aprobados y Render LIVE; revisión visual humana Android pendiente].
+
+
+## 06-12-2026 — Playlist clásica de fondo
+- Se incorpora una playlist secuencial en loop: Hoffstetter, Op. 3 n.º 5, II. Andante cantabile → Bach, Air on the G String → repetición desde Hoffstetter.
+- La reproducción se gestiona con el evento `ended` del elemento de audio; el loop nativo se desactiva para repetir la lista completa.
+- El archivo MP3 de Hoffstetter se descarga desde la transcodificación de Wikimedia Commons CC0 1.0 mediante GitHub Actions. El workflow también conserva la importación actual de Bach desde Drive.
+- Estado: [PENDIENTE: confirmar importación del MP3, CI, Browser E2E, deploy Render y prueba auditiva humana Android].
