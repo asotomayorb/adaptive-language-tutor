@@ -564,3 +564,15 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 - Validación: CI, Browser E2E y Render LIVE pendientes. La prueba física de audio y layout en Safari iPhone sigue siendo obligatoria; no se puede confirmar sin dispositivo.
 - Sin cambios de variables de entorno, dependencias ni comandos build/start.
 - Estado: **[PENDIENTE: CI/E2E, Render LIVE y prueba real de Safari iPhone para confirmar mezcla de audio y calidad TTS]**.
+
+
+## 06-12-2026 — Pronunciación TTS completa en Safari iOS
+- Incidencia reportada: la música se reanudaba al pronunciar TTS y cortaba la locución.
+- Causa abordada: la recuperación automática del elemento de música competía con Web Speech en Safari; además, el estado de una secuencia TTS se marcaba como terminado entre segmentos, permitiendo una reanudación prematura.
+- Corrección: en Safari iOS, pausar la música antes de invocar Web Speech y reanudarla solo al terminar la frase o la secuencia completa. La recuperación de interrupciones queda bloqueada durante TTS; se conserva pista, volumen y preferencia Música. Chrome mantiene la reproducción simultánea.
+- Se corrige el ciclo de estado TTS de secuencias para mantener speaking=true entre todos sus segmentos y emitir speaking=false una sola vez al finalizar. Callbacks obsoletos no deben reactivar música.
+- Pruebas: cobertura de secuencia TTS continua, pausa de música durante TTS, reanudación posterior y prevención de reanudación cuando la página está oculta.
+- Archivos: src/core/background-audio.js, src/core/speech.js, src/app.js, tests/core/background-audio.test.js, tests/core/speech.test.js, PRODUCT_SPEC.md, HUMAN_TEST_PLAN.md, PROJECT_STATUS.md y README.md.
+- Validación automatizada, Browser E2E, Render LIVE y prueba física Safari pendientes.
+- Sin cambios de variables de entorno, dependencias ni comandos build/start.
+- Estado: **[PENDIENTE: CI/E2E, Render LIVE y confirmar pronunciación completa en Safari de iPhone]**.
