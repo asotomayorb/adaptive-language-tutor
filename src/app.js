@@ -74,11 +74,21 @@ document.addEventListener("pointerdown", unlockBackgroundAudio, { capture:true, 
 // interaction (including the welcome/start action), before navigation runs.
 document.addEventListener("click", unlockBackgroundAudio, { capture:true });
 document.addEventListener("keydown", unlockBackgroundAudio, { capture:true });
+function stopBackgroundAudio() {
+  // Never keep ambient music running while the app is hidden or being closed.
+  const audio = $("background-music");
+  if (audio && !audio.paused) audio.pause();
+}
 document.addEventListener("visibilitychange", () => {
-  if (!document.hidden && !backgroundAudio.isPlaying()) {
+  if (document.hidden) {
+    stopBackgroundAudio();
+    return;
+  }
+  if (backgroundAudio.enabled && !backgroundAudio.isPlaying()) {
     void backgroundAudio.startAutoplay();
   }
 });
+window.addEventListener("pagehide", stopBackgroundAudio);
 $("audio-settings-close")?.addEventListener("click", () => audioSettings?.close());
 musicEnabledControl?.addEventListener("change", () => {
   void backgroundAudio.setEnabled(musicEnabledControl.checked).then(enabled => {
