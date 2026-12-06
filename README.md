@@ -660,3 +660,16 @@ Un checkpoint es un punto de respaldo concreto, no una rama de trabajo. El check
 - Validación: CI y Browser E2E pendientes; Render Preview pendiente de sincronización; revisión visual humana de ambas paletas en Android pendiente.
 - Sin cambios de variables de entorno, dependencias ni comandos build/start.
 - Estado: **[PENDIENTE: CI/E2E, Render LIVE y revisión visual humana]**.
+
+
+## 06-12-2026 — Correcciones de Safari: audio continuo, pronunciación y barra inferior
+- Checkpoint fijado por autorización antes de los cambios: `checkpoint/safari-audio-tts-nav-2026-12-06`.
+- Solicitud: corregir en Safari la detención de música durante TTS, la voz italiana demasiado rápida/robótica y la distribución de SVG en la barra inferior.
+- Implementación: se configura `navigator.audioSession.type = "playback"` cuando el navegador expone AudioSession; se agregan reintentos limitados para recuperar la música si Safari pausa el elemento mientras la página sigue visible y Música continúa ON. La suspensión por cambio de pestaña/cierre cancela esos reintentos. Safari iOS usa velocidad TTS 0.84 y tono neutro; Chrome conserva velocidad 1. Se priorizan voces italianas mejoradas cuando el sistema las ofrece. Los iconos de navegación usan cajas de 32 px y SVG explícitos de 26 px.
+- Pruebas añadidas: configuración de AudioSession, recuperación de interrupciones y suspensión, velocidad diferenciada Safari/Chrome, selección de voz mejorada y geometría de barra inferior.
+- Archivos modificados: `src/core/audio-session.js`, `src/core/background-audio.js`, `src/core/speech.js`, `src/app.js`, `src/styles.css`, `tests/core/audio-session.test.js`, `tests/core/background-audio.test.js`, `tests/core/speech.test.js`, `tests/browser/e2e.js`, `PRODUCT_SPEC.md`, `HUMAN_TEST_PLAN.md`, `PROJECT_STATUS.md` y `README.md`.
+- Tests y `npm run check`: aprobados en [47672019156](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47672019156). Browser E2E [47672019234](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47672019234) aún en ejecución al registrar esta entrada.
+- Render Preview: auto-deploy de la rama funcional; los commits de código/documentación están en cola/actualización. Confirmar deploy LIVE del HEAD final antes de considerar la iteración cerrada.
+- Sin cambios de variables de entorno, dependencias ni comandos build/start.
+- Prueba real de Safari en iPhone pendiente: confirmar mezcla continua de música y TTS, inteligibilidad/naturalidad de la voz y distribución visual de iconos.
+- Estado: **[PENDIENTE: Browser E2E, Render LIVE y prueba humana en Safari iPhone]**.
