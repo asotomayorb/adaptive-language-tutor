@@ -520,3 +520,13 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 - `npm run check` y `npm test` aprobados. La primera Browser E2E detectó una interferencia del diálogo modal en el test; se ajustó la interacción y la reejecución quedó en curso.
 - Render Preview LIVE con la playlist y ambos MP3 en deploy `dep-dcaeksthsj3c738c25mg`.
 - Estado: [PENDIENTE: confirmar Browser E2E y realizar prueba auditiva humana en Android].
+
+## 06-12-2026 — Volumen ambiental y compatibilidad TTS en iOS
+
+- Checkpoint fijado por autorización antes de esta iteración: `checkpoint/classical-playlist-2026-12-06`, creado desde la rama funcional con la playlist clásica incorporada.
+- Solicitud: reducir el volumen de la música respecto de la lectura TTS y corregir el corte de música al usar TTS en iPhone.
+- Implementación: música ambiental predeterminada al 8%; TTS independiente al 90%. El control pasa a llamarse «Volumen de música» y solo ajusta la pista ambiental.
+- Compatibilidad: el controlador TTS pausa la música antes de sintetizar voz y solicita reanudar la misma pista al finalizar una locución o secuencia completa. Si la música ya estaba detenida, no la inicia.
+- Persistencia: claves independientes y versionadas para que el volumen ambiental reducido se aplique también a usuarios existentes.
+- Archivos de implementación: `src/core/background-audio.js`, `src/core/speech.js`, `src/app.js`, `index.html`; pruebas: `tests/core/background-audio.test.js`, `tests/core/speech.test.js`; documentación: `PRODUCT_SPEC.md`, `HUMAN_TEST_PLAN.md`, `PROJECT_STATUS.md` y `README.md`.
+- Validación automatizada y Render pendientes; prueba física en Safari de iPhone pendiente.
