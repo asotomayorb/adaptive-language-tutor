@@ -22,10 +22,13 @@ export function createSpeechController({
     try { return findVoiceForLocale(synthesis?.getVoices?.() || [], locale); } catch { return null; }
   };
   let enabled = true;
-  let volume = 1;
+  let volume = 0.25;
   try {
-    const storedVolume = Number(storage?.getItem("adaptive-language-tutor.audio.volume"));
-    if (Number.isFinite(storedVolume)) volume = Math.max(0, Math.min(1, storedVolume));
+    const storedVolume = storage?.getItem("adaptive-language-tutor.audio.volume");
+    if (storedVolume !== null && storedVolume !== undefined && storedVolume !== "") {
+      const parsedVolume = Number(storedVolume);
+      if (Number.isFinite(parsedVolume)) volume = Math.max(0, Math.min(1, parsedVolume));
+    }
   } catch {}
   let pendingRequest = null;
   let listeningForVoices = false;
@@ -178,7 +181,8 @@ export function createSpeechController({
     get enabled() { return enabled; },
     setEnabled,
     setVolume(value) {
-      volume = Math.max(0, Math.min(1, Number(value) || 0));
+      const numeric = Number(value);
+      volume = Number.isFinite(numeric) ? Math.max(0, Math.min(1, numeric)) : 0;
       try { storage?.setItem("adaptive-language-tutor.audio.volume", String(volume)); } catch {}
       return volume;
     },
