@@ -324,3 +324,10 @@ Estos módulos permanecen temporalmente inaccesibles desde la navegación y en e
 ### Ajustes visuales Verde (05-12-2026)
 - La franja sticky del título de sección «Teoría» se colorea completa con `#EAF3F0`, incluidos los espacios alrededor del texto.
 - Encabezados de tablas: fondo medio `#A8CEC4` y texto oscuro `#174B45`, intermedio entre la superficie de unidad `#DCECE7` y el tono principal `#245F59`.
+
+
+### Playlist de música ambiental (06-12-2026)
+- La playlist de fondo reproduce en este orden: Roman Hoffstetter, Cuarteto Op. 3 n.º 5 en fa mayor, II. Andante cantabile; luego J. S. Bach, Air on the G String.
+- La playlist completa se repite en modo loop: al terminar Bach vuelve a comenzar Hoffstetter. No se repite indefinidamente una sola pista aislada.
+- El interruptor Música controla la playlist completa y el volumen general se aplica a ambas pistas.
+- La grabación de Hoffstetter se obtiene de Wikimedia Commons bajo CC0 1.0. La atribución tradicional a Haydn debe aclararse en los créditos: la obra se atribuye actualmente a Roman Hoffstetter.
