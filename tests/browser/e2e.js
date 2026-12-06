@@ -130,7 +130,14 @@ try {
     };
     Object.defineProperty(window, "speechSynthesis", { configurable: true, value: synth });
     window.SpeechSynthesisUtterance = class { constructor(text) { this.text = text; this.lang = ""; this.voice = null; } };
-    window.HTMLMediaElement.prototype.play = function() { Object.defineProperty(this, "paused", { configurable:true, value:false }); this.dispatchEvent(new Event("play")); return Promise.resolve(); };
+    window.__mediaGesture = false;
+    document.addEventListener("click", () => { window.__mediaGesture = true; }, { capture:true });
+    window.HTMLMediaElement.prototype.play = function() {
+      if (!window.__mediaGesture) return Promise.reject(Object.assign(new Error("autoplay blocked"), { name:"NotAllowedError" }));
+      Object.defineProperty(this, "paused", { configurable:true, value:false });
+      this.dispatchEvent(new Event("play"));
+      return Promise.resolve();
+    };
     window.HTMLMediaElement.prototype.pause = function() { Object.defineProperty(this, "paused", { configurable:true, value:true }); this.dispatchEvent(new Event("pause")); };
   });
 
@@ -138,6 +145,7 @@ try {
   const audioTrigger = page.locator("#audio-settings-toggle");
   assert.equal(await audioTrigger.isVisible(), true, "the global header should expose one unified audio selector");
   await audioTrigger.click();
+  assert.equal(await page.locator("#background-music").evaluate(audio => audio.paused), false, "the first click after blocked launch autoplay should unlock background music without requiring section navigation");
   const audioDialog = page.locator("#audio-settings");
   assert.equal(await audioDialog.isVisible(), true, "audio selector should expand its settings");
   assert.equal(await page.locator("#background-music-enabled").isChecked(), true, "background music should attempt to start automatically when browser policy permits");
