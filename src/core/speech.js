@@ -13,10 +13,20 @@ export function findVoiceForLocale(voices, locale) {
   if (!Array.isArray(voices) || !locale) return null;
   const wanted = String(locale).toLowerCase();
   const language = wanted.split("-")[0];
-  return voices.find(voice => String(voice.lang || "").toLowerCase() === wanted)
-    || voices.find(voice => String(voice.lang || "").toLowerCase() === language)
-    || voices.find(voice => String(voice.lang || "").toLowerCase().startsWith(language + "-"))
-    || null;
+  const exact = voices.filter(voice => String(voice.lang || "").toLowerCase() === wanted);
+  const languageMatches = exact.length ? exact : voices.filter(voice => {
+    const voiceLanguage = String(voice.lang || "").toLowerCase();
+    return voiceLanguage === language || voiceLanguage.startsWith(language + "-");
+  });
+  return languageMatches
+    .map((voice, index) => {
+      const name = String(voice.name || "").toLowerCase();
+      const quality = /enhanced|premium|natural|neural|siri/.test(name) ? 4 : 0;
+      const local = voice.localService === true ? 2 : 0;
+      const compactPenalty = /compact|basic/.test(name) ? -2 : 0;
+      return { voice, score:quality + local + compactPenalty, index };
+    })
+    .sort((a, b) => b.score - a.score || a.index - b.index)[0]?.voice || null;
 }
 
 export function createSpeechController({
