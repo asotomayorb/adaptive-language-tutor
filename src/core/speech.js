@@ -1,6 +1,13 @@
 const DEFAULT_PREFERENCE_KEY = "adaptive-language-tutor.audio.auto";
 const SPEECH_VOLUME_KEY = "adaptive-language-tutor.audio.speech-volume.v1";
 const DEFAULT_SPEECH_VOLUME = 0.9;
+const DEFAULT_SPEECH_RATE = 1;
+
+export function isSafariIOS(userAgent = globalThis.navigator?.userAgent || "", platform = globalThis.navigator?.platform || "", maxTouchPoints = globalThis.navigator?.maxTouchPoints || 0) {
+  const iosDevice = /iPhone|iPad|iPod/i.test(userAgent) || (platform === "MacIntel" && maxTouchPoints > 1);
+  const safariBrowser = /Safari/i.test(userAgent) && !/(CriOS|FxiOS|EdgiOS|OPiOS)/i.test(userAgent);
+  return iosDevice && safariBrowser;
+}
 
 export function findVoiceForLocale(voices, locale) {
   if (!Array.isArray(voices) || !locale) return null;
@@ -17,7 +24,11 @@ export function createSpeechController({
   Utterance = globalThis.SpeechSynthesisUtterance,
   storage = globalThis.localStorage,
   onStatus = () => {},
-  preferenceKey = DEFAULT_PREFERENCE_KEY
+  preferenceKey = DEFAULT_PREFERENCE_KEY,
+  userAgent = globalThis.navigator?.userAgent || "",
+  platform = globalThis.navigator?.platform || "",
+  maxTouchPoints = globalThis.navigator?.maxTouchPoints || 0,
+  rate = isSafariIOS(userAgent, platform, maxTouchPoints) ? 0.84 : DEFAULT_SPEECH_RATE
 } = {}) {
   const supported = Boolean(synthesis && typeof synthesis.speak === "function" && Utterance);
   const findVoice = locale => {
@@ -89,6 +100,8 @@ export function createSpeechController({
   function createUtterance(text, locale, onEnd, onBoundary) {
     const utterance = new Utterance(String(text || "").trim());
     utterance.volume = volume;
+    utterance.rate = rate;
+    utterance.pitch = 1;
     if (locale) utterance.lang = locale;
     let voices = [];
     try { voices = synthesis.getVoices?.() || []; } catch {}
@@ -123,6 +136,10 @@ export function createSpeechController({
     try {
       cancelActivePlayback();
       synthesis.resume?.();
+      try {
+        const audioSession = globalThis.navigator?.audioSession;
+        if (audioSession && audioSession.type !== "playback") audioSession.type = "playback";
+      } catch {}
       synthesis.speak(createUtterance(phrase, locale, guardedEnd, guardedBoundary));
       onStatus({ enabled, supported, speaking:true, paused:false, locale });
       return { spoken: true };
@@ -148,6 +165,10 @@ export function createSpeechController({
     try {
       cancelActivePlayback();
       synthesis.resume?.();
+      try {
+        const audioSession = globalThis.navigator?.audioSession;
+        if (audioSession && audioSession.type !== "playback") audioSession.type = "playback";
+      } catch {}
       let index = 0;
       const speakNext = () => {
         if (generation !== playbackGeneration || !enabled) return;
