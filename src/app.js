@@ -6,9 +6,16 @@ import { createSpeechController } from "./core/speech.js";
 import { createBackgroundAudioController } from "./core/background-audio.js";
 
 const $ = id => document.getElementById(id);
+const audioSettings = $("audio-settings");
+const musicEnabledControl = $("background-music-enabled");
+const speechEnabledControl = $("speech-enabled");
+const volumeControl = $("audio-volume");
+const volumeOutput = $("audio-volume-value");
 const backgroundAudio = createBackgroundAudioController({
   audio: $("background-music"),
-  buttons: [ $("music-toggle"), $("session-music-toggle") ]
+  onStatus: status => {
+    if (musicEnabledControl) musicEnabledControl.checked = status.enabled;
+  }
 });
 const languageDefinitions = {
   "Italiano": { id:"it-IT", label:"Italiano", locale:"it-IT", flag:"🇮🇹" }
@@ -16,13 +23,10 @@ const languageDefinitions = {
 const catalogs = Object.fromEntries(Object.entries(languageDefinitions).map(([name,definition]) => [name, definition.catalog || { id:definition.id, label:definition.label, locale:definition.locale, exercises:[] }]));
 const speech = createSpeechController({ onStatus: updateAudioStatus });
 function updateAudioStatus(status) {
-  const toggles = [document.getElementById("audio-toggle"), document.getElementById("session-audio-toggle"), document.getElementById("theory-audio-toggle")].filter(Boolean);
-  toggles.forEach(toggle => {
-    toggle.textContent = status.enabled ? "🔊" : "🔇";
-    toggle.setAttribute("aria-pressed", String(status.enabled));
-    toggle.setAttribute("aria-label", status.enabled ? "Desactivar audio" : "Activar audio");
-    toggle.title = status.enabled ? "Audio activado" : "Audio desactivado";
-    toggle.classList.toggle("audio-off", !status.enabled);
+  if (speechEnabledControl) speechEnabledControl.checked = status.enabled;
+  document.querySelectorAll(".audio-settings-trigger").forEach(toggle => {
+    toggle.setAttribute("aria-label", status.enabled ? "Ajustes de audio; lectura en voz alta activada" : "Ajustes de audio; lectura en voz alta desactivada");
+    toggle.classList.toggle("audio-muted", !status.enabled);
   });
 }
 
@@ -30,8 +34,8 @@ let currentActivitySpeechSegments = [];
 // Shared Theory hierarchy state must exist before navigation handlers can reset it.
 let expandedTheoryUnit = null;
 let theoryHierarchyReady = false;
-function toggleAudio() {
-  const enabled = speech.setEnabled(!speech.enabled);
+function setSpeechEnabled(enabled) {
+  speech.setEnabled(enabled);
   if (!enabled) {
     readingPassageActive = false;
     readingPassagePaused = false;
@@ -47,8 +51,29 @@ function toggleAudio() {
     speech.speakSequence(currentActivitySpeechSegments, { automatic:true });
   }
 }
-document.getElementById("audio-toggle")?.addEventListener("click", toggleAudio);
-document.getElementById("session-audio-toggle")?.addEventListener("click", toggleAudio);
+
+document.querySelectorAll(".audio-settings-trigger").forEach(trigger => {
+  trigger.addEventListener("click", () => {
+    if (!audioSettings?.open) audioSettings?.showModal();
+  });
+});
+$("audio-settings-close")?.addEventListener("click", () => audioSettings?.close());
+musicEnabledControl?.addEventListener("change", () => {
+  void backgroundAudio.setEnabled(musicEnabledControl.checked).then(enabled => {
+    musicEnabledControl.checked = enabled;
+  });
+});
+speechEnabledControl?.addEventListener("change", () => setSpeechEnabled(speechEnabledControl.checked));
+function updateMasterVolume(value) {
+  const normalized = Math.max(0, Math.min(1, Number(value) / 100));
+  backgroundAudio.setVolume(normalized);
+  speech.setVolume(normalized);
+  if (volumeOutput) volumeOutput.value = Math.round(normalized * 100) + "%";
+}
+volumeControl?.addEventListener("input", () => updateMasterVolume(volumeControl.value));
+const initialVolume = Math.round(backgroundAudio.volume * 100);
+if (volumeControl) volumeControl.value = String(initialVolume);
+updateMasterVolume(initialVolume);
 function speakerButton(text, locale) {
   const spokenLocale = locale || session?.config?.languageLocale || catalog?.locale || "und";
   return '<button class="speak-button" type="button" data-speak="' + escapeHTML(text) + '" data-locale="' + escapeHTML(spokenLocale) + '" aria-label="Escuchar en ' + escapeHTML(spokenLocale) + '" title="Escuchar (' + escapeHTML(spokenLocale) + ')">▶</button>';
