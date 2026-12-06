@@ -1,4 +1,4 @@
-const DEFAULT_PREFERENCE_KEY = "adaptive-language-tutor.audio.auto";
+const DEFAULT_PREFERENCE_KEY = "adaptive-language-tutor.audio.auto";\nconst SPEECH_VOLUME_KEY = "adaptive-language-tutor.audio.speech-volume.v1";\nconst DEFAULT_SPEECH_VOLUME = 0.9;
 
 export function findVoiceForLocale(voices, locale) {
   if (!Array.isArray(voices) || !locale) return null;
@@ -33,7 +33,7 @@ export function createSpeechController({
   let pendingRequest = null;
   let listeningForVoices = false;
   let voiceWaitTimer = null;
-  let playbackGeneration = 0;
+  let playbackGeneration = 0;\n  let playbackActive = false;\n  function beginPlayback() {\n    if (playbackActive) return;\n    playbackActive = true;\n    try { onPlaybackStart(); } catch {}\n  }\n  function finishPlayback() {\n    if (!playbackActive) return;\n    playbackActive = false;\n    try { onPlaybackEnd(); } catch {}\n  }
   try { enabled = storage?.getItem(preferenceKey) !== "false"; } catch {}
 
   function getVoices() {
@@ -79,7 +79,7 @@ export function createSpeechController({
   function setEnabled(value) {
     enabled = Boolean(value);
     try { storage?.setItem(preferenceKey, String(enabled)); } catch {}
-    if (!enabled) { playbackGeneration += 1; pendingRequest = null; if (voiceWaitTimer) clearTimeout(voiceWaitTimer); voiceWaitTimer = null; cancelActivePlayback(); }
+    if (!enabled) { playbackGeneration += 1; pendingRequest = null; if (voiceWaitTimer) clearTimeout(voiceWaitTimer); voiceWaitTimer = null; cancelActivePlayback(); finishPlayback(); }
     onStatus({ enabled, supported, speaking:false, paused:false });
     return enabled;
   }
@@ -116,12 +116,12 @@ export function createSpeechController({
     // when Chrome does not expose a matching Voice object. Keep utterance.lang
     // explicit and let the OS select that language instead of suppressing audio.
     pendingRequest = null;
-    const guardedEnd = () => { if (generation === playbackGeneration) onEnd?.(); };
+    const guardedEnd = () => { if (generation === playbackGeneration) { finishPlayback(); onEnd?.(); } };
     const guardedBoundary = event => { if (generation === playbackGeneration) onBoundary?.(event); };
     try {
       cancelActivePlayback();
       synthesis.resume?.();
-      synthesis.speak(createUtterance(phrase, locale, guardedEnd, guardedBoundary));
+      beginPlayback();\n      synthesis.speak(createUtterance(phrase, locale, guardedEnd, guardedBoundary));
       onStatus({ enabled, supported, speaking:true, paused:false, locale });
       return { spoken: true };
     } catch (error) {
@@ -150,7 +150,7 @@ export function createSpeechController({
       const speakNext = () => {
         if (generation !== playbackGeneration || !enabled) return;
         const item = requested[index++];
-        if (!item) { onStatus({ enabled, supported, speaking:false, paused:false }); return; }
+        if (!item) { finishPlayback(); onStatus({ enabled, supported, speaking:false, paused:false }); return; }
         const utterance = createUtterance(item.text, item.locale, speakNext);
         synthesis.speak(utterance);
         onStatus({ enabled, supported, speaking:true, paused:false, locale:item.locale });
@@ -173,7 +173,7 @@ export function createSpeechController({
     try { synthesis.resume(); onStatus({ enabled, supported, speaking:true, paused:false }); return true; } catch { return false; }
   }
 
-  function stop() { playbackGeneration += 1; pendingRequest = null; if (voiceWaitTimer) clearTimeout(voiceWaitTimer); voiceWaitTimer = null; cancelActivePlayback(); onStatus({ enabled, supported, speaking:false, paused:false }); }
+  function stop() { playbackGeneration += 1; pendingRequest = null; if (voiceWaitTimer) clearTimeout(voiceWaitTimer); voiceWaitTimer = null; cancelActivePlayback(); finishPlayback(); onStatus({ enabled, supported, speaking:false, paused:false }); }
 
   onStatus({ enabled, supported });
   return {
@@ -183,7 +183,7 @@ export function createSpeechController({
     setVolume(value) {
       const numeric = Number(value);
       volume = Number.isFinite(numeric) ? Math.max(0, Math.min(1, numeric)) : 0;
-      try { storage?.setItem("adaptive-language-tutor.audio.volume.v2", String(volume)); } catch {}
+      try { storage?.setItem(SPEECH_VOLUME_KEY, String(volume)); } catch {}
       return volume;
     },
     get volume() { return volume; },
