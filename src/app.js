@@ -81,8 +81,7 @@ document.addEventListener("click", unlockBackgroundAudio, { capture:true });
 document.addEventListener("keydown", unlockBackgroundAudio, { capture:true });
 function stopBackgroundAudio() {
   // Never keep ambient music running while the app is hidden or being closed.
-  const audio = $("background-music");
-  if (audio && !audio.paused) audio.pause();
+  backgroundAudio.suspend();
 }
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) {
@@ -90,7 +89,7 @@ document.addEventListener("visibilitychange", () => {
     return;
   }
   if (backgroundAudio.enabled && !backgroundAudio.isPlaying()) {
-    void backgroundAudio.startAutoplay();
+    void backgroundAudio.resumeFromBackground();
   }
 });
 window.addEventListener("pagehide", stopBackgroundAudio);
