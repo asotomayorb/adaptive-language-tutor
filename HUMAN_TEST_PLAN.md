@@ -489,3 +489,10 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 - Confirmar que el volumen general afecta a música y nuevas locuciones TTS.
 - Comprobar que el panel solo muestra «Volumen general», «Música» y «Lectura en voz alta», sin texto auxiliar debajo de los interruptores.
 - Repetir tras recargar y volver desde segundo plano; comprobar que el volumen persistido no salta ni se modifica solo.
+
+## 06-12-2026 — Música limitada al primer plano
+- Iniciar la aplicación y permitir que la música comience; cambiar a otra aplicación o enviar el navegador a segundo plano. La música debe pausarse al ocultarse la página.
+- Volver a la aplicación: si Música permanece ON, la pista puede reanudarse; si está OFF, debe permanecer pausada.
+- Cerrar la pestaña/app o navegar fuera de la página: el evento `pagehide` debe pausar la pista y no debe quedar audio en segundo plano.
+- Repetir en Android Chrome y como PWA instalada, con pantalla bloqueada y al cambiar a otra aplicación. Confirmar que no hay reproducción de fondo.
+- Confirmar que cambiar de sección dentro de la app no pausa la música; la restricción solo se aplica al abandonar el primer plano.
