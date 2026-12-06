@@ -12,48 +12,68 @@ function makeAudio() {
   };
 }
 
-function makeButton() {
-  const listeners = {};
-  const classes = new Set();
+function makeAudioContext() {
+  const gain = { gain: { value: 1 }, connect() {} };
   return {
-    textContent: "", attributes: {}, title: "",
-    classList: { toggle(name, enabled) { enabled ? classes.add(name) : classes.delete(name); }, contains: name => classes.has(name) },
-    setAttribute(name, value) { this.attributes[name] = value; },
-    addEventListener(name, fn) { listeners[name] = fn; },
-    click() { listeners.click?.(); }
+    state: "running",
+    destination: {},
+    createMediaElementSource() { return { connect() {} }; },
+    createGain() { return gain; },
+    async resume() { this.state = "running"; },
+    gain
   };
 }
 
-test("background music starts off and toggles independently", async () => {
+test("music starts with a usable default volume and can play/pause", async () => {
   const audio = makeAudio();
-  const first = makeButton();
-  const second = makeButton();
-  const controller = createBackgroundAudioController({ audio, buttons: [first, second] });
-
+  const controller = createBackgroundAudioController({ audio, audioContextFactory: makeAudioContext });
   assert.equal(controller.isPlaying(), false);
   assert.equal(audio.loop, true);
-  assert.equal(audio.preload, "none");
-  assert.equal(audio.volume, 0.25);
-  assert.equal(first.textContent, "♪");
-  assert.equal(first.attributes["aria-pressed"], "false");
-
-  assert.equal(await controller.toggle(), true);
+  assert.equal(audio.preload, "auto");
+  assert.equal(controller.volume, 0.25);
+  assert.equal(await controller.setEnabled(true), true);
   assert.equal(controller.isPlaying(), true);
-  assert.equal(first.textContent, "♫");
-  assert.equal(second.attributes["aria-pressed"], "true");
-
-  assert.equal(await controller.toggle(), false);
+  assert.equal(await controller.setEnabled(false), false);
   assert.equal(controller.isPlaying(), false);
-  assert.equal(first.attributes["aria-pressed"], "false");
 });
 
-test("failed playback leaves the control in the off state", async () => {
+test("general volume maps linearly from 0 to 100 percent through Web Audio gain", () => {
   const audio = makeAudio();
-  audio.play = async () => { throw new Error("autoplay blocked"); };
-  const button = makeButton();
-  const controller = createBackgroundAudioController({ audio, buttons: [button] });
+  let context;
+  const controller = createBackgroundAudioController({
+    audio,
+    audioContextFactory: () => (context = makeAudioContext())
+  });
+  for (const [percent, expected] of [[0,0],[1,0.01],[25,0.25],[50,0.5],[62,0.62],[100,1]]) {
+    assert.equal(controller.setVolume(percent / 100), expected);
+    assert.equal(context.gain.gain.value, expected);
+  }
+});
 
-  assert.equal(await controller.toggle(), false);
-  assert.equal(controller.isPlaying(), false);
-  assert.equal(button.attributes["aria-pressed"], "false");
+test("autoplay failure remains recoverable on a later user gesture", async () => {
+  const audio = makeAudio();
+  let blocked = true;
+  audio.play = async () => {
+    if (blocked) throw Object.assign(new Error("autoplay blocked"), { name:"NotAllowedError" });
+    audio.paused = false;
+  };
+  const controller = createBackgroundAudioController({ audio });
+  assert.equal(await controller.startAutoplay(), false);
+  blocked = false;
+  assert.equal(await controller.setEnabled(true), true);
+  assert.equal(controller.isPlaying(), true);
+});
+
+test("volume zero is preserved rather than treated as a missing preference", () => {
+  const previous = globalThis.localStorage;
+  globalThis.localStorage = { getItem: () => "0", setItem() {} };
+  try {
+    const audio = makeAudio();
+    const controller = createBackgroundAudioController({ audio, audioContextFactory: () => null });
+    assert.equal(controller.volume, 0);
+    assert.equal(audio.volume, 0);
+  } finally {
+    if (previous === undefined) delete globalThis.localStorage;
+    else globalThis.localStorage = previous;
+  }
 });
