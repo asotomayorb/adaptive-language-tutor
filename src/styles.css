@@ -1722,3 +1722,8 @@ body[data-color-theme="verde"] #screen-theory>.screen-heading{
 .audio-switch input:checked+span::after{transform:translateX(18px)}
 .audio-switch input:focus-visible+span{outline:3px solid #9ac9bd;outline-offset:2px}
 @media(max-width:620px){.audio-settings-dialog[open]{top:calc(env(safe-area-inset-top) + 58px);right:12px}}
+
+/* Compact labels in the unified audio panel. */
+.audio-setting-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 0 0;cursor:pointer}
+.audio-setting-row>strong{font-size:14px;font-weight:650}
+.audio-setting-row small{display:none!important}
