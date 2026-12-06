@@ -33,3 +33,35 @@ test("ON allows manual and automatic speech", () => {
   assert.equal(controller.speak("ciao", "it-IT").spoken, true);
   assert.equal(synthesis.spoken.length, 1);
 });
+
+test("TTS uses a louder independent default and brackets playback with lifecycle hooks", () => {
+  const synthesis = makeSpeech();
+  const lifecycle = [];
+  const controller = createSpeechController({
+    synthesis, Utterance, storage:{ getItem:() => null, setItem() {} },
+    onPlaybackStart:() => lifecycle.push("start"),
+    onPlaybackEnd:() => lifecycle.push("end")
+  });
+  assert.equal(controller.volume, 0.9);
+  controller.speak("ciao", "it-IT");
+  assert.equal(lifecycle.join(","), "start");
+  assert.equal(synthesis.spoken[0].volume, 0.9);
+  synthesis.spoken[0].onend();
+  assert.equal(lifecycle.join(","), "start,end");
+});
+
+test("speech sequence holds the background-audio pause until the final utterance", () => {
+  const synthesis = makeSpeech();
+  const lifecycle = [];
+  const controller = createSpeechController({
+    synthesis, Utterance, storage:{ getItem:() => null, setItem() {} },
+    onPlaybackStart:() => lifecycle.push("start"),
+    onPlaybackEnd:() => lifecycle.push("end")
+  });
+  controller.speakSequence([{text:"ciao",locale:"it-IT"},{text:"grazie",locale:"it-IT"}]);
+  assert.equal(lifecycle.join(","), "start");
+  synthesis.spoken[0].onend();
+  assert.equal(lifecycle.join(","), "start");
+  synthesis.spoken[1].onend();
+  assert.equal(lifecycle.join(","), "start,end");
+});
