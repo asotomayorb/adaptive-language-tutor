@@ -148,7 +148,7 @@ Unidad 1 debe permanecer intacta durante cambios limitados a Unidad 2. Las Unida
 - Los iconos semánticos quedan excluidos de la transformación cromática: ABC mantiene a azul (#2F6E9E), b naranja (#D97736), c verde (#2E8B65); libro SVG rojo (#C62828) y globos SVG café (#795548).
 - Apariencia «Verde»: título y nivel #245F59; unidad #DCECE7; título de unidad/tema #39877A; fondo #EAF3F0; italiano pronunciable #B66A32; texto general #263B38.
 - La paleta Azul fue retirada; las preferencias guardadas con `azul` migran a Por defecto.
-- Apariencia «Por defecto»: título de sección y nivel #24476A; unidades y títulos secundarios #315F8C; fondo #F3F6FA; estados activos #DCE8F5; texto #1D3048; encabezados de tablas azul claro #BFD3E8 con texto #24476A; filas alternas de ejemplos #F0F5FA y acento #6688AD.
+- Apariencia «Por defecto»: título de sección y nivel #24476A; unidades y títulos secundarios #315F8C; fondo #F3F6FA; estados activos #DCE8F5; texto #1D3048; encabezados de tablas azul claro #BFD3E8 con texto #24476A; filas alternas de ejemplos #E2ECF6 y filas base blancas, con acento #6688AD.
 - Las dos paletas se aplican por función a todas las pantallas, niveles, unidades y temas, sin alterar jerarquía, tipografía ni contenido.
 - Mobile-first, limpia, clara y minimalista. Evitar desplazamiento horizontal de página.
 - Fondo claro, tipografía común y tamaños legibles; no copiar el tema oscuro de capturas de referencia.
