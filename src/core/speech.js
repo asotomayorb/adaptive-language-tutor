@@ -38,7 +38,8 @@ export function createSpeechController({
   let listeningForVoices = false;
   let voiceWaitTimer = null;
   let playbackGeneration = 0;
-  let playbackActive = false;\n  function beginPlayback() {\n    if (playbackActive) return;\n    playbackActive = true;\n    try { onPlaybackStart(); } catch {}\n  }\n  function finishPlayback() {\n    if (!playbackActive) return;\n    playbackActive = false;\n    try { onPlaybackEnd(); } catch {}\n  }
+  let playbackActive = false;
+  function beginPlayback() {\n    if (playbackActive) return;\n    playbackActive = true;\n    try { onPlaybackStart(); } catch {}\n  }\n  function finishPlayback() {\n    if (!playbackActive) return;\n    playbackActive = false;\n    try { onPlaybackEnd(); } catch {}\n  }
   try { enabled = storage?.getItem(preferenceKey) !== "false"; } catch {}
 
   function getVoices() {
@@ -121,15 +122,17 @@ export function createSpeechController({
     // when Chrome does not expose a matching Voice object. Keep utterance.lang
     // explicit and let the OS select that language instead of suppressing audio.
     pendingRequest = null;
-    const guardedEnd = () => { if (generation === playbackGeneration) { finishPlayback(); onEnd?.(); } };
+    const guardedEnd = () => { if (generation === playbackGeneration) { onEnd?.(); if (generation === playbackGeneration) finishPlayback(); } };
     const guardedBoundary = event => { if (generation === playbackGeneration) onBoundary?.(event); };
     try {
       cancelActivePlayback();
       synthesis.resume?.();
-      beginPlayback();\n      synthesis.speak(createUtterance(phrase, locale, guardedEnd, guardedBoundary));
+      beginPlayback();
+      synthesis.speak(createUtterance(phrase, locale, guardedEnd, guardedBoundary));
       onStatus({ enabled, supported, speaking:true, paused:false, locale });
       return { spoken: true };
     } catch (error) {
+      finishPlayback();
       onStatus({ enabled, supported, error: true, locale });
       return { spoken: false, reason: "playback-error" };
     }
@@ -160,9 +163,11 @@ export function createSpeechController({
         synthesis.speak(utterance);
         onStatus({ enabled, supported, speaking:true, paused:false, locale:item.locale });
       };
+      beginPlayback();
       speakNext();
       return { spoken:true, count:requested.length };
     } catch (error) {
+      finishPlayback();
       onStatus({ enabled, supported, error:true });
       return { spoken:false, reason:"playback-error" };
     }
