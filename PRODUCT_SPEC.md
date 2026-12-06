@@ -331,3 +331,10 @@ Estos módulos permanecen temporalmente inaccesibles desde la navegación y en e
 - La playlist completa se repite en modo loop: al terminar Bach vuelve a comenzar Hoffstetter. No se repite indefinidamente una sola pista aislada.
 - El interruptor Música controla la playlist completa y el volumen general se aplica a ambas pistas.
 - La grabación de Hoffstetter se obtiene de Wikimedia Commons bajo CC0 1.0. La atribución tradicional a Haydn debe aclararse en los créditos: la obra se atribuye actualmente a Roman Hoffstetter.
+
+## Audio de fondo y lectura TTS
+
+- La playlist de música clásica conserva el orden Hoffstetter → Bach y repite la lista completa.
+- La música ambiental usa un volumen inicial independiente del TTS (8% frente a 90%); el control «Volumen de música» solo modifica la música.
+- Durante una locución TTS, la música se pausa y se reanuda al terminar la locución o secuencia. Esto evita la interrupción de la sesión de audio que Safari/iOS puede producir al combinar reproducción musical y síntesis de voz.
+- El volumen de música se guarda con una clave versionada nueva para aplicar el nivel ambiental reducido a instalaciones existentes; el volumen TTS se guarda de forma independiente.
