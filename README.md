@@ -616,3 +616,12 @@ Un checkpoint es un punto de respaldo concreto, no una rama de trabajo. El check
 - Nota de selección: Mozart y Vivaldi aportan música de cámara con melodía de flauta/oboe; Bach es clave solo y Schumann combina piano, cello y corno. Conviene escuchar a volumen bajo para decidir cuáles quedan realmente en segundo plano.
 - Archivos funcionales modificados: ninguno; no se descargó ni integró audio.
 - Estado: **[PENDIENTE: escuchar y seleccionar]**.
+
+
+## 06-12-2026 — Playlist clásica de fondo
+- Solicitud: incorporar Hoffstetter (tradicionalmente atribuido a Haydn), Cuarteto Op. 3 n.º 5, II. Andante cantabile, antes de Bach — Air on the G String, y reproducir ambas pistas en loop.
+- Orden implementado: Hoffstetter → Bach → Hoffstetter (loop de playlist completa). El reproductor cambia de pista al evento `ended`, conserva el interruptor Música y el volumen general, y mantiene independiente la Lectura TTS.
+- Fuente/licencia: [Wikimedia Commons — 2-06Ii.AndanteCantabile.ogg](https://commons.wikimedia.org/wiki/File:2-06Ii.AndanteCantabile.ogg), CC0 1.0. La ficha aclara que la obra es de Roman Hoffstetter, tradicionalmente atribuida a Haydn. Se importa su transcodificación MP3 mediante GitHub Actions a `audio/haydn-op-3-no-5-ii-andante-cantabile.mp3`.
+- Archivos modificados: `src/core/background-audio.js`, `src/app.js`, `index.html`, `tests/core/background-audio.test.js`, `tests/browser/e2e.js`, `.github/workflows/import-drive-audio.yml`, `PRODUCT_SPEC.md`, `HUMAN_TEST_PLAN.md`, `PROJECT_STATUS.md` y `README.md`.
+- Render: el deploy se realiza desde `feature/mobile-bottom-navigation`; no se requieren nuevas variables de entorno, dependencias ni cambios de comandos build/start.
+- Estado: **[PENDIENTE: confirmar importación del MP3 de Commons, ejecutar CI/Browser E2E, verificar Render LIVE y realizar prueba auditiva humana en Android]**.
