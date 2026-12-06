@@ -359,3 +359,11 @@ Un checkpoint es un punto de respaldo concreto, no una rama de trabajo. El check
 - Archivos funcionales modificados: ninguno. Este registro actualiza únicamente `README.md`.
 - Render: no se ha generado despliegue funcional ni se requieren variables de entorno, dependencias o comandos build/start para esta etapa documental.
 - Estado: **[PENDIENTE: archivo WAV original necesario para completar integración y validación]**.
+
+
+## 05-12-2026 — Recepción del MP3 y revisión del control de audio
+- El usuario adjuntó `BWV_1068_Air_G_string.mp3`: 9.196.845 bytes, 4:58, MP3 estéreo 48 kHz (bitrate aproximado 247 kbps). Se pudo inspeccionar el archivo localmente; sus metadatos solo identifican el codificador, no el intérprete ni la licencia. El nombre del archivo no basta para confirmar que sea la grabación Kim Min-gi (2020); conservar la ficha/licencia de origen antes de distribuirlo.
+- Revisión del código: los botones existentes `#audio-toggle`, `#session-audio-toggle` y `#theory-audio-toggle` controlan únicamente la voz TTS mediante `createSpeechController`; no existe reproductor de música ambiental. Por tanto, esos iconos no deben reutilizarse para silenciar música: el control de música debe ser independiente para no afectar la pronunciación.
+- Bloqueo de integración: la conexión GitHub disponible permite crear/actualizar archivos de texto y blobs de texto/base64, pero no ofrece transferencia directa del archivo binario adjunto desde el almacenamiento de esta conversación. No se ha creado un MP3 falso ni un puntero que aparente contener el audio. Para completar la subida sin adjuntarlo de nuevo al chat, hace falta una URL de descarga directa accesible (por ejemplo, enlace compartido de Drive) o una carga web directa a GitHub.
+- Archivos funcionales modificados: ninguno. No se implementó ni probó todavía el control de música; la revisión confirma que los iconos actuales son de TTS.
+- Estado: **[PENDIENTE: transferir el MP3 binario al repositorio y después implementar/probar el botón independiente de música (silenciar/reanudar), sin alterar TTS]**.
