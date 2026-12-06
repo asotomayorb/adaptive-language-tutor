@@ -422,3 +422,13 @@ Un checkpoint es un punto de respaldo concreto, no una rama de trabajo. El check
 - Archivos: src/core/background-audio.js, src/app.js, tests/core/background-audio.test.js, tests/browser/e2e.js y README.md.
 - Render: despliegue automático desde feature/mobile-bottom-navigation; sin cambios de variables de entorno, dependencias ni comandos build/start.
 - Estado: **[PENDIENTE: confirmar GitHub Actions y Render LIVE; validar reproducción audible real en Android]**.
+
+
+## 06-12-2026 — Corrección de entrega del audio de fondo
+
+- Diagnóstico: el MP3 estaba versionado en `audio/air-on-the-g-string.mp3`, pero el servidor solo publicaba la raíz y `/src/*`; por tanto, la URL configurada en el reproductor devolvía 404. Las pruebas E2E anteriores simulaban `audio.play()` y no detectaban que el archivo real no se servía.
+- Corrección: se habilitó la publicación segura de archivos MP3 bajo `/audio/*`, con MIME `audio/mpeg`, soporte de solicitudes HTTP Range (206/416) y cabeceras `Accept-Ranges` / `Content-Range`, necesarias para la reproducción multimedia. Se mantiene la lógica independiente de Música y Lectura y el volumen nativo.
+- Prueba añadida en `tests/api.test.js`: comprueba la entrega del MP3 real, su tipo MIME, longitud y respuestas de rangos válidos e inválidos.
+- Archivos modificados: `server/index.js`, `tests/api.test.js` y este `README.md`.
+- Render Preview: el código con la corrección de servidor está LIVE en el deploy `dep-dcabvb376o4s73aj7g80` (commit `f9e3cb455565126e31519c7ccaab143309190a65`). Hay un redeploy posterior solo de pruebas/documentación en curso. Sin cambios de variables de entorno, dependencias ni comandos build/start.
+- Estado: **[PENDIENTE: confirmar ejecución de Tests/Browser E2E y realizar prueba auditiva real en Android; la corrección HTTP elimina el 404 del MP3, pero no acredita por sí sola la salida audible del dispositivo]**.
