@@ -513,3 +513,9 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 3. Reproducir una secuencia TTS de varias frases: la música debe continuar también entre frases, sin cortes ni cambios de pista.
 4. Repetir en Safari de iPhone y Chrome de Android; comprobar que activar/desactivar Lectura no modifica el estado de Música.
 5. Cambiar el volumen de música y recargar: debe persistir sin modificar el volumen TTS.
+
+
+## 06-12-2026 — Contraste de filas alternas en tablas de ejemplos
+- En Por defecto, abrir un tema con tabla «Ejemplos» y comprobar que las filas alternas usan azul claro #E2ECF6, claramente distinto del fondo de pantalla #F3F6FA; las filas intermedias permanecen blancas.
+- Cambiar a Verde y comprobar que las filas alternas usan verde claro #DCECE7, claramente distinto del fondo de pantalla #EAF3F0; las filas intermedias permanecen blancas.
+- Repetir en tablas de ejemplos normales y de adjetivos. Confirmar que las tablas de referencia y las tablas de terminaciones no reciben este estilo.
