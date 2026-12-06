@@ -107,7 +107,7 @@ export function createSpeechController({
     return enabled;
   }
 
-  function createUtterance(text, locale, onEnd, onBoundary) {
+  function createUtterance(text, locale, onEnd, onBoundary, reportStatus = true) {
     const utterance = new Utterance(String(text || "").trim());
     utterance.volume = volume;
     utterance.rate = rate;
@@ -119,9 +119,9 @@ export function createSpeechController({
     if (voice) onStatus({ enabled, supported });
     if (voice) utterance.voice = voice;
     else if (locale) onStatus({ enabled, supported, fallback: true, locale });
-    utterance.onerror = () => { onStatus({ enabled, supported, error:true, locale, speaking:false, paused:false }); onEnd?.(); };
+    utterance.onerror = () => { if (reportStatus) onStatus({ enabled, supported, error:true, locale, speaking:false, paused:false }); onEnd?.(); };
     utterance.onboundary = event => onBoundary?.(event);
-    utterance.onend = () => { onStatus({ enabled, supported, speaking:false, paused:false }); onEnd?.(); };
+    utterance.onend = () => { if (reportStatus) onStatus({ enabled, supported, speaking:false, paused:false }); onEnd?.(); };
     return utterance;
   }
 
@@ -150,8 +150,8 @@ export function createSpeechController({
         const audioSession = globalThis.navigator?.audioSession;
         if (audioSession && audioSession.type !== "playback") audioSession.type = "playback";
       } catch {}
-      synthesis.speak(createUtterance(phrase, locale, guardedEnd, guardedBoundary));
       onStatus({ enabled, supported, speaking:true, paused:false, locale });
+      synthesis.speak(createUtterance(phrase, locale, guardedEnd, guardedBoundary));
       return { spoken: true };
     } catch (error) {
       onStatus({ enabled, supported, error: true, locale });
@@ -184,10 +184,10 @@ export function createSpeechController({
         if (generation !== playbackGeneration || !enabled) return;
         const item = requested[index++];
         if (!item) { onStatus({ enabled, supported, speaking:false, paused:false }); return; }
-        const utterance = createUtterance(item.text, item.locale, speakNext);
+        const utterance = createUtterance(item.text, item.locale, speakNext, undefined, false);
         synthesis.speak(utterance);
-        onStatus({ enabled, supported, speaking:true, paused:false, locale:item.locale });
       };
+      onStatus({ enabled, supported, speaking:true, paused:false, locale:requested[0].locale });
       speakNext();
       return { spoken:true, count:requested.length };
     } catch (error) {
