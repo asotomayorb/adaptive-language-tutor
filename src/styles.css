@@ -1694,3 +1694,31 @@ body[data-color-theme="verde"] #screen-theory>.screen-heading{
 .music-toggle{font-size:20px;font-weight:750;color:#2f665e}
 .music-toggle.music-off{color:#718096;opacity:.82}
 .music-toggle:focus-visible{outline:3px solid #8bbdb3;outline-offset:2px}
+
+
+/* Unified audio preferences popover */
+.audio-settings-trigger svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.audio-settings-trigger.audio-muted{color:#8793a2}
+.audio-settings-dialog{width:min(360px,calc(100vw - 28px));margin:0 14px 0 auto;padding:20px;border:1px solid #dce5e2;border-radius:18px;background:#fff;color:#263b38;box-shadow:0 18px 55px #183b6626}
+.audio-settings-dialog[open]{position:fixed;top:calc(env(safe-area-inset-top) + 68px);right:max(12px,calc((100vw - 760px)/2));left:auto;bottom:auto}
+.audio-settings-dialog::backdrop{background:#142b3a40}
+.audio-settings-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.audio-settings-head .eyebrow{margin:0 0 4px;color:#39877a}
+.audio-settings-head h2{margin:0;font-size:21px}
+.audio-settings-head .icon-control{width:34px;height:34px;border-radius:10px}
+.audio-volume-control{display:grid;gap:11px;padding:0 0 17px;border-bottom:1px solid #e8efed}
+.audio-volume-control>span{display:flex;align-items:center;justify-content:space-between;font-size:14px}
+.audio-volume-control output{font-size:12px;color:#39877a;font-variant-numeric:tabular-nums}
+.audio-volume-control input{width:100%;accent-color:#39877a}
+.audio-setting-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 0 0}
+.audio-setting-row>span{display:grid;gap:4px}
+.audio-setting-row strong{font-size:14px}
+.audio-setting-row small{font-size:11px;color:#77869a}
+.audio-switch{position:relative;display:inline-flex;flex:0 0 auto;cursor:pointer}
+.audio-switch input{position:absolute;opacity:0;width:1px;height:1px}
+.audio-switch>span{width:44px;height:26px;border-radius:20px;background:#d7dfe3;transition:background .18s}
+.audio-switch>span::after{content:"";display:block;width:20px;height:20px;margin:3px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0002;transition:transform .18s}
+.audio-switch input:checked+span{background:#39877a}
+.audio-switch input:checked+span::after{transform:translateX(18px)}
+.audio-switch input:focus-visible+span{outline:3px solid #9ac9bd;outline-offset:2px}
+@media(max-width:620px){.audio-settings-dialog[open]{top:calc(env(safe-area-inset-top) + 58px);right:12px}}
