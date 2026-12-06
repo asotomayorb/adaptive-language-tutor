@@ -540,3 +540,15 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 - Validación automatizada y Browser E2E pendientes; prueba física en Safari de iPhone pendiente.
 - Render auto-deploy desde `feature/mobile-bottom-navigation`; no requiere variables de entorno, dependencias ni cambios de build/start.
 - Estado: **[PENDIENTE: CI, Browser E2E, Render LIVE y prueba de reproducción simultánea en Safari de iPhone]**.
+
+
+## 06-12-2026 — Contraste de filas alternas en tablas de ejemplos
+- Solicitud: corregir las filas alternas de las tablas «Ejemplos», que en ambas paletas apenas se distinguían del fondo general.
+- Diagnóstico: Por defecto usaba #F0F5FA sobre fondo #F3F6FA; Verde usaba #EAF3F0, idéntico al fondo de pantalla.
+- Corrección: Por defecto pasa a #E2ECF6; Verde pasa a #DCECE7. Las filas intermedias siguen blancas. El selector se limita a las tablas de ejemplos, incluidas las tablas especiales de adjetivos; no afecta tablas de referencia ni terminaciones.
+- Regresión E2E: comprobar colores calculados de filas pares/impares en ambas paletas.
+- Archivos: src/theory-polish.css, tests/browser/e2e.js, PRODUCT_SPEC.md, HUMAN_TEST_PLAN.md y README.md.
+- Checkpoint previo: checkpoint/examples-row-contrast-2026-12-06.
+- Validación: CI, Browser E2E, Render LIVE y revisión visual Android pendientes.
+- Sin cambios de variables de entorno, dependencias ni comandos build/start.
+- Estado: **[PENDIENTE: CI/E2E, Render LIVE y comprobación visual humana de ambas paletas]**.
