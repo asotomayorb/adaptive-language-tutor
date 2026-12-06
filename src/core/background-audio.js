@@ -18,7 +18,7 @@ function readSavedVolume() {
 export function createBackgroundAudioController({ audio, tracks = [], loopPlaylist = true, onStatus = () => {} } = {}) {
   if (!audio) return {
     isPlaying:() => false, setEnabled:async () => false, setVolume:() => 0,
-    startAutoplay:async () => false, sync:() => {}, getCurrentTrack:() => null
+    startAutoplay:async () => false, pauseForSpeech:() => false, resumeAfterSpeech:async () => false, sync:() => {}, getCurrentTrack:() => null
   };
 
   const playlist = Array.isArray(tracks) && tracks.length
