@@ -224,3 +224,20 @@ test("preview password protects app and tutor endpoint while health stays availa
     else process.env.PREVIEW_PASSWORD = previous;
   }
 });
+
+
+test("server serves the background MP3 and supports media byte-range requests", async () => {
+  await withServer({ configured: false }, async base => {
+    const full = await fetch(base + "/audio/air-on-the-g-string.mp3");
+    assert.equal(full.status, 200);
+    assert.match(full.headers.get("content-type") || "", /^audio\\/mpeg/);
+    assert.equal(full.headers.get("accept-ranges"), "bytes");
+    assert.ok(Number(full.headers.get("content-length")) > 1000000, "the real background track should be served, not an HTML fallback");
+    const firstBytes = await fetch(base + "/audio/air-on-the-g-string.mp3", { headers: { range: "bytes=0-9" } });
+    assert.equal(firstBytes.status, 206);
+    assert.equal(firstBytes.headers.get("content-range"), `bytes 0-9/${full.headers.get("content-length")}`);
+    assert.equal((await firstBytes.arrayBuffer()).byteLength, 10);
+    const invalid = await fetch(base + "/audio/air-on-the-g-string.mp3", { headers: { range: "bytes=999999999-" } });
+    assert.equal(invalid.status, 416);
+  });
+});
