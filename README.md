@@ -208,3 +208,10 @@ Durante la reconstrucción:
 - Cada función se considera implementada solo cuando existe una prueba que cubre su comportamiento y no introduce regresiones.
 - No fusionar ramas, sobrescribir la rama funcional de referencia ni eliminar historial sin una revisión explícita del commit de partida.
 
+
+
+## Audio de fondo: formato recomendado (06-12-2026)
+
+- Recomendación técnica: utilizar MP3 como formato principal de reproducción web por su compatibilidad amplia, especialmente en móviles.
+- Conservar el archivo OGG original de Wikimedia como fuente; no usar la extensión OGX para este recurso de audio.
+- **[PENDIENTE: confirmar e incorporar la pista seleccionada y su archivo convertido]**. No se han añadido archivos ni modificado el reproductor.
