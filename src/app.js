@@ -2534,7 +2534,6 @@ theoryHierarchyReady = true;
     });
   });
 }
-$("theory-audio-toggle").addEventListener("click", toggleAudio);
 $("theory-back").addEventListener("click", () => {
   speech.stop();
   $("theory-detail").classList.add("hidden");
