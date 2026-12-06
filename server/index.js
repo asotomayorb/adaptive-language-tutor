@@ -66,7 +66,7 @@ async function serveStatic(pathname, response, request) {
       headers["accept-ranges"] = "bytes";
       const range = request?.headers?.range;
       if (range) {
-        const match = /^bytes=(\\d*)-(\\d*)$/.exec(range);
+        const match = /^bytes=(\d*)-(\d*)$/.exec(range);
         if (!match || (!match[1] && !match[2])) {
           response.writeHead(416, { ...headers, "content-range": `bytes */${content.length}` });
           return response.end();
