@@ -62,7 +62,9 @@ document.querySelectorAll(".audio-settings-trigger").forEach(trigger => {
 // first real user gesture, which is the earliest point mobile browsers allow.
 void backgroundAudio.startAutoplay();
 let autoplayGestureHandled = false;
-function unlockBackgroundAudio() {
+function unlockBackgroundAudio(event) {
+  // Let the music switch's own change handler process its first activation.
+  if (event?.target?.closest?.("#background-music-enabled, .audio-switch")) return;
   if (autoplayGestureHandled || backgroundAudio.isPlaying()) return;
   autoplayGestureHandled = true;
   void backgroundAudio.startAutoplay();
