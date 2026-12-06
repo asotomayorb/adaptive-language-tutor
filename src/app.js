@@ -69,6 +69,10 @@ function unlockBackgroundAudio(event) {
   void backgroundAudio.startAutoplay();
 }
 document.addEventListener("pointerdown", unlockBackgroundAudio, { capture:true, passive:true });
+// Some mobile browsers grant media playback activation on click rather than
+// pointerdown. Retry in the capture phase so playback begins on the first
+// interaction (including the welcome/start action), before navigation runs.
+document.addEventListener("click", unlockBackgroundAudio, { capture:true });
 document.addEventListener("keydown", unlockBackgroundAudio, { capture:true });
 document.addEventListener("visibilitychange", () => {
   if (!document.hidden && !backgroundAudio.isPlaying()) {
