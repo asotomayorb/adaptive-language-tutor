@@ -2,8 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createAppServer } from "../server/index.js";
 
-async function withServer(provider, run) {
-  const server = createAppServer(provider);
+async function withServer(provider, run, ttsProvider = { configured: false, provider: "disabled", synthesize: async () => { throw new Error("disabled"); } }) {
+  const server = createAppServer(provider, ttsProvider);
   await new Promise(resolve => server.listen(0, "127.0.0.1", resolve));
   const address = server.address();
   try {
