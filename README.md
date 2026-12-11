@@ -723,3 +723,13 @@ Un checkpoint es un punto de respaldo concreto, no una rama de trabajo. El check
 - Archivos modificados: únicamente README.md.
 - Render: servicio Langapp sigue en rama feature/mobile-bottom-navigation, plan Free, build npm install, start npm start; sin cambios de variables, dependencias o comandos.
 - Estado: **[PENDIENTE: crear recurso Azure Speech F0 y facilitar/configurar AZURE_SPEECH_KEY + AZURE_SPEECH_REGION para implementar y validar el prototipo; no se han hecho cambios funcionales]**.
+
+## 11-12-2026 — Base backend para TTS MP3 desacoplado
+- Solicitud: avanzar sin recurso Azure creado, preparando el backend sin activar servicios de pago ni modificar todavía la pronunciación del frontend.
+- Implementación: nuevo `server/tts-provider.js` para Azure Speech con configuración explícita, voz italiana permitida, validación de locale/texto, SSML escapado, timeout y respuesta MP3. Nuevo `POST /api/tts`, limitado a 30 solicitudes por ventana de 10 minutos y 4.000 caracteres por solicitud; devuelve 503 mientras el proveedor no esté configurado. `/api/health` informa el estado TTS sin exponer secretos.
+- Pruebas añadidas: `tests/tts-provider.test.js` cubre configuración desactivada, SSML/MP3, entradas no permitidas y errores del proveedor. `npm run check` incluye el nuevo adaptador.
+- Archivos modificados: `server/tts-provider.js`, `server/index.js`, `tests/tts-provider.test.js`, `package.json` y `README.md`.
+- Frontend: sin cambios. La pronunciación actual con Web Speech sigue siendo la activa; no se ha cambiado el reproductor ni la sincronización de música.
+- Render: no requiere dependencias ni cambios de build/start. Cuando el usuario cree un recurso Speech con tier F0 y verifique su cuota, configurar en Render `TTS_PROVIDER=azure`, `AZURE_SPEECH_KEY` (secret) y `AZURE_SPEECH_REGION` (región exacta del recurso). No definirlas todavía ni pegar la clave en GitHub o el chat. Sin esas variables, el endpoint permanece desactivado.
+- Validación: no se pudo ejecutar `npm run check`, `npm test`, Browser E2E ni probar audio real desde el entorno conectado a GitHub; las pruebas nuevas están registradas, pero aún no se consideran aprobadas. No se ha validado Safari/iPhone ni el despliegue LIVE.
+- Estado: **[PENDIENTE: ejecutar CI/E2E y revisar Render; después crear/verificar recurso Azure Speech F0, configurar los tres valores en Render y probar el endpoint MP3 antes de integrar el frontend]**.
