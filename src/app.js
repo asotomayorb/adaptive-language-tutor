@@ -3,12 +3,15 @@ import { loadProgress, saveProgress, persistSession, getDueCards, gradeReview, g
 import { checkTutorHealth, requestTutorTurn } from "./core/tutor-client.js";
 import { escapeHTML } from "./core/html.js";
 import { createSpeechController, isSafariIOS } from "./core/speech.js";
+import { createRemoteSpeechController } from "./core/remote-speech.js";
 import { createBackgroundAudioController } from "./core/background-audio.js";
 
 const $ = id => document.getElementById(id);
 const audioSettings = $("audio-settings");
 const musicEnabledControl = $("background-music-enabled");
 const speechEnabledControl = $("speech-enabled");
+const speechEngineControl = $("speech-engine");
+const speechStatus = $("speech-status");
 const volumeControl = $("audio-volume");
 const volumeOutput = $("audio-volume-value");
 const backgroundAudio = createBackgroundAudioController({
@@ -26,11 +29,21 @@ const languageDefinitions = {
   "Italiano": { id:"it-IT", label:"Italiano", locale:"it-IT", flag:"🇮🇹" }
 };
 const catalogs = Object.fromEntries(Object.entries(languageDefinitions).map(([name,definition]) => [name, definition.catalog || { id:definition.id, label:definition.label, locale:definition.locale, exercises:[] }]));
-const speech = createSpeechController({ onStatus: updateAudioStatus });
+const remoteSpeech = createRemoteSpeechController({ audio:$("speech-audio"), onStatus:updateAudioStatus });
+const deviceSpeech = createSpeechController({ onStatus:updateAudioStatus });
+let speech = remoteSpeech.supported ? remoteSpeech : deviceSpeech;
+if (speechEngineControl) speechEngineControl.value = speech === remoteSpeech ? "edge" : "device";
+speechEngineControl?.addEventListener("change", () => {
+  const enabled = speech.enabled;
+  speech.stop();
+  speech = speechEngineControl.value === "device" ? deviceSpeech : remoteSpeech;
+  speech.setEnabled(enabled);
+});
 function updateAudioStatus(status) {
   if (isSafariIOS() && status.speaking === true) backgroundAudio.pauseForSpeech();
   else if (isSafariIOS() && status.speaking === false) void backgroundAudio.resumeAfterSpeech();
   if (speechEnabledControl) speechEnabledControl.checked = status.enabled;
+  if (speechStatus) speechStatus.textContent = status.error ? "No se pudo generar el audio. Prueba la voz del dispositivo." : "";
   document.querySelectorAll(".audio-settings-trigger").forEach(toggle => {
     toggle.setAttribute("aria-label", status.enabled ? "Ajustes de audio; lectura en voz alta activada" : "Ajustes de audio; lectura en voz alta desactivada");
     toggle.classList.toggle("audio-muted", !status.enabled);
@@ -69,6 +82,7 @@ document.querySelectorAll(".audio-settings-trigger").forEach(trigger => {
 // first real user gesture, which is the earliest point mobile browsers allow.
 void backgroundAudio.startAutoplay();
 function unlockBackgroundAudio(event) {
+  if (speech === remoteSpeech) remoteSpeech.unlock();
   // Let the music switch's own change handler process its first activation.
   if (event?.target?.closest?.("#background-music-enabled, .audio-switch")) return;
   if (!backgroundAudio.enabled || backgroundAudio.isPlaying()) return;
