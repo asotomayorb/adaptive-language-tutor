@@ -11,8 +11,5 @@
   },
   "engines": {
     "node": ">=20.6"
-  },
-  "dependencies": {
-    "node-edge-tts": "^1.2.12"
   }
 }
