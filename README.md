@@ -215,3 +215,21 @@ Durante la reconstrucción:
 - Recomendación técnica: utilizar MP3 como formato principal de reproducción web por su compatibilidad amplia, especialmente en móviles.
 - Conservar el archivo OGG original de Wikimedia como fuente; no usar la extensión OGX para este recurso de audio.
 - **[PENDIENTE: confirmar e incorporar la pista seleccionada y su archivo convertido]**. No se han añadido archivos ni modificado el reproductor.
+
+
+## Bitácora TTS: evaluación de motores y decisión provisional (11-12-2026)
+
+**Objetivo:** habilitar voz para las consignas de aprendizaje de italiano y sus segmentos mixtos, respetando la segmentación por idioma ya especificada. La solución debe mantener la aplicación web y minimizar registros, claves, servicios externos y pasos manuales. Las alternativas elegidas deben ser gratuitas para el uso previsto; descartar servicios con funciones esenciales de pago o pruebas temporales.
+
+**Evaluación y decisiones:**
+
+- **Azure Speech:** se investigó por su calidad neural y cuota gratuita F0. Se aparca: el usuario encontró fricción para validar su cuenta Hotmail como cuenta Microsoft y no logró localizar/habilitar Speech en el portal. No continuar con esta ruta salvo que el alta resulte claramente sencilla y sin pasos adicionales relevantes.
+- **Edge TTS (paquete Node node-edge-tts):** ruta prioritaria provisional porque se integra en el backend Node existente, no exige registro propio, clave API ni desplegar un servicio adicional, y puede devolver audio MP3. Antes de adoptarlo definitivamente, validar estabilidad, condiciones de uso y que el servicio siga siendo utilizable sin costo para el caso previsto; no prometer disponibilidad contractual ni SLA.
+- **Piper:** alternativa local/offline si Edge TTS no resulta suficientemente fiable o deja de ser viable. Evita depender de un servicio remoto, pero agrega el runtime/modelo, tamaño de descarga y consumo de CPU/RAM. Se había identificado un modelo italiano de aproximadamente 63 MB; confirmar voz, licencia y requisitos reales antes de incorporarlo.
+- **Audio de fondo y ajustes TTS:** los controles y parámetros de configuración añaden un peso insignificante. El archivo de música añade el tamaño del propio audio. Piper sí puede aumentar de forma apreciable el paquete y los recursos del despliegue; Edge TTS no requiere incluir un modelo de voz local.
+
+**Siguiente paso:** realizar una prueba técnica mínima y aislada de Edge TTS con frases italianas y españolas, incluyendo generación MP3 y reproducción segmentada en el orden correcto. Medir latencia y comportamiento en el hosting previsto. Mantener Piper como plan alternativo, sin instalarlo ni incorporarlo aún. No retomar Azure como requisito.
+
+**Archivos modificados:** README.md únicamente.
+
+**Estado:** [PENDIENTE: validar Edge TTS en un prototipo mínimo antes de integrar el motor en el flujo de actividades. No instalar Piper ni alterar la arquitectura de despliegue hasta tener resultados.]
