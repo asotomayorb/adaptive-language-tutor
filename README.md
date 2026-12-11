@@ -685,3 +685,14 @@ Un checkpoint es un punto de respaldo concreto, no una rama de trabajo. El check
 - Sin cambios de variables de entorno, dependencias ni comandos build/start.
 - Prueba física de Safari en iPhone pendiente: confirmar que la pronunciación completa termina antes de reanudar la música.
 - Estado: **[PENDIENTE: Browser E2E, sincronización documental Render y prueba real de Safari iPhone]**.
+
+
+## 10-12-2026 — Evaluación de migración web a aplicación
+- Solicitud: evaluar si conviene cambiar el formato de web a app y si eso solucionaría la inestabilidad de audio/TTS en iPhone Safari.
+- Diagnóstico del estado actual: la interfaz es web mobile-first servida por Node; la pronunciación depende de `SpeechSynthesisUtterance` / `speechSynthesis` del navegador y la música de un elemento HTML `audio`. El ajuste `navigator.audioSession` es solo una capacidad web opcional; no equivale a gestionar directamente la sesión nativa de iOS.
+- Conclusión: instalar como PWA o empaquetar sin cambiar audio no garantiza ninguna mejora, porque Capacitor utiliza WKWebView en iOS. La vía recomendada para evaluar es una app híbrida que conserve la interfaz y añada un plugin nativo iOS para voz/audio (`AVSpeechSynthesizer` + `AVAudioSession`), manteniendo la implementación web como fallback. Reescribir toda la app nativamente no está justificado en esta etapa.
+- Base técnica: documentación oficial de Capacitor/WKWebView y Apple AVSpeechSynthesizer/AVAudioSession. La API nativa permite controlar la cola TTS, velocidad/voz, sesión y opciones de mezcla; no es una garantía hasta probar el prototipo en iPhone real.
+- No se modificó código ni configuración: esta entrada registra una evaluación, no una autorización para iniciar la migración.
+- Próximo paso propuesto: prototipo vertical aislado de audio nativo en iOS y prueba humana de música + pronunciación; comparar con la web actual antes de migrar el resto.
+- Render no requiere cambios por esta evaluación. La migración iOS futura sí requeriría Xcode/macOS para compilar y firmar; no se puede completar ni publicar una app iOS desde el despliegue web actual de Render.
+- Estado: **[PENDIENTE: aprobación del usuario para prototipo nativo de audio; no iniciar migración integral]**.
