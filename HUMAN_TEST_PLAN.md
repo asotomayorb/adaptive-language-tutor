@@ -475,7 +475,7 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 
 ## 05-12-2026 — Prueba humana de ajustes unificados de audio
 - Abrir el selector Audio desde Teoría, Entrenamiento y cabecera principal: debe existir un solo icono visible por pantalla activa y desplegar el mismo panel.
-- Comprobar que Volumen general modifica tanto la música como el volumen de la lectura en voz alta.
+- Comprobar que Volumen de música modifica solo la pista ambiental y no cambia el volumen TTS.
 - Activar y desactivar Música de fondo: debe iniciar/pausar la pista sin cambiar el estado de Lectura en voz alta.
 - Activar y desactivar Lectura en voz alta: debe controlar TTS sin iniciar ni detener la música.
 - Confirmar que Música aparece en ON al iniciar la aplicación, intenta reproducirse automáticamente y conserva su preferencia al recargar; OFF debe pausar la pista y mantenerse al recargar.
@@ -486,8 +486,8 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 - Al abrir la app, comprobar si la música inicia automáticamente. Si Android bloquea autoplay, tocar cualquier parte de la app y confirmar que la música comienza sin abrir el panel.
 - Abrir Audio y comprobar que Música refleja el estado solicitado, incluso si Android bloquea temporalmente autoplay; el estado ON debe mantenerse y el primer toque debe permitir reintentar. OFF debe pausar la pista.
 - Mover Volumen general a 0, 1, 25, 50, 75 y 100 %. Verificar incremento lineal audible en Android y que 0 silencia sin pausar la pista.
-- Confirmar que el volumen general afecta a música y nuevas locuciones TTS.
-- Comprobar que el panel solo muestra «Volumen general», «Música» y «Lectura en voz alta», sin texto auxiliar debajo de los interruptores.
+- Confirmar que el volumen de música afecta solo a la pista y que el volumen TTS permanece independiente.
+- Comprobar que el panel muestra «Volumen de música», «Música», «Lectura» y «Motor de voz», sin texto auxiliar debajo de los interruptores.
 - Repetir tras recargar y volver desde segundo plano; comprobar que el volumen persistido no salta ni se modifica solo.
 
 ## 06-12-2026 — Música limitada al primer plano
