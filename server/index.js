@@ -3,7 +3,6 @@ import { readFile } from "node:fs/promises";
 import { resolve, sep, extname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { createAIProvider } from "./provider.js";
-import { synthesizeEdgeSpeech } from "./edge-tts.js";
 
 const MAX_BODY_BYTES = 32 * 1024;
 const ROOT = resolve(fileURLToPath(new URL("../", import.meta.url)));
@@ -68,7 +67,7 @@ async function readJson(request) {
   }
 }
 
-export function createAppServer(aiProvider = provider, speechProvider = synthesizeEdgeSpeech) {
+export function createAppServer(aiProvider = provider) {
   return createServer(async (request, response) => {
     const url = new URL(request.url, "http://localhost");
     if (request.method === "GET" && url.pathname === "/api/health") {
@@ -76,22 +75,6 @@ export function createAppServer(aiProvider = provider, speechProvider = synthesi
         status: "ok",
         ai: { configured: aiProvider.configured, provider: aiProvider.configured ? aiProvider.provider : null }
       });
-    }
-    if (request.method === "POST" && url.pathname === "/api/tts") {
-      try {
-        const input = await readJson(request);
-        if (!input || typeof input !== "object" || Array.isArray(input)) return send(response, 400, { error: "A JSON object is required." });
-        const text = typeof input.text === "string" ? input.text.trim() : "";
-        const locale = input.locale;
-        if (!text) return send(response, 400, { error: "text is required." });
-        if (text.length > 500) return send(response, 413, { error: "text is too long (maximum 500 characters)." });
-        if (!["es", "it"].includes(locale)) return send(response, 400, { error: "locale must be es or it." });
-        const audio = await speechProvider(text, locale);
-        response.writeHead(200, { "content-type": "audio/mpeg", "content-length": audio.length, "cache-control": "no-store", "x-content-type-options": "nosniff" });
-        return response.end(audio);
-      } catch (error) {
-        return send(response, 502, { error: error.message || "Speech synthesis failed." });
-      }
     }
     if (request.method === "POST" && url.pathname === "/api/tutor") {
       try {
