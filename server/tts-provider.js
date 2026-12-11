@@ -44,15 +44,17 @@ export function createTTSProvider({
         timeout: 15000
       });
       const chunks = [];
+      let audioBytes = 0;
       try {
         for await (const chunk of tts.streamAudio(text.trim())) {
           if (!Buffer.isBuffer(chunk)) continue;
-          chunks.push(chunk);
-          if (chunks.reduce((total, item) => total + item.length, 0) > MAX_AUDIO_BYTES) {
+          audioBytes += chunk.length;
+          if (audioBytes > MAX_AUDIO_BYTES) {
             const error = new Error("TTS audio response is too large.");
             error.status = 502;
             throw error;
           }
+          chunks.push(chunk);
         }
       } catch (cause) {
         if (cause?.status === 502) throw cause;
