@@ -187,7 +187,7 @@ export function createAppServer(aiProvider = provider, ttsProvider = createTTSPr
         const audio = await ttsProvider.synthesize({
           text: input.text,
           locale: input.locale || "it-IT",
-          voice: input.voice || "it-IT-IsabellaNeural"
+          voice: input.voice || undefined
         });
         response.writeHead(200, {
           "content-type": "audio/mpeg",
