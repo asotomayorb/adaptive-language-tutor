@@ -159,6 +159,11 @@ try {
       }
       return Promise.resolve();
     };
+    const nativeLoad = window.HTMLMediaElement.prototype.load;
+    window.HTMLMediaElement.prototype.load = function() {
+      if (this.id === "speech-audio") return;
+      return nativeLoad.call(this);
+    };
     window.HTMLMediaElement.prototype.pause = function() { Object.defineProperty(this, "paused", { configurable:true, value:true }); this.dispatchEvent(new Event("pause")); };
   });
 
