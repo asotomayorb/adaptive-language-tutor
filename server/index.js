@@ -5,11 +5,14 @@ import { readFile } from "node:fs/promises";
 import { resolve, sep, extname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { createAIProvider } from "./provider.js";
+import { createTTSProvider } from "./tts-provider.js";
 
 const MAX_BODY_BYTES = 32 * 1024;
 const TUTOR_RATE_WINDOW_MS = 10 * 60 * 1000;
 const MAX_TUTOR_REQUESTS_PER_WINDOW = 60;
 const MAX_CONCURRENT_TUTOR_REQUESTS = 2;
+const TTS_RATE_WINDOW_MS = 10 * 60 * 1000;
+const MAX_TTS_REQUESTS_PER_WINDOW = 30;
 const ROOT = resolve(fileURLToPath(new URL("../", import.meta.url)));
 const PUBLIC_SRC_ROOT = resolve(ROOT, "src");
 const PUBLIC_ASSET_EXTENSIONS = new Set([".js", ".css"]);
@@ -123,8 +126,9 @@ async function readJson(request) {
   }
 }
 
-export function createAppServer(aiProvider = provider) {
+export function createAppServer(aiProvider = provider, ttsProvider = createTTSProvider()) {
   const tutorRequestTimes = [];
+  const ttsRequestTimes = [];
   let activeTutorRequests = 0;
 
   return createServer(async (request, response) => {
@@ -132,7 +136,8 @@ export function createAppServer(aiProvider = provider) {
     if (request.method === "GET" && url.pathname === "/api/health") {
       return send(response, 200, {
         status: "ok",
-        ai: { configured: aiProvider.configured, provider: aiProvider.configured ? aiProvider.provider : null }
+        ai: { configured: aiProvider.configured, provider: aiProvider.configured ? aiProvider.provider : null },
+        tts: { configured: ttsProvider.configured, provider: ttsProvider.configured ? ttsProvider.provider : null }
       });
     }
     const previewPassword = process.env.PREVIEW_PASSWORD;
@@ -150,6 +155,51 @@ export function createAppServer(aiProvider = provider) {
       const authorized = expected.length === supplied.length && timingSafeEqual(expected, supplied);
       if (!authorized) {
         return send(response, 401, { error: "Preview access requires a password." }, { "www-authenticate": 'Basic realm="Language Tutor Preview", charset="UTF-8"' });
+      }
+    }
+    if (request.method === "POST" && url.pathname === "/api/tts") {
+      let input;
+      try {
+        input = await readJson(request);
+        if (!input || typeof input !== "object" || Array.isArray(input)) {
+          return send(response, 400, { error: "A JSON object is required." });
+        }
+        if (typeof input.text !== "string" || !input.text.trim()) {
+          return send(response, 400, { error: "text is required." });
+        }
+        if (input.text.length > 4000) {
+          return send(response, 413, { error: "text is too long." });
+        }
+      } catch (error) {
+        return send(response, error.status || 400, { error: error.message || "Invalid request." });
+      }
+      if (!ttsProvider.configured) {
+        return send(response, 503, { error: "TTS provider is not configured on the server." });
+      }
+      const now = Date.now();
+      while (ttsRequestTimes.length && now - ttsRequestTimes[0] >= TTS_RATE_WINDOW_MS) ttsRequestTimes.shift();
+      if (ttsRequestTimes.length >= MAX_TTS_REQUESTS_PER_WINDOW) {
+        const retryAfter = Math.max(1, Math.ceil((TTS_RATE_WINDOW_MS - (now - ttsRequestTimes[0])) / 1000));
+        return send(response, 429, { error: "TTS request limit reached. Please try again later." }, { "retry-after": String(retryAfter) });
+      }
+      ttsRequestTimes.push(now);
+      try {
+        const audio = await ttsProvider.synthesize({
+          text: input.text,
+          locale: input.locale || "it-IT",
+          voice: input.voice || "it-IT-IsabellaNeural"
+        });
+        response.writeHead(200, {
+          "content-type": "audio/mpeg",
+          "content-length": audio.length,
+          "cache-control": "no-store",
+          ...SECURITY_HEADERS
+        });
+        return response.end(audio);
+      } catch (error) {
+        return send(response, error.status || 502, {
+          error: error.status === 400 || error.status === 413 ? error.message : "El servicio de pronunciación no está disponible temporalmente."
+        });
       }
     }
     if (request.method === "POST" && url.pathname === "/api/tutor") {
