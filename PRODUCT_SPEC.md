@@ -36,7 +36,7 @@ Reglas:
 ### Cabecera y controles globales
 
 - Los títulos de sección se mantienen centrados, salvo las jerarquías y rótulos internos definidos para Teoría.
-- En pantallas principales se conserva un único selector de ajustes de audio por cabecera. Al desplegarlo muestra volumen general, Música y Lectura en voz alta, cada uno con control independiente y sin textos explicativos secundarios. La música queda solicitada en ON por defecto e intenta iniciarse automáticamente; si el navegador bloquea autoplay, el selector conserva ON y se reintenta al primer gesto del usuario. OFF pausa la pista y se conserva al recargar.
+- En pantallas principales se conserva un único selector de ajustes de audio por cabecera. Al desplegarlo muestra Volumen de música, Música, Lectura y Motor de voz. Edge MP3 es el motor inicial; «Voz del dispositivo» permanece disponible como fallback explícito. La música queda solicitada en ON por defecto e intenta iniciarse automáticamente; si el navegador bloquea autoplay, el selector conserva ON y se reintenta al primer gesto del usuario. OFF pausa la pista y se conserva al recargar.
 - En el detalle de Teoría, la cabecera interna reúne retorno, título «Teoría» y el mismo selector unificado de ajustes de audio; no duplicar controles individuales.
 - Los controles icon-only requieren nombre accesible, foco visible y área táctil suficiente.
 - No mostrar estados internos de IA, mensajes de relleno ni subtítulos redundantes.
@@ -49,9 +49,10 @@ Reglas:
 - Si en el futuro se decide incorporar otro idioma, se reconstruirá desde cero replicando los criterios pedagógicos, editoriales y de presentación validados para italiano; no se reactivarán versiones antiguas.
 - Las consignas auxiliares, reglas, traducciones y explicaciones se presentan en español. El contenido que se aprende, produce o escucha se presenta en italiano.
 - En Teoría, la lectura automática está desactivada. El usuario activa la pronunciación manual del fragmento italiano.
-- En Safari de iOS, configurar `navigator.audioSession.type = "playback"` cuando la API esté disponible, para reducir interrupciones del audio de la página al iniciar Web Speech. Si Safari pausa el elemento de música mientras la página sigue visible y Música continúa ON, reintentar la reproducción con espera limitada; suspender esa recuperación al ocultar o cerrar la página.
-- La pronunciación en Safari de iOS usa velocidad TTS 0.84 y tono neutro 1.0 para favorecer inteligibilidad; Chrome conserva su velocidad predeterminada. Usar solo voces del locale exacto o compatible; nunca sustituir italiano por español. La calidad final también depende de las voces instaladas en el dispositivo.
-- Todo texto italiano visible en Teoría se pronuncia tocándolo directamente; no se muestran botones Play, iconos de altavoz ni controles alternativos, tampoco en frases largas. Cada palabra o variante separada por «/», guion u otro separador es un objetivo táctil independiente y usa `it-IT`. El texto español nunca es objetivo de pronunciación italiana.
+- Edge MP3 es el motor TTS inicial: el navegador solicita cada segmento a `POST /api/tts` y reproduce el MP3 mediante un único elemento de audio. El backend usa `node-edge-tts`, sin cuenta, clave API ni variables de entorno; voces permitidas: italiano (`it-IT-IsabellaNeural`/`it-IT-ElsaNeural`) y español chileno (`es-CL-CatalinaNeural`). El endpoint limita el texto a 4.000 caracteres, la salida a 8 MB y las solicitudes a 30 por 10 minutos. La conexión depende de un protocolo online no oficial, sin SLA ni garantía de continuidad; el texto se envía al servicio remoto de Microsoft para sintetizarlo.
+- La selección «Voz del dispositivo» activa el controlador Web Speech anterior como fallback explícito. No cambiar de motor silenciosamente durante una locución. Si Edge falla, informar el error y permitir que el usuario seleccione el fallback.
+- Para Safari iOS, desbloquear el elemento MP3 durante el primer gesto del usuario. Pausar Música antes de la locución y reanudarla solo al terminar la frase/secuencia; Chrome puede mezclar ambos audios. No mantener TTS ni música en segundo plano. El ajuste `navigator.audioSession.type = "playback"` y la velocidad 0.84/tono 1.0 se aplican solo al fallback Web Speech en Safari.
+- Todo texto italiano visible en Teoría se pronuncia tocándolo directamente; no se muestran botones Play ni iconos de altavoz, tampoco en frases largas. Cada palabra o variante separada por «/», guion u otro separador es un objetivo táctil independiente y usa `it-IT`. El español solo se sintetiza cuando el segmento se marca explícitamente con `es-CL`; nunca se lee como italiano.
 - No reproducir traducciones españolas como si fueran italiano ni sustituir la voz objetivo por una voz española.
 - Al retroceder o cambiar de sección, detener TTS y cancelar locuciones pendientes.
 - La música ambiental solo puede reproducirse mientras la aplicación está en primer plano. Al recibir `visibilitychange` con `document.hidden === true` o el evento `pagehide`, pausar inmediatamente la pista; nunca mantener audio en segundo plano. Al volver al primer plano, reanudar solo si Música sigue habilitada.
@@ -87,7 +88,7 @@ La navegación vigente es:
 
 ### Detalle de tema
 
-- La cabecera interna contiene retorno a la izquierda, «Teoría» centrado y el selector de ajustes de audio a la derecha. El desplegable ofrece volumen general, Música y Lectura en voz alta, sin subtítulos explicativos. La música intenta iniciarse automáticamente y se desbloquea con el primer gesto si el navegador restringe autoplay. El control «Lectura» habilita/deshabilita toda la salida TTS (automática y manual); en OFF, ningún toque ni flujo automático debe emitir voz. Al volver a ON, se habilita de nuevo la pronunciación táctil sin sustituir el toque sobre el texto italiano.
+- La cabecera interna contiene retorno a la izquierda, «Teoría» centrado y el selector de ajustes de audio a la derecha. El desplegable ofrece Volumen de música, Música, Lectura y Motor de voz. Edge MP3 es la opción inicial y «Voz del dispositivo» el fallback explícito. El control «Lectura» habilita/deshabilita toda la salida TTS; en OFF, ningún toque ni flujo automático debe emitir voz. Al volver a ON, se habilita de nuevo la pronunciación táctil sin sustituir el toque sobre el texto italiano.
 - Debajo de la cabecera, la ruta breve Nivel > Unidad ocupa una fila propia; el segmento de unidad comienza con su número (por ejemplo, «Nivel A1 > Unidad 2 · Datos personales y entorno»). El contador de temas (por ejemplo, 3/4) se alinea al extremo derecho de esa misma fila, no junto al título del tema. La categoría e icono aparecen debajo de la ruta y el título del tema en la línea siguiente.
 - El bloque superior del detalle permanece fijo durante el desplazamiento; el contenido se desplaza debajo y no debe quedar oculto.
 - La flecha de retorno es el único control de regreso del detalle. Devuelve al árbol y conserva expandida la unidad de origen.
@@ -340,3 +341,11 @@ Estos módulos permanecen temporalmente inaccesibles desde la navegación y en e
 - La música ambiental usa un volumen inicial independiente del TTS (8% frente a 90%); el control «Volumen de música» solo modifica la música.
 - En Chrome y navegadores que permiten mezcla, la música continúa durante TTS. En Safari de iOS, por la interrupción de voz observada al reanudar medios simultáneamente, la música se pausa antes de iniciar TTS y se reanuda solo cuando termina la frase o secuencia completa; conserva la pista y el ajuste Música. Nunca debe reanudarse entre segmentos de una secuencia ni mientras la página está oculta.
 - El volumen de música se guarda con una clave versionada nueva para aplicar el nivel ambiental reducido a instalaciones existentes; el volumen TTS se guarda de forma independiente.
+
+## Motor TTS MP3 (11-12-2026)
+
+- Edge MP3 es el motor predeterminado de pronunciación; la síntesis se solicita al backend Node y se reproduce con un elemento HTMLAudioElement dedicado.
+- El controlador serializa los segmentos en el orden recibido, mantiene la secuencia activa hasta el último MP3, permite pausa/reanudación y cancela solicitudes/reproducción al detener o cambiar de motor.
+- Los segmentos conservan su locale: italiano it-IT y español chileno es-CL. En la interfaz activa de Teoría, los objetivos táctiles siguen siendo italianos.
+- «Voz del dispositivo» permite activar manualmente Web Speech. No se realiza fallback automático y silencioso si Edge no está disponible.
+- La prueba física en Safari iOS y Android es obligatoria: el CI solo valida el contrato y la secuencia simulada, no la disponibilidad del servicio remoto, el sonido ni la mezcla real con música.
