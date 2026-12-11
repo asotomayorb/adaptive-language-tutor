@@ -12,6 +12,7 @@ const musicEnabledControl = $("background-music-enabled");
 const speechEnabledControl = $("speech-enabled");
 const speechEngineControl = $("speech-engine");
 const speechStatus = $("speech-status");
+const SPEECH_ENGINE_KEY = "adaptive-language-tutor.audio.engine.v1";
 const volumeControl = $("audio-volume");
 const volumeOutput = $("audio-volume-value");
 const backgroundAudio = createBackgroundAudioController({
@@ -31,12 +32,18 @@ const languageDefinitions = {
 const catalogs = Object.fromEntries(Object.entries(languageDefinitions).map(([name,definition]) => [name, definition.catalog || { id:definition.id, label:definition.label, locale:definition.locale, exercises:[] }]));
 const remoteSpeech = createRemoteSpeechController({ audio:$("speech-audio"), onStatus:updateAudioStatus });
 const deviceSpeech = createSpeechController({ onStatus:updateAudioStatus });
-let speech = remoteSpeech.supported ? remoteSpeech : deviceSpeech;
+let savedSpeechEngine = "edge";
+try {
+  if (localStorage.getItem(SPEECH_ENGINE_KEY) === "device") savedSpeechEngine = "device";
+} catch {}
+let speech = savedSpeechEngine === "device" || !remoteSpeech.supported ? deviceSpeech : remoteSpeech;
 if (speechEngineControl) speechEngineControl.value = speech === remoteSpeech ? "edge" : "device";
 speechEngineControl?.addEventListener("change", () => {
   const enabled = speech.enabled;
   speech.stop();
-  speech = speechEngineControl.value === "device" ? deviceSpeech : remoteSpeech;
+  speech = speechEngineControl.value === "device" || !remoteSpeech.supported ? deviceSpeech : remoteSpeech;
+  speechEngineControl.value = speech === remoteSpeech ? "edge" : "device";
+  try { localStorage.setItem(SPEECH_ENGINE_KEY, speechEngineControl.value); } catch {}
   speech.setEnabled(enabled);
 });
 function updateAudioStatus(status) {
