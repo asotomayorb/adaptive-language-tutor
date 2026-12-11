@@ -150,6 +150,7 @@ try {
       this.dispatchEvent(new Event("play"));
       if (this.id === "speech-audio" && this.src.startsWith("blob:")) {
         setTimeout(() => {
+          if (this.paused) return;
           this.currentTime = 1;
           Object.defineProperty(this, "duration", { configurable:true, value:1 });
           Object.defineProperty(this, "paused", { configurable:true, value:true });
