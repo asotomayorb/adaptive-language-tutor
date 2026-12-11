@@ -528,3 +528,15 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 - En Safari, cambiar de Teoría a Estadísticas y volver: la música debe continuar. Enviar Safari a segundo plano o cerrar la pestaña: la recuperación automática no debe reactivar la música.
 - Revisar la barra inferior en iPhone: cinco posiciones equidistantes, cajas de icono uniformes de 32 px y el SVG del mapa dentro de una caja de 26 px, sin solaparse con el selector central ni desplazarse verticalmente.
 - Repetir la comprobación visual en Chrome Android para confirmar que la corrección no altera su distribución.
+
+## 11-12-2026 — Prueba humana del motor Edge MP3
+
+1. Abrir Ajustes de audio y confirmar que «Edge MP3 (online)» es el motor inicial. Cambiar a «Voz del dispositivo» y volver a Edge; ambos motores deben seleccionarse sin alterar el estado de Lectura ni Música.
+2. En Teoría, tocar palabras, frases largas y variantes italianas separadas por «/». Cada toque debe solicitar solo su propio texto y reproducirlo en italiano, sin leer la celda completa.
+3. Reproducir una secuencia de segmentos mixtos de prueba: español es-CL seguido de italiano it-IT. Confirmar voces y orden correctos; las traducciones no marcadas como segmento de audio no deben pronunciarse.
+4. En Safari de iPhone, iniciar Música y tocar una palabra. El elemento MP3 debe reproducir después del gesto de usuario; Música se pausa durante la voz y se reanuda al terminar, nunca entre segmentos. Repetir con varias frases.
+5. En Chrome Android, comprobar reproducción MP3, mezcla con Música y continuidad de secuencias. Cambiar entre secciones durante una solicitud: el audio anterior debe cancelarse y no debe reproducirse tarde.
+6. Desactivar Lectura durante una locución: el MP3 debe detenerse. Reactivarla y comprobar que el siguiente toque vuelve a funcionar.
+7. Simular pérdida de conexión o fallo de Edge: debe mostrarse el aviso de error, sin cambiar de motor por sí solo. Seleccionar manualmente «Voz del dispositivo» y verificar que Web Speech funciona como fallback.
+8. Comprobar que el volumen de Música no altera el volumen TTS y que las preferencias de Lectura/Motor de voz se mantienen tras recargar.
+9. No considerar validada la voz por el mero hecho de recibir HTTP 200: escuchar la naturalidad, inteligibilidad, latencia y ausencia de cortes en el dispositivo real.
