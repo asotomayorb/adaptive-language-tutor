@@ -157,3 +157,16 @@ test("remote speech stores enable and volume preferences", () => {
   assert.equal(values.get("adaptive-language-tutor.audio.speech-volume.v1"), "0.4");
   assert.equal(values.get("adaptive-language-tutor.audio.auto"), "false");
 });
+
+
+test("remote speech unlock is requested once and is not repeated after success", async () => {
+  const audio = createAudio();
+  const controller = createRemoteSpeechController({
+    audio, urlApi:createUrlApi(), storage:null, fetchImpl:async () => response()
+  });
+  assert.equal(controller.unlock(), true);
+  assert.equal(controller.unlock(), false);
+  await Promise.resolve();
+  assert.equal(controller.unlock(), false);
+  assert.equal(audio.paused, true);
+});
