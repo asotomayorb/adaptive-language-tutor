@@ -696,3 +696,15 @@ Un checkpoint es un punto de respaldo concreto, no una rama de trabajo. El check
 - Próximo paso propuesto: prototipo vertical aislado de audio nativo en iOS y prueba humana de música + pronunciación; comparar con la web actual antes de migrar el resto.
 - Render no requiere cambios por esta evaluación. La migración iOS futura sí requeriría Xcode/macOS para compilar y firmar; no se puede completar ni publicar una app iOS desde el despliegue web actual de Render.
 - Estado: **[PENDIENTE: aprobación del usuario para prototipo nativo de audio; no iniciar migración integral]**.
+
+
+## 10-12-2026 — Alternativa TTS web sin Mac
+
+- Solicitud: evaluar una solución al corte de pronunciación en Safari/iPhone sin acceso temporal a Mac y sin migrar todavía la aplicación web.
+- Diagnóstico: el TTS actual depende de `speechSynthesis` / `SpeechSynthesisUtterance`; el controlador también coordina la música de fondo. Los ajustes de velocidad, selección de voz y `navigator.audioSession` no eliminan la dependencia del motor Web Speech de cada navegador.
+- Alternativa prioritaria para evaluar: un único proveedor TTS centralizado desde el backend, con voces separadas por locale (español e italiano), salida MP3 y reproducción mediante un único controlador/elemento `audio` en el frontend. Para consignas mixtas, generar los segmentos en orden y entregarlos como un solo archivo concatenado cuando el proveedor no admita cambio de idioma dentro de una misma solicitud; la pronunciación individual del fragmento subrayado se solicita como clip independiente. Añadir caché por texto, locale, voz y parámetros para evitar regeneraciones.
+- Mantener la interfaz web, Render y GitHub. El backend protege la credencial del proveedor. No se requiere Mac para implementar el endpoint, generar clips ni probar la versión web desde el propio iPhone; Mac/Xcode solo sería necesario si posteriormente se decide compilar una app iOS nativa.
+- No asumir que cambiar a MP3 resuelve automáticamente la mezcla simultánea con música: primero probar Safari con TTS MP3 y música pausada durante la locución, reanudándola solo al evento `ended`. Si el audio sigue cortándose, evaluar un único flujo de audio mezclado como alternativa separada.
+- Mantener `speechSynthesis` solo como fallback explícito, no alternarlo silenciosamente con el proveedor central durante una misma locución. Comparar proveedores por calidad de italiano/español, naturalidad, latencia, límites y costo antes de seleccionar uno.
+- Archivos modificados: únicamente `README.md` (registro de investigación; no se modifica código ni despliegue).
+- Estado: **[PENDIENTE: elegir proveedor TTS y aprobar prototipo web MP3; no hay cambios de código ni despliegue en esta iteración]**.
