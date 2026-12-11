@@ -233,3 +233,18 @@ Durante la reconstrucción:
 **Archivos modificados:** README.md únicamente.
 
 **Estado:** [PENDIENTE: validar Edge TTS en un prototipo mínimo antes de integrar el motor en el flujo de actividades. No instalar Piper ni alterar la arquitectura de despliegue hasta tener resultados.]
+
+## Bitácora TTS: prototipo aislado Edge TTS (11-12-2026)
+
+- Se añadió node-edge-tts (MIT, versión compatible ^1.2.12) como dependencia del backend Node.
+- Se creó server/edge-tts.js, adaptador aislado que sintetiza segmentos en español chileno (es-CL-CatalinaNeural) e italiano (it-IT-ElsaNeural) y reúne los fragmentos MP3 en memoria.
+- Se añadió POST /api/tts, limitado a locales es e it y textos de hasta 500 caracteres. Devuelve audio/mpeg; no se ha conectado todavía a la interfaz ni al flujo de actividades.
+- Se añadieron pruebas automatizadas del contrato HTTP, validación de idioma y respuesta MP3 simulada. Estas pruebas no verifican la conexión real al servicio remoto ni la calidad/latencia de las voces.
+- El adaptador utiliza el servicio online de Edge TTS mediante un protocolo no oficial. La licencia MIT corresponde al paquete, no concede garantías de disponibilidad ni define por sí sola las condiciones del servicio remoto. No almacenar información sensible en los textos sintetizados.
+- Antes de habilitarlo para usuarios, validar generación real desde Render, reproducción en Safari/iOS y Android, latencia, estabilidad y límites de uso. Añadir protección contra abuso/rate limiting antes de exponer el endpoint públicamente.
+
+**Archivos modificados:** package.json, server/edge-tts.js (nuevo), server/index.js, tests/api.test.js, README.md.
+
+**Render:** no requiere nuevas variables de entorno ni servicios adicionales. La nueva dependencia se instala con npm install; los comandos de build/start existentes no cambian. El despliegue debe validarse antes de considerarlo operativo.
+
+**Estado:** [PENDIENTE: el código del prototipo está en main, pero no se ha ejecutado la suite ni una síntesis real desde el hosting. El endpoint está aislado y no se ha integrado a la interfaz.]
