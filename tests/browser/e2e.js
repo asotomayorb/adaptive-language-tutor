@@ -148,7 +148,7 @@ try {
       if (!window.__mediaGesture) return Promise.reject(Object.assign(new Error("autoplay blocked"), { name:"NotAllowedError" }));
       Object.defineProperty(this, "paused", { configurable:true, value:false });
       this.dispatchEvent(new Event("play"));
-      if (this.id === "speech-audio") {
+      if (this.id === "speech-audio" && this.src.startsWith("blob:")) {
         setTimeout(() => {
           this.currentTime = 1;
           Object.defineProperty(this, "duration", { configurable:true, value:1 });
