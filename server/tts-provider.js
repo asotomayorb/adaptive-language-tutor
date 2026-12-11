@@ -1,20 +1,15 @@
-const MAX_TEXT_LENGTH = 4000;
-const ALLOWED_VOICES = new Set(["it-IT-IsabellaNeural", "it-IT-ElsaNeural"]);
+import { EdgeTTS } from "node-edge-tts";
 
-function escapeXml(value) {
-  return String(value).replace(/[<>&'"]/g, character => ({
-    "<": "&lt;", ">": "&gt;", "&": "&amp;", "'": "&apos;", '"': "&quot;"
-  })[character]);
-}
+const MAX_TEXT_LENGTH = 4000;
+const MAX_AUDIO_BYTES = 8 * 1024 * 1024;
+const ALLOWED_VOICES = new Set(["it-IT-IsabellaNeural", "it-IT-ElsaNeural"]);
 
 export function createTTSProvider({
   env = process.env,
-  fetchImpl = globalThis.fetch
+  EdgeTTSClass = EdgeTTS
 } = {}) {
-  const provider = String(env.TTS_PROVIDER || "disabled").toLowerCase();
-  const key = String(env.AZURE_SPEECH_KEY || "").trim();
-  const region = String(env.AZURE_SPEECH_REGION || "").trim();
-  const configured = provider === "azure" && Boolean(key && region);
+  const provider = String(env.TTS_PROVIDER || "edge").toLowerCase();
+  const configured = provider === "edge";
 
   return {
     provider,
@@ -42,26 +37,32 @@ export function createTTSProvider({
         throw error;
       }
 
-      const ssml = `<speak version="1.0" xml:lang="it-IT"><voice name="${voice}">${escapeXml(text.trim())}</voice></speak>`;
-      const response = await fetchImpl(`https://${region}.tts.speech.microsoft.com/cognitiveservices/v1`, {
-        method: "POST",
-        headers: {
-          "Ocp-Apim-Subscription-Key": key,
-          "Content-Type": "application/ssml+xml",
-          "X-Microsoft-OutputFormat": "audio-24khz-48kbitrate-mono-mp3",
-          "User-Agent": "AdaptiveLanguageTutor"
-        },
-        body: ssml,
-        signal: AbortSignal.timeout(20000)
+      const tts = new EdgeTTSClass({
+        voice,
+        lang: locale,
+        outputFormat: "audio-24khz-48kbitrate-mono-mp3",
+        timeout: 15000
       });
-      if (!response.ok) {
-        const error = new Error(`Azure Speech request failed (${response.status}).`);
+      const chunks = [];
+      try {
+        for await (const chunk of tts.streamAudio(text.trim())) {
+          if (!Buffer.isBuffer(chunk)) continue;
+          chunks.push(chunk);
+          if (chunks.reduce((total, item) => total + item.length, 0) > MAX_AUDIO_BYTES) {
+            const error = new Error("TTS audio response is too large.");
+            error.status = 502;
+            throw error;
+          }
+        }
+      } catch (cause) {
+        if (cause?.status === 502) throw cause;
+        const error = new Error("Edge TTS request failed.");
         error.status = 502;
         throw error;
       }
-      const audio = Buffer.from(await response.arrayBuffer());
-      if (!audio.length || audio.length > 8 * 1024 * 1024) {
-        const error = new Error("Invalid TTS audio response.");
+      const audio = Buffer.concat(chunks);
+      if (!audio.length) {
+        const error = new Error("The speech service returned no audio.");
         error.status = 502;
         throw error;
       }
