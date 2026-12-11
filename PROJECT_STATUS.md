@@ -1,5 +1,15 @@
 # Estado operativo del proyecto — Adaptive Language Tutor
 
+## Estado vigente — Edge TTS MP3 (11-12-2026)
+- Rama funcional única: `feature/mobile-bottom-navigation`; Render Preview asociado: `Langapp` (`srv-dbus3hnf3r2c739j9ir0`).
+- Se sustituyó el adaptador Azure por `node-edge-tts` 1.2.12, habilitado por defecto sin credenciales ni variables de entorno. Azure queda aparcado.
+- Backend `POST /api/tts`: MP3 para italiano `it-IT` y español chileno `es-CL`; límite de 4.000 caracteres, 8 MB de audio y 30 solicitudes por 10 minutos. Manejo de errores sin exponer detalles del servicio remoto.
+- Frontend: Edge MP3 es el motor inicial; reproducción secuencial con un único elemento de audio, progreso aproximado de lectura, pausa/cancelación y fallback Web Speech seleccionable manualmente.
+- `tests/core/remote-speech.test.js`, `tests/tts-provider.test.js` y `tests/api.test.js` cubren el controlador y backend con servicios simulados. `npm run check` y `npm test` aprobados en la ejecución CI asociada al commit `7ed41def14cd5d038469bcff0afbef5f153078c6`; Browser E2E y deploy Render de la integración frontend siguen pendientes de confirmar.
+- No se requieren variables de entorno nuevas. Render conserva `npm install` / `npm start`; GitHub Actions ahora ejecuta `npm ci` antes de los tests.
+- Pendiente: confirmar Browser E2E y Render LIVE del HEAD final; probar audio real en Safari iPhone y Android. La conexión Edge depende de un protocolo no oficial y no tiene SLA ni garantía de continuidad.
+
+
 ## Estado actual verificado (04-12-2026)
 - Rama funcional única: `feature/mobile-bottom-navigation`.
 - Checkpoint fijado con autorización del usuario: `checkpoint/palettes-three-retained-2026-12-04` apunta al estado previo `4be3ad257d83010fb7066c8b1f0142d9605a1c45`.
