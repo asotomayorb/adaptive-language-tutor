@@ -130,12 +130,33 @@ try {
     };
     Object.defineProperty(window, "speechSynthesis", { configurable: true, value: synth });
     window.SpeechSynthesisUtterance = class { constructor(text) { this.text = text; this.lang = ""; this.voice = null; } };
+    const nativeFetch = window.fetch.bind(window);
+    window.fetch = async (input, options = {}) => {
+      const url = typeof input === "string" ? input : input.url;
+      if (url.endsWith("/api/tts")) {
+        const segment = JSON.parse(options.body);
+        window.__spoken.push({ text:segment.text, lang:segment.locale });
+        return new Response(new Blob(["mock-mp3"], { type:"audio/mpeg" }), {
+          status:200, headers:{ "content-type":"audio/mpeg" }
+        });
+      }
+      return nativeFetch(input, options);
+    };
     window.__mediaGesture = false;
     document.addEventListener("click", () => { window.__mediaGesture = true; }, { capture:true });
     window.HTMLMediaElement.prototype.play = function() {
       if (!window.__mediaGesture) return Promise.reject(Object.assign(new Error("autoplay blocked"), { name:"NotAllowedError" }));
       Object.defineProperty(this, "paused", { configurable:true, value:false });
       this.dispatchEvent(new Event("play"));
+      if (this.id === "speech-audio") {
+        setTimeout(() => {
+          this.currentTime = 1;
+          Object.defineProperty(this, "duration", { configurable:true, value:1 });
+          Object.defineProperty(this, "paused", { configurable:true, value:true });
+          this.dispatchEvent(new Event("timeupdate"));
+          this.dispatchEvent(new Event("ended"));
+        }, 0);
+      }
       return Promise.resolve();
     };
     window.HTMLMediaElement.prototype.pause = function() { Object.defineProperty(this, "paused", { configurable:true, value:true }); this.dispatchEvent(new Event("pause")); };
@@ -190,6 +211,10 @@ try {
   assert.equal(await audioDialog.isVisible(), true, "audio selector should expand its settings");
   assert.equal(await page.locator("#background-music-enabled").isChecked(), true, "background music should attempt to start automatically when browser policy permits");
   assert.equal(await page.locator("#speech-enabled").isChecked(), true, "spoken pronunciation should start enabled");
+  assert.equal(await page.locator("#speech-engine").inputValue(), "edge", "Edge MP3 should be the default speech engine");
+  await page.locator("#speech-engine").selectOption("device");
+  assert.equal(await page.locator("#speech-engine").inputValue(), "device", "the system voice must remain available as an explicit fallback");
+  await page.locator("#speech-engine").selectOption("edge");
   const musicPausedAtStart = await page.locator("#background-music").evaluate(audio => audio.paused);
   if (musicPausedAtStart && await page.locator("#background-music-enabled").isChecked()) {
     await page.locator("#background-music-enabled").uncheck();
