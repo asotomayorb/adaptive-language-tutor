@@ -34,6 +34,7 @@ export function createRemoteSpeechController({
   let active = false;
   let paused = false;
   let audioPrimed = false;
+  let audioUnlockPending = false;
   let currentUrl = null;
   let currentSegment = null;
   let currentResolver = null;
@@ -69,7 +70,8 @@ export function createRemoteSpeechController({
   }
 
   function unlock() {
-    if (!supported || audioPrimed) return false;
+    if (!supported || audioPrimed || audioUnlockPending) return false;
+    audioUnlockPending = true;
     try {
       audio.src = SILENT_AUDIO;
       audio.currentTime = 0;
@@ -77,9 +79,11 @@ export function createRemoteSpeechController({
         audio.pause();
         try { audio.currentTime = 0; } catch {}
         audioPrimed = true;
-      }).catch(() => {});
+        audioUnlockPending = false;
+      }).catch(() => { audioUnlockPending = false; });
       return true;
     } catch {
+      audioUnlockPending = false;
       return false;
     }
   }
