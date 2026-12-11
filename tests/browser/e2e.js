@@ -27,7 +27,7 @@ async function waitForServer() {
 async function assertExampleTableScheme(body) {
   const activeTheme=await body.page().locator("body").getAttribute("data-color-theme");
   const expectedAccent=activeTheme==="por-defecto"?"rgb(102, 136, 173)":"rgb(57, 135, 122)";
-  const expectedEven=activeTheme==="por-defecto"?"rgb(240, 245, 250)":"rgb(234, 243, 240)";
+  const expectedEven=activeTheme==="por-defecto"?"rgb(240, 245, 250)":"rgb(220, 236, 231)";
   const tables=body.locator("table.theory-examples-table, table.adjective-examples-table");
   for(let i=0;i<await tables.count();i++){
     const table=tables.nth(i);
