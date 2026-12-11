@@ -315,7 +315,7 @@ Estos módulos permanecen temporalmente inaccesibles desde la navegación y en e
 - Los iconos mantienen colores semánticos constantes en el árbol y el detalle: ABC con a azul (**#2F6E9E**), b naranja (**#D97736**) y c verde (**#2E8B65**); libro SVG rojo (**#C62828**); globos de diálogo SVG café (**#795548**). Cada categoría debe distinguirse de las demás y no se aplican filtros monocromáticos ni escala de grises.
 
 
-- Verde — tablas: encabezados con fondo #DCECE7 y texto #245F59; ejemplos con acento lateral #39877A y filas alternas #EAF3F0/blanco. Las celdas de terminaciones del presente y futuro usan #DCECE7 con texto #245F59 para destacar las formas clave. Mantener tablas de referencia sin acento lateral y no modificar el contenido didáctico.
+- Verde — tablas: encabezados con fondo #DCECE7 y texto #245F59; ejemplos con acento lateral #39877A y filas alternas #DCECE7/blanco. Las celdas de terminaciones del presente y futuro usan #DCECE7 con texto #245F59 para destacar las formas clave. Mantener tablas de referencia sin acento lateral y no modificar el contenido didáctico.
 
  
 ### Jerarquía de títulos en paleta Verde (04-12-2026)
