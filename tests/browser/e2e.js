@@ -219,6 +219,8 @@ try {
   assert.equal(await page.locator("#speech-engine").inputValue(), "edge", "Edge MP3 should be the default speech engine");
   await page.locator("#speech-engine").selectOption("device");
   assert.equal(await page.locator("#speech-engine").inputValue(), "device", "the system voice must remain available as an explicit fallback");
+  await page.reload({ waitUntil:"networkidle" });
+  assert.equal(await page.locator("#speech-engine").inputValue(), "device", "the selected speech engine must persist after reload");
   await page.locator("#speech-engine").selectOption("edge");
   const musicPausedAtStart = await page.locator("#background-music").evaluate(audio => audio.paused);
   if (musicPausedAtStart && await page.locator("#background-music-enabled").isChecked()) {
