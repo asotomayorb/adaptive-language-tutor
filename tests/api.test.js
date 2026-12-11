@@ -20,7 +20,7 @@ test("health endpoint does not reveal provider details when unconfigured", async
     assert.equal(response.headers.get("x-frame-options"), "DENY");
     assert.equal(response.headers.get("referrer-policy"), "strict-origin-when-cross-origin");
     assert.equal(response.headers.get("permissions-policy"), "camera=(), microphone=(), geolocation=()");
-    assert.deepEqual(await response.json(), { status: "ok", ai: { configured: false, provider: null } });
+    assert.deepEqual(await response.json(), { status: "ok", ai: { configured: false, provider: null }, tts: { configured: false, provider: null } });
   });
 });
 
@@ -240,5 +240,26 @@ test("server serves the background MP3 and supports media byte-range requests", 
     assert.equal((await firstBytes.arrayBuffer()).byteLength, 10);
     const invalid = await fetch(base + "/audio/air-on-the-g-string.mp3", { headers: { range: "bytes=999999999-" } });
     assert.equal(invalid.status, 416);
+  });
+});
+
+
+test("TTS endpoint returns MP3 from the configured speech provider", async () => {
+  const expected = Buffer.from([73, 68, 51, 1, 2]);
+  let received;
+  await withServer({ configured: false }, async base => {
+    const response = await fetch(base + "/api/tts", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ text: "Buongiorno", locale: "it-IT", voice: "it-IT-IsabellaNeural" })
+    });
+    assert.equal(response.status, 200);
+    assert.match(response.headers.get("content-type") || "", /^audio\/mpeg/);
+    assert.deepEqual(Buffer.from(await response.arrayBuffer()), expected);
+    assert.deepEqual(received, { text: "Buongiorno", locale: "it-IT", voice: "it-IT-IsabellaNeural" });
+  }, {
+    configured: true,
+    provider: "edge",
+    synthesize: async input => { received = input; return expected; }
   });
 });
