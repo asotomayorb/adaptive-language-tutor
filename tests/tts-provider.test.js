@@ -37,12 +37,25 @@ test("Edge TTS requests the selected Italian voice and returns MP3 chunks", asyn
   });
 });
 
+test("Edge TTS selects a Spanish Chilean voice for Spanish source-language segments", async () => {
+  let options;
+  class FakeEdgeTTS {
+    constructor(value) { options = value; }
+    async *streamAudio() { yield Buffer.from([73, 68, 51]); }
+  }
+  const provider = createTTSProvider({ env: {}, EdgeTTSClass: FakeEdgeTTS });
+  const audio = await provider.synthesize({ text: "¿Qué significa?", locale: "es-CL" });
+  assert.deepEqual([...audio], [73, 68, 51]);
+  assert.equal(options.voice, "es-CL-CatalinaNeural");
+  assert.equal(options.lang, "es-CL");
+});
+
 test("Edge TTS rejects unsupported locales, voices and oversized text before connecting", async () => {
   let constructions = 0;
   class FakeEdgeTTS { constructor() { constructions += 1; } }
   const provider = createTTSProvider({ env: {}, EdgeTTSClass: FakeEdgeTTS });
-  await assert.rejects(provider.synthesize({ text: "hello", locale: "es-CL" }), { status: 400 });
-  await assert.rejects(provider.synthesize({ text: "ciao", voice: "unapproved-voice" }), { status: 400 });
+  await assert.rejects(provider.synthesize({ text: "hello", locale: "en-US" }), { status: 400 });
+  await assert.rejects(provider.synthesize({ text: "ciao", voice: "es-CL-CatalinaNeural" }), { status: 400 });
   await assert.rejects(provider.synthesize({ text: "x".repeat(4001) }), { status: 413 });
   assert.equal(constructions, 0);
 });
