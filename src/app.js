@@ -41,6 +41,11 @@ if (speechEngineControl) speechEngineControl.value = speech === remoteSpeech ? "
 speechEngineControl?.addEventListener("change", () => {
   const enabled = speech.enabled;
   speech.stop();
+  readingPassageActive = false;
+  readingPassagePaused = false;
+  readingPassageOffset = 0;
+  readingPassageProgress = 0;
+  updateReadingPassageControl();
   speech = speechEngineControl.value === "device" || !remoteSpeech.supported ? deviceSpeech : remoteSpeech;
   speechEngineControl.value = speech === remoteSpeech ? "edge" : "device";
   try { localStorage.setItem(SPEECH_ENGINE_KEY, speechEngineControl.value); } catch {}
