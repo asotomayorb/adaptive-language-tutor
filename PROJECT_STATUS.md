@@ -611,7 +611,7 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 - Corrección: se mantiene la barra global original visible y sticky; contiene el único título «Teoría» y conserva los SVG/controles originales `#appearance-toggle` y `#audio-settings-toggle`. Se eliminó el encabezado duplicado del detalle. «Volver» es la única fila adicional y se sitúa encima.
 - Los offsets sticky reservan 38 px para la fila de retorno, 42 px para la barra global y el detalle queda debajo de ambas.
 - E2E actualizado para comprobar título único, visibilidad del encabezado global y de ambos SVG al abrir tema, orden vertical de la fila de retorno y ausencia del encabezado duplicado.
-- Validación: `npm run check` y `npm test` aprobados para el commit `12443b15c13a7e44fbcda8097683d592ca115d4e` en [49026465794](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/49026465794). Browser E2E [49026465782](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/49026465782) seguía en ejecución al actualizar esta bitácora.
+- Validación: `npm run check` y `npm test` aprobados para el commit `12443b15c13a7e44fbcda8097683d592ca115d4e` en [49026465794](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/49026465794). Browser E2E aprobado en [49026465782](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/49026465782).
 - Render Preview LIVE: deploy `dep-dcerff95efls73e1n08g`, commit `12443b15c13a7e44fbcda8097683d592ca115d4e`.
 - Sin cambios de variables de entorno, dependencias ni comandos build/start.
-- Estado: [PENDIENTE: confirmar Browser E2E y revisión visual humana móvil/escritorio].
+- Estado: [PENDIENTE: revisión visual humana móvil/escritorio].
