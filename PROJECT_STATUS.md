@@ -594,3 +594,11 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 - Validación de esta corrección: CI y Render pendientes. Prueba humana pendiente en Safari iPhone; no asumir mezcla correcta hasta escucharla en dispositivo.
 - Sin cambios de variables de entorno, dependencias ni comandos build/start.
 - Estado: [PENDIENTE: CI, Render LIVE y prueba real Edge MP3 + música simultánea en Safari iPhone].
+
+
+## 12-12-2026 — Paleta coherente en diálogos, encabezado de Teoría y volumen TTS
+- Preferencias de audio y diálogos/selectores usan tokens de color de la paleta activa: Por defecto azul y Verde verde. Se elimina el acento verde fijo del panel de audio.
+- Encabezados de Teoría en árbol y detalle comparten fila de 48 px y alineación vertical.
+- «Volumen de música» ahora modifica exclusivamente la música; el TTS conserva su volumen independiente de 90% por defecto.
+- Pruebas E2E ampliadas para colores del panel, independencia de volumen y geometría de encabezados.
+- Estado: [PENDIENTE: CI/E2E y Render LIVE; prueba auditiva real en iPhone/Android pendiente].
