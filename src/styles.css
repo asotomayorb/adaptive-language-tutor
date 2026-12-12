@@ -1805,12 +1805,14 @@ body[data-color-theme="verde"] #screen-theory>.screen-heading{
 /* Theme-aware dialog controls: every current and future selector inherits the active palette. */
 body[data-color-theme="por-defecto"]{
   --dialog-accent:#24476A;
+  --dialog-text:#1D3048;
   --dialog-accent-soft:#DCE8F5;
   --dialog-accent-border:#B8CDE3;
   --dialog-focus:#6688AD;
 }
 body[data-color-theme="verde"]{
   --dialog-accent:#245F59;
+  --dialog-text:#263B38;
   --dialog-accent-soft:#DCECE7;
   --dialog-accent-border:#A8CEC4;
   --dialog-focus:#39877A;
@@ -1841,3 +1843,11 @@ dialog :is(button,select,input,textarea):focus-visible{
 /* Section titles share one row height and vertical center in hierarchy and topic detail. */
 #screen-theory>.screen-heading{height:48px;min-height:48px;align-items:center}
 #screen-theory .theory-detail-topbar{height:48px;min-height:48px;align-items:center}
+
+/* Shared control styling for every dialog added in the future. */
+dialog{border-color:var(--control-border)!important;color:var(--dialog-text,#1D3048)}
+dialog :is(.primary,button.primary){background:var(--control-accent)!important;color:#fff!important}
+dialog :is(.secondary,button.secondary){background:var(--control-accent-soft)!important;color:var(--control-accent)!important}
+dialog :is(.text-button,.icon-control){color:var(--control-accent)!important}
+dialog :is(select,input,textarea){accent-color:var(--control-accent)}
+dialog :is(select,textarea){border-color:var(--control-border)}
