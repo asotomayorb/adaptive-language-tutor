@@ -602,3 +602,13 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 - «Volumen de música» ahora modifica exclusivamente la música; el TTS conserva su volumen independiente de 90% por defecto.
 - Pruebas E2E ampliadas para colores del panel, independencia de volumen y geometría de encabezados.
 - Estado: [PENDIENTE: CI/E2E y Render LIVE; prueba auditiva real en iPhone/Android pendiente].
+
+
+## Reintento: conservar título y SVG derechos al abrir temas
+
+- Se volvió a restaurar la rama funcional desde `checkpoint/audio-ui-volume-2026-12-12` (`62df488a5c812c42361406f3e58c2f52d1a50ef0`).
+- Causa del fallo anterior identificada en CSS: `body:has(#screen-theory.is-theory-detail-open)>.app-shell>.topbar{display:none!important}` ocultaba la barra global precisamente al abrir un tema.
+- Corrección: se mantiene la barra global original visible y sticky; contiene el único título «Teoría» y conserva los SVG/controles originales `#appearance-toggle` y `#audio-settings-toggle`. Se eliminó el encabezado duplicado del detalle. «Volver» es la única fila adicional y se sitúa encima.
+- Los offsets sticky reservan 38 px para la fila de retorno, 42 px para la barra global y el detalle queda debajo de ambas.
+- E2E actualizado para comprobar título único, visibilidad del encabezado global y de ambos SVG al abrir tema, orden vertical de la fila de retorno y ausencia del encabezado duplicado.
+- Estado: [PENDIENTE: ejecutar Tests y Browser E2E, verificar Render LIVE y revisión visual humana móvil/escritorio].
