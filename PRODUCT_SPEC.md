@@ -349,3 +349,9 @@ Estos módulos permanecen temporalmente inaccesibles desde la navegación y en e
 - Los segmentos conservan su locale: italiano it-IT y español chileno es-CL. En la interfaz activa de Teoría, los objetivos táctiles siguen siendo italianos.
 - «Voz del dispositivo» permite activar manualmente Web Speech. No se realiza fallback automático y silencioso si Edge no está disponible.
 - La prueba física en Safari iOS y Android es obligatoria: el CI solo valida el contrato y la secuencia simulada, no la disponibilidad del servicio remoto, el sonido ni la mezcla real con música.
+
+## Encabezado persistente de Teoría (reintento)
+
+- La barra global original es el único encabezado de sección: conserva el título «Teoría» y sus dos controles SVG originales (paleta y audio) al navegar entre jerarquía y tema.
+- No se duplican el encabezado, los controles ni sus identificadores dentro del detalle. El detalle comienza debajo de la barra persistente.
+- «Volver» vive en una fila independiente por encima de la barra y solo aparece dentro de un tema.
