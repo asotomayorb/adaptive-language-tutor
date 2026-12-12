@@ -34,6 +34,16 @@ test("ON allows manual and automatic speech", () => {
   assert.equal(synthesis.spoken.length, 1);
 });
 
+test("legacy music-linked volume is ignored and TTS starts at 90 percent", () => {
+  const synthesis = makeSpeech();
+  const values = new Map([["adaptive-language-tutor.audio.speech-volume.v1","0.12"]]);
+  const storage = { getItem:key => values.get(key) ?? null, setItem:(key,value) => values.set(key,value) };
+  const controller = createSpeechController({ synthesis, Utterance, storage });
+  assert.equal(controller.volume, 0.9);
+  controller.speak("ciao", "it-IT");
+  assert.equal(synthesis.spoken[0].volume, 0.9);
+});
+
 test("TTS volume remains independently adjustable", () => {
   const synthesis = makeSpeech();
   const controller = createSpeechController({
