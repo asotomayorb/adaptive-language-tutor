@@ -49,8 +49,8 @@ async function assertTheoryTypography(page, body) {
     const style=getComputedStyle(el);
     return {size:style.fontSize,weight:style.fontWeight,color:style.color,lineHeight:style.lineHeight,letterSpacing:style.letterSpacing,align:style.textAlign};
   };
-  const detailTitle=await page.locator(".section-detail-title").evaluate(sectionTitleStyle);
-  const hierarchyTitle=await page.locator("#screen-theory > .screen-heading h1").evaluate(sectionTitleStyle);
+  const detailTitle=await page.locator("#theory-section-title").evaluate(sectionTitleStyle);
+  const hierarchyTitle=await page.locator("#theory-section-title").evaluate(sectionTitleStyle);
   const statisticsTitle=await page.locator("#screen-stats > .screen-heading h1").evaluate(sectionTitleStyle);
   assert.deepEqual(detailTitle,hierarchyTitle,"Theory hierarchy and topic title must share identical section-title formatting");
   assert.deepEqual(detailTitle,statisticsTitle,"Theory and Statistics section titles must share identical formatting");
@@ -288,9 +288,9 @@ try {
   await page.locator('[data-color-theme-choice="verde"]').click();
   assert.equal(await page.locator("body").getAttribute("data-color-theme"),"verde","green palette should activate");
   assert.equal(await page.locator("body").evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(234, 243, 240)","green palette should retain its page background");
-  assert.equal(await page.locator("#screen-theory > .screen-heading").evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(234, 243, 240)","green Theory sticky heading spacing should match the page background");
-   assert.equal(await page.locator("#screen-theory > .screen-heading h1").evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(234, 243, 240)","green Theory section title background should match the page background");
-  assert.equal(await page.locator("#screen-theory > .screen-heading h1").evaluate(el=>getComputedStyle(el).color),"rgb(36, 95, 89)","green section title should remain dark green");
+  assert.equal(await page.locator(".topbar").evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(234, 243, 240)","green Theory sticky heading spacing should match the page background");
+   assert.equal(await page.locator("#theory-section-title").evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(234, 243, 240)","green Theory section title background should match the page background");
+  assert.equal(await page.locator("#theory-section-title").evaluate(el=>getComputedStyle(el).color),"rgb(36, 95, 89)","green section title should remain dark green");
   await checkHierarchyPalette({levelBg:"rgb(36, 95, 89)",levelText:"rgb(255, 255, 255)",unitBg:"rgb(220, 236, 231)",unitNumber:"rgb(36, 95, 89)",unitName:"rgb(57, 135, 122)",topicName:"rgb(57, 135, 122)",label:"Verde"});
   await page.reload({waitUntil:"networkidle"});
   assert.equal(await page.locator("body").getAttribute("data-color-theme"),"verde","green palette should persist after reload");
@@ -319,8 +319,8 @@ try {
   assert.deepEqual(abcColors,["rgb(217, 119, 54)","rgb(46, 139, 101)","rgb(47, 110, 158)"],"ABC letters should keep their semantic colors");
   assert.deepEqual(pageErrors, [], "the app should initialize without uncaught browser errors");
   await page.locator("#screen-theory").waitFor({ state: "visible" });
-  const theoryHeadingTop = await page.locator("#screen-theory > .screen-heading").evaluate(el => el.getBoundingClientRect().top);
-  const theoryHeadingHeight = await page.locator("#screen-theory > .screen-heading").evaluate(el => el.getBoundingClientRect().height);
+  const theoryHeadingTop = await page.locator(".topbar").evaluate(el => el.getBoundingClientRect().top);
+  const theoryHeadingHeight = await page.locator(".topbar").evaluate(el => el.getBoundingClientRect().height);
   assert.equal(theoryHeadingHeight, 42, "all section headings should reserve the same 42px screen row");
   assert.equal(await page.locator("#welcome-screen").isVisible(), false, "the app should open directly on its available section");
   assert.equal(await page.locator("#nav-language-button").isVisible(), true, "the central language icon should be visible immediately");
@@ -346,7 +346,7 @@ try {
   await page.locator("#language-cancel").click();
   assert.equal(await page.locator("#screen-theory").isVisible(), true, "cancel should keep the current section");
 
-  assert.equal(await page.locator("#screen-theory .screen-heading h1").evaluate(el => getComputedStyle(el).textAlign), "center", "section titles should remain centered");
+  assert.equal(await page.locator("#theory-section-title").evaluate(el => getComputedStyle(el).textAlign), "center", "the persistent Theory title should remain centered");
   assert.equal(await page.locator("#theory-level-heading").innerText(), "Nivel A1 · Principiante", "the level should remain as the first hierarchy heading");
   const unitRows = page.locator("#theory-tree .theory-unit-row");
   assert.equal(await unitRows.count(), 6, "A1 should preserve its six-unit hierarchy");
@@ -376,6 +376,15 @@ try {
   ];
   for (let i = 0; i < unitOneChecks.length; i++) {
     await unitOneTopics.nth(i).click();
+    assert.equal(await page.locator("#theory-section-title").count(),1,"Theory must keep exactly one section title in detail");
+    assert.equal(await page.locator(".topbar").isVisible(),true,"the original global header must remain visible in topic detail");
+    assert.equal(await page.locator("#appearance-toggle").isVisible(),true,"the original palette SVG control must remain visible in topic detail");
+    assert.equal(await page.locator("#audio-settings-toggle").isVisible(),true,"the original audio SVG control must remain visible in topic detail");
+    assert.equal(await page.locator(".theory-detail-topbar").count(),0,"topic detail must not render a second header");
+    assert.equal(await page.locator("#theory-utility-bar").isVisible(),true,"the back row must appear separately above the persistent header");
+    const utilityTop=await page.locator("#theory-utility-bar").evaluate(el=>el.getBoundingClientRect().top);
+    const headerTop=await page.locator(".topbar").evaluate(el=>el.getBoundingClientRect().top);
+    assert.ok(utilityTop<headerTop,"back row must sit above the original global header");
     assert.equal(await page.locator("#theory-title").innerText(), unitOneChecks[i].title, "Unit 1 topic title should match its content");
     const topicBody = page.locator("#theory-description");
     const topicText = await topicBody.innerText();
@@ -452,8 +461,11 @@ try {
       }
     }
     await page.locator("#theory-back").click();
+    assert.equal(await page.locator("#theory-utility-bar").isVisible(),false,"the back row should hide when returning to the hierarchy");
+    assert.equal(await page.locator("#appearance-toggle").isVisible(),true,"palette control must remain available after returning");
+    assert.equal(await page.locator("#audio-settings-toggle").isVisible(),true,"audio control must remain available after returning");
   }
-  assert.equal(await page.locator("#screen-theory .screen-heading").evaluate(el => getComputedStyle(el).position), "sticky", "only the Theory section heading should stick in the hierarchy menu");
+  assert.equal(await page.locator(".topbar").evaluate(el => getComputedStyle(el).position), "sticky", "the global Theory header should stick in the hierarchy menu");
   assert.equal(await page.locator("#theory-level-heading").evaluate(el => getComputedStyle(el).position), "static", "stage heading should scroll normally");
   assert.equal(await page.locator("#theory-tree .theory-tree-unit.is-expanded .theory-unit-row").evaluate(el => getComputedStyle(el).position), "static", "expanded unit heading should scroll normally");
   assert.equal(await page.locator("#theory-tree .theory-tree-topic").first().evaluate(el => getComputedStyle(el).backgroundColor), "rgba(0, 0, 0, 0)", "topics should remain visually open rather than becoming cards");
