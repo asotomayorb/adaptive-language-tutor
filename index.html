@@ -19,8 +19,10 @@
 </section>
 
 <main id="app-shell" class="app-shell">
+  <div id="theory-utility-bar" class="theory-utility-bar" aria-label="Navegación de Teoría"><button id="theory-back" class="icon-control back-control" type="button" aria-label="Volver a la selección de temas" title="Volver">←</button></div>
   <header class="topbar">
     <div class="topbar-spacer"></div>
+    <h1 id="theory-section-title" class="topbar-section-title">Teoría</h1>
     <div class="header-actions">
       <button id="appearance-toggle" class="icon-control appearance-toggle" type="button" aria-label="Cambiar combinación de colores" title="Cambiar colores"><svg class="palette-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="palette-board" d="M12 2.8a9.2 9.2 0 1 0 0 18.4h1.15a2.25 2.25 0 0 0 1.45-3.98 1.35 1.35 0 0 1 .86-2.4H18a3.2 3.2 0 0 0 3.2-3.2c0-4.85-4.1-8.82-9.2-8.82Z"/><circle class="paint-dot paint-red" cx="7.2" cy="10" r="1.45"/><circle class="paint-dot paint-yellow" cx="10.3" cy="6.7" r="1.45"/><circle class="paint-dot paint-blue" cx="15" cy="7.4" r="1.45"/><circle class="paint-dot paint-green" cx="17.1" cy="11.2" r="1.45"/><path class="palette-highlight" d="M4.2 14.4c1.1 2.7 3.5 4.6 6.5 5.1"/></svg></button>
       <button id="audio-settings-toggle" class="icon-control audio-settings-trigger" type="button" aria-haspopup="dialog" aria-controls="audio-settings" aria-label="Ajustes de audio" title="Ajustes de audio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l5 4V6l-5 4H4Z"/><path d="M16 9a5 5 0 0 1 0 6M18.5 6.5a8.5 8.5 0 0 1 0 11"/></svg></button>
@@ -58,19 +60,13 @@
   </section>
 
   <section id="screen-theory" class="app-screen">
-    <div class="screen-heading"><h1>Teoría</h1></div>
     <section id="theory-level-list" class="theory-hierarchy theory-tree-view">
       <h2 id="theory-level-heading">Nivel A1 · Principiante</h2>
       <div id="theory-tree" class="theory-tree" aria-label="Unidades del nivel A1"></div>
     </section>
     <section id="theory-detail" class="theory-detail-inline hidden">
       <div class="theory-detail-sticky-head">
-        <header class="theory-detail-topbar section-detail-header">
-          <button id="theory-back" class="icon-control back-control" type="button" aria-label="Volver a la selección de temas" title="Volver">←</button>
-          <h1 class="section-detail-title">Teoría</h1>
-          <button id="appearance-toggle-detail" class="icon-control appearance-toggle" type="button" aria-label="Cambiar combinación de colores" title="Cambiar colores"><svg class="palette-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="palette-board" d="M12 2.8a9.2 9.2 0 1 0 0 18.4h1.15a2.25 2.25 0 0 0 1.45-3.98 1.35 1.35 0 0 1 .86-2.4H18a3.2 3.2 0 0 0 3.2-3.2c0-4.85-4.1-8.82-9.2-8.82Z"/><circle class="paint-dot paint-red" cx="7.2" cy="10" r="1.45"/><circle class="paint-dot paint-yellow" cx="10.3" cy="6.7" r="1.45"/><circle class="paint-dot paint-blue" cx="15" cy="7.4" r="1.45"/><circle class="paint-dot paint-green" cx="17.1" cy="11.2" r="1.45"/><path class="palette-highlight" d="M4.2 14.4c1.1 2.7 3.5 4.6 6.5 5.1"/></svg></button>
-          <button id="theory-audio-settings-toggle" class="icon-control audio-settings-trigger" type="button" aria-haspopup="dialog" aria-controls="audio-settings" aria-label="Ajustes de audio" title="Ajustes de audio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l5 4V6l-5 4H4Z"/><path d="M16 9a5 5 0 0 1 0 6M18.5 6.5a8.5 8.5 0 0 1 0 11"/></svg></button>
-        </header>
+header>
         <div class="theory-route-row">
           <p id="theory-breadcrumb" class="theory-breadcrumb hidden"></p>
           <span id="theory-counter" class="theory-counter hidden" aria-label="Posición del tema"></span>
