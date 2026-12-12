@@ -1851,3 +1851,6 @@ dialog :is(.secondary,button.secondary){background:var(--control-accent-soft)!im
 dialog :is(.text-button,.icon-control){color:var(--control-accent)!important}
 dialog :is(select,input,textarea){accent-color:var(--control-accent)}
 dialog :is(select,textarea){border-color:var(--control-border)}
+
+/* Keep the active switch color immediately synchronized with the selected palette. */
+.audio-settings-dialog .audio-switch>span{transition:none!important}
