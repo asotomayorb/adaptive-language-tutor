@@ -1970,6 +1970,8 @@ function showScreen(name) {
   currentExercise = null;
   $("session-view").classList.add("hidden");
   $("app-shell").classList.remove("session-active");
+  document.querySelector(".topbar")?.classList.toggle("theory-active", name === "theory");
+  $("theory-utility-bar")?.classList.remove("is-visible");
   if (name === "theory") {
     // The first boot call precedes the Theory data declarations; reset only after
     // the hierarchy has been rendered once and its state is initialized.
@@ -2073,7 +2075,6 @@ function openColorThemePicker() {
   if (colorThemePicker && !colorThemePicker.open) colorThemePicker.showModal();
 }
 $("appearance-toggle")?.addEventListener("click", openColorThemePicker);
-$("appearance-toggle-detail")?.addEventListener("click", openColorThemePicker);
 $("color-theme-close")?.addEventListener("click", () => colorThemePicker?.close());
 document.querySelectorAll("[data-color-theme-choice]").forEach(button => {
   button.addEventListener("click", () => {
@@ -2523,6 +2524,7 @@ function openTheoryTopic(index) {
   $("theory-level-list").classList.add("hidden");
   $("screen-theory").classList.add("is-theory-detail-open");
   $("theory-detail").classList.remove("hidden");
+  $("theory-utility-bar").classList.add("is-visible");
   $("theory-prev").disabled = activeTheoryIndex === 0;
   $("theory-next").disabled = activeTheoryIndex === activeTheoryTopics.length - 1;
 }
@@ -2601,6 +2603,7 @@ $("theory-back").addEventListener("click", () => {
   speech.stop();
   $("theory-detail").classList.add("hidden");
   $("screen-theory").classList.remove("is-theory-detail-open");
+  $("theory-utility-bar").classList.remove("is-visible");
   $("theory-level-list").classList.remove("hidden");
 });
 $("theory-prev").addEventListener("click", () => openTheoryTopic(activeTheoryIndex - 1));
