@@ -1,5 +1,5 @@
 const DEFAULT_PREFERENCE_KEY = "adaptive-language-tutor.audio.auto";
-const SPEECH_VOLUME_KEY = "adaptive-language-tutor.audio.speech-volume.v1";
+const SPEECH_VOLUME_KEY = "adaptive-language-tutor.audio.speech-volume.v2";
 const DEFAULT_SPEECH_VOLUME = 0.9;
 const SILENT_AUDIO = "data:audio/wav;base64,UklGRnQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YVAAAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==";
 const VOICE_BY_LOCALE = Object.freeze({
