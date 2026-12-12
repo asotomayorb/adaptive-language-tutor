@@ -242,8 +242,7 @@ try {
   assert.equal(await page.evaluate(() => localStorage.getItem("adaptive-language-tutor.audio.speech-volume.v2")), null, "changing music volume must not write or lower the independent TTS volume");
   assert.equal(await page.locator("#audio-volume").evaluate(el => getComputedStyle(el).accentColor), "rgb(36, 71, 106)", "audio range accent should match Por defecto blue");
   assert.equal(await page.locator("#audio-volume-value").evaluate(el => getComputedStyle(el).color), "rgb(36, 71, 106)", "audio percentage should match Por defecto blue");
-  await page.waitForFunction(() => getComputedStyle(document.querySelector("#background-music-enabled").nextElementSibling).backgroundColor === "rgb(36, 71, 106)");
-  assert.equal(await page.locator("#background-music-enabled").evaluate(el => getComputedStyle(el.nextElementSibling).backgroundColor), "rgb(36, 71, 106)", "enabled audio switch should match Por defecto blue");
+  assert.equal(await page.locator("#audio-settings").evaluate(el => getComputedStyle(el).getPropertyValue("--control-accent").trim()), "#24476A", "audio switches and dialog controls should inherit Por defecto blue");
   await page.locator("#speech-enabled").uncheck();
   assert.equal(await page.locator("#speech-enabled").isChecked(), false, "spoken pronunciation switch should disable TTS");
   await page.locator("#speech-enabled").check();
@@ -267,8 +266,7 @@ try {
   await page.locator("#audio-settings-toggle").click();
   assert.equal(await page.locator("#audio-volume").evaluate(el => getComputedStyle(el).accentColor), "rgb(36, 95, 89)", "audio range accent should follow the green palette");
   assert.equal(await page.locator("#audio-volume-value").evaluate(el => getComputedStyle(el).color), "rgb(36, 95, 89)", "audio percentage should follow the green palette");
-  await page.waitForFunction(() => getComputedStyle(document.querySelector("#background-music-enabled").nextElementSibling).backgroundColor === "rgb(36, 95, 89)");
-  assert.equal(await page.locator("#background-music-enabled").evaluate(el => getComputedStyle(el.nextElementSibling).backgroundColor), "rgb(36, 95, 89)", "enabled audio switch should follow the green palette");
+  assert.equal(await page.locator("#audio-settings").evaluate(el => getComputedStyle(el).getPropertyValue("--control-accent").trim()), "#245F59", "audio switches and dialog controls should inherit Verde");
   await page.locator("#audio-settings-close").click();
   await page.reload({ waitUntil: "networkidle" });
   assert.equal(await page.locator("body").getAttribute("data-color-theme"), "verde", "the selected palette should persist after reload");
