@@ -131,7 +131,6 @@ speechEnabledControl?.addEventListener("change", () => setSpeechEnabled(speechEn
 function updateMasterVolume(value) {
   const normalized = Math.max(0, Math.min(1, Number(value) / 100));
   backgroundAudio.setVolume(normalized);
-  speech.setVolume(normalized);
   if (volumeOutput) volumeOutput.value = Math.round(normalized * 100) + "%";
 }
 volumeControl?.addEventListener("input", () => updateMasterVolume(volumeControl.value));
