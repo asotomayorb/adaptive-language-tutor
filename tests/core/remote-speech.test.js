@@ -141,6 +141,14 @@ test("remote speech ignores a clip response that arrives after cancellation", as
   assert.equal(controller.speaking, false);
 });
 
+test("remote speech ignores legacy music-linked TTS volume", () => {
+  const values = new Map([["adaptive-language-tutor.audio.speech-volume.v1","0.12"]]);
+  const storage = { getItem:key => values.has(key) ? values.get(key) : null, setItem:(key,value) => values.set(key,value) };
+  const audio = createAudio();
+  const controller = createRemoteSpeechController({ audio, urlApi:createUrlApi(), storage, fetchImpl:async () => response() });
+  assert.equal(controller.volume, 0.9);
+});
+
 test("remote speech stores enable and volume preferences", () => {
   const values = new Map();
   const storage = {
@@ -154,7 +162,7 @@ test("remote speech stores enable and volume preferences", () => {
   controller.setVolume(0.4);
   controller.setEnabled(false);
   assert.equal(audio.volume, 0.4);
-  assert.equal(values.get("adaptive-language-tutor.audio.speech-volume.v1"), "0.4");
+  assert.equal(values.get("adaptive-language-tutor.audio.speech-volume.v2"), "0.4");
   assert.equal(values.get("adaptive-language-tutor.audio.auto"), "false");
 });
 
