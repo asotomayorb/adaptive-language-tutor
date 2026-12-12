@@ -258,11 +258,11 @@ try {
   assert.equal(await page.locator('[data-color-theme-choice="por-defecto"]').getAttribute("aria-pressed"), "true", "Por defecto should be selected for new users");
   assert.equal(await page.locator("body").getAttribute("data-color-theme"), "por-defecto", "new users should start with the monochrome blue palette");
   assert.equal(await page.locator("body").evaluate(el => getComputedStyle(el).backgroundColor), "rgb(243, 246, 250)", "Por defecto should use a cool blue-tinted background");
-  assert.equal(await page.locator("#screen-theory > .screen-heading h1").evaluate(el => getComputedStyle(el).color), "rgb(36, 71, 106)", "Por defecto should use deep blue for section titles");
+  assert.equal(await page.locator("#theory-section-title").evaluate(el => getComputedStyle(el).color), "rgb(36, 71, 106)", "Por defecto should use deep blue for section titles");
   await page.locator('[data-color-theme-choice="verde"]').click();
   assert.equal(await page.locator("body").getAttribute("data-color-theme"), "verde", "the alternate palette should activate from the color chooser");
   assert.equal(await page.locator("body").evaluate(el => getComputedStyle(el).backgroundColor), "rgb(234, 243, 240)", "the alternate palette should apply the requested page background");
-  assert.equal(await page.locator("#screen-theory > .screen-heading h1").evaluate(el => getComputedStyle(el).color), "rgb(36, 95, 89)", "the alternate palette should apply the requested section-title color");
+  assert.equal(await page.locator("#theory-section-title").evaluate(el => getComputedStyle(el).color), "rgb(36, 95, 89)", "the alternate palette should apply the requested section-title color");
   await page.locator("#audio-settings-toggle").click();
   assert.equal(await page.locator("#audio-volume").evaluate(el => getComputedStyle(el).accentColor), "rgb(36, 95, 89)", "audio range accent should follow the green palette");
   assert.equal(await page.locator("#audio-volume-value").evaluate(el => getComputedStyle(el).color), "rgb(36, 95, 89)", "audio percentage should follow the green palette");
@@ -637,7 +637,7 @@ try {
       assert.deepEqual((await hourExamples.locator("thead th").allInnerTexts()).map(value=>value.trim().toLowerCase()),["italiano","español"],"La hora should use the standard bilingual example headings");
     }
     if(check.title==="Presente habitual") {
-      await page.locator("#appearance-toggle-detail").click();
+      await page.locator("#appearance-toggle").click();
       await page.locator('[data-color-theme-choice="por-defecto"]').click();
       assert.equal(await page.locator("body").getAttribute("data-color-theme"),"por-defecto","ending-cell color checks should run under Por defecto");
       const presentTable=body.locator("table.theory-present-endings-table");
@@ -661,14 +661,14 @@ try {
       const endingBackgrounds=await presentTable.locator("tbody td:not(:first-child)").evaluateAll(cells=>[...new Set(cells.map(cell=>getComputedStyle(cell).backgroundColor))]);
       assert.equal(endingBackgrounds.length,1,"all present-tense ending cells should share one background");
       assert.deepEqual(endingBackgrounds,["rgb(234, 242, 250)"],"present-tense ending content cells should use the light-blue default palette");
-      await page.locator("#appearance-toggle-detail").click();
+      await page.locator("#appearance-toggle").click();
       await page.locator('[data-color-theme-choice="verde"]').click();
       assert.equal(await page.locator("body").getAttribute("data-color-theme"),"verde","green palette should remain selectable from detail");
       const greenPresentHeader=await presentTable.locator("thead th").first().evaluate(el=>({background:getComputedStyle(el).backgroundColor,color:getComputedStyle(el).color,image:getComputedStyle(el).backgroundImage}));
       assert.deepEqual(greenPresentHeader,{background:"rgb(168, 206, 196)",color:"rgb(23, 75, 69)",image:"none"},"present table header should use the darker green hierarchy");
       const greenPresentCells=await presentTable.locator("tbody td:not(:first-child)").evaluateAll(cells=>[...new Set(cells.map(el=>getComputedStyle(el).backgroundColor))]);
       assert.deepEqual(greenPresentCells,["rgb(220, 236, 231)"],"present endings should use the green emphasis surface");
-      await page.locator("#appearance-toggle-detail").click();
+      await page.locator("#appearance-toggle").click();
       await page.locator('[data-color-theme-choice="por-defecto"]').click();
       const presentHeader=await presentTable.locator("thead th").first().evaluate(el=>({size:getComputedStyle(el).fontSize,weight:getComputedStyle(el).fontWeight,spacing:getComputedStyle(el).letterSpacing,transform:getComputedStyle(el).textTransform}));
       const commonHeader=await body.locator("table.theory-pronoun-table:not(.theory-present-endings-table) thead th").first().evaluate(el=>({size:getComputedStyle(el).fontSize,weight:getComputedStyle(el).fontWeight,spacing:getComputedStyle(el).letterSpacing,transform:getComputedStyle(el).textTransform}));
@@ -727,23 +727,23 @@ try {
       assert.equal(await futureTable.locator("tbody tr").count(),6,"future table should contain the six grammatical persons");
       assert.deepEqual(await futureTable.locator("tbody tr").evaluateAll(rows=>rows.map(row=>row.cells[1].innerText.trim())),["-ò","-ai","-à","-emo","-ete","-anno"],"future endings should be listed once per person");
       assert.deepEqual(await futureTable.locator("tbody td:last-child").evaluateAll(cells=>[...new Set(cells.map(cell=>getComputedStyle(cell).backgroundColor))]),["rgb(234, 242, 250)"],"future ending content cells should use the light-blue default palette");
-      await page.locator("#appearance-toggle-detail").click();
+      await page.locator("#appearance-toggle").click();
       await page.locator('[data-color-theme-choice="verde"]').click();
       const greenFutureHeader=await futureTable.locator("thead th").first().evaluate(el=>({background:getComputedStyle(el).backgroundColor,color:getComputedStyle(el).color,image:getComputedStyle(el).backgroundImage}));
       assert.deepEqual(greenFutureHeader,{background:"rgb(168, 206, 196)",color:"rgb(23, 75, 69)",image:"none"},"future table header should use the darker green hierarchy");
       assert.deepEqual(await futureTable.locator("tbody td:last-child").evaluateAll(cells=>[...new Set(cells.map(cell=>getComputedStyle(cell).backgroundColor))]),["rgb(220, 236, 231)"],"future endings should use the green emphasis surface");
-      await page.locator("#appearance-toggle-detail").click();
+      await page.locator("#appearance-toggle").click();
       await page.locator('[data-color-theme-choice="por-defecto"]').click();
       const futureExamples=body.locator("table.theory-examples-table");
       const defaultExampleRowColors=await futureExamples.locator("tbody tr").evaluateAll(rows=>rows.map(row=>getComputedStyle(row.cells[0]).backgroundColor));
       assert.deepEqual([...new Set(defaultExampleRowColors.filter((_,index)=>index%2===1))],["rgb(226, 236, 246)"],"default palette example alternate rows should be visibly blue against the page background");
       assert.deepEqual([...new Set(defaultExampleRowColors.filter((_,index)=>index%2===0))],["rgb(255, 255, 255)"],"default palette example base rows should remain white");
-      await page.locator("#appearance-toggle-detail").click();
+      await page.locator("#appearance-toggle").click();
       await page.locator('[data-color-theme-choice="verde"]').click();
       const greenExampleRowColors=await futureExamples.locator("tbody tr").evaluateAll(rows=>rows.map(row=>getComputedStyle(row.cells[0]).backgroundColor));
       assert.deepEqual([...new Set(greenExampleRowColors.filter((_,index)=>index%2===1))],["rgb(220, 236, 231)"],"green palette example alternate rows should be visibly green against the page background");
       assert.deepEqual([...new Set(greenExampleRowColors.filter((_,index)=>index%2===0))],["rgb(255, 255, 255)"],"green palette example base rows should remain white");
-      await page.locator("#appearance-toggle-detail").click();
+      await page.locator("#appearance-toggle").click();
       await page.locator('[data-color-theme-choice="por-defecto"]').click();
       assert.equal(await futureExamples.count(),1,"all future examples should use one established Italian/Spanish table");
       assert.equal(await futureExamples.locator("tbody tr").count(),9,"the future table should combine conjugation and contextual examples");
@@ -800,7 +800,7 @@ try {
       const pastTables=body.locator("table.theory-past-table");
       const pastHeaders=await pastTables.locator("thead th").evaluateAll(cells=>cells.map(cell=>({text:cell.innerText.trim(),scrollWidth:cell.scrollWidth,clientWidth:cell.clientWidth})));
       assert.ok(pastHeaders.every(cell=>cell.text.length>0 && cell.scrollWidth<=cell.clientWidth+1),"Past table headings must not be clipped");
-      await page.locator("#appearance-toggle-detail").click();
+      await page.locator("#appearance-toggle").click();
       await page.locator('[data-color-theme-choice="verde"]').click();
 
     }
@@ -846,8 +846,8 @@ try {
     }
   }
   await unitRows.nth(1).click();
-  const hierarchyHeaderGeometry = await page.locator("#screen-theory > .screen-heading").evaluate(el => {
-    const rect=el.getBoundingClientRect(); const title=el.querySelector("h1").getBoundingClientRect();
+  const hierarchyHeaderGeometry = await page.locator(".topbar").evaluate(el => {
+    const rect=el.getBoundingClientRect(); const title=el.querySelector("#theory-section-title").getBoundingClientRect();
     return {height:rect.height,centerY:title.top+title.height/2};
   });
   const topicButton = page.locator("#theory-tree .theory-tree-topic").first();
@@ -870,29 +870,26 @@ try {
   assert.equal(await page.locator("#theory-tree .theory-tree-unit").first().evaluate(el => getComputedStyle(el).marginBottom), "2px", "spacing between units should be compact");
   // Content-specific assertions above cover Unit 1; category navigation is tested in its dedicated flow.
   assert.equal(await page.locator("#theory-breadcrumb").innerText(), "Nivel A1 > Unidad 2 · Datos personales y entorno", "breadcrumb should identify the expanded unit");
-   assert.equal(await page.locator(".theory-detail-topbar #theory-back").count(), 1, "back arrow should sit in the left slot of the top row");
-   assert.equal(await page.locator(".theory-detail-topbar .section-detail-title").innerText(), "Teoría", "detail header should identify the section");
-   assert.equal(await page.locator(".theory-detail-topbar #theory-audio-settings-toggle").count(), 1, "detail header should include audio control");
-    assert.equal(await page.locator(".theory-detail-topbar #appearance-toggle-detail").count(), 1, "detail header should place the palette icon before audio");
-    const paletteAudioPositions=await page.locator(".theory-detail-topbar").evaluate(el=>{const palette=el.querySelector("#appearance-toggle-detail").getBoundingClientRect();const audio=el.querySelector("#theory-audio-settings-toggle").getBoundingClientRect();return {paletteRight:palette.right,audioLeft:audio.left,paletteTop:palette.top,audioTop:audio.top};});
-    assert.ok(paletteAudioPositions.paletteRight<=paletteAudioPositions.audioLeft && Math.abs(paletteAudioPositions.paletteTop-paletteAudioPositions.audioTop)<2,"palette icon should be visibly positioned immediately to the left of audio without overlap");
-    const detailHeaderGeometry=await page.locator(".theory-detail-topbar").evaluate(el=>{const rect=el.getBoundingClientRect();const title=el.querySelector(".section-detail-title").getBoundingClientRect();const palette=el.querySelector("#appearance-toggle-detail").getBoundingClientRect();const audio=el.querySelector("#theory-audio-settings-toggle").getBoundingClientRect();return {headerHeight:rect.height,titleCenter: title.left+title.width/2,viewportCenter:document.documentElement.clientWidth/2,paletteCenterY:palette.top+palette.height/2,audioCenterY:audio.top+audio.height/2,headerCenterY:rect.top+rect.height/2};});
-    assert.equal(detailHeaderGeometry.headerHeight,48,"detail header must retain a fixed 48px height");
-    assert.ok(Math.abs(detailHeaderGeometry.titleCenter-detailHeaderGeometry.viewportCenter)<1,"section title must remain centered on the viewport when entering a topic");
-    assert.ok(Math.abs(detailHeaderGeometry.paletteCenterY-detailHeaderGeometry.headerCenterY)<1 && Math.abs(detailHeaderGeometry.audioCenterY-detailHeaderGeometry.headerCenterY)<1,"palette and audio controls must remain vertically centered in the fixed header");
-    assert.equal(await page.locator("#appearance-toggle-detail").isVisible(), true, "palette icon should remain available in topic detail");
-    await page.locator("#appearance-toggle-detail").click();
-    assert.equal(await page.locator("#color-theme-picker").isVisible(), true, "palette icon should open the color chooser");
-    await page.locator('[data-color-theme-choice="por-defecto"]').click();
-    assert.equal(await page.locator("body").getAttribute("data-color-theme"), "por-defecto", "color chooser should switch to Por defecto");
-    const blueHeaderCells=page.locator("#theory-description table thead th");
-    const blueHeaderStyles=await blueHeaderCells.evaluateAll(cells=>cells.map(el=>({background:getComputedStyle(el).backgroundColor,image:getComputedStyle(el).backgroundImage,color:getComputedStyle(el).color})));
-    assert.ok(blueHeaderStyles.length>0 && blueHeaderStyles.every(style=>style.background==="rgb(169, 199, 229)" && style.image==="none" && style.color==="rgb(18, 54, 90)"),"Por defecto table headers must use one solid blue fill and darker blue text, without gradients");
-    await page.locator("#appearance-toggle-detail").click();
-    await page.locator('[data-color-theme-choice="verde"]').click();
-    assert.equal(await page.locator("body").getAttribute("data-color-theme"), "verde", "color chooser should activate green palette");
-    assert.equal(await page.locator("#appearance-toggle").count(),1,"global header should also expose the palette icon");
-   assert.equal(await page.locator(".theory-detail-topbar #theory-breadcrumb").count(), 0, "hierarchy breadcrumb should not occupy the detail header");
+   assert.equal(await page.locator("#theory-utility-bar #theory-back").count(),1,"back arrow should sit in the separate utility row above the section header");
+   assert.equal(await page.locator("#theory-section-title").innerText(),"Teoría","the persistent global header should identify the section");
+   assert.equal(await page.locator(".theory-detail-topbar").count(),0,"topic detail must not create a second header");
+   assert.equal(await page.locator("#appearance-toggle").isVisible(),true,"the original palette SVG must remain visible in topic detail");
+   assert.equal(await page.locator("#audio-settings-toggle").isVisible(),true,"the original audio SVG must remain visible in topic detail");
+   const detailHeaderGeometry=await page.locator(".topbar").evaluate(el=>{const rect=el.getBoundingClientRect();const title=el.querySelector("#theory-section-title").getBoundingClientRect();const palette=el.querySelector("#appearance-toggle").getBoundingClientRect();const audio=el.querySelector("#audio-settings-toggle").getBoundingClientRect();return {headerHeight:rect.height,titleCenter:title.left+title.width/2,viewportCenter:document.documentElement.clientWidth/2,paletteCenterY:palette.top+palette.height/2,audioCenterY:audio.top+audio.height/2,headerCenterY:rect.top+rect.height/2};});
+   assert.equal(detailHeaderGeometry.headerHeight,42,"the single persistent section header must retain its 42px height");
+   assert.ok(Math.abs(detailHeaderGeometry.titleCenter-detailHeaderGeometry.viewportCenter)<1,"section title must remain centered on the viewport when entering a topic");
+   assert.ok(Math.abs(detailHeaderGeometry.paletteCenterY-detailHeaderGeometry.headerCenterY)<1 && Math.abs(detailHeaderGeometry.audioCenterY-detailHeaderGeometry.headerCenterY)<1,"the original palette and audio SVG controls must remain vertically centered");
+   await page.locator("#appearance-toggle").click();
+   assert.equal(await page.locator("#color-theme-picker").isVisible(),true,"the original palette SVG must open the color chooser in topic detail");
+   await page.locator('[data-color-theme-choice="por-defecto"]').click();
+   assert.equal(await page.locator("body").getAttribute("data-color-theme"),"por-defecto","color chooser should switch to Por defecto");
+   const blueHeaderCells=page.locator("#theory-description table thead th");
+   const blueHeaderStyles=await blueHeaderCells.evaluateAll(cells=>cells.map(el=>({background:getComputedStyle(el).backgroundColor,image:getComputedStyle(el).backgroundImage,color:getComputedStyle(el).color})));
+   assert.ok(blueHeaderStyles.length>0 && blueHeaderStyles.every(style=>style.background==="rgb(169, 199, 229)" && style.image==="none" && style.color==="rgb(18, 54, 90)"),"Por defecto table headers must use one solid blue fill and darker blue text, without gradients");
+   await page.locator("#appearance-toggle").click();
+   await page.locator('[data-color-theme-choice="verde"]').click();
+   assert.equal(await page.locator("body").getAttribute("data-color-theme"),"verde","color chooser should activate green palette");
+   assert.equal(await page.locator(".theory-detail-topbar").count(),0,"topic route must remain below the single global section header");
    assert.ok(await page.locator("#theory-category").evaluate(el => el.parentElement.classList.contains("theory-topic-heading")), "category and title should align left in their own block");
   assert.ok(await page.locator("#theory-counter").evaluate(el => el.parentElement.classList.contains("theory-route-row")), "topic counter should share the route row");
   assert.equal(await page.locator(".theory-route-row #theory-counter").count(), 1, "counter should appear exactly once at the right of the route");
@@ -903,7 +900,7 @@ try {
   assert.deepEqual(await vocabularyIconLetters.evaluateAll(nodes=>nodes.map(el=>getComputedStyle(el).color)),["rgb(47, 110, 158)","rgb(217, 119, 54)","rgb(46, 139, 101)"],"ABC detail letters should use blue, orange and green respectively");
   assert.deepEqual(await vocabularyIconLetters.evaluateAll(nodes=>nodes.map(el=>getComputedStyle(el).webkitTextFillColor)),["rgb(47, 110, 158)","rgb(217, 119, 54)","rgb(46, 139, 101)"],"ABC detail letters should visibly retain blue, orange and green text fill");
    assert.ok(await page.locator("#theory-tree .theory-tree-category-icon svg").count() > 0, "category rows should use line icons rather than the former text glyphs");
-  assert.equal(await page.locator("#theory-detail .back-control").count(), 1, "detail should contain exactly one back arrow");
+  assert.equal(await page.locator("#theory-utility-bar .back-control").count(), 1, "detail should contain exactly one back arrow above the section header");
   // Use a developed Unit 1 topic for pronunciation interaction; Units 1–3 share the same tap-to-speak model.
   await page.locator("#theory-back").click();
   await unitRows.nth(0).click();
