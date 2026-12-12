@@ -738,3 +738,15 @@ Un checkpoint es un punto de respaldo concreto, no una rama de trabajo. El check
 **Archivos modificados:** `package.json`, `package-lock.json`, `server/tts-provider.js`, `server/index.js`, `src/core/remote-speech.js` (nuevo), `src/app.js`, `index.html`, `src/styles.css`, `tests/tts-provider.test.js`, `tests/api.test.js`, `tests/core/remote-speech.test.js` (nuevo), `tests/browser/e2e.js`, `.github/workflows/tests.yml`, `PRODUCT_SPEC.md`, `HUMAN_TEST_PLAN.md`, `PROJECT_STATUS.md`, `README.md`.
 
 **Estado:** [PENDIENTE: confirmar Browser E2E y realizar prueba auditiva real en Safari iPhone y Chrome Android. Las pruebas automatizadas simulan el audio; no validan disponibilidad, latencia ni calidad del servicio remoto.]
+
+
+## 12-12-2026 — Checkpoint Edge TTS y prueba humana en Safari
+
+- Checkpoint fijado por autorización del usuario: `checkpoint/edge-tts-mp3-2026-12-12`, creado desde la rama funcional `feature/mobile-bottom-navigation` antes de esta actualización documental. Conserva la integración Edge TTS MP3 y el estado previo a la siguiente corrección de audio en iPhone.
+- Prueba humana reportada: macOS/Safari funciona correctamente. En iPhone/Safari se escucha tanto el TTS como la música de fondo, pero la música se pausa mientras se reproduce el TTS. La reproducción simultánea es audible, aunque la continuidad de la música aún no cumple el comportamiento esperado.
+- Validación automatizada del commit de código `8ccfd4867f03561057d3f55225fe69508b5de33e`: `npm run check` + `npm test` aprobados en [48856354007](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/48856354007); Browser E2E aprobado en [48856353973](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/48856353973).
+- Render Preview Langapp: LIVE en deploy `dep-dce4oam0n54c739r8n00`, commit documental anterior `396983a0e38ee7703f82b989b4460cb7dbab2f08`. Esta entrada documental activará un nuevo auto-deploy.
+- Archivos modificados en esta actualización: únicamente `README.md`. La integración funcional Edge TTS permanece sin cambios.
+- Próxima tarea: investigar por qué Safari de iPhone pausa la música durante el MP3 TTS y conseguir reproducción continua sin degradar la inteligibilidad de la voz; validar nuevamente en iPhone/Safari.
+- Sin cambios de variables de entorno ni servicios Render. Dependencia existente `node-edge-tts`; comandos build/start sin cambios.
+- **Estado: [PENDIENTE: corregir la pausa de música durante TTS en iPhone/Safari y repetir la prueba humana; macOS/Safari y CI/E2E confirmados correctos].**
