@@ -750,3 +750,16 @@ Un checkpoint es un punto de respaldo concreto, no una rama de trabajo. El check
 - Próxima tarea: investigar por qué Safari de iPhone pausa la música durante el MP3 TTS y conseguir reproducción continua sin degradar la inteligibilidad de la voz; validar nuevamente en iPhone/Safari.
 - Sin cambios de variables de entorno ni servicios Render. Dependencia existente `node-edge-tts`; comandos build/start sin cambios.
 - **Estado: [PENDIENTE: corregir la pausa de música durante TTS en iPhone/Safari y repetir la prueba humana; macOS/Safari y CI/E2E confirmados correctos].**
+
+
+## 12-12-2026 — Mezcla simultánea de Edge MP3 y música en Safari iPhone
+
+- Causa de la pausa observada: `src/app.js` ejecutaba `backgroundAudio.pauseForSpeech()` para cualquier motor TTS en Safari iOS. No era una limitación demostrada de Edge MP3; el código aplicaba el workaround del antiguo Web Speech también al nuevo reproductor MP3.
+- Corrección: se separan los estados de motor (`remote` = Edge MP3, `device` = Web Speech). Edge MP3 ya no pausa ni reanuda explícitamente la música y debe reproducirse en paralelo. Web Speech mantiene la pausa/reanudación de música en Safari por compatibilidad. Si Safari interrumpe el elemento musical por su cuenta, permanecen los reintentos limitados de recuperación mientras la página esté visible y Música siga ON.
+- Nuevo módulo: `src/core/speech-audio-policy.js`. Nuevas pruebas: `tests/core/speech-audio-policy.test.js` (Edge remoto no pausa; voz del dispositivo sí conserva el workaround; otros navegadores no alteran la música). Integración: `src/app.js`.
+- Documentación alineada: `PRODUCT_SPEC.md`, `PROJECT_STATUS.md`, `HUMAN_TEST_PLAN.md`.
+- Archivos funcionales modificados: `src/app.js`, `src/core/speech-audio-policy.js` (nuevo), `tests/core/speech-audio-policy.test.js` (nuevo). Archivos documentales: `PRODUCT_SPEC.md`, `PROJECT_STATUS.md`, `HUMAN_TEST_PLAN.md`, `README.md`.
+- CI del HEAD documental `0ca146b590c5cf7a14d9f370d3701472c3710c34`: Browser E2E [49012262274](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/49012262274) en ejecución; Tests [49012262289](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/49012262289) en cola al registrar esta entrada. Confirmar ambos antes de cerrar la corrección.
+- Render Preview: el código de la corrección está LIVE en deploy `dep-dcepdttbedkc73c45k3g`; el despliegue del HEAD documental `dep-dcepduecq56c73eqta1g` está en build. No se requieren variables de entorno, servicios ni cambios de dependencias/build/start.
+- Prueba humana: macOS/Safari funciona. iPhone/Safari aún debe confirmar Edge MP3 + música simultáneos tras esta corrección; Chrome Android también queda pendiente.
+- **Estado: [PENDIENTE: confirmar CI y deploy documental LIVE; prueba real de mezcla simultánea en iPhone/Safari pendiente].**
