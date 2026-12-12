@@ -1,14 +1,14 @@
 # Estado operativo del proyecto — Adaptive Language Tutor
 
-## Estado vigente — Edge TTS MP3 (11-12-2026)
+## Estado vigente — Edge TTS MP3 y mezcla de audio iPhone (12-12-2026)
 - Rama funcional única: `feature/mobile-bottom-navigation`; Render Preview `Langapp` está LIVE y ejecuta el backend Node actualizado.
 - Se sustituyó Azure por `node-edge-tts` 1.2.12, habilitado por defecto sin credenciales ni variables de entorno. Azure queda aparcado; Piper no se incorpora.
 - Backend `POST /api/tts`: MP3 para italiano `it-IT` y español chileno `es-CL`; límite de 4.000 caracteres, 8 MB de audio y 30 solicitudes por 10 minutos. El servicio remoto no tiene SLA ni garantía de continuidad.
 - Frontend: Edge MP3 es el motor inicial; reproducción secuencial con un único elemento de audio, progreso aproximado de lectura, pausa/cancelación, desbloqueo en primer gesto y fallback Web Speech seleccionable y persistente.
 - `npm run check` y `npm test` aprobados en CI para el commit `8ccfd4867f03561057d3f55225fe69508b5de33e`.
-- Browser E2E está en ejecución tras corregir expectativas de color obsoletas en las pruebas; el test de integración debe confirmarse antes de marcarlo completo.
+- Browser E2E aprobado para el commit `8ccfd4867f03561057d3f55225fe69508b5de33e` en [48856353973](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/48856353973).
 - Render Preview ya desplegó la integración. No se requieren variables de entorno nuevas ni servicios adicionales; la dependencia se instala con `npm install`, y los comandos build/start permanecen iguales. GitHub Actions ejecuta `npm ci` antes de las pruebas.
-- Pendiente: completar Browser E2E y realizar prueba auditiva real en Safari iPhone y Chrome Android. CI simula el audio y no demuestra disponibilidad/calidad del servicio remoto.
+- Prueba humana: macOS/Safari funciona correctamente. En iPhone/Safari se escuchan TTS y música, pero el código pausaba explícitamente la música para cualquier motor. Se corrigió la política: solo Web Speech del dispositivo conserva pausa/reanudación; Edge MP3 debe mezclar ambos audios. Pendiente validar el nuevo comportamiento en iPhone real y probar Chrome Android. CI no demuestra la mezcla real ni calidad del servicio remoto.
 ## Estado actual verificado (04-12-2026)
 - Rama funcional única: `feature/mobile-bottom-navigation`.
 - Checkpoint fijado con autorización del usuario: `checkpoint/palettes-three-retained-2026-12-04` apunta al estado previo `4be3ad257d83010fb7066c8b1f0142d9605a1c45`.
@@ -585,3 +585,12 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 - Validación automatizada, Browser E2E, Render LIVE y prueba física Safari pendientes.
 - Sin cambios de variables de entorno, dependencias ni comandos build/start.
 - Estado: **[PENDIENTE: CI/E2E, Render LIVE y confirmar pronunciación completa en Safari de iPhone]**.
+
+
+## 12-12-2026 — Corrección de mezcla Edge MP3 en Safari iPhone
+- Causa identificada en `src/app.js`: `updateAudioStatus` llamaba a `backgroundAudio.pauseForSpeech()` cada vez que cualquier motor TTS iniciaba una locución en Safari iOS. La pausa era explícita, no una limitación demostrada de Edge MP3.
+- Corrección: distinguir estados `remote` (Edge MP3) y `device` (Web Speech). Edge MP3 ya no pausa ni reanuda explícitamente la música; Web Speech conserva el workaround previo de Safari. Si Safari interrumpe la pista por su cuenta, siguen activos los reintentos limitados del controlador de música.
+- Nuevo módulo `src/core/speech-audio-policy.js` y pruebas `tests/core/speech-audio-policy.test.js`; integración en `src/app.js`.
+- Validación de esta corrección: CI y Render pendientes. Prueba humana pendiente en Safari iPhone; no asumir mezcla correcta hasta escucharla en dispositivo.
+- Sin cambios de variables de entorno, dependencias ni comandos build/start.
+- Estado: [PENDIENTE: CI, Render LIVE y prueba real Edge MP3 + música simultánea en Safari iPhone].
