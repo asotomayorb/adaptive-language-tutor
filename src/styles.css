@@ -1815,12 +1815,12 @@ body[data-color-theme="verde"]{
   --dialog-accent-border:#A8CEC4;
   --dialog-focus:#39877A;
 }
-:is(.audio-settings-dialog,.color-theme-dialog,.confirm-dialog,.language-picker){
+dialog{
   --control-accent:var(--dialog-accent,#24476A);
   --control-accent-soft:var(--dialog-accent-soft,#DCE8F5);
   --control-border:var(--dialog-accent-border,#B8CDE3);
 }
-:is(.audio-settings-dialog,.color-theme-dialog,.confirm-dialog,.language-picker) :is(button,select,input,textarea):focus-visible{
+dialog :is(button,select,input,textarea):focus-visible{
   outline:2px solid var(--dialog-focus,#6688AD);
   outline-offset:2px;
 }
