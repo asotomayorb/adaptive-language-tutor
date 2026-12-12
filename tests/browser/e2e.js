@@ -236,9 +236,13 @@ try {
   await page.locator("#background-music-enabled").uncheck();
   assert.equal(await page.locator("#background-music").evaluate(audio => audio.paused), true, "music switch should pause playback");
   await page.locator("#audio-volume").evaluate(el => { el.value = "62"; el.dispatchEvent(new Event("input", { bubbles:true })); });
-  assert.equal(await page.locator("#audio-volume").inputValue(), "62", "general volume slider should retain the exact percentage");
+  assert.equal(await page.locator("#audio-volume").inputValue(), "62", "music volume slider should retain the exact percentage");
   assert.equal(await page.locator("#background-music").evaluate(audio => audio.volume), 0.62, "native media volume should match the selected percentage");
-  assert.equal(await page.locator("#audio-volume-value").textContent(), "62%", "volume percentage should update live");
+  assert.equal(await page.locator("#audio-volume-value").textContent(), "62%", "music volume percentage should update live");
+  assert.equal(await page.evaluate(() => localStorage.getItem("adaptive-language-tutor.audio.speech-volume.v1")), null, "changing music volume must not write or lower the independent TTS volume");
+  assert.equal(await page.locator("#audio-volume").evaluate(el => getComputedStyle(el).accentColor), "rgb(36, 71, 106)", "audio range accent should match Por defecto blue");
+  assert.equal(await page.locator("#audio-volume-value").evaluate(el => getComputedStyle(el).color), "rgb(36, 71, 106)", "audio percentage should match Por defecto blue");
+  assert.equal(await page.locator("#background-music-enabled").evaluate(el => getComputedStyle(el.nextElementSibling).backgroundColor), "rgb(36, 71, 106)", "enabled audio switch should match Por defecto blue");
   await page.locator("#speech-enabled").uncheck();
   assert.equal(await page.locator("#speech-enabled").isChecked(), false, "spoken pronunciation switch should disable TTS");
   await page.locator("#speech-enabled").check();
@@ -825,6 +829,10 @@ try {
     }
   }
   await unitRows.nth(1).click();
+  const hierarchyHeaderGeometry = await page.locator("#screen-theory > .screen-heading").evaluate(el => {
+    const rect=el.getBoundingClientRect(); const title=el.querySelector("h1").getBoundingClientRect();
+    return {height:rect.height,centerY:title.top+title.height/2};
+  });
   const topicButton = page.locator("#theory-tree .theory-tree-topic").first();
   await topicButton.click();
   const lessonScroller=page.locator("#theory-detail .theory-slide-content");
