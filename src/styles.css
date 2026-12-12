@@ -1800,3 +1800,44 @@ body[data-color-theme="verde"] #screen-theory>.screen-heading{
 .audio-engine-select{max-width:58%;padding:8px 10px;border:1px solid #d5dfe8;border-radius:10px;background:#fff;color:#243b53;font:inherit;font-size:12px}
 .audio-engine-select:focus-visible{outline:3px solid #9ac9bd;outline-offset:2px}
 .audio-status{min-height:1.2em;margin:8px 0 0;color:#a44b43;font-size:12px;line-height:1.4}
+
+
+/* Theme-aware dialog controls: every current and future selector inherits the active palette. */
+body[data-color-theme="por-defecto"]{
+  --dialog-accent:#24476A;
+  --dialog-accent-soft:#DCE8F5;
+  --dialog-accent-border:#B8CDE3;
+  --dialog-focus:#6688AD;
+}
+body[data-color-theme="verde"]{
+  --dialog-accent:#245F59;
+  --dialog-accent-soft:#DCECE7;
+  --dialog-accent-border:#A8CEC4;
+  --dialog-focus:#39877A;
+}
+:is(.audio-settings-dialog,.color-theme-dialog,.confirm-dialog,.language-picker){
+  --control-accent:var(--dialog-accent,#24476A);
+  --control-accent-soft:var(--dialog-accent-soft,#DCE8F5);
+  --control-border:var(--dialog-accent-border,#B8CDE3);
+}
+:is(.audio-settings-dialog,.color-theme-dialog,.confirm-dialog,.language-picker) :is(button,select,input,textarea):focus-visible{
+  outline:2px solid var(--dialog-focus,#6688AD);
+  outline-offset:2px;
+}
+.audio-settings-dialog{border-color:var(--control-border)!important;color:var(--dialog-text,#26364a)}
+.audio-settings-dialog .audio-settings-head .eyebrow,
+.audio-settings-dialog .audio-volume-control output{color:var(--control-accent)!important}
+.audio-settings-dialog .audio-volume-control input{accent-color:var(--control-accent)!important}
+.audio-settings-dialog .audio-switch input:checked+span{background:var(--control-accent)!important}
+.audio-settings-dialog .audio-switch input:focus-visible+span{outline-color:var(--dialog-focus)!important}
+.audio-settings-dialog .audio-engine-select{border-color:var(--control-border);color:var(--control-accent)}
+.audio-settings-dialog .icon-control{color:var(--control-accent);border-color:var(--control-border)}
+.color-theme-dialog .color-theme-options>button.selected{border-color:var(--control-accent);background:var(--control-accent-soft)}
+.color-theme-dialog .theme-choice-check{color:var(--control-accent)}
+:is(.confirm-dialog,.language-picker) :is(.primary,.secondary){border-color:var(--control-border)}
+:is(.confirm-dialog,.language-picker) .primary{background:var(--control-accent)!important}
+:is(.confirm-dialog,.language-picker) .secondary{background:var(--control-accent-soft)!important;color:var(--control-accent)!important}
+
+/* Section titles share one row height and vertical center in hierarchy and topic detail. */
+#screen-theory>.screen-heading{height:48px;min-height:48px;align-items:center}
+#screen-theory .theory-detail-topbar{height:48px;min-height:48px;align-items:center}
