@@ -540,3 +540,10 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 7. Simular pérdida de conexión o fallo de Edge: debe mostrarse el aviso de error, sin cambiar de motor por sí solo. Seleccionar manualmente «Voz del dispositivo» y verificar que Web Speech funciona como fallback.
 8. Comprobar que el volumen de Música no altera el volumen TTS y que las preferencias de Lectura/Motor de voz se mantienen tras recargar.
 9. No considerar validada la voz por el mero hecho de recibir HTTP 200: escuchar la naturalidad, inteligibilidad, latencia y ausencia de cortes en el dispositivo real.
+
+## 12-12-2026 — Paleta de diálogos, encabezados y mezcla de volumen
+- En Preferencias de audio, comprobar en Por defecto que barra, porcentaje, interruptores activos, selector de motor y foco usan azul; en Verde, todos deben cambiar a verde.
+- Abrir el selector de paleta y los diálogos de confirmación: botones y estados seleccionados deben heredar el acento de la paleta activa, sin verde residual en Por defecto.
+- Comparar el encabezado «Teoría» del árbol de jerarquías con el encabezado del detalle de tema: ambos deben tener fila de 48 px y compartir centro vertical; repetir en móvil y escritorio.
+- Cambiar «Volumen de música» entre 0%, 25%, 62% y 100%. Solo debe variar la pista ambiental; TTS debe mantenerse claramente más alto (90% por defecto), tanto con Edge MP3 como con Voz del dispositivo.
+- Confirmar que la preferencia de volumen de música persiste y no sobrescribe el volumen TTS independiente.
