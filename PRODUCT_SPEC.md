@@ -36,7 +36,7 @@ Reglas:
 ### Cabecera y controles globales
 
 - Los títulos de sección se mantienen centrados, salvo las jerarquías y rótulos internos definidos para Teoría.
-- En pantallas principales se conserva un único selector de ajustes de audio por cabecera. Al desplegarlo muestra Volumen de música, Música, Lectura y Motor de voz. Edge MP3 es el motor inicial; «Voz del dispositivo» permanece disponible como fallback explícito. La música queda solicitada en ON por defecto e intenta iniciarse automáticamente; si el navegador bloquea autoplay, el selector conserva ON y se reintenta al primer gesto del usuario. OFF pausa la pista y se conserva al recargar.
+- En pantallas principales se conserva un único selector de ajustes de audio por cabecera. Al desplegarlo muestra Volumen de música, Música, Lectura y Motor de voz. El panel, sus botones, interruptores, selector y controles deslizantes heredan los colores de la paleta activa (azul Por defecto o verde); esta regla se aplica a todo diálogo/selector nuevo. Edge MP3 es el motor inicial; «Voz del dispositivo» permanece disponible como fallback explícito. La música queda solicitada en ON por defecto e intenta iniciarse automáticamente; si el navegador bloquea autoplay, el selector conserva ON y se reintenta al primer gesto del usuario. OFF pausa la pista y se conserva al recargar.
 - En el detalle de Teoría, la cabecera interna reúne retorno, título «Teoría» y el mismo selector unificado de ajustes de audio; no duplicar controles individuales.
 - Los controles icon-only requieren nombre accesible, foco visible y área táctil suficiente.
 - No mostrar estados internos de IA, mensajes de relleno ni subtítulos redundantes.
@@ -83,7 +83,7 @@ La navegación vigente es:
 - Solo una unidad puede estar expandida a la vez. Al abrir otra, la anterior se colapsa. Tocar la unidad abierta la colapsa.
 - La lista conserva las ramas abiertas, sin tarjetas altas ni conectores duplicados. Las unidades tienen un acento azul y una línea/borde lateral; los temas mantienen sangría e icono de categoría.
 - El encabezado de Teoría permanece fijo al desplazarse por la lista. El nivel y las unidades se desplazan normalmente.
-- El título de sección mantiene un formato único en todas sus ubicaciones: Teoría en la jerarquía, Teoría dentro del detalle y Estadísticas. Alinear tamaño (24 px), peso, color, interlineado, espaciado y centrado; el cambio a detalle no debe reducir ni alterar visualmente el título.
+- El título de sección mantiene un formato único en todas sus ubicaciones: Teoría en la jerarquía, Teoría dentro del detalle y Estadísticas. En Teoría, encabezado de jerarquía y encabezado del detalle comparten altura de fila de 48 px y el mismo centro vertical. Alinear tamaño (24 px), peso, color, interlineado, espaciado y centrado; el cambio a detalle no debe reducir ni alterar visualmente el título.
 - Los títulos de etapa, unidad y tema mantienen una jerarquía tipográfica consistente; las filas son compactas, legibles y con área táctil adecuada.
 
 ### Detalle de tema
@@ -338,7 +338,7 @@ Estos módulos permanecen temporalmente inaccesibles desde la navegación y en e
 ## Audio de fondo y lectura TTS
 
 - La playlist de música clásica conserva el orden Hoffstetter → Bach y repite la lista completa.
-- La música ambiental usa un volumen inicial independiente del TTS (8% frente a 90%); el control «Volumen de música» solo modifica la música.
+- La música ambiental usa un volumen inicial independiente del TTS (8% frente a 90%); el control «Volumen de música» solo modifica la música y nunca reduce el TTS. El TTS permanece al 90% por defecto en Edge MP3 y Web Speech, con persistencia independiente.
 - Edge MP3: la música debe continuar durante TTS también en Safari de iOS; el estado remoto se identifica por separado y no debe llamar a `pauseForSpeech`/`resumeAfterSpeech`. El controlador de música conserva sus reintentos limitados si Safari pausa el elemento musical por su cuenta. Web Speech del dispositivo: en Safari iOS la música se pausa antes de la voz y se reanuda al finalizar la frase/secuencia completa. Nunca debe reanudarse entre segmentos ni mientras la página está oculta.
 - El volumen de música se guarda con una clave versionada nueva para aplicar el nivel ambiental reducido a instalaciones existentes; el volumen TTS se guarda de forma independiente.
 
