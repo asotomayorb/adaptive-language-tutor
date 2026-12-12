@@ -763,3 +763,17 @@ Un checkpoint es un punto de respaldo concreto, no una rama de trabajo. El check
 - Render Preview: el código de la corrección está LIVE en deploy `dep-dcepdttbedkc73c45k3g`; el despliegue del HEAD documental `dep-dcepduecq56c73eqta1g` está en build. No se requieren variables de entorno, servicios ni cambios de dependencias/build/start.
 - Prueba humana: macOS/Safari funciona. iPhone/Safari aún debe confirmar Edge MP3 + música simultáneos tras esta corrección; Chrome Android también queda pendiente.
 - **Estado: [PENDIENTE: confirmar CI y deploy documental LIVE; prueba real de mezcla simultánea en iPhone/Safari pendiente].**
+
+
+## 12-12-2026 — Preferencias de audio por paleta, encabezados y volumen TTS
+
+- Checkpoint fijado por autorización del usuario: `checkpoint/safari-audio-mixing-2026-12-12`, creado desde la rama funcional antes de esta iteración. Conserva la corrección Edge MP3 + música en Safari iPhone.
+- Solicitud: mantener la paleta activa en Preferencias de audio y en futuros diálogos/selectores; alinear el encabezado de Teoría en árbol y detalle; mantener TTS más alto que la música.
+- Implementación visual: tokens compartidos por paleta en todos los diálogos; Por defecto usa azul (`#24476A`) y Verde usa verde (`#245F59`). Barra de volumen, porcentaje, interruptores activos, selectores y botones toman el acento correspondiente.
+- Encabezados: Teoría en árbol y detalle usan la misma fila de 48 px y comparten el centro vertical.
+- Audio: «Volumen de música» modifica únicamente la pista ambiental. TTS conserva 90% independiente. Se versionó la clave de volumen TTS a `speech-volume.v2` para descartar valores antiguos que el deslizador compartido había escrito accidentalmente; ambos motores parten del 90%.
+- Pruebas: `npm run check` + `npm test` aprobados en [49015075772](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/49015075772). Browser E2E [49015075766](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/49015075766) sigue ejecutándose al registrar esta entrada; no se declara aprobado hasta que termine.
+- Archivos funcionales: `src/styles.css`, `src/app.js`, `src/core/speech.js`, `src/core/remote-speech.js`, `tests/browser/e2e.js`, `tests/core/speech.test.js`, `tests/core/remote-speech.test.js`. Documentación: `PRODUCT_SPEC.md`, `PROJECT_STATUS.md`, `HUMAN_TEST_PLAN.md` y `README.md`.
+- Render Preview: commit funcional `7fdca6828e088caceb12ac720dc2ec6369c4a6e5` LIVE en deploy `dep-dcepr1tbedkc73c4m810`. Sin nuevas variables de entorno, servicios, dependencias ni cambios en build/start.
+- Prueba humana pendiente: comprobar visualmente ambas paletas en móvil y escuchar TTS frente a música en iPhone/Safari y Chrome Android.
+- **Estado: [PENDIENTE: Browser E2E y prueba humana de audio/distribución en dispositivos reales].**
