@@ -239,7 +239,7 @@ try {
   assert.equal(await page.locator("#audio-volume").inputValue(), "62", "music volume slider should retain the exact percentage");
   assert.equal(await page.locator("#background-music").evaluate(audio => audio.volume), 0.62, "native media volume should match the selected percentage");
   assert.equal(await page.locator("#audio-volume-value").textContent(), "62%", "music volume percentage should update live");
-  assert.equal(await page.evaluate(() => localStorage.getItem("adaptive-language-tutor.audio.speech-volume.v1")), null, "changing music volume must not write or lower the independent TTS volume");
+  assert.equal(await page.evaluate(() => localStorage.getItem("adaptive-language-tutor.audio.speech-volume.v2")), null, "changing music volume must not write or lower the independent TTS volume");
   assert.equal(await page.locator("#audio-volume").evaluate(el => getComputedStyle(el).accentColor), "rgb(36, 71, 106)", "audio range accent should match Por defecto blue");
   assert.equal(await page.locator("#audio-volume-value").evaluate(el => getComputedStyle(el).color), "rgb(36, 71, 106)", "audio percentage should match Por defecto blue");
   await page.waitForFunction(() => getComputedStyle(document.querySelector("#background-music-enabled").nextElementSibling).backgroundColor === "rgb(36, 71, 106)");
