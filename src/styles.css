@@ -1873,4 +1873,4 @@ body[data-color-theme="verde"] .theory-utility-bar{background:#EAF3F0}
 #screen-theory .theory-detail-sticky-head{top:calc(env(safe-area-inset-top,0px) + 80px)!important}
 #screen-theory .theory-detail-topbar{display:none!important}
 #screen-theory.is-theory-detail-open .theory-detail-sticky-head{top:calc(env(safe-area-inset-top,0px) + 80px)!important}
-@media(max-width:620px){.topbar.theory-active{min-height:42px;height:42px}.topbar.theory-active .header-actions .icon-control{width:36px;height:36px}.topbar.theory-active .topbar-section-title{font-size:22px}}
+@media(max-width:620px){.topbar.theory-active{min-height:42px;height:42px}.topbar.theory-active .header-actions .icon-control{width:36px;height:36px}.topbar.theory-active .topbar-section-title{font-size:24px}}
