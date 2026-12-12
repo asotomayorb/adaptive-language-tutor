@@ -777,3 +777,18 @@ Un checkpoint es un punto de respaldo concreto, no una rama de trabajo. El check
 - Render Preview: commit funcional `7fdca6828e088caceb12ac720dc2ec6369c4a6e5` LIVE en deploy `dep-dcepr1tbedkc73c4m810`. Sin nuevas variables de entorno, servicios, dependencias ni cambios en build/start.
 - Prueba humana pendiente: comprobar visualmente ambas paletas en móvil y escuchar TTS frente a música en iPhone/Safari y Chrome Android.
 - **Estado: [PENDIENTE: Browser E2E y prueba humana de audio/distribución en dispositivos reales].**
+
+
+## 12-12-2026 — Encabezado persistente de Teoría: título y SVG derechos
+
+- Solicitud: volver al checkpoint y corregir el nuevo comportamiento para que, al abrir un tema, no desaparezcan el título «Teoría» ni los SVG de paleta y audio de la derecha.
+- Base restaurada antes del reintento: `checkpoint/audio-ui-volume-2026-12-12`, commit `62df488a5c812c42361406f3e58c2f52d1a50ef0`.
+- Causa encontrada: una regla CSS heredada ocultaba la barra global `.topbar` al entrar al detalle. Al retirar el encabezado duplicado del detalle, también desaparecía el título y los dos controles originales.
+- Corrección: la barra global original es ahora la única barra de sección y permanece visible/sticky en jerarquía y detalle. Contiene el título único `#theory-section-title` y conserva los controles originales `#appearance-toggle` y `#audio-settings-toggle` con sus SVG. Se eliminó el encabezado interno duplicado. «Volver» está en `#theory-utility-bar`, fila separada encima de la barra. Los offsets sticky reservan la fila de retorno (38 px), la barra (42 px) y el encabezado del tema; se respeta además `safe-area-inset-top` en móviles.
+- Regresión E2E: comprueba que existe un solo título, que la barra global y ambos controles SVG siguen visibles al abrir un tema, que el título está centrado, que la fila de retorno queda encima y que no existe un segundo encabezado en el detalle.
+- Archivos modificados: `index.html`, `src/app.js`, `src/styles.css`, `tests/browser/e2e.js`, `PRODUCT_SPEC.md`, `HUMAN_TEST_PLAN.md`, `PROJECT_STATUS.md` y `README.md`.
+- Validación para el commit funcional `12443b15c13a7e44fbcda8097683d592ca115d4e`: `npm run check` + `npm test` aprobados en [49026465794](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/49026465794); Browser E2E aprobado en [49026465782](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/49026465782).
+- Render Preview: código funcional LIVE en deploy `dep-dcerff95efls73e1n08g`, commit `12443b15c13a7e44fbcda8097683d592ca115d4e`. La actualización documental posterior se sincroniza automáticamente.
+- Sin cambios de variables de entorno, dependencias ni comandos build/start.
+- Revisión visual humana en móvil y escritorio pendiente; CI/E2E no sustituye la comprobación física del usuario.
+- Estado: **[PENDIENTE: revisión visual humana del encabezado, SVG derechos y fila «Volver» en móvil y escritorio]**.
