@@ -5,6 +5,7 @@ import { escapeHTML } from "./core/html.js";
 import { createSpeechController, isSafariIOS } from "./core/speech.js";
 import { createRemoteSpeechController } from "./core/remote-speech.js";
 import { createBackgroundAudioController } from "./core/background-audio.js";
+import { syncSpeechMusicForSpeech } from "./core/speech-audio-policy.js";
 
 const $ = id => document.getElementById(id);
 const audioSettings = $("audio-settings");
@@ -30,8 +31,8 @@ const languageDefinitions = {
   "Italiano": { id:"it-IT", label:"Italiano", locale:"it-IT", flag:"🇮🇹" }
 };
 const catalogs = Object.fromEntries(Object.entries(languageDefinitions).map(([name,definition]) => [name, definition.catalog || { id:definition.id, label:definition.label, locale:definition.locale, exercises:[] }]));
-const remoteSpeech = createRemoteSpeechController({ audio:$("speech-audio"), onStatus:updateAudioStatus });
-const deviceSpeech = createSpeechController({ onStatus:updateAudioStatus });
+const remoteSpeech = createRemoteSpeechController({ audio:$("speech-audio"), onStatus:status => updateAudioStatus({ ...status, engine:"remote" }) });
+const deviceSpeech = createSpeechController({ onStatus:status => updateAudioStatus({ ...status, engine:"device" }) });
 let savedSpeechEngine = "edge";
 try {
   if (localStorage.getItem(SPEECH_ENGINE_KEY) === "device") savedSpeechEngine = "device";
@@ -52,8 +53,7 @@ speechEngineControl?.addEventListener("change", () => {
   speech.setEnabled(enabled);
 });
 function updateAudioStatus(status) {
-  if (isSafariIOS() && status.speaking === true) backgroundAudio.pauseForSpeech();
-  else if (isSafariIOS() && status.speaking === false) void backgroundAudio.resumeAfterSpeech();
+  syncSpeechMusicForSpeech({ engine:status.engine, speaking:status.speaking, isSafariIOS:isSafariIOS(), backgroundAudio });
   if (speechEnabledControl) speechEnabledControl.checked = status.enabled;
   if (speechStatus) speechStatus.textContent = status.error ? "No se pudo generar el audio. Prueba la voz del dispositivo." : "";
   document.querySelectorAll(".audio-settings-trigger").forEach(toggle => {
