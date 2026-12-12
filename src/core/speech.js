@@ -1,5 +1,5 @@
 const DEFAULT_PREFERENCE_KEY = "adaptive-language-tutor.audio.auto";
-const SPEECH_VOLUME_KEY = "adaptive-language-tutor.audio.speech-volume.v1";
+const SPEECH_VOLUME_KEY = "adaptive-language-tutor.audio.speech-volume.v2";
 const DEFAULT_SPEECH_VOLUME = 0.9;
 const DEFAULT_SPEECH_RATE = 1;
 
