@@ -263,6 +263,11 @@ try {
   assert.equal(await page.locator("body").getAttribute("data-color-theme"), "verde", "the alternate palette should activate from the color chooser");
   assert.equal(await page.locator("body").evaluate(el => getComputedStyle(el).backgroundColor), "rgb(234, 243, 240)", "the alternate palette should apply the requested page background");
   assert.equal(await page.locator("#screen-theory > .screen-heading h1").evaluate(el => getComputedStyle(el).color), "rgb(36, 95, 89)", "the alternate palette should apply the requested section-title color");
+  await page.locator("#audio-settings-toggle").click();
+  assert.equal(await page.locator("#audio-volume").evaluate(el => getComputedStyle(el).accentColor), "rgb(36, 95, 89)", "audio range accent should follow the green palette");
+  assert.equal(await page.locator("#audio-volume-value").evaluate(el => getComputedStyle(el).color), "rgb(36, 95, 89)", "audio percentage should follow the green palette");
+  assert.equal(await page.locator("#background-music-enabled").evaluate(el => getComputedStyle(el.nextElementSibling).backgroundColor), "rgb(36, 95, 89)", "enabled audio switch should follow the green palette");
+  await page.locator("#audio-settings-close").click();
   await page.reload({ waitUntil: "networkidle" });
   assert.equal(await page.locator("body").getAttribute("data-color-theme"), "verde", "the selected palette should persist after reload");
   await page.locator("#appearance-toggle").click();
