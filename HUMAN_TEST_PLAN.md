@@ -547,3 +547,13 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 - Comparar el encabezado «Teoría» del árbol de jerarquías con el encabezado del detalle de tema: ambos deben tener fila de 48 px y compartir centro vertical; repetir en móvil y escritorio.
 - Cambiar «Volumen de música» entre 0%, 25%, 62% y 100%. Solo debe variar la pista ambiental; TTS debe mantenerse claramente más alto (90% por defecto), tanto con Edge MP3 como con Voz del dispositivo.
 - Confirmar que la preferencia de volumen de música persiste y no sobrescribe el volumen TTS independiente.
+
+
+## Encabezado persistente de Teoría — controles visibles
+
+- [ ] Abrir un tema: «Teoría» sigue visible en la misma barra global.
+- [ ] Confirmar que siguen visibles el SVG de paleta y el SVG de audio a la derecha.
+- [ ] Confirmar que no aparece una segunda barra dentro del detalle.
+- [ ] Confirmar que «Volver» queda en una fila independiente encima de la barra.
+- [ ] Desplazarse por el contenido: barra, título y controles derechos permanecen visibles sin solaparse con la ruta/categoría/título del tema.
+- [ ] Repetir con ambas paletas, en móvil y escritorio.
