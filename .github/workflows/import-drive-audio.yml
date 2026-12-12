@@ -1,0 +1,101 @@
+name: Import background music playlist
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - feature/mobile-bottom-navigation
+    paths:
+      - README.md
+      - .github/workflows/import-drive-audio.yml
+
+permissions:
+  contents: write
+
+jobs:
+  import-audio:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feature/mobile-bottom-navigation
+          fetch-depth: 0
+      - name: Download and validate MP3
+        env:
+          DRIVE_FILE_ID: 1P03CeTAiWI9Oj6rA4WQFoIg-vn5XFTkh
+        run: |
+          python - <<'PY'
+          import http.cookiejar, re, urllib.parse, urllib.request
+          from pathlib import Path
+
+          file_id = "1P03CeTAiWI9Oj6rA4WQFoIg-vn5XFTkh"
+          cookies = http.cookiejar.CookieJar()
+          opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(cookies))
+          url = "https://drive.google.com/uc?export=download&id=" + urllib.parse.quote(file_id)
+          response = opener.open(url, timeout=90)
+          data = response.read()
+
+          if response.headers.get_content_type() == "text/html" or data.lstrip().lower().startswith((b"<!doctype html", b"<html")):
+              page = data.decode("utf-8", "ignore")
+              token = next((c.value for c in cookies if c.name.startswith("download_warning")), None)
+              if not token:
+                  match = re.search(r'name="confirm" value="([^"]+)"', page)
+                  token = match.group(1) if match else None
+              if not token:
+                  raise SystemExit("Google Drive devolvió una página HTML; no se pudo obtener el archivo público.")
+              confirm_url = url + "&confirm=" + urllib.parse.quote(token)
+              response = opener.open(confirm_url, timeout=90)
+              data = response.read()
+
+          if len(data) < 1024:
+              raise SystemExit(f"Descarga demasiado pequeña ({len(data)} bytes); no se guardará.")
+          if data.startswith(b"ID3"):
+              valid = True
+          else:
+              valid = any(data[i] == 0xFF and (data[i+1] & 0xE0) == 0xE0 for i in range(min(len(data)-1, 8192)))
+          if not valid:
+              raise SystemExit("El contenido descargado no parece ser MP3; se cancela el commit.")
+
+          target = Path("audio/air-on-the-g-string.mp3")
+          target.parent.mkdir(parents=True, exist_ok=True)
+          target.write_bytes(data)
+          print(f"MP3 validado: {target} ({len(data)} bytes)")
+          PY
+      - name: Download and validate Hoffstetter MP3 from Wikimedia Commons
+        run: |
+          python - <<'PY'
+          import urllib.request
+          from pathlib import Path
+
+          url = "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/c8/2-06Ii.AndanteCantabile.ogg/2-06Ii.AndanteCantabile.ogg.mp3"
+          request = urllib.request.Request(url, headers={"User-Agent":"AdaptiveLanguageTutor/1.0 (public-domain-audio-import)"})
+          with urllib.request.urlopen(request, timeout=90) as response:
+              data = response.read()
+
+          if len(data) < 1024 * 1024:
+              raise SystemExit(f"Descarga de Wikimedia demasiado pequeña ({len(data)} bytes); no se guardará.")
+          valid = data.startswith(b"ID3") or any(
+              data[i] == 0xFF and (data[i+1] & 0xE0) == 0xE0
+              for i in range(min(len(data)-1, 8192))
+          )
+          if not valid:
+              raise SystemExit("El archivo de Wikimedia no parece ser MP3; se cancela el commit.")
+
+          target = Path("audio/haydn-op-3-no-5-ii-andante-cantabile.mp3")
+          target.parent.mkdir(parents=True, exist_ok=True)
+          target.write_bytes(data)
+          print(f"MP3 CC0 validado: {target} ({len(data)} bytes)")
+          PY
+      - name: Commit audio assets
+        run: |
+          git fetch origin feature/mobile-bottom-navigation
+          git rebase origin/feature/mobile-bottom-navigation
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add audio/air-on-the-g-string.mp3 audio/haydn-op-3-no-5-ii-andante-cantabile.mp3
+          if git diff --cached --quiet; then
+            echo "El audio ya está actualizado; no hay cambios."
+            exit 0
+          fi
+          git commit -m "assets: add CC0 Hoffstetter MP3 to background playlist"
+          git push origin HEAD:feature/mobile-bottom-navigation
