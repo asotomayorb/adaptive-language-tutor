@@ -763,3 +763,14 @@ Un checkpoint es un punto de respaldo concreto, no una rama de trabajo. El check
 - Render Preview: el código de la corrección está LIVE en deploy `dep-dcepdttbedkc73c45k3g`; el despliegue del HEAD documental `dep-dcepduecq56c73eqta1g` está en build. No se requieren variables de entorno, servicios ni cambios de dependencias/build/start.
 - Prueba humana: macOS/Safari funciona. iPhone/Safari aún debe confirmar Edge MP3 + música simultáneos tras esta corrección; Chrome Android también queda pendiente.
 - **Estado: [PENDIENTE: confirmar CI y deploy documental LIVE; prueba real de mezcla simultánea en iPhone/Safari pendiente].**
+
+
+## 14-12-2026 — Restauración al penúltimo checkpoint por incidencia persistente del encabezado
+
+- Solicitud: verificar la restauración anterior; al persistir el error del encabezado, retroceder al penúltimo checkpoint.
+- Verificación Git: la rama funcional estaba en `413c2c65c457ef9bbdab359c67aeac0fc565a579`, 33 commits por delante de `checkpoint/safari-audio-mixing-2026-12-12`.
+- Restauración: `feature/mobile-bottom-navigation` se movió con actualización protegida por SHA esperado al commit `2255964581ea2a3f367cfe8c1b7b52ab48baa79d`, correspondiente a `checkpoint/safari-audio-mixing-2026-12-12`. Las ramas/checkpoints posteriores se conservaron intactos.
+- Archivos funcionales: ninguno editado durante esta restauración; se recuperó íntegramente el snapshot del checkpoint. README actualizado para registrar la operación.
+- Render: la rama funcional tiene auto-deploy; esta restauración puede activar un nuevo despliegue. Sin cambios intencionales de variables de entorno, dependencias ni comandos build/start.
+- Validación: se verificó la referencia y el SHA de restauración en GitHub. No se ejecutó CI ni se confirmó el nuevo deploy LIVE en esta operación. El encabezado requiere revisión visual posterior.
+- **Estado: [PENDIENTE: comprobar el encabezado en el snapshot restaurado y verificar CI/Render LIVE].**
