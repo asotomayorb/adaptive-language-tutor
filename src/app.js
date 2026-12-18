@@ -56,7 +56,7 @@ speechEngineControl?.addEventListener("change", () => {
 function updateAudioStatus(status) {
   syncSpeechMusicForSpeech({ engine:status.engine, speaking:status.speaking, isSafariIOS:isSafariIOS(), backgroundAudio });
   if (speechEnabledControl) speechEnabledControl.checked = status.enabled;
-  if (speechStatus) speechStatus.textContent = status.error ? "No se pudo generar el audio. Prueba la voz del dispositivo." : "";
+  if (speechStatus) speechStatus.textContent = status.error ? (status.message || "No se pudo generar el audio. Prueba la voz del dispositivo.") : "";
   document.querySelectorAll(".audio-settings-trigger").forEach(toggle => {
     toggle.setAttribute("aria-label", status.enabled ? "Ajustes de audio; lectura en voz alta activada" : "Ajustes de audio; lectura en voz alta desactivada");
     toggle.classList.toggle("audio-muted", !status.enabled);
