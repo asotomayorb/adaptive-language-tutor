@@ -2214,7 +2214,7 @@ function formatItalianTheoryTitle(value) {
   Object.entries(translations).forEach(([term,translation]) => {
     plainTitle = plainTitle.replace(new RegExp("(" + term + ")\\s*\\(" + translation + "\\)", "gi"), "$1");
   });
-  return plainTitle.replace(new RegExp("(" + terms + ")","gi"), match => {
+  return plainTitle.replace(new RegExp("(^|[^\\p{L}\\p{M}])(" + terms + ")(?=$|[^\\p{L}\\p{M}])","giu"), (_, prefix, match) => {
     const translation = translations[match.toLowerCase()];
     const label = match.charAt(0).toUpperCase() + match.slice(1);
     return '<em class="theory-target-word">' + label + '</em> (' + translation + ')';
