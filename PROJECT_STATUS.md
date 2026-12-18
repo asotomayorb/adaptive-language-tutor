@@ -1,14 +1,21 @@
 # Estado operativo del proyecto — Adaptive Language Tutor
 
-## Estado vigente — Edge TTS MP3 y mezcla de audio iPhone (12-12-2026)
-- Rama funcional única: `feature/mobile-bottom-navigation`; Render Preview `Langapp` está LIVE y ejecuta el backend Node actualizado.
-- Se sustituyó Azure por `node-edge-tts` 1.2.12, habilitado por defecto sin credenciales ni variables de entorno. Azure queda aparcado; Piper no se incorpora.
-- Backend `POST /api/tts`: MP3 para italiano `it-IT` y español chileno `es-CL`; límite de 4.000 caracteres, 8 MB de audio y 30 solicitudes por 10 minutos. El servicio remoto no tiene SLA ni garantía de continuidad.
-- Frontend: Edge MP3 es el motor inicial; reproducción secuencial con un único elemento de audio, progreso aproximado de lectura, pausa/cancelación, desbloqueo en primer gesto y fallback Web Speech seleccionable y persistente.
-- `npm run check` y `npm test` aprobados en CI para el commit `8ccfd4867f03561057d3f55225fe69508b5de33e`.
-- Browser E2E aprobado para el commit `8ccfd4867f03561057d3f55225fe69508b5de33e` en [48856353973](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/48856353973).
-- Render Preview ya desplegó la integración. No se requieren variables de entorno nuevas ni servicios adicionales; la dependencia se instala con `npm install`, y los comandos build/start permanecen iguales. GitHub Actions ejecuta `npm ci` antes de las pruebas.
-- Prueba humana: macOS/Safari funciona correctamente. En iPhone/Safari se escuchan TTS y música, pero el código pausaba explícitamente la música para cualquier motor. Se corrigió la política: solo Web Speech del dispositivo conserva pausa/reanudación; Edge MP3 debe mezclar ambos audios. Pendiente validar el nuevo comportamiento en iPhone real y probar Chrome Android. CI no demuestra la mezcla real ni calidad del servicio remoto.
+## Estado vigente — Reorganización pedagógica y balance A1 (18-12-2026)
+
+- Rama funcional única: feature/mobile-bottom-navigation.
+- Checkpoint de respaldo creado por autorización del usuario: checkpoint/pre-auth-curriculum-review-2026-12-18, desde el commit fcc3db694a523b88fde1b341c35942932d215532. Conserva el código restaurado al penúltimo checkpoint y la documentación que registró la restauración.
+- Reorganización de Teoría: distribución 4 / 7 / 7 / 3 / 4 / 4 temas en las seis unidades. Familia y Profesiones pasan a Datos personales y entorno; Rutinas y tiempo conserva los temas propios de rutinas y tiempos verbales; Días y fechas, Números cardinales y ordinales, Medidas y cantidades y Precios y pagos se agrupan en Números y cantidades; Cantidades y artículos se ubica antes de comida y café.
+- Nueva regla pedagógica obligatoria: explicar cada verbo, construcción, regla o concepto antes de aplicarlo. La explicación debe estar en un tema anterior o al comienzo del tema actual, antes de los ejemplos. Se han añadido o reforzado las aclaraciones de posesivos, venire, svegliarsi, artículos partitivos, números y costare.
+- Se amplía el renderizado de contenido aplicado para Unidades 4 y 6; Unidad 5 conserva sus cuerpos pendientes.
+- Contenido de Unidad 4: artículos partitivos, alimentos/productos y fórmulas para pedir en un café.
+- Contenido de Unidad 6: números cardinales/ordinales, días/fechas, medidas/cantidades y precios/pagos.
+- Render Langapp: srv-dbus3hnf3r2c739j9ir0, Preview https://adaptive-language-tutor-preview-5b3d.onrender.com/, rama feature/mobile-bottom-navigation, auto-deploy habilitado, plan Free. Build npm install; start npm start. No se requieren cambios de dependencias ni comandos.
+- PREVIEW_PASSWORD sigue configurada en Render. El backend aplica HTTP Basic Auth únicamente si esa variable existe. El usuario debe eliminarla desde Langapp → Environment para dejar de solicitar autenticación; al hacerlo, la Preview será pública. No se alteró la variable.
+- Tests (npm run check + npm test) aprobados en el HEAD de código 051d5e98793ad732ba64a09049cbf739c4bfd85d; Browser E2E correspondiente estaba en ejecución al actualizar este estado. Los cambios documentales posteriores no modifican la aplicación.
+- Pendiente: Browser E2E final, confirmar Render LIVE del HEAD documental, revisión visual/táctil/auditiva humana y comprobación del encabezado restaurado.
+- No se han cambiado variables de entorno, servicios, dependencias, comandos build/start ni permisos.
+- Reutilización internacional: se puede reutilizar la arquitectura de navegación/renderizado/audio/persistencia, pero cada par de idiomas requiere configuración y contenido pedagógico independiente. No se han implementado idiomas adicionales.
+
 ## Estado actual verificado (04-12-2026)
 - Rama funcional única: `feature/mobile-bottom-navigation`.
 - Checkpoint fijado con autorización del usuario: `checkpoint/palettes-three-retained-2026-12-04` apunta al estado previo `4be3ad257d83010fb7066c8b1f0142d9605a1c45`.
