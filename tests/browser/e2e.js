@@ -821,17 +821,17 @@ try {
     assert.ok(await targets.evaluateAll(nodes=>nodes.every(node=>node.dataset.locale==="it-IT")),"all pronunciation targets must use Italian voice locale");
     await page.locator("#theory-back").click();
   }
-  for (let unitIndex=3;unitIndex<await unitRows.count();unitIndex++) {
-    await unitRows.nth(unitIndex).click();
-    const laterTopics=page.locator("#theory-tree .theory-tree-topic");
-    assert.ok(await laterTopics.count()>0,"later units must retain their planned topic titles");
-    for (let topicIndex=0;topicIndex<await laterTopics.count();topicIndex++) {
-      const laterTitle=await laterTopics.nth(topicIndex).locator(".theory-tree-topic-name").innerText();
-      await laterTopics.nth(topicIndex).click();      assert.ok((await page.locator("#theory-title").innerText()).toLocaleLowerCase().includes(laterTitle.split(" (")[0].toLocaleLowerCase()),"later-unit topic title must be preserved");
-      assert.equal((await page.locator("#theory-description").innerText()).trim(),"","Units 3–6 must contain no lesson text or residual data");
-      assert.equal(await page.locator("#theory-description table").count(),0,"Units 3–6 must contain no residual tables");
-      await page.locator("#theory-back").click();
-    }
+  // Unit 5 remains a planned outline; Units 4 and 6 now contain developed content.
+  await unitRows.nth(4).click();
+  const pendingUnitTopics=page.locator("#theory-tree .theory-tree-topic");
+  assert.equal(await pendingUnitTopics.count(),4,"Unit 5 should retain its four planned topics");
+  for(let topicIndex=0;topicIndex<await pendingUnitTopics.count();topicIndex++){
+    const laterTitle=await pendingUnitTopics.nth(topicIndex).locator(".theory-tree-topic-name").innerText();
+    await pendingUnitTopics.nth(topicIndex).click();
+    assert.ok((await page.locator("#theory-title").innerText()).toLocaleLowerCase().includes(laterTitle.split(" (")[0].toLocaleLowerCase()),"Unit 5 topic title must be preserved");
+    assert.equal((await page.locator("#theory-description").innerText()).trim(),"","Unit 5 lesson content must remain pending");
+    assert.equal(await page.locator("#theory-description table").count(),0,"Unit 5 must not contain placeholder or residual tables");
+    await page.locator("#theory-back").click();
   }
   await unitRows.nth(1).click();
   const topicButton = page.locator("#theory-tree .theory-tree-topic").first();
