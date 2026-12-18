@@ -95,9 +95,12 @@ export function createRemoteSpeechController({
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ text:segment.text, locale:segment.locale, voice }),
-      ...(globalThis.AbortSignal?.timeout ? { signal:globalThis.AbortSignal.timeout(20000) } : {})
+      ...(globalThis.AbortSignal?.timeout ? { signal:globalThis.AbortSignal.timeout(35000) } : {})
     });
-    if (!response?.ok) throw new Error("Speech synthesis request failed.");
+    if (!response?.ok) {
+      const payload = await response.json().catch(() => ({}));
+      throw new Error(payload?.error || "Speech synthesis request failed (HTTP " + response.status + ").");
+    }
     const contentType = response.headers?.get?.("content-type") || "";
     if (contentType && !contentType.toLowerCase().includes("audio/mpeg")) {
       throw new Error("Speech service returned an unsupported format.");
@@ -168,12 +171,15 @@ export function createRemoteSpeechController({
         report({ speaking:false, paused:false });
         options.onEnd?.();
       }
-    } catch {
+    } catch (error) {
       if (requestGeneration !== generation) return;
       active = false;
       paused = false;
       cancelCurrent();
-      report({ speaking:false, paused:false, error:true, speechError:true });
+      const message = error?.name === "TimeoutError"
+        ? "La generación del audio tardó demasiado. Inténtalo nuevamente."
+        : (error?.message || "No se pudo generar el audio.");
+      report({ speaking:false, paused:false, error:true, speechError:true, message });
     }
   }
 
