@@ -2484,7 +2484,7 @@ function renderItalianAppliedTopic(category, index, locale) {
       '<h3>Fórmulas frecuentes</h3>' + examplesTable([["Un caffè, per favore.","Un café, por favor."],["Un cappuccino, grazie.","Un capuchino, gracias."],["Per me un tè.","Para mí, un té."],["Il menù, per favore.","La carta, por favor."],["Il conto, per favore.","La cuenta, por favor."],["Per asporto, per favore.","Para llevar, por favor."]]);
   }
   if (category === "Expresiones" && index === 7) {
-    return '<p class="theory-slide-text">Para preguntar un precio se usa «Quanto costa?». «Costare» es un verbo regular en -are; «costa» es su tercera persona singular. Los números cardinales se estudian antes en esta unidad.</p>' +
+    return '<p class="theory-slide-text">Para preguntar un precio se usa «Quanto costa?». «Costare» es un verbo regular en -are; «costa» es su tercera persona singular. Los números cardinales se introdujeron en la Unidad 4 y se aplican aquí a los precios.</p>' +
       '<h3>Costare en presente</h3><table class="theory-pronoun-table theory-bilingual-table theory-reference-table"><thead><tr><th>Persona</th><th>Costare</th></tr></thead><tbody>' +
       [["io","costo"],["tu","costi"],["lui / lei","costa"],["noi","costiamo"],["voi","costate"],["loro","costano"]].map(([person,form]) => '<tr><td>' + renderSpokenVariants(person) + '</td><td>' + renderSpokenVariants(form) + '</td></tr>').join("") +
       '</tbody></table><h3>Ejemplos</h3>' + examplesTable([["Quanto costa?","¿Cuánto cuesta?"],["Costa cinque euro.","Cuesta cinco euros."],["Sono dieci euro.","Son diez euros."],["Il totale è venti euro.","El total es veinte euros."],["Carta o contanti?","¿Tarjeta o efectivo?"]]);
