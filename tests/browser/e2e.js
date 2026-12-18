@@ -393,8 +393,8 @@ try {
     assert.ok(topicText.includes(unitOneChecks[i].term), "Unit 1 topic should contain its own relevant Italian content");
     assert.ok(topicText.toLowerCase().includes(unitOneChecks[i].paired.toLowerCase()), "Unit 1 topic should include its related variant or concept");
     assert.deepEqual((await page.locator("#theory-description table").first().locator("thead th").allInnerTexts()).map(value => value.toLowerCase()), ["italiano","español"], "bilingual Unit 1 tables should use Italian and Spanish headings");
-    if(i<3) assert.equal(await topicBody.locator("table.theory-examples-table").count(),1,"every Unit 1 expression topic should use the established examples-table format");
-    if (i === 0) {
+    if(i>0) assert.equal(await topicBody.locator("table.theory-examples-table").count(),1,"every Unit 1 expression topic should use the established examples-table format");
+    if (i === 1) {
       const greetingCell = page.locator("#theory-description table tbody tr").first().locator("td").first();
       assert.equal(await greetingCell.locator(".theory-speech-variant").count(), 2, "paired greeting variants should share one cell with separate speech controls");
       assert.ok((await greetingCell.innerText()).includes("Buonasera"), "the second greeting variant should remain in the same cell");
@@ -403,17 +403,17 @@ try {
       assert.equal(await greetingTable.evaluate(el=>getComputedStyle(el).tableLayout),"auto","greeting columns should follow their content rather than a fixed equal split");
       assert.equal(await greetingCell.locator(".theory-speech-variant").first().evaluate(el=>getComputedStyle(el).whiteSpace),"normal","Italian greeting phrases should wrap instead of pushing the Spanish column");
     }
-    if (i === 1) {
+    if (i === 2) {
       assert.ok(topicText.includes("chiamarsi") && topicText.includes("io mi chiamo") && topicText.includes("tu ti chiami") && topicText.includes("Lei si chiama"),"the reflexive verb chiamarsi must be explained before name examples");
       const nameQuestionCell = page.locator("#theory-description table tbody tr").nth(1).locator("td").first();
       assert.equal(await nameQuestionCell.locator(".theory-speech-variant").count(), 2, "formal and informal name questions should share one cell with separate speech controls");
     }
-    if (i === 2) {
+    if (i === 3) {
       assert.ok(topicText.includes("tu stai") && topicText.includes("Lei sta") && topicText.includes("io sto"),"stare forms must be clarified before asking and answering about someone's condition");
       const stateQuestionCell = page.locator("#theory-description table tbody tr").first().locator("td").first();
       assert.equal(await stateQuestionCell.locator(".theory-speech-variant").count(), 2, "formal and informal state questions should share one cell with separate speech controls");
     }
-    if (i === 3) {
+    if (i === 0) {
       assert.ok(topicText.includes("omitirse el pronombre sujeto") && topicText.includes("Lei") && topicText.includes("tercera persona singular"), "Unit 1 should explain subject omission and formal Lei agreement");
       assert.equal(await page.locator("#theory-description .theory-verb-comparison-table tbody tr td:first-child .theory-target-tap").count(),8,"all Unit 1 person labels, including lui and lei separately, should be pronounceable");
       assert.ok(topicText.includes("Sono di Santiago.") && topicText.includes("Sto bene."), "essere and stare should be contextualized with Italian examples");
@@ -439,7 +439,7 @@ try {
     const italianCellSize = await page.locator("#theory-description table").first().locator("tbody tr").first().locator("td").first().locator(".theory-target-word").first().evaluate(el => getComputedStyle(el).fontSize);
     const spanishCellSize = await page.locator("#theory-description table").first().locator("tbody tr").first().locator("td").nth(1).evaluate(el => getComputedStyle(el).fontSize);
     assert.equal(spanishCellSize, italianCellSize, "Spanish translations should match Italian text size in bilingual tables");
-    if (i === 0) {
+    if (i === 1) {
       const greetingCell = page.locator("#theory-description table").first().locator("tbody tr").first().locator("td").first();
       const variants = greetingCell.locator(".theory-speech-variant .theory-target-tap");
       assert.equal(await variants.count(), 2, "slash-separated phrases should expose independent tappable pronunciation targets");
