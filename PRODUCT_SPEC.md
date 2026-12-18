@@ -374,3 +374,11 @@ Estos módulos permanecen temporalmente inaccesibles desde la navegación y en e
 - Los segmentos conservan su locale: italiano it-IT y español chileno es-CL. En la interfaz activa de Teoría, los objetivos táctiles siguen siendo italianos.
 - «Voz del dispositivo» permite activar manualmente Web Speech. No se realiza fallback automático y silencioso si Edge no está disponible.
 - La prueba física en Safari iOS y Android es obligatoria: el CI solo valida el contrato y la secuencia simulada, no la disponibilidad del servicio remoto, el sonido ni la mezcla real con música.
+
+## Idioma objetivo, TTS y referencias entre temas
+
+- La aplicación mantiene un único par activo centralizado en `src/core/language-pair.js`: español `es-CL` → italiano `it-IT`. La interfaz, la sesión del tutor, los prompts, el proveedor Edge y el cliente MP3 deben derivar sus etiquetas, identificadores, locales y voces de ese registro. Los datos heredados que indiquen otro idioma objetivo se normalizan a Italiano. La mención de portugués en el vocabulario de países no modifica el idioma objetivo.
+- Todo concepto italiano presentado en Teoría debe poder seleccionarse individualmente para TTS: palabras, expresiones, variantes, conjugaciones, terminaciones, ejemplos y títulos. Los segmentos italianos usan `it-IT`; las traducciones y explicaciones españolas no se envían a la voz italiana.
+- Cuando un tema requiera un concepto introducido previamente, debe mostrar una referencia secundaria seleccionable al tema fuente. El enlace abre directamente ese tema, incluso si pertenece a otra unidad; al regresar, la unidad de origen permanece expandida. Las referencias no son objetivos de TTS.
+- La norma de concatenación aplica a los 29 temas actuales y a todo tema futuro. Cada concepto nuevo se explica antes de su primer ejemplo; los prerrequisitos se vinculan con su tema fuente.
+- Unidad 5 debe mantener desarrollados sus cinco temas: Países e idiomas; Ciudad y transporte; Preposiciones de lugar; Ubicación e indicaciones; Ayuda y necesidades. Las preposiciones articuladas y la contracción `dove + è = dov’è` se explican antes de aplicarse.

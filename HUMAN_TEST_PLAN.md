@@ -2,8 +2,9 @@
 
 **Fecha de auditoría:** 18-12-2026  
 **Repositorio:** https://github.com/asotomayorb/adaptive-language-tutor  
-**Rama de desarrollo:** `feature/mobile-bottom-navigation`  
-**Checkpoint previo a esta intervención:** `checkpoint/pre-concatenation-audio-fix-2026-12-18` (`f632f460b9f0a4b8c793e23dc30820211a6386b2`).  
+**Rama funcional:** `feature/mobile-bottom-navigation`  
+**Rama de implementación:** `work/italian-tts-references-curriculum-2026-12-18` ([PR #10](https://github.com/asotomayorb/adaptive-language-tutor/pull/10), abierto y no fusionado)  
+**Checkpoint previo a esta intervención:** `checkpoint/before-italian-tts-links-curriculum-2026-12-18` (`cf6af2860ee47a03dcbbcaffa06353fd5367c0e0`).  
 **Workspace Render:** My Workspace (`tea-dbus0u5g1s2s73coteeg`).  
 **Servicio Preview:** `adaptive-language-tutor-preview-5b3d` (`srv-dbus3hnf3r2c739j9ir0`).  
 **URL:** https://adaptive-language-tutor-preview-5b3d.onrender.com/
@@ -12,8 +13,8 @@
 
 - Idioma de origen: español (es-CL). Idioma objetivo: italiano (it-IT).
 - La jerarquía A1 mantiene seis unidades y 29 temas, con distribución **4 / 6 / 6 / 4 / 5 / 4**.
-- Contenido desarrollado en Unidades 1–4 y 6; en Unidad 5, Países e idiomas está desarrollado y los otros cuatro temas mantienen sus cuerpos pendientes.
-- Norma de concatenación: cada tema debe registrar prerrequisitos y conceptos introducidos; comprobar que se explicaron en temas anteriores o antes de los ejemplos del propio tema. El registro de 29 temas está en `src/core/curriculum-concordance.js`; los temas sin cuerpo siguen pendientes de auditoría. Unidad 1: Pronombres y ser/estar precede a Decir el nombre. Unidad 2: Artículos y concordancia y Artículos y adjetivos preceden a Familia y Profesiones.
+- Los 29 temas de las seis unidades tienen contenido desarrollado. Unidad 5 contiene Países e idiomas, Ciudad y transporte, Preposiciones de lugar, Ubicación e indicaciones y Ayuda y necesidades.
+- Norma de concatenación: cada tema registra prerrequisitos y conceptos nuevos; comprobar que se explican en temas anteriores o antes de los ejemplos del propio tema. Los 29 registros de `src/core/curriculum-concordance.js` están auditados. Las referencias clicables permiten abrir los temas fuente, incluso entre unidades. Unidad 1: Pronombres y ser/estar precede a Decir el nombre. Unidad 2: Artículos y concordancia y Artículos y adjetivos preceden a Familia y Profesiones.
 - El endpoint Preview respondió sin autenticación HTTP Basic durante la prueba de integración del 18-12-2026: `/api/health` y `POST /api/tts` fueron accesibles sin credenciales. La Preview está públicamente accesible; verificarlo también desde una ventana privada.
 
 ## 2. Prueba humana pendiente
@@ -558,3 +559,19 @@
 7. Simular pérdida de conexión o fallo de Edge: debe mostrarse el aviso de error, sin cambiar de motor por sí solo. Seleccionar manualmente «Voz del dispositivo» y verificar que Web Speech funciona como fallback.
 8. Comprobar que el volumen de Música no altera el volumen TTS y que las preferencias de Lectura/Motor de voz se mantienen tras recargar.
 9. No considerar validada la voz por el mero hecho de recibir HTTP 200: escuchar la naturalidad, inteligibilidad, latencia y ausencia de cortes en el dispositivo real.
+
+## 18-12-2026 — Prueba humana de idioma, TTS, referencias y Unidad 5
+
+- [ ] Confirmar que el selector y el tutor mantienen Italiano como único idioma objetivo y español como idioma de origen.
+- [ ] Confirmar que una sesión antigua con `Português / pt-BR` se normaliza a Italiano / `it-IT` después de cargar.
+- [ ] Confirmar que Portugués solo aparece como idioma de Brasil en el tema geográfico, no como idioma objetivo ni voz TTS.
+- [ ] Tocar individualmente palabras, frases, títulos, conjugaciones, variantes y terminaciones italianas de temas anteriores; escuchar cada fragmento con Edge MP3.
+- [ ] Comprobar la pronunciación de los nuevos contenidos de Ciudad y transporte, Preposiciones de lugar, Ubicación e indicaciones y Ayuda y necesidades.
+- [ ] Confirmar que las traducciones e instrucciones en español no se reproducen con la voz italiana.
+- [ ] Abrir Familia y seleccionar referencias a Artículos y concordancia y Artículos y adjetivos.
+- [ ] Abrir Preposiciones de lugar y seguir referencias a Presente habitual, Fare y andare, Ciudad y transporte y Edad y procedencia; comprobar que el retorno deja expandida la unidad de origen.
+- [ ] Revisar que los enlaces de referencia sean grises, discretos, seleccionables y no se confundan con objetivos TTS.
+- [ ] Recorrer los cinco temas de Unidad 5 y comprobar que los conceptos nuevos se explican antes de los ejemplos.
+- [ ] Repetir la prueba en móvil, con ambas paletas, y verificar que los enlaces no producen desbordamiento ni dificultan la navegación.
+
+**Estado:** [PENDIENTE: prueba humana en dispositivo]. Las validaciones automatizadas están aprobadas; PR #10 no fusionado y Render no actualizado.
