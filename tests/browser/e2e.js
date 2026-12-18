@@ -897,9 +897,10 @@ try {
   assert.equal(await page.locator("#theory-detail .back-control").count(), 1, "detail should contain exactly one back arrow");
   await unitRows.nth(3).click();
   const unitFourTopics=page.locator("#theory-tree .theory-tree-topic");
-  assert.deepEqual(await unitFourTopics.locator(".theory-tree-topic-name").allInnerTexts(),["Cantidades y artículos","Comida y productos","Pedir en un café"],"Unit 4 should group food vocabulary and ordering with the relevant quantity grammar");
+  assert.deepEqual(await unitFourTopics.locator(".theory-tree-topic-name").allInnerTexts(),["Cantidades y artículos","Números cardinales y ordinales","Comida y productos","Pedir en un café"],"Unit 4 should group food vocabulary and ordering with the relevant quantity grammar");
   const unitFourChecks=[
     {title:"Cantidades y artículos",terms:["artículo partitivo","del pane","dello zucchero","della frutta","dell’acqua","dei pomodori","degli spaghetti","delle mele"]},
+    {title:"Números cardinales y ordinales",terms:["Números cardinales","Ordinales en singular","Ordinales en plural","zero","venti","cento","primo","prima","primi","prime","decimo"]},
     {title:"Comida y productos",terms:["il pane","la pasta","il riso","il pesce","la frutta","l’acqua"]},
     {title:"Pedir en un café",terms:["Un caffè, per favore.","Un cappuccino, grazie.","Il menù, per favore.","Il conto, per favore."]}
   ];
@@ -914,11 +915,11 @@ try {
 
   await unitRows.nth(5).click();
   const unitSixTopics=page.locator("#theory-tree .theory-tree-topic");
-  assert.deepEqual(await unitSixTopics.locator(".theory-tree-topic-name").allInnerTexts(),["Números cardinales y ordinales","Días y fechas","Medidas y cantidades","Precios y pagos"],"Unit 6 should teach numbers before dates, measures and prices");
+  assert.deepEqual(await unitSixTopics.locator(".theory-tree-topic-name").allInnerTexts(),["Días y fechas","Medidas y cantidades","La hora","Precios y pagos"],"Unit 6 should teach numbers before dates, measures and prices");
   const unitSixChecks=[
-    {title:"Números cardinales y ordinales",terms:["Números cardinales","Ordinales en singular","Ordinales en plural","zero","venti","cento","primo","prima","primi","prime","decimo"]},
     {title:"Días y fechas",terms:["lunedì","domenica","gennaio","Il mio compleanno è il primo maggio."]},
     {title:"Medidas y cantidades",terms:["un chilo","mezzo litro","un etto","Un chilo di mele.","Due etti di formaggio."]},
+    {title:"La hora",terms:["Che ora è?","Sono le otto.","È l’una.","mezzogiorno","mezzanotte"]},
     {title:"Precios y pagos",terms:["Costare en presente","Quanto costa?","Costa cinque euro.","Sono dieci euro.","Il totale è venti euro."]}
   ];
   for(let i=0;i<unitSixChecks.length;i++){
