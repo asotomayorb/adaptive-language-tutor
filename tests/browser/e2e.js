@@ -927,7 +927,7 @@ try {
     await unitSixTopics.nth(i).click();
     const body=page.locator("#theory-description");
     const content=(await body.innerText()).replace(/\s+/g," ");
-    for(const term of unitSixChecks[i].terms) assert.ok(content.includes(term),"Unit 6 topic "+JSON.stringify(await page.locator("#theory-title").innerText())+" ("+JSON.stringify(await page.locator("#theory-category").innerText())+") should include "+term+"; rendered content: "+content);
+    for(const term of unitSixChecks[i].terms) assert.ok(content.includes(term),"Unit 6 topic should include "+term);
     assert.ok(await body.locator("table").count()>0,"Unit 6 topics should present reference or applied examples");
     await page.locator("#theory-back").click();
   }
