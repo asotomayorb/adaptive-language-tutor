@@ -160,7 +160,7 @@ La distribución se reorganiza para reducir la concentración en «Rutinas y tie
 - El cuerpo de estos temas sigue pendiente; al desarrollarlos, las preposiciones deben preceder a las expresiones que las aplican.
 
 **Unidad 6 — Números y cantidades (4 temas)**
-- Números cardinales y ordinales.
+- Números cardinales y ordinales: presentar cardinales y formas ordinales masculinas/femeninas en singular/plural antes de su aplicación en fechas, medidas y precios.
 - Días y fechas (reubicado desde Unidad 3 para que los números precedan a las fechas).
 - Medidas y cantidades.
 - Precios y pagos (reubicado desde Unidad 4 para que los números y costare se expliquen antes de su aplicación).
