@@ -28,7 +28,7 @@ test("buildTutorMessages preserves learner, active exercise and recent conversat
   const messages = buildTutorMessages({
     task: "evaluate_and_continue",
     learner: { nativeLanguage: "legacy-source", targetLanguage: "legacy-target", targetLanguageLocale: "legacy-locale" },
-    session: { turn: 2, duration: 8, currentExercise: activeExercise },
+    session: { config:{ language:"Português", languageId:"pt-BR", languageLocale:"pt-BR" }, turn: 2, duration: 8, currentExercise: activeExercise },
     history,
     userMessage: "Dov’è la stazione?"
   });
@@ -40,6 +40,9 @@ test("buildTutorMessages preserves learner, active exercise and recent conversat
   assert.equal(payload.learner.nativeLanguageLocale, "es-CL");
   assert.equal(payload.learner.targetLanguage, "it-IT");
   assert.equal(payload.learner.targetLanguageLocale, "it-IT");
+  assert.equal(payload.session.config.language, "Italiano");
+  assert.equal(payload.session.config.languageId, "it-IT");
+  assert.equal(payload.session.config.languageLocale, "it-IT");
   assert.deepEqual(payload.session.currentExercise, activeExercise);
   assert.equal(payload.history.length, 12);
   assert.equal(payload.history[0].content, "3");
@@ -55,11 +58,12 @@ test("tutor prompt defines a non-advancing progressive hint request", () => {
 
 
 test("the frontend exposes only the supported Spanish-to-Italian pair", async () => {
-  const [app, html] = await Promise.all([
+  const [app, html, pair] = await Promise.all([
     readFile(new URL("../src/app.js", import.meta.url), "utf8"),
-    readFile(new URL("../index.html", import.meta.url), "utf8")
+    readFile(new URL("../index.html", import.meta.url), "utf8"),
+    readFile(new URL("../src/core/language-pair.js", import.meta.url), "utf8")
   ]);
-  assert.match(app, /const languageDefinitions = \{\s*"Italiano": \{ id:"it-IT", label:"Italiano", locale:"it-IT"/);
+  assert.match(app, /\[TARGET_LANGUAGE\.label\]: \{ id:TARGET_LANGUAGE\.id, label:TARGET_LANGUAGE\.label, locale:TARGET_LANGUAGE\.locale/);\n  assert.match(pair, /label: "Italiano"/);\n  assert.match(pair, /locale: "it-IT"/);\n  assert.doesNotMatch(pair, /pt-BR|pt-PT/);
   assert.doesNotMatch(app, /content\/(?:pt-BR|en)\.js|customLanguageLocales|customLanguageFlags|theorySamples|verbLessons|articleLessons/);
   assert.match(app, /savedSettings\.selectedLanguage = "Italiano"/);
   assert.match(app, /const languageIds = selectedId \? \[selectedId\] : \[\]/);

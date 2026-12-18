@@ -26,14 +26,11 @@ test("a topic cannot apply a concept before its first explanation", () => {
   assert.ok(result.issues.some(issue => issue.includes("subject-pronouns")));
 });
 
-test("topics without developed bodies remain explicitly pending a dependency audit", () => {
+test("all A1 topics have developed content and pass the dependency audit", () => {
   const result = validateCurriculumConcordance(CURRICULUM_CONCORDANCE);
-  assert.deepEqual(result.pending, [
-    "Ciudad y transporte",
-    "Preposiciones de lugar",
-    "Ubicación e indicaciones",
-    "Ayuda y necesidades"
-  ]);
+  assert.deepEqual(result.pending, []);
+  assert.equal(result.valid, true, result.issues.join("\n"));
+  assert.deepEqual(result.issues, []);
 });
 
 test("a topic must explain a newly introduced concept before its examples", () => {
