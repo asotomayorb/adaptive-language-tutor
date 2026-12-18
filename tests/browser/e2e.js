@@ -570,8 +570,8 @@ try {
     {title:"Fare y andare: verbos frecuentes",displayTitle:"Fare y Andare (ir): verbos frecuentes",terms:["Conjugación en presente","faccio","fai","fa","facciamo","fate","fanno","vado","vai","va","andiamo","andate","vanno","Faccio colazione alle sette.","Vado al lavoro in autobus."]},
     {title:"Pasado (passato prossimo)",displayTitle:"Pasado (Passato prossimo (pretérito perfecto compuesto))",terms:["avere","essere","-ato","fatto","mangiare","mangiato","arrivare","arrivato","studiare","studiato","andare","andato","tornare","tornato","Sono arrivata a casa.","Ieri ho studiato italiano."]},
     {title:"Futuro simple",terms:["futuro semplice","Terminación","-ò","-ai","-à","-emo","-ete","-anno","parlare → io parlerò","parlerò","prenderai","sar-","Domani lavorerò da casa."]},
-    {title:"Rutinas y lugares",terms:["svegliarsi","fare colazione","la casa","l’ufficio","Mi sveglio alle sette.","es reflexivo"]},
-    {title:"Rutinas diarias",terms:["Mi sveglio alle sette.","Faccio colazione e vado al lavoro.","Vado a letto alle dieci e mezza."]},
+    {title:"Rutinas y lugares",terms:["svegliarsi","fare colazione","la casa","l’ufficio","Mi sveglio alle sette.","es reflexivo","preposiciones","al","nel"]},
+    {title:"Rutinas diarias",terms:["Mi sveglio presto.","Faccio colazione e vado al lavoro.","La sera vado a letto."]},
   ];
   assert.deepEqual(await unitThreeTopics.locator(".theory-tree-topic-name").allInnerTexts(),unitThreeChecks.map(item=>item.title),"Unit 3 should explain present and irregular verbs before routine applications");  for(let i=0;i<unitThreeChecks.length;i++){
     await unitThreeTopics.nth(i).click();
