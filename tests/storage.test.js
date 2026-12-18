@@ -58,7 +58,7 @@ test("AI review cards from separate sessions do not overwrite each other", () =>
     vocabulary: [],
     errors: [{
       turn: 1, exerciseId: "ai-turn-1", prompt: "Completa la frase",
-      expected: "Vorrei dell’acqua", explanation: "Usa gostaria"
+      expected: "Vorrei dell’acqua", explanation: "Usa vorrei"
     }]
   });
   const firstTime = Date.parse("2026-01-01T12:00:00.000Z");
