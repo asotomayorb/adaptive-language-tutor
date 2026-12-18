@@ -507,6 +507,7 @@ try {
     for (let tableIndex=0;tableIndex<await tables.count();tableIndex++) {      const table=tables.nth(tableIndex);
       const headers=(await table.locator("thead th").allInnerTexts()).map(v=>v.trim().toLowerCase());
       if(i===0) assert.deepEqual(headers,["país","gentilicio","idioma"],"country table should identify country, demonym and language separately");
+      else if(i===2 && tableIndex===0) assert.deepEqual(headers,["masculino","femenino","español"],"profession tables should distinguish masculine and feminine forms");
       else if(i===3) assert.deepEqual(headers,["singular","plural","sustantivo / regla"],"article tables should use the approved three-column scheme");
       else if(i===4 && tableIndex===0) assert.deepEqual(headers,["terminación","femenino","plural"],"adjective rule table should show endings, feminine and plural forms");
       else if(i===4 && tableIndex===1) assert.deepEqual(headers,["italiano","español"],"adjective vocabulary should use Italian and Spanish columns");
@@ -588,7 +589,7 @@ try {
     {title:"Fare y andare: verbos frecuentes",displayTitle:"Fare y Andare (ir): verbos frecuentes",terms:["Conjugación en presente","faccio","fai","fa","facciamo","fate","fanno","vado","vai","va","andiamo","andate","vanno","Faccio colazione alle sette.","Vado al lavoro in autobus."]},
     {title:"Pasado (passato prossimo)",displayTitle:"Pasado (Passato prossimo (pretérito perfecto compuesto))",terms:["avere","essere","-ato","fatto","Sono arrivata a casa.","Ieri ho studiato italiano."]},
     {title:"Futuro simple",terms:["futuro semplice","Terminación","-ò","-ai","-à","-emo","-ete","-anno","parlare → io parlerò","parlerò","prenderai","sar-","Domani lavorerò da casa."]},
-    {title:"Rutinas y lugares",terms:["svegliarsi","fare colazione","la casa","l’ufficio","Mi sveglio alle sette.","pronombre reflexivo"]},
+    {title:"Rutinas y lugares",terms:["svegliarsi","fare colazione","la casa","l’ufficio","Mi sveglio alle sette.","es reflexivo"]},
     {title:"Rutinas diarias",terms:["Mi sveglio alle sette.","Faccio colazione e vado al lavoro.","Vado a letto alle dieci e mezza."]},
     {title:"La hora",terms:["Che ora è?","È l’una.","Sono le due.","e un quarto","meno un quarto","A che ora è l’appuntamento?"]}
   ];
