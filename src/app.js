@@ -2319,7 +2319,7 @@ function renderItalianAppliedTopic(category, index, locale) {
     return '<p class="theory-slide-text">El artículo partitivo indica una cantidad no especificada. Se forma con la preposición «di» y el artículo definido; la forma depende del género, número y sonido inicial del sustantivo.</p>' +
       '<h3>Formas del artículo partitivo</h3><table class="theory-pronoun-table theory-bilingual-table theory-reference-table"><thead><tr><th>Forma</th><th>Cuándo se usa</th><th>Ejemplo</th><th>Español</th></tr></thead><tbody>' +
       partitiveRows.map(([form,rule,example,meaning]) => '<tr><td>' + renderSpokenVariants(form) + '</td><td>' + escapeHTML(rule) + '</td><td>' + renderSpokenVariants(example) + '</td><td>' + escapeHTML(meaning) + '</td></tr>').join("") +
-      '</tbody></table><h3>Ejemplos</h3>' + examplesTable([["Vorrei del pane.","Quisiera pan."],["Compro della frutta.","Compro fruta."],["Prendo dell’acqua.","Tomo agua."],["Vorrei dei pomodori.","Quisiera tomates."],["Compro delle mele.","Compro manzanas."]]);
+      '</tbody></table><h3>Ejemplos</h3>' + examplesTable([["del pane","pan"],["della frutta","fruta"],["dell’acqua","agua"],["dei pomodori","tomates"],["delle mele","manzanas"]]);
   }
   if (category === "Vocabulario" && index === 5) {
     const foods = [["il pane","el pan"],["la pasta","la pasta"],["il riso","el arroz"],["la carne","la carne"],["il pesce","el pescado"],["il formaggio","el queso"],["la frutta","la fruta"],["la verdura","la verdura"],["il pomodoro","el tomate"],["la mela","la manzana"],["l’acqua","el agua"],["il latte","la leche"]];
@@ -2441,9 +2441,9 @@ function renderItalianAppliedTopic(category, index, locale) {
       '<h3>Ejemplos</h3>' + examplesTable(futureExamples.concat([["Domani lavorerò da casa.","Mañana trabajaré desde casa."],["La prossima settimana andremo a Roma.","La próxima semana iremos a Roma."],["Stasera farò una telefonata.","Esta noche haré una llamada."]]));
   }
   if (category === "Vocabulario" && index === 1) {
-    return '<p class="theory-slide-text">Los posesivos más frecuentes son «mio / mia» en singular y «miei / mie» en plural; concuerdan con el familiar nombrado. «Avere» para expresar posesión ya se explicó en el tema anterior.</p>' +
+    return '<p class="theory-slide-text">Los posesivos más frecuentes son «mio / mia» en singular y «miei / mie» en plural; concuerdan con el familiar nombrado.</p>' +
       bilingualTable("theory-vocabulary-table",["Italiano","Español"],[["la madre","la madre"],["il padre","el padre"],["i genitori","los padres"],["il fratello","el hermano"],["la sorella","la hermana"],["il figlio / la figlia","el hijo / la hija"],["il marito / la moglie","el marido / la esposa"],["i nonni","los abuelos"]]) +
-      '<h3>Ejemplos</h3>' + examplesTable([["Questa è mia sorella.","Esta es mi hermana."],["Questi sono i miei fratelli.","Estos son mis hermanos."],["I miei genitori sono cileni.","Mis padres son chilenos."]]);
+      '<h3>Ejemplos</h3>' + examplesTable([["Questa è mia sorella.","Esta es mi hermana."],["Questi sono i miei fratelli.","Estos son mis hermanos."],["Mia madre è Anna.","Mi madre es Ana."]]);
   }
   if (category === "Vocabulario" && index === 2) {
     const professionRows = [
@@ -2477,7 +2477,7 @@ function renderItalianAppliedTopic(category, index, locale) {
   }
   if (category === "Expresiones" && index === 6) {
     return '<p class="theory-slide-text">En un café puedes pedir de forma breve y cortés usando el nombre del producto y «per favore» o «grazie». Estas fórmulas no necesitan conjugar un verbo.</p>' +
-      '<h3>Fórmulas frecuentes</h3>' + examplesTable([["Un caffè, per favore.","Un café, por favor."],["Un cappuccino, grazie.","Un capuchino, gracias."],["Per me un tè.","Para mí, un té."],["Il menù, per favore.","La carta, por favor."],["Il conto, per favore.","La cuenta, por favor."],["Da portare via, per favore.","Para llevar, por favor."]]);
+      '<h3>Fórmulas frecuentes</h3>' + examplesTable([["Un caffè, per favore.","Un café, por favor."],["Un cappuccino, grazie.","Un capuchino, gracias."],["Per me un tè.","Para mí, un té."],["Il menù, per favore.","La carta, por favor."],["Il conto, per favore.","La cuenta, por favor."],["Per asporto, per favore.","Para llevar, por favor."]]);
   }
   if (category === "Expresiones" && index === 7) {
     return '<p class="theory-slide-text">Para preguntar un precio se usa «Quanto costa?». «Costare» es un verbo regular en -are; «costa» es su tercera persona singular. Los números cardinales se estudian antes en esta unidad.</p>' +
