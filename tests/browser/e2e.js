@@ -547,7 +547,7 @@ try {
       assert.equal(await body.locator(".theory-rule-list").count(),0,"adjective rules should use a simple table, not extended bullets");
       const rules=body.locator(".adjective-rules-table");
       assert.deepEqual((await rules.locator("tbody tr").allInnerTexts()).map(value=>value.replace(/\s+/g," ").trim()),["-o -a -i (masculino) / -e (femenino)","-e — -i (masculino y femenino)"],"adjective endings should map to feminine and plural forms");
-      assert.equal(await rules.locator(".theory-target-tap[role=button]").count(),7,"each Italian adjective ending should be selectable for TTS");
+      assert.equal(await rules.locator(".theory-target-tap[role=button]").count(),6,"each Italian adjective ending should be selectable for TTS");
       const vocabulary=body.locator(".adjective-vocabulary-table");
       assert.deepEqual((await vocabulary.locator("tbody tr").allInnerTexts()).map(value=>value.replace(/\s+/g," ").trim()),["bello bonito","buono bueno","grande grande","nuovo nuevo","piccolo pequeño","interessante interesante"],"frequent adjectives should appear with Spanish meanings before the examples");
       assert.equal(await vocabulary.locator(".theory-target-tap[role=button]").count(),6,"each vocabulary adjective should have its own tappable TTS control");
