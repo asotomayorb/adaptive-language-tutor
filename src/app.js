@@ -2247,12 +2247,13 @@ function formatItalianQuotedExpressions(markup) {
     "per", "per favore", "grazie", "per me", "per asporto", "quanto", "costare", "costa",
     "che ora è?", "che ore sono?", "e un quarto", "e mezza", "meno un quarto", "quanti anni hai?",
     "quanti anni ha?", "vent’anni", "di dove sei?", "di dov’è?", "del cile", "dal cile", "quanti",
-    "di + il", "da + il", "del", "dal", "dov’è", "dove sono", "a destra", "a sinistra",
-    "vai dritto", "gira a destra", "puoi aiutarmi?", "può aiutarmi?", "ho bisogno di",
-    "non capisco", "può ripetere?"
+    "di + il", "da + il", "del", "dal", "dov’è", "dov’è…?", "dove sono", "dove sono…?", "a destra", "a sinistra", "andare", "vai", "girare", "gira",
+    "puoi…?", "può…?", "puoi aiutarmi?", "può aiutarmi?", "potere", "avere bisogno di", "bisogno di", "su", "sotto",
+    "davanti a", "dietro", "accanto a", "vicino a", "lontano da", "tra / fra", "dentro", "fuori", "tu", "anni",
+    "mio padre è medico", "sono insegnante", "lavoro…", "domani…", "voglio comprare…", "vorrei…", "non capisco", "può ripetere?"
   ]);
   return String(markup).replace(/«([^»<>]+)»/g, (whole, expression) => {
-    const normalized = expression.trim().replace(/\\s+/g, " ").toLocaleLowerCase("it");
+    const normalized = expression.trim().replace(/\s+/g, " ").toLocaleLowerCase("it");
     if (!italianExpressions.has(normalized)) return whole;
     return '<em class="theory-target-word">' + escapeHTML(expression.trim()) + '</em>';
   });

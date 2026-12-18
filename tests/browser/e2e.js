@@ -859,7 +859,6 @@ try {
   await prerequisiteLinks.filter({hasText:"Artículos y concordancia"}).click();
   assert.ok((await page.locator("#theory-title").innerText()).includes("Artículos y concordancia"),"selecting a prerequisite link should open its source topic");
   await page.locator("#theory-back").click();
-  await unitRows.nth(1).click();
   const topicButton = page.locator("#theory-tree .theory-tree-topic").nth(3); // Family is the first vocabulary topic after prerequisite grammar.
   await topicButton.click();
   const lessonScroller=page.locator("#theory-detail .theory-slide-content");
