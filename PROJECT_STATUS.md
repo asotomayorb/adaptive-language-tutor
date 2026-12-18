@@ -603,3 +603,14 @@ Los registros históricos de sesiones de otros idiomas pueden permanecer en el a
 - Validación de esta corrección: CI y Render pendientes. Prueba humana pendiente en Safari iPhone; no asumir mezcla correcta hasta escucharla en dispositivo.
 - Sin cambios de variables de entorno, dependencias ni comandos build/start.
 - Estado: [PENDIENTE: CI, Render LIVE y prueba real Edge MP3 + música simultánea en Safari iPhone].
+
+
+## 18-12-2026 — Integración y despliegue de italiano/TTS/currículo
+
+- PR #10 fusionado mediante squash en `feature/mobile-bottom-navigation`; commit resultante `da96872e82e0871601916a13f8fc5363d81fc403`.
+- Deploy Render `dep-dcigcm3tqb8s73ebf1hg`: estado `live`, mismo commit. Build exitoso; `npm start` inició y Render confirmó que el servicio está live.
+- Servicio: `srv-dbus3hnf3r2c739j9ir0`; URL https://adaptive-language-tutor-preview-5b3d.onrender.com/.
+- CI y Browser E2E aprobados para el HEAD pre-merge `12901733e54cd47f81c65b0aa080b2af1d6d1ec9`; `npm run check`, `npm test` y Browser E2E aprobados. El commit de merge no modifica contenido adicional.
+- No se modificaron variables, dependencias, servicios, permisos ni comandos de build/start.
+- **[COMPLETADO: integración GitHub y despliegue LIVE en Render].**
+- **[PENDIENTE: prueba humana de TTS, referencias, navegación y layout en Android/iPhone].**

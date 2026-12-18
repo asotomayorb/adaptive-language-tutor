@@ -7,7 +7,7 @@ Documentos operativos: [especificación de producto](PRODUCT_SPEC.md), [estado t
 ## 1. Estado actual
 
 - **Rama funcional:** `feature/mobile-bottom-navigation` (se conserva como única rama de producción).
-- **Rama de implementación:** `work/italian-tts-references-curriculum-2026-12-18`; [PR #10](https://github.com/asotomayorb/adaptive-language-tutor/pull/10) abierto y no fusionado.
+- **Implementación integrada:** [PR #10](https://github.com/asotomayorb/adaptive-language-tutor/pull/10), fusionado mediante squash en `da96872e82e0871601916a13f8fc5363d81fc403`.
 - **Checkpoint previo a esta intervención:** `checkpoint/before-italian-tts-links-curriculum-2026-12-18`, creado desde `cf6af2860ee47a03dcbbcaffa06353fd5367c0e0`. El checkpoint anterior `checkpoint/pre-concatenation-audio-fix-2026-12-18` se conserva.
 - **Jerarquía:** Nivel → Unidad → Tema.
 - **Currículo A1:** 29 temas en seis unidades: **4 / 6 / 6 / 4 / 5 / 4**. Los 29 tienen contenido desarrollado; Unidad 5 incluye Países e idiomas, Ciudad y transporte, Preposiciones de lugar, Ubicación e indicaciones y Ayuda y necesidades.
@@ -17,9 +17,9 @@ Documentos operativos: [especificación de producto](PRODUCT_SPEC.md), [estado t
 - **Audio Edge MP3:** timeout de síntesis de 30 s en servidor y 35 s en cliente; validación de firma MP3, diagnósticos seguros y mensaje de error visible. Todo concepto italiano de Teoría —palabras, variantes, conjugaciones, terminaciones, títulos y ejemplos— es seleccionable individualmente para TTS con `it-IT`; las traducciones españolas no se envían a la voz italiana. El smoke test real del proveedor y endpoint Render permanece registrado en [Edge TTS](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/50224429030).
 - **Autenticación Preview:** el endpoint TTS atravesó el middleware Basic Auth sin credenciales; la autenticación no está activa en el comportamiento observado. No se ha confirmado si `PREVIEW_PASSWORD` fue eliminada o quedó vacía.
 - **Validación de esta intervención:** `npm run check` y `npm test` aprobados ([Tests 50265444267](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/50265444267)); Browser E2E aprobado ([Browser E2E 50265444246](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/50265444246)).
-- **Render Preview:** [adaptive-language-tutor-preview-5b3d.onrender.com](https://adaptive-language-tutor-preview-5b3d.onrender.com/). Servicio `srv-dbus3hnf3r2c739j9ir0`. [Dashboard Render](https://dashboard.render.com/web/srv-dbus3hnf3r2c739j9ir0). Último deploy LIVE verificado: `dep-dcibi6vlk1mc738k041g`, commit `cf6af2860ee47a03dcbbcaffa06353fd5367c0e0`. La rama de implementación no se ha desplegado.
+- **Render Preview LIVE:** [adaptive-language-tutor-preview-5b3d.onrender.com](https://adaptive-language-tutor-preview-5b3d.onrender.com/). Servicio `srv-dbus3hnf3r2c739j9ir0`. [Dashboard Render](https://dashboard.render.com/web/srv-dbus3hnf3r2c739j9ir0). Deploy `dep-dcigcm3tqb8s73ebf1hg`, commit `da96872e82e0871601916a13f8fc5363d81fc403`; compilación exitosa, proceso iniciado y Render confirmó LIVE.
 - **Infraestructura:** plan Free, auto-deploy habilitado, build `npm install`, start `npm start`. Sin nuevas dependencias, variables de entorno ni cambios de comandos.
-- **Pendiente:** prueba humana de pronunciación TTS en Android/iPhone, revisión visual y navegación por referencias en dispositivo. El PR #10 no está fusionado; la fusión y el despliegue requieren autorización expresa.
+- **Pendiente:** prueba humana de pronunciación TTS en Android/iPhone, revisión visual y navegación por referencias en dispositivo. El deploy automatizado no sustituye la validación en dispositivos reales.
 
 
 ## 2. Jerarquía y navegación de Teoría
@@ -825,3 +825,11 @@ Un checkpoint es un respaldo recuperable; no es una rama de trabajo. Checkpoint 
 - Validaciones: `npm run check` y `npm test` aprobados (run 50265444267); Browser E2E aprobado (run 50265444246).
 - Render permanece en el deploy anterior; no se ha realizado despliegue ni se han añadido servicios, costes, dependencias o variables de entorno.
 - Estado: [COMPLETADO: implementación y validación automatizada]. [PENDIENTE: prueba humana en dispositivo y autorización para fusionar/desplegar].
+
+
+## 18-12-2026 — Integración y despliegue de italiano/TTS/currículo
+- PR #10 fusionado en `feature/mobile-bottom-navigation` mediante squash; commit `da96872e82e0871601916a13f8fc5363d81fc403`.
+- Render Preview LIVE: deploy `dep-dcigcm3tqb8s73ebf1hg` para el mismo commit. Build exitoso; proceso `npm start` escuchando en `0.0.0.0:10000`; Render confirmó «Your service is live».
+- Validaciones de código: `npm run check`, `npm test` y Browser E2E aprobados antes de la fusión; el último Browser E2E también terminó correctamente en el HEAD `12901733e54cd47f81c65b0aa080b2af1d6d1ec9`.
+- Sin cambios de infraestructura, variables, dependencias ni comandos. Prueba humana de TTS, navegación y presentación móvil pendiente.
+- Estado: [COMPLETADO: PR integrado y versión LIVE en Render] [PENDIENTE: prueba humana en Android/iPhone].

@@ -575,3 +575,8 @@
 - [ ] Repetir la prueba en móvil, con ambas paletas, y verificar que los enlaces no producen desbordamiento ni dificultan la navegación.
 
 **Estado:** [PENDIENTE: prueba humana en dispositivo]. Las validaciones automatizadas están aprobadas; PR #10 no fusionado y Render no actualizado.
+
+
+## Estado de publicación — 18-12-2026
+
+La versión de esta prueba ya está desplegada en Render Preview: https://adaptive-language-tutor-preview-5b3d.onrender.com/ (deploy `dep-dcigcm3tqb8s73ebf1hg`, commit `da96872e82e0871601916a13f8fc5363d81fc403`). Completar los puntos de esta lista en Android/iPhone. El estado LIVE confirma el despliegue, no la validación humana.
