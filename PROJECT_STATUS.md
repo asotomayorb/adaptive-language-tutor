@@ -1,20 +1,18 @@
 # Estado operativo del proyecto — Adaptive Language Tutor
 
-## Estado vigente — Reorganización pedagógica y balance A1 (18-12-2026)
+## Estado vigente — Balance A1 y corrección del formateador (18-12-2026)
 
-- Rama funcional única: feature/mobile-bottom-navigation.
-- Checkpoint de respaldo creado por autorización del usuario: checkpoint/pre-auth-curriculum-review-2026-12-18, desde el commit fcc3db694a523b88fde1b341c35942932d215532. Conserva el código restaurado al penúltimo checkpoint y la documentación que registró la restauración.
-- Reorganización de Teoría: distribución 4 / 7 / 7 / 3 / 4 / 4 temas en las seis unidades. Familia y Profesiones pasan a Datos personales y entorno; Rutinas y tiempo conserva los temas propios de rutinas y tiempos verbales; Días y fechas, Números cardinales y ordinales, Medidas y cantidades y Precios y pagos se agrupan en Números y cantidades; Cantidades y artículos se ubica antes de comida y café.
-- Nueva regla pedagógica obligatoria: explicar cada verbo, construcción, regla o concepto antes de aplicarlo. La explicación debe estar en un tema anterior o al comienzo del tema actual, antes de los ejemplos. Se han añadido o reforzado las aclaraciones de posesivos, venire, svegliarsi, artículos partitivos, números y costare.
-- Se amplía el renderizado de contenido aplicado para Unidades 4 y 6; Unidad 5 conserva sus cuerpos pendientes.
-- Contenido de Unidad 4: artículos partitivos, alimentos/productos y fórmulas para pedir en un café.
-- Contenido de Unidad 6: números cardinales/ordinales, días/fechas, medidas/cantidades y precios/pagos.
-- Render Langapp: srv-dbus3hnf3r2c739j9ir0, Preview https://adaptive-language-tutor-preview-5b3d.onrender.com/, rama feature/mobile-bottom-navigation, auto-deploy habilitado, plan Free. Build npm install; start npm start. No se requieren cambios de dependencias ni comandos.
-- PREVIEW_PASSWORD sigue configurada en Render. El backend aplica HTTP Basic Auth únicamente si esa variable existe. El usuario debe eliminarla desde Langapp → Environment para dejar de solicitar autenticación; al hacerlo, la Preview será pública. No se alteró la variable.
-- Tests (npm run check + npm test) aprobados en el HEAD de código 051d5e98793ad732ba64a09049cbf739c4bfd85d; Browser E2E correspondiente estaba en ejecución al actualizar este estado. Los cambios documentales posteriores no modifican la aplicación.
-- Pendiente: Browser E2E final, confirmar Render LIVE del HEAD documental, revisión visual/táctil/auditiva humana y comprobación del encabezado restaurado.
-- No se han cambiado variables de entorno, servicios, dependencias, comandos build/start ni permisos.
-- Reutilización internacional: se puede reutilizar la arquitectura de navegación/renderizado/audio/persistencia, pero cada par de idiomas requiere configuración y contenido pedagógico independiente. No se han implementado idiomas adicionales.
+- Rama funcional única: `feature/mobile-bottom-navigation`.
+- Checkpoint de respaldo fijado antes de esta intervención por autorización del usuario: `checkpoint/pre-auth-curriculum-review-2026-12-18`, desde `fcc3db694a523b88fde1b341c35942932d215532`. No se ha movido ni sobrescrito.
+- Distribución A1 vigente: **4 / 6 / 6 / 4 / 5 / 4** temas (29 en total). Unidad 2 agrupa Familia, Profesiones, Artículos y concordancia, Artículos y adjetivos, Avere y Edad/procedencia. Unidad 3 mantiene los contenidos de rutinas y tiempos verbales. Unidad 4 adelanta números antes de su uso en compras. Países e idiomas pasa a Unidad 5. La hora se agrupa en Unidad 6 con fechas, medidas y precios.
+- Regla pedagógica obligatoria: explicar todo verbo, conjugación, construcción, regla o concepto antes de aplicarlo. La explicación puede estar en un tema anterior o antes de los ejemplos del tema actual; no introducir formas desconocidas incidentalmente.
+- Corrección técnica: `formatItalianTheoryTitle` ahora delimita palabras completas y evita transformar el segmento `stare` dentro de `costare`. La prueba E2E de «Precios y pagos» había detectado el defecto porque mostraba «CoStare (estar) en presente».
+- Validación para HEAD `28da788afa789a02461fa17ad99c7abe798562d7`: `npm run check` y `npm test` aprobados en [50218547263](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/50218547263). Browser E2E [50218547225](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/50218547225) sigue en ejecución; no declararlo aprobado hasta finalizar.
+- Render Langapp: servicio `srv-dbus3hnf3r2c739j9ir0`, Preview https://adaptive-language-tutor-preview-5b3d.onrender.com/, rama `feature/mobile-bottom-navigation`, auto-deploy habilitado, plan Free. Deploy LIVE `dep-dciaksnl5g8c73f8ntr0`, commit `28da788afa789a02461fa17ad99c7abe798562d7`. Build `npm install`; start `npm start`. Sin cambios de dependencias ni comandos.
+- Autenticación: Render sigue listando `PREVIEW_PASSWORD`. Se intentó establecerla vacía y desplegar, pero la integración disponible no permite eliminar la clave; su valor no puede leerse desde aquí. Para quitarla definitivamente, el usuario debe borrarla en Dashboard → Langapp → Environment y guardar. El backend deja de pedir autenticación si la variable está vacía o ausente. Al eliminarla, la Preview será pública.
+- Contenido: Unidades 1–4 y 6 tienen contenido aplicado; en Unidad 5, Países e idiomas está desarrollado y los otros cuatro temas conservan sus cuerpos pendientes.
+- Reutilización internacional: navegación, estructura de pantallas, persistencia y parte de audio pueden compartirse. El renderizador y las reglas actuales aún contienen lógica italiana específica; una base multiidioma limpia requiere separar configuración por par (origen/objetivo), catálogo, locales, contenido y reglas pedagógicas. No se implementaron otros idiomas.
+- Pendientes: Browser E2E final; eliminar PREVIEW_PASSWORD desde el Dashboard; prueba humana Android/iPhone y revisión visual del encabezado restaurado.
 
 ## Estado actual verificado (04-12-2026)
 - Rama funcional única: `feature/mobile-bottom-navigation`.
