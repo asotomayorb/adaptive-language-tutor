@@ -170,3 +170,21 @@ test("remote speech unlock is requested once and is not repeated after success",
   assert.equal(controller.unlock(), false);
   assert.equal(audio.paused, true);
 });
+
+test("remote speech exposes a safe server error when MP3 synthesis fails", async () => {
+  const audio = createAudio();
+  const statuses = [];
+  const controller = createRemoteSpeechController({
+    audio, urlApi:createUrlApi(), storage:null,
+    onStatus:status => statuses.push(status),
+    fetchImpl:async () => ({
+      ok:false,
+      status:502,
+      json:async () => ({ error:"El servicio de pronunciación no está disponible temporalmente." })
+    })
+  });
+  controller.speak("ciao", "it-IT");
+  await waitFor(() => statuses.at(-1)?.error === true);
+  assert.equal(statuses.at(-1).message, "El servicio de pronunciación no está disponible temporalmente.");
+  assert.equal(controller.speaking, false);
+});
