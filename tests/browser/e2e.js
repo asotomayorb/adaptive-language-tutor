@@ -459,13 +459,15 @@ try {
   assert.equal(await unitRows.nth(0).getAttribute("aria-expanded"), "false", "opening another unit should collapse the previous one");
   assert.equal(await unitRows.nth(1).getAttribute("aria-expanded"), "true", "the newly selected unit should be expanded");
   const unitTwoTopics = page.locator("#theory-tree .theory-tree-topic");
-  assert.deepEqual(await unitTwoTopics.locator(".theory-tree-topic-name").allInnerTexts(), ["Países e idiomas","Artículos y concordancia","Artículos y adjetivos","Avere: expresar edad y posesión","Edad y procedencia"], "Unit 2 should include a dedicated Avere conjugation topic");
+  assert.deepEqual(await unitTwoTopics.locator(".theory-tree-topic-name").allInnerTexts(), ["Países e idiomas","Familia","Profesiones","Artículos y concordancia","Artículos y adjetivos","Avere: expresar edad y posesión","Edad y procedencia"], "Unit 2 should introduce vocabulary and grammar before applying them in personal introductions");
   const unitTwoChecks = [
     {title:"Países e idiomas", terms:["(Italia)","italiano"]},
+    {title:"Familia", terms:["mio / mia","la madre","il padre","i genitori","Questa è mia sorella.","I miei genitori sono cileni."]},
+    {title:"Profesiones", terms:["il medico","la medica","lo studente","la studentessa","Sono insegnante.","Mia sorella è cuoca."]},
     {title:"Artículos y concordancia", terms:["Artículos definidos","Artículos indefinidos","lo","masculino","gli","z, gn, ps o x","un’","femenino","il libro","i libri","lo studente","gli studenti","dei libri","degli amici","delle case"]},
     {title:"Artículos y adjetivos", terms:["ragazzo","ragazza","Due ragazzi italiani.","Un ragazzo interessante.","Una ragazza interessante.","Due ragazzi interessanti."]},
     {title:"Avere: expresar edad y posesión", terms:["Conjugación de avere en presente","io","ho","tu","hai","lui / lei","ha","noi","abbiamo","voi","avete","loro","hanno","Ho vent’anni.","Hai un fratello.","Abbiamo una casa."]},
-    {title:"Edad y procedencia", terms:["Quanti anni hai?","Di dove sei?","Ho vent’anni.","Vengo dal Cile.","essere di","venire da"]}
+    {title:"Edad y procedencia", terms:["Quanti anni hai?","Di dove sei?","Ho vent’anni.","Vengo dal Cile.","essere di","venire da","vengo","vieni","viene","veniamo","venite","vengono"]}
   ];
   for (let i=0;i<unitTwoChecks.length;i++) {
     await unitTwoTopics.nth(i).click();
@@ -499,18 +501,18 @@ try {
     for (let tableIndex=0;tableIndex<await tables.count();tableIndex++) {      const table=tables.nth(tableIndex);
       const headers=(await table.locator("thead th").allInnerTexts()).map(v=>v.trim().toLowerCase());
       if(i===0) assert.deepEqual(headers,["país","gentilicio","idioma"],"country table should identify country, demonym and language separately");
-      else if(i===1) assert.deepEqual(headers,["singular","plural","sustantivo / regla"],"article tables should use the approved three-column scheme");
-      else if(i===2 && tableIndex===0) assert.deepEqual(headers,["terminación","femenino","plural"],"adjective rule table should show endings, feminine and plural forms");
-      else if(i===2 && tableIndex===1) assert.deepEqual(headers,["italiano","español"],"adjective vocabulary should use Italian and Spanish columns");
-      else if(i===2 && tableIndex===2) assert.deepEqual(headers,["terminación","ejemplo"],"adjective examples should be organized by ending");
-      else if(i===3 && tableIndex===0) assert.deepEqual(headers,["persona","avere"],"Avere conjugation should identify person and verb");
+      else if(i===3) assert.deepEqual(headers,["singular","plural","sustantivo / regla"],"article tables should use the approved three-column scheme");
+      else if(i===4 && tableIndex===0) assert.deepEqual(headers,["terminación","femenino","plural"],"adjective rule table should show endings, feminine and plural forms");
+      else if(i===4 && tableIndex===1) assert.deepEqual(headers,["italiano","español"],"adjective vocabulary should use Italian and Spanish columns");
+      else if(i===4 && tableIndex===2) assert.deepEqual(headers,["terminación","ejemplo"],"adjective examples should be organized by ending");
+      else if(i===5 && tableIndex===0) assert.deepEqual(headers,["persona","avere"],"Avere conjugation should identify person and verb");
       else assert.deepEqual(headers,["italiano","español"],"bilingual tables should use consistent column headings");
       assert.equal(await table.locator("thead em").count(),0,"table headings must remain plain");
       const widths=await table.locator("thead th").evaluateAll(cells=>cells.map(cell=>cell.getBoundingClientRect().width));
       assert.ok(widths.every(width=>width>0),"table columns should have measurable widths");
     }
-    if(i===4) assert.equal(await body.locator("table.theory-examples-table").count(),1,"Age and origin expressions should use the established examples-table format");
-    if(i===1) {
+    if(i===6) assert.equal(await body.locator("table.theory-examples-table").count(),1,"Age and origin expressions should use the established examples-table format");
+    if(i===3) {
       const articleLayout=await body.locator(".theory-topic-content").evaluate(el=>({gap:getComputedStyle(el).gap,margins:[...el.querySelectorAll("table")].map(table=>getComputedStyle(table).margin)}));
       assert.equal(articleLayout.gap,"8px","article topic should use compact, consistent spacing between table sections");
       assert.ok(articleLayout.margins.every(margin=>margin==="3.5px 0px 6px"),"article tables should retain the common 3.5px/6px outer margins");
@@ -518,7 +520,7 @@ try {
       assert.equal(await body.locator(".theory-slide-text").count(),2,"article topic should explain concordance and plural indefinite forms");
       assert.ok(!(await body.innerText()).includes("…"),"article rules should not end in an unexplained ellipsis");
     }
-    if(i===2) {
+    if(i===4) {
       const adjectiveLayout=await body.locator(".theory-topic-content").evaluate(el=>({gap:getComputedStyle(el).gap,margins:[...el.querySelectorAll("table")].map(table=>getComputedStyle(table).margin)}));
       assert.equal(adjectiveLayout.gap,"8px","adjective topic should use compact, consistent spacing between table sections");
       assert.ok(adjectiveLayout.margins.every(margin=>margin==="3.5px 0px 6px"),"adjective tables should retain the common 3.5px/6px outer margins");
@@ -569,7 +571,7 @@ try {
       for(let cellIndex=1;cellIndex<3;cellIndex++) assert.ok(await firstRow.locator("td").nth(cellIndex).locator(".theory-target-tap[role=button]").count()>0,"Italian demonym/language forms should remain individually tappable for pronunciation");
       assert.equal(await body.locator(".theory-topic-intro").count(),1,"country topic should use the shared introduction block");
     }
-    if(i===4) { assert.ok(!(await body.innerText()).includes("(formal)"),"translations should not contain parenthetical mini-explanations"); assert.ok((await body.innerText()).includes("Hai / sei") && (await body.innerText()).includes("ha / è"),"age and origin should distinguish informal and formal forms"); }
+    if(i===6) { assert.ok(!(await body.innerText()).includes("(formal)"),"translations should not contain parenthetical mini-explanations"); assert.ok((await body.innerText()).includes("Hai / sei") && (await body.innerText()).includes("ha / è"),"age and origin should distinguish informal and formal forms"); }
     await page.locator("#theory-back").click();
   }
   await unitRows.nth(2).click();
