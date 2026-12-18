@@ -10,4 +10,4 @@ assert.equal(TARGET_LANGUAGE.locale,"it-IT");
 assert.equal(isTargetLanguageLocale("it-IT"),true);
 assert.equal(isTargetLanguageLocale("it"),true);
 assert.equal(isTargetLanguageLocale("fr-FR"),false);
-assert.equal(isTargetLanguageLocale("pt-PT"),false);
+assert.equal(isTargetLanguageLocale("fr-CA"),false);
