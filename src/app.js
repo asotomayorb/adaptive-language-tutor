@@ -2419,7 +2419,9 @@ function renderItalianAppliedTopic(category, index, locale) {
     return '<p class="theory-slide-text">El <em>passato prossimo</em> expresa acciones terminadas. Se forma con el presente de <em>avere</em> o <em>essere</em> y el participio pasado. <em>Avere</em> se usa con muchos verbos transitivos; <em>essere</em>, con verbos de movimiento, cambio de estado y reflexivos. Con <em>essere</em>, el participio concuerda con el sujeto.</p>' +
       '<h3>Formación del participio regular</h3><table class="theory-pronoun-table theory-bilingual-table theory-reference-table theory-past-table theory-past-table-3"><thead><tr><th>Infinitivo</th><th>Participio</th><th>Ejemplo</th></tr></thead><tbody>' +
       [["-are","-ato","parlare → parlato"],["-ere","-uto","credere → creduto"],["-ire","-ito","dormire → dormito"]].map(([inf,part,ex]) => '<tr><td>' + renderSpokenVariants(inf) + '</td><td>' + renderSpokenVariants(part) + '</td><td>' + renderSpokenVariants(ex) + '</td></tr>').join("") +
-      '</tbody></table><h3>Participios frecuentes</h3>' + italianTable("theory-reference-table theory-past-table theory-past-table-2 theory-past-participles-table",["Infinitivo","Participio"],[["fare","fatto"],["vedere","visto"],["prendere","preso"],["scrivere","scritto"],["leggere","letto"],["essere","stato"]]) +
+      '</tbody></table><h3>Participios frecuentes y verbos de los ejemplos</h3><table class="theory-pronoun-table theory-bilingual-table theory-reference-table theory-past-table theory-past-table-2 theory-past-participles-table"><thead><tr><th>Infinitivo</th><th>Participio</th><th>Español</th></tr></thead><tbody>' +
+      [["fare","fatto","hacer"],["vedere","visto","ver"],["prendere","preso","tomar"],["scrivere","scritto","escribir"],["leggere","letto","leer"],["essere","stato","ser / estar"],["mangiare","mangiato","comer"],["arrivare","arrivato","llegar"],["studiare","studiato","estudiar"],["andare","andato","ir"],["tornare","tornato","volver"]].map(([inf,part,meaning]) => '<tr><td>' + renderSpokenVariants(inf) + '</td><td>' + renderSpokenVariants(part) + '</td><td>' + escapeHTML(meaning) + '</td></tr>').join("") +
+      '</tbody></table>' +
       '<h3>Ejemplos</h3><table class="theory-pronoun-table theory-bilingual-table theory-examples-table theory-past-table theory-past-table-2 theory-past-auxiliary-table"><thead><tr><th>Italiano</th><th>Español</th></tr></thead><tbody>' +
       pastExamples.map(([italian,spanish]) => '<tr><td>' + renderSpokenVariants(italian) + '</td><td>' + escapeHTML(spanish) + '</td></tr>').join("") + '</tbody></table>';
   }
@@ -2492,14 +2494,14 @@ function renderItalianAppliedTopic(category, index, locale) {
   if (category === "Expresiones" && index >= 0 && index <= 3) {
     const expressions = [
       [["Buongiorno /<br>Buonasera","Buenos días /<br>buenas tardes-noches"],["Ciao","Hola / chao"],["Arrivederci /<br>A presto","Adiós /<br>hasta pronto"]],
-      [["Mi chiamo… /<br>Sono…","Me llamo… /<br>soy…"],["Come ti chiami? /<br>Come si chiama?","¿Cómo te llamas? /<br>¿Cómo se llama? (formal)"],["Piacere!","¡Mucho gusto!"]],
-      [["Come stai? /<br>Come sta?","¿Cómo estás? /<br>¿Cómo está? (formal)"],["Sto bene, grazie.","Estoy bien, gracias."],["Così così.","Más o menos."],["Non c'è male.","No está mal."],["E tu? /<br>E Lei?","¿Y tú? /<br>¿Y usted?"]],
+      [["Mi chiamo…","Me llamo…"],["Come ti chiami? /<br>Come si chiama?","¿Cómo te llamas? /<br>¿Cómo se llama? (formal)"],["Piacere!","¡Mucho gusto!"]],
+      [["Come stai? /<br>Come sta?","¿Cómo estás? /<br>¿Cómo está? (formal)"],["Sto bene, grazie.","Estoy bien, gracias."],["Così così.","Más o menos."],["E tu? /<br>E Lei?","¿Y tú? /<br>¿Y usted?"]],
       [["Quanti anni hai? / Quanti anni ha?","¿Cuántos años tienes? / ¿Cuántos años tiene?"],["Ho vent’anni.","Tengo veinte años."],["Di dove sei? / Di dov’è?","¿De dónde eres? / ¿De dónde es?"],["Sono del Cile.","Soy de Chile."],["Vengo dal Cile.","Vengo de Chile."],["Sono cileno/a.","Soy chileno/a."]]
     ];
     const introductions = [
       "Saluda y despídete según el momento y la cercanía.",
-      "Di tu nombre y pregunta el de otra persona. Usa la forma informal con personas de confianza y la formal para mostrar cortesía.",
-      "Pregunta cómo está alguien y responde. Usa <em>Come stai?</em> en trato informal y <em>Come sta?</em> en trato formal.",
+      "El verbo reflexivo <em class=\"theory-target-word\">chiamarsi</em> significa llamarse: <em class=\"theory-target-word\">io mi chiamo</em>, <em class=\"theory-target-word\">tu ti chiami</em> y <em class=\"theory-target-word\">Lei si chiama</em>. Usa la pregunta informal con tu y la formal con Lei.",
+      "El verbo <em class=\"theory-target-word\">stare</em> expresa estado o condición. En estas preguntas se usan <em class=\"theory-target-word\">tu stai</em> y <em class=\"theory-target-word\">Lei sta</em>; para responder, <em class=\"theory-target-word\">io sto</em>.",
       "La edad se expresa con «avere», ya conjugado en el tema anterior (io ho, tu hai, Lei ha). El origen se expresa con «essere di» (verbo explicado en la Unidad 1) o «venire da». «Venire» es irregular: io vengo, tu vieni, Lei viene. «Hai / sei» son formas informales; «ha / è» corresponden al trato formal con «Lei»."
     ];
     const venireTable = index === 3
