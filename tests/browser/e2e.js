@@ -512,6 +512,7 @@ try {
       else if(i===4 && tableIndex===1) assert.deepEqual(headers,["italiano","español"],"adjective vocabulary should use Italian and Spanish columns");
       else if(i===4 && tableIndex===2) assert.deepEqual(headers,["terminación","ejemplo"],"adjective examples should be organized by ending");
       else if(i===5 && tableIndex===0) assert.deepEqual(headers,["persona","avere"],"Avere conjugation should identify person and verb");
+      else if(i===6 && tableIndex===0) assert.deepEqual(headers,["persona","venire"],"venire conjugation should be clarified before age and origin examples");
       else assert.deepEqual(headers,["italiano","español"],"bilingual tables should use consistent column headings");
       assert.equal(await table.locator("thead em").count(),0,"table headings must remain plain");
       const widths=await table.locator("thead th").evaluateAll(cells=>cells.map(cell=>cell.getBoundingClientRect().width));
@@ -895,7 +896,7 @@ try {
   for(let i=0;i<unitFourChecks.length;i++){
     await unitFourTopics.nth(i).click();
     const body=page.locator("#theory-description");
-    const content=(await body.innerText()).replace(/\\s+/g," ");
+    const content=(await body.innerText()).replace(/\s+/g," ");
     for(const term of unitFourChecks[i].terms) assert.ok(content.includes(term),"Unit 4 topic should include "+term);
     assert.ok(await body.locator("table").count()>0,"Unit 4 topics should present reference or applied examples");
     await page.locator("#theory-back").click();
@@ -913,14 +914,13 @@ try {
   for(let i=0;i<unitSixChecks.length;i++){
     await unitSixTopics.nth(i).click();
     const body=page.locator("#theory-description");
-    const content=(await body.innerText()).replace(/\\s+/g," ");
+    const content=(await body.innerText()).replace(/\s+/g," ");
     for(const term of unitSixChecks[i].terms) assert.ok(content.includes(term),"Unit 6 topic should include "+term);
     assert.ok(await body.locator("table").count()>0,"Unit 6 topics should present reference or applied examples");
     await page.locator("#theory-back").click();
   }
 
   // Use a developed Unit 1 topic for pronunciation interaction; Units 1–3 share the same tap-to-speak model.
-  await page.locator("#theory-back").click();
   await unitRows.nth(0).click();
   await page.locator("#theory-tree .theory-tree-topic").first().click();
   const manualPronunciation = page.locator("#theory-description .theory-target-tap").first();
