@@ -357,7 +357,7 @@ try {
   assert.equal(await bookCategoryIcon.first().evaluate(el=>getComputedStyle(el).stroke),"rgb(198, 40, 40)","the book illustration should be red");
   assert.ok(await chatCategoryIcon.count()>0,"expression topics should use the speech-bubble illustration");
   assert.equal(await chatCategoryIcon.first().evaluate(el=>getComputedStyle(el).stroke),"rgb(121, 85, 72)","speech bubbles should be coffee brown");
-  assert.equal(await page.locator("#theory-tree .theory-tree-topic").first().locator(".theory-tree-topic-name").innerText(), "Saludos y despedidas", "Unit 1 should begin with its greeting topic");
+  assert.equal(await page.locator("#theory-tree .theory-tree-topic").first().locator(".theory-tree-topic-name").innerText(), "Pronombres y ser/estar", "Unit 1 should explain subject pronouns and core verbs before personal expressions");
   assert.equal(await page.locator("#theory-tree .theory-tree-topic .theory-unit-number").count(), 0, "topics must not receive unit numbering");
   assert.equal(await page.locator("#theory-tree .theory-tree-connector").count(), 0, "topics must not retain duplicate branch connectors");
   assert.equal(await page.locator("#theory-tree .theory-tree-marker").evaluateAll(nodes => nodes.every(el => getComputedStyle(el).display === "none")), true, "topic bullets should be removed while category glyphs remain");
@@ -366,10 +366,10 @@ try {
   const unitOneTopics = page.locator("#theory-tree .theory-tree-topic");
   assert.equal(await unitOneTopics.count(), 4, "Unit 1 should contain exactly four focused topics");
   const unitOneChecks = [
+    { title:"Pronombres y ser/estar", term:"Essere", paired:"Stare" },
     { title:"Saludos y despedidas", term:"Buongiorno", paired:"Buonasera" },
     { title:"Decir el nombre", term:"Mi chiamo", paired:"Come si chiama?" },
-    { title:"Cómo estás", term:"Come stai?", paired:"Come sta?" },
-    { title:"Pronombres y ser/estar", term:"Essere", paired:"Stare" }
+    { title:"Cómo estás", term:"Come stai?", paired:"Come sta?" }
   ];
   for (let i = 0; i < unitOneChecks.length; i++) {
     await unitOneTopics.nth(i).click();
@@ -385,8 +385,8 @@ try {
     assert.ok(await topicBody.locator(".theory-content-section").count()>0,"Unit 1 reference content should use shared sections");
     assert.equal(await topicBody.locator(".speak-button").count(),0,"Unit 1 should not show Play or speaker buttons");
     const detailCategoryIcon=page.locator("#theory-category .theory-category-icon");
-    if(i<3) assert.equal(await detailCategoryIcon.locator(".category-icon-chat").evaluate(el=>getComputedStyle(el).stroke),"rgb(121, 85, 72)","expression chat icon should stay coffee brown in topic detail");
-    if(i===3) assert.equal(await detailCategoryIcon.locator(".category-icon-book").evaluate(el=>getComputedStyle(el).stroke),"rgb(198, 40, 40)","grammar book icon should stay red in topic detail");
+    if(i===0) assert.equal(await detailCategoryIcon.locator(".category-icon-book").evaluate(el=>getComputedStyle(el).stroke),"rgb(198, 40, 40)","grammar book icon should stay red in topic detail");
+    if(i>0) assert.equal(await detailCategoryIcon.locator(".category-icon-chat").evaluate(el=>getComputedStyle(el).stroke),"rgb(121, 85, 72)","expression chat icon should stay coffee brown in topic detail");
     const allUnitOneTableCells = page.locator("#theory-description table tbody td");
     assert.ok(await allUnitOneTableCells.count() > 0, "each Unit 1 topic should render its comparison table");
     assert.ok((await allUnitOneTableCells.evaluateAll(cells => cells.map(cell => getComputedStyle(cell).fontSize))).every(size => size === "15px"), "all Unit 1 topic table body cells should use the common 15px mobile size");
@@ -467,14 +467,14 @@ try {
   assert.equal(await unitRows.nth(0).getAttribute("aria-expanded"), "false", "opening another unit should collapse the previous one");
   assert.equal(await unitRows.nth(1).getAttribute("aria-expanded"), "true", "the newly selected unit should be expanded");
   const unitTwoTopics = page.locator("#theory-tree .theory-tree-topic");
-  assert.deepEqual(await unitTwoTopics.locator(".theory-tree-topic-name").allInnerTexts(), ["Familia","Profesiones","Artículos y concordancia","Artículos y adjetivos","Avere: expresar edad y posesión","Edad y procedencia"], "Unit 2 should introduce vocabulary and grammar before applying them in personal introductions");
+  assert.deepEqual(await unitTwoTopics.locator(".theory-tree-topic-name").allInnerTexts(), ["Artículos y concordancia","Artículos y adjetivos","Avere: expresar edad y posesión","Familia","Profesiones","Edad y procedencia"], "Unit 2 must explain articles and adjective agreement before family and professions");
   const unitTwoChecks = [
-    {title:"Familia", terms:["mio / mia","la madre","il padre","i genitori","Questa è mia sorella.","Mia madre è Anna."]},
-    {title:"Profesiones", terms:["il medico","la medica","lo studente","la studentessa","Sono insegnante.","Mia sorella è cuoca."]},
     {title:"Artículos y concordancia", terms:["Artículos definidos","Artículos indefinidos","lo","masculino","gli","z, gn, ps o x","un’","femenino","il libro","i libri","lo studente","gli studenti","dei libri","degli amici","delle case"]},
-    {title:"Artículos y adjetivos", terms:["ragazzo","ragazza","Due ragazzi italiani.","Un ragazzo interessante.","Una ragazza interessante.","Due ragazzi interessanti."]},
-    {title:"Avere: expresar edad y posesión", terms:["Conjugación de avere en presente","io","ho","tu","hai","lui / lei","ha","noi","abbiamo","voi","avete","loro","hanno","Ho vent’anni.","Hai un fratello.","Abbiamo una casa."]},
-    {title:"Edad y procedencia", terms:["Quanti anni hai?","Di dove sei?","Ho vent’anni.","Vengo dal Cile.","essere di","venire da","vengo","vieni","viene","veniamo","venite","vengono"]}
+    {title:"Artículos y adjetivos", terms:["ragazzo","ragazza","I ragazzi italiani.","Un ragazzo interessante.","Una ragazza interessante.","I ragazzi interessanti."]},
+    {title:"Avere: expresar edad y posesión", terms:["Conjugación de avere en presente","Números básicos","io","ho","tu","hai","lui / lei","ha","noi","abbiamo","voi","avete","loro","hanno","Ho vent’anni.","Hai un fratello.","Abbiamo una casa."]},
+    {title:"Familia", terms:["mio / mia","la madre","il padre","i genitori","Mia sorella è Anna.","Mia madre è Anna."]},
+    {title:"Profesiones", terms:["il medico","la medica","lo studente","la studentessa","sin artículo","Sono insegnante.","Mio padre è medico.","Mia sorella è cuoca."]},
+    {title:"Edad y procedencia", terms:["Quanti anni hai?","Di dove sei?","Ho vent’anni.","Vengo dal Cile.","essere di","venire da","del Cile","dal Cile","vengo","vieni","viene","veniamo","venite","vengono"]}
   ];
   for (let i=0;i<unitTwoChecks.length;i++) {
     await unitTwoTopics.nth(i).click();
