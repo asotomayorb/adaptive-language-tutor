@@ -850,6 +850,14 @@ try {
     assert.ok(await targets.evaluateAll(nodes=>nodes.every(node=>node.dataset.locale==="it-IT")),"all Unit 5 TTS targets must use Italian locale");
     await page.locator("#theory-back").click();
   }
+  const prepositionTopic=page.locator("#theory-tree .theory-tree-topic").nth(2);
+  await prepositionTopic.click();
+  const crossUnitReference=page.locator("#theory-description .theory-topic-reference-link").filter({hasText:"Presente habitual"});
+  assert.equal(await crossUnitReference.count(),1,"location prepositions should link to the earlier basic in-preposition topic");
+  await crossUnitReference.click();
+  assert.ok((await page.locator("#theory-title").innerText()).includes("Presente habitual"),"cross-unit reference should open its source topic");
+  await page.locator("#theory-back").click();
+  assert.equal(await page.locator("#theory-tree .theory-tree-unit.is-expanded .theory-unit-row").getAttribute("data-unit-index"),"2","returning from a cross-unit reference should expand the referenced unit");
   await unitRows.nth(1).click();
   const familyTopic=page.locator("#theory-tree .theory-tree-topic").nth(3);
   await familyTopic.click();

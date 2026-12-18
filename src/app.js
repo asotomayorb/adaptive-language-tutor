@@ -2248,7 +2248,7 @@ function formatItalianQuotedExpressions(markup) {
     "che ora è?", "che ore sono?", "e un quarto", "e mezza", "meno un quarto", "quanti anni hai?",
     "quanti anni ha?", "vent’anni", "di dove sei?", "di dov’è?", "del cile", "dal cile", "quanti",
     "di + il", "da + il", "del", "dal", "dov’è", "dov’è…?", "dove sono", "dove sono…?", "a destra", "a sinistra", "andare", "vai", "girare", "gira",
-    "puoi…?", "può…?", "puoi aiutarmi?", "può aiutarmi?", "potere", "avere bisogno di", "bisogno di", "su", "sotto",
+    "puoi…?", "può…?", "puoi aiutarmi?", "può aiutarmi?", "potere", "avere bisogno di", "bisogno di", "su", "sotto", "andare", "girare", "vai", "gira", "venti", "venire", "lavoro…", "domani…", "voglio comprare…", "vorrei…", "mio padre è medico", "sono insegnante",
     "davanti a", "dietro", "accanto a", "vicino a", "lontano da", "tra / fra", "dentro", "fuori", "tu", "anni",
     "mio padre è medico", "sono insegnante", "lavoro…", "domani…", "voglio comprare…", "vorrei…", "non capisco", "può ripetere?"
   ]);
@@ -2326,11 +2326,14 @@ function renderItalianAppliedTopic(category, index, locale) {
     const examples = [["-o","Un ragazzo italiano.","Un chico italiano."],["-a","Una ragazza italiana.","Una chica italiana."],["-i","I ragazzi italiani.","Los chicos italianos."],["-e (m./f.)","Un ragazzo interessante. / Una ragazza interessante.","Un chico interesante. / Una chica interesante."],["-i (de -e)","I ragazzi interessanti. / Le ragazze interessanti.","Los chicos interesantes. / Las chicas interesantes."]];
     return '<p class="theory-slide-text">El adjetivo normalmente va después del sustantivo y concuerda con él en género y número.</p>' +
       '<h3>Formación de adjetivos</h3><table class="theory-pronoun-table theory-bilingual-table adjective-rules-table"><thead><tr><th>Terminación</th><th>Femenino</th><th>Plural</th></tr></thead><tbody>' +
-      adjectiveRules.map(([ending,feminine,plural]) => '<tr><td>' + renderSpokenVariants(ending) + '</td><td>' + renderSpokenVariants(feminine) + '</td><td>' + renderSpokenVariants(plural) + '</td></tr>').join("") +
+      adjectiveRules.map(([ending,feminine,plural]) => {
+        const pluralMarkup = String(plural).replace(/-(?:i|e)\\b/g, form => renderSpokenVariants(form));
+        return '<tr><td>' + renderSpokenVariants(ending) + '</td><td>' + renderSpokenVariants(feminine) + '</td><td>' + pluralMarkup + '</td></tr>';
+      }).join("") +
       '</tbody></table><h3>Adjetivos frecuentes</h3><table class="theory-pronoun-table theory-bilingual-table adjective-vocabulary-table"><thead><tr><th>Italiano</th><th>Español</th></tr></thead><tbody>' +
       adjectives.map(([word,meaning]) => '<tr><td>' + renderSpokenVariants(word) + '</td><td>' + meaning + '</td></tr>').join("") +
       '</tbody></table><section class="theory-example adjective-example-block"><h3>Ejemplos</h3><table class="theory-pronoun-table theory-bilingual-table theory-examples-table adjective-examples-table"><thead><tr><th>Terminación</th><th>Ejemplo</th></tr></thead><tbody>' +
-      examples.map(([ending,phrase,translation]) => '<tr><td><strong>' + renderSpokenVariants(ending) + '</strong></td><td>' + renderSpokenVariants(phrase) + '<p>' + translation + '</p></td></tr>').join("") +
+      examples.map(([ending,phrase,translation]) => '<tr><td><strong><span class="theory-target-word">' + escapeHTML(ending) + '</span></strong></td><td>' + renderSpokenVariants(phrase) + '<p>' + translation + '</p></td></tr>').join("") +
       '</tbody></table></section>';
   }
   if (category === "Gramática" && index === 6) {
@@ -2412,17 +2415,17 @@ function renderItalianAppliedTopic(category, index, locale) {
   if (category === "Expresiones" && index === 8) {
     const commands = [["andare","vai","ve"],["girare","gira","gira"],["attraversare","attraversa","cruza"],["prendere","prendi","toma"],["continuare","continua","continúa"]];
     return '<p class="theory-slide-text">Para pedir o dar indicaciones, primero pregunta por el lugar y después describe el recorrido. «Dov’è…?» pregunta dónde está un lugar singular; «Dove sono…?» se usa con varios lugares u objetos. Para dar una instrucción directa a una persona con «tu», se usa el imperativo: por ejemplo, «andare» → «vai» y «girare» → «gira». Las formas de la tabla se explican aquí antes de los ejemplos.</p>' +
-      '<h3>Preguntar por un lugar</h3>' + examplesTable([["Scusi, dov’è la stazione?","Disculpe, ¿dónde está la estación?"],["Dove sono i bagni?","¿Dónde están los baños?"],["C’è una fermata qui vicino?","¿Hay una parada cerca de aquí?"]]) +
+      '<h3>Preguntar por un lugar</h3>' + examplesTable([["Dov’è la stazione, per favore?","¿Dónde está la estación, por favor?"],["Dove sono i bagni?","¿Dónde están los baños?"],["La fermata è qui vicino.","La parada está cerca de aquí."]]) +
       '<h3>Imperativo informal para dar indicaciones</h3><table class="theory-pronoun-table theory-bilingual-table theory-reference-table"><thead><tr><th>Infinitivo</th><th>Indicación (tu)</th><th>Español</th></tr></thead><tbody>' +
       commands.map(([infinitive,form,meaning]) => '<tr><td>' + renderSpokenVariants(infinitive) + '</td><td>' + renderSpokenVariants(form) + '</td><td>' + escapeHTML(meaning) + '</td></tr>').join("") +
       '</tbody></table><h3>Ejemplos de recorrido</h3>' + examplesTable([["Vai dritto e gira a destra.","Sigue derecho y gira a la derecha."],["Attraversa la piazza e prendi la seconda strada a sinistra.","Cruza la plaza y toma la segunda calle a la izquierda."],["La farmacia è accanto alla banca.","La farmacia está al lado del banco."],["La stazione è davanti al museo.","La estación está delante del museo."]]);
   }
   if (category === "Expresiones" && index === 9) {
     const potere = [["io","posso"],["tu","puoi"],["lui / lei","può"],["Lei","può"],["noi","possiamo"],["voi","potete"],["loro","possono"]];
-    return '<p class="theory-slide-text">Para pedir ayuda, usa «potere» (poder) en presente y adapta la forma al trato informal o formal. «Puoi…?» se dirige a «tu»; «Può…?» usa «Lei» formal. La construcción «avere bisogno di» significa necesitar y se forma con «avere» + «bisogno di» + sustantivo o infinitivo. Estas estructuras se presentan antes de las expresiones modelo.</p>' +
+    return '<p class="theory-slide-text">Para pedir ayuda, usa «potere» (poder) en presente y adapta la forma al trato informal o formal. «Puoi…?» se dirige a «tu»; «Può…?» usa «Lei» formal. Con «potere», el verbo siguiente queda en infinitivo. En «puoi aiutarmi», el pronombre «mi» se une al infinitivo: «aiutare» + «mi» = «aiutarmi». La construcción «avere bisogno di» significa necesitar y se forma con «avere» + «bisogno di» + sustantivo o infinitivo. Estas estructuras se presentan antes de las expresiones modelo.</p>' +
       '<h3>Potere en presente</h3><table class="theory-pronoun-table theory-bilingual-table theory-reference-table"><thead><tr><th>Persona</th><th>Potere</th></tr></thead><tbody>' +
       potere.map(([person,form]) => '<tr><td>' + renderSpokenVariants(person) + '</td><td>' + renderSpokenVariants(form) + '</td></tr>').join("") +
-      '</tbody></table><h3>Expresiones para pedir ayuda</h3>' + examplesTable([["Puoi aiutarmi, per favore?","¿Puedes ayudarme, por favor?"],["Può aiutarmi, per favore?","¿Puede ayudarme, por favor? (formal)"],["Ho bisogno di un biglietto.","Necesito un billete."],["Ho bisogno di andare in ospedale.","Necesito ir al hospital."],["Non capisco. Può ripetere?","No entiendo. ¿Puede repetir?"],["Parla più lentamente, per favore.","Habla más despacio, por favor."],["Mi serve una mappa.","Necesito un mapa."],["Dov’è il bagno?","¿Dónde está el baño?"]]);
+      '</tbody></table><h3>Expresiones para pedir ayuda</h3>' + examplesTable([["Puoi aiutarmi, per favore?","¿Puedes ayudarme, por favor?"],["Può aiutarmi, per favore?","¿Puede ayudarme, por favor? (formal)"],["Ho bisogno di un biglietto.","Necesito un billete."],["Ho bisogno di andare in ospedale.","Necesito ir al hospital."],["Non capisco. Può ripetere?","No entiendo. ¿Puede repetir?"],["Parla più lentamente, per favore.","Habla más despacio, por favor."],["Ho bisogno di una mappa.","Necesito un mapa."],["Dov’è il bagno?","¿Dónde está el baño?"]]);
   }
   if (category === "Vocabulario" && index === 0) {
     const countries = [
@@ -2623,6 +2626,8 @@ function getPriorTheoryReferences(unitIndex, categoryKey, sourceIndex) {
 function openTheoryReference(unitNumber, categoryKey, sourceIndex) {
   const unitIndex = Number(unitNumber) - 1;
   if (!Number.isInteger(unitIndex) || unitIndex < 0 || unitIndex >= theoryUnits.length) return;
+  expandedTheoryUnit = unitIndex;
+  populateTheoryUnits();
   populateTheoryTopics(unitIndex);
   const targetIndex = activeTheoryTopics.findIndex(topic => topic[2] === Number(sourceIndex) && topic[3] === categoryKey);
   if (targetIndex >= 0) openTheoryTopic(targetIndex);
