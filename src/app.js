@@ -6,6 +6,7 @@ import { createSpeechController, isSafariIOS } from "./core/speech.js";
 import { createRemoteSpeechController } from "./core/remote-speech.js";
 import { createBackgroundAudioController } from "./core/background-audio.js";
 import { syncSpeechMusicForSpeech } from "./core/speech-audio-policy.js";
+import { validateCurriculumConcordance } from "./core/curriculum-concordance.js";
 
 const $ = id => document.getElementById(id);
 const audioSettings = $("audio-settings");
@@ -2182,14 +2183,28 @@ const theoryContent = {
   ]]
 };
 const theoryUnits=[
-  {title:"Primeros contactos",categories:{expressions:[0,1,2],grammar:[0]}},
-  {title:"Datos personales y entorno",categories:{vocabulary:[1,2],grammar:[1,2,8],expressions:[3]}},
+  {title:"Primeros contactos",categories:{grammar:[0],expressions:[0,1,2]}},
+  {title:"Datos personales y entorno",categories:{grammar:[1,2,8],vocabulary:[1,2],expressions:[3]}},
   {title:"Rutinas y tiempo",categories:{grammar:[3,9,4,5],vocabulary:[3],expressions:[4]}},
   {title:"Comida y compras",categories:{grammar:[6],vocabulary:[7,5],expressions:[6]}},
   {title:"Viajes y orientación",categories:{vocabulary:[0,6],grammar:[7],expressions:[8,9]}},
   {title:"Números y cantidades",categories:{vocabulary:[4,8],expressions:[5,7]}}
 ];
 const theoryCategoryLabels={grammar:"Gramática",vocabulary:"Vocabulario",expressions:"Expresiones"};
+const actualCurriculumSequence = theoryUnits.flatMap((unit, unitIndex) =>
+  Object.entries(unit.categories).flatMap(([category, indices]) =>
+    indices.map(index => ({
+      unit:unitIndex + 1,
+      category,
+      index,
+      title:theoryContent[category][1][index][0]
+    }))
+  )
+);
+const curriculumConcordance = validateCurriculumConcordance(actualCurriculumSequence);
+if (!curriculumConcordance.valid) {
+  console.error("Curriculum prerequisite validation failed:", curriculumConcordance.issues);
+}
 function formatItalianTheoryTitle(value) {
   const translations = {
     "essere":"ser",
