@@ -1,0 +1,29 @@
+name: Edge TTS Live Smoke Test
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/mobile-bottom-navigation]
+    paths:
+      - "server/tts-provider.js"
+      - "scripts/live-tts-smoke.js"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/edge-tts-smoke.yml"
+
+jobs:
+  edge-tts-live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Synthesize and validate a real MP3 with Microsoft Edge TTS
+        run: node scripts/live-tts-smoke.js
