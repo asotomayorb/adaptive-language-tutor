@@ -49,7 +49,7 @@
 - [x] Confirmar el commit LIVE en Render.
 - [ ] Recorrer los temas modificados en la Preview y comprobar el orden pedagógico.
 
-**Estado:** [PENDIENTE: Browser E2E final y prueba humana del usuario (reproducción audible Android/iPhone, acceso en ventana privada y revisión visual del encabezado)].
+**Estado:** [COMPLETADO: Browser E2E y despliegue Render]. [PENDIENTE: prueba humana del usuario (reproducción audible Android/iPhone, acceso en ventana privada y revisión visual del encabezado)].
 
 ---
 
