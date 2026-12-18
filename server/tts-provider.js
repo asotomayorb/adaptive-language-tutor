@@ -9,7 +9,8 @@ const LOCALE_VOICES = Object.freeze({
 
 export function createTTSProvider({
   env = process.env,
-  EdgeTTSClass = EdgeTTS
+  EdgeTTSClass = EdgeTTS,
+  logger = console
 } = {}) {
   const provider = String(env.TTS_PROVIDER || "edge").toLowerCase();
   const configured = provider === "edge";
@@ -46,7 +47,7 @@ export function createTTSProvider({
         voice: selectedVoice,
         lang: locale,
         outputFormat: "audio-24khz-48kbitrate-mono-mp3",
-        timeout: 15000
+        timeout: 30000
       });
       const chunks = [];
       let audioBytes = 0;
@@ -62,14 +63,22 @@ export function createTTSProvider({
           chunks.push(chunk);
         }
       } catch (cause) {
+        logger?.warn?.("[tts] Edge synthesis failed", {
+          name: cause?.name || "Error",
+          code: cause?.code || null,
+          status: cause?.status || null
+        });
         if (cause?.status === 502) throw cause;
         const error = new Error("Edge TTS request failed.");
         error.status = 502;
         throw error;
       }
       const audio = Buffer.concat(chunks);
-      if (!audio.length) {
-        const error = new Error("The speech service returned no audio.");
+      const hasId3Header = audio.length >= 3 && audio.subarray(0, 3).toString("ascii") === "ID3";
+      const hasMpegFrame = audio.length >= 2 && audio[0] === 0xff && (audio[1] & 0xe0) === 0xe0;
+      if (!audio.length || (!hasId3Header && !hasMpegFrame)) {
+        logger?.warn?.("[tts] Edge returned an empty or invalid MP3 payload", { bytes: audio.length });
+        const error = new Error("The speech service returned invalid MP3 audio.");
         error.status = 502;
         throw error;
       }
