@@ -839,7 +839,7 @@ try {
     await page.locator("#theory-back").click();
   }
   await unitRows.nth(1).click();
-  const topicButton = page.locator("#theory-tree .theory-tree-topic").first();
+  const topicButton = page.locator("#theory-tree .theory-tree-topic").nth(3); // Family is the first vocabulary topic after prerequisite grammar.
   await topicButton.click();
   const lessonScroller=page.locator("#theory-detail .theory-slide-content");
   assert.ok(parseFloat(await lessonScroller.evaluate(el=>getComputedStyle(el).paddingBottom))>=16 && parseFloat(await lessonScroller.evaluate(el=>getComputedStyle(el).paddingBottom))<=20,"lesson content should retain only its compact 18px inner padding");
