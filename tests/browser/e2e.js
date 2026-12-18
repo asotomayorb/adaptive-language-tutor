@@ -881,7 +881,9 @@ try {
   assert.ok(await page.locator("#theory-counter").evaluate(el => el.parentElement.classList.contains("theory-route-row")), "topic counter should share the route row");
   assert.equal(await page.locator(".theory-route-row #theory-counter").count(), 1, "counter should appear exactly once at the right of the route");
   assert.equal(await page.locator(".theory-topic-title-row #theory-counter").count(), 0, "counter should no longer occupy the topic-title row");
-  assert.match(await page.locator("#theory-tree [data-category=" + '"vocabulary"' + "] .theory-tree-category-icon").innerText().catch(() => ""), /abc/i, "vocabulary icon should expose bilingual letter glyph");
+  const vocabularyTreeLetters=page.locator("#theory-tree .theory-category-icon--vocabulary .abc-letter");
+  assert.equal(await vocabularyTreeLetters.count(),3,"vocabulary icon should expose its three-letter ABC glyph");
+  assert.deepEqual(await vocabularyTreeLetters.evaluateAll(nodes=>nodes.map(node=>node.textContent.trim().toLowerCase())),["a","b","c"],"vocabulary icon should retain the bilingual letter glyph");
   const vocabularyIconLetters=page.locator("#theory-category .theory-category-icon--vocabulary .abc-letter");
   assert.equal(await vocabularyIconLetters.count(),3,"vocabulary detail icon should show all three ABC letters");
   assert.deepEqual(await vocabularyIconLetters.evaluateAll(nodes=>nodes.map(el=>getComputedStyle(el).color)),["rgb(47, 110, 158)","rgb(217, 119, 54)","rgb(46, 139, 101)"],"ABC detail letters should use blue, orange and green respectively");
