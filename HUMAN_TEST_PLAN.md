@@ -32,7 +32,7 @@
 - [ ] Unidad 3: comprobar que Presente habitual y Fare/andare preceden a Rutinas y lugares; verificar que svegliarsi se explica como reflexivo antes de Mi sveglio.
 - [ ] Unidad 3: comprobar que los verbos y participios usados en passato prossimo aparecen explicados y traducidos en la tabla previa a los ejemplos.
 - [ ] Unidad 4: comprobar que los artículos partitivos se explican antes de las expresiones de comida y café.
-- [ ] Unidad 6: comprobar que los números preceden a Días y fechas, Medidas y cantidades y Precios y pagos; verificar que costare se conjuga antes de Quanto costa?
+- [ ] Unidad 6: comprobar que los números preceden a Días y fechas, Medidas y cantidades y Precios y pagos; revisar ordinales masculinos/femeninos en singular/plural y que costare se conjugue antes de Quanto costa?
 
 ### Audio, tablas y lectura
 - [ ] Tocar palabras, variantes y frases italianas en los nuevos temas; confirmar voz it-IT y que cada variante se pronuncia de forma independiente.
