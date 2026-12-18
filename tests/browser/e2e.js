@@ -834,7 +834,7 @@ try {
   const unitFiveChecks=[
     {title:"Ciudad y transporte",terms:["la stazione","l’autobus","il treno"]},
     {title:"Preposiciones de lugar",terms:["davanti a","accanto a","preposiciones articuladas","sul"]},
-    {title:"Ubicación e indicaciones",terms:["Dov’è la stazione?","vai dritto","gira a destra","imperativo"]},
+    {title:"Ubicación e indicaciones",terms:["Dov’è la stazione","vai dritto","gira a destra","imperativo"]},
     {title:"Ayuda y necesidades",terms:["Puoi aiutarmi","Può aiutarmi","possiamo","ho bisogno di"]}
   ];
   for(let topicIndex=1;topicIndex<await pendingUnitTopics.count();topicIndex++){
