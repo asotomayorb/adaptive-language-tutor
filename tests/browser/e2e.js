@@ -577,18 +577,15 @@ try {
   await unitRows.nth(2).click();
   const unitThreeTopics=page.locator("#theory-tree .theory-tree-topic");
   const unitThreeChecks=[
-    {title:"Familia",terms:["la madre","il padre","i genitori","Mia sorella si chiama Anna."]},
-    {title:"Profesiones",terms:["il medico","la medica","lo studente","la studentessa","Sono insegnante."]},
-    {title:"Rutinas y lugares",terms:["svegliarsi","fare colazione","la casa","l’ufficio","Mi sveglio alle sette."]},    {title:"Días y fechas",terms:["lunedì","domenica","gennaio","Il mio compleanno è il primo maggio."]},
     {title:"Presente habitual",terms:["Terminaciones","-are","-ere","-ire","-o","-i","-iamo","-ate","-ete","-ite","-a","-e","-ano","-ono","parlare → io parlo","parlo","prendi","parliamo","dorme","Lavoro in ufficio."]},
+    {title:"Fare y andare: verbos frecuentes",displayTitle:"Fare y Andare (ir): verbos frecuentes",terms:["Conjugación en presente","faccio","fai","fa","facciamo","fate","fanno","vado","vai","va","andiamo","andate","vanno","Faccio colazione alle sette.","Vado al lavoro in autobus."]},
     {title:"Pasado (passato prossimo)",displayTitle:"Pasado (Passato prossimo (pretérito perfecto compuesto))",terms:["avere","essere","-ato","fatto","Sono arrivata a casa.","Ieri ho studiato italiano."]},
     {title:"Futuro simple",terms:["futuro semplice","Terminación","-ò","-ai","-à","-emo","-ete","-anno","parlare → io parlerò","parlerò","prenderai","sar-","Domani lavorerò da casa."]},
-    {title:"Fare y andare: verbos frecuentes",displayTitle:"Fare y Andare (ir): verbos frecuentes",terms:["Conjugación en presente","faccio","fai","fa","facciamo","fate","fanno","vado","vai","va","andiamo","andate","vanno","Faccio colazione alle sette.","Vado al lavoro in autobus."]},
+    {title:"Rutinas y lugares",terms:["svegliarsi","fare colazione","la casa","l’ufficio","Mi sveglio alle sette.","pronombre reflexivo"]},
     {title:"Rutinas diarias",terms:["Mi sveglio alle sette.","Faccio colazione e vado al lavoro.","Vado a letto alle dieci e mezza."]},
-    {title:"La hora",terms:["Che ora è?","È l’una.","Sono le due.","e un quarto","meno un quarto","A che ora lavori?"]}
+    {title:"La hora",terms:["Che ora è?","È l’una.","Sono le due.","e un quarto","meno un quarto","A che ora è l’appuntamento?"]}
   ];
-  assert.deepEqual(await unitThreeTopics.locator(".theory-tree-topic-name").allInnerTexts(),unitThreeChecks.map(item=>item.title),"Unit 3 should include the dedicated conjugation topic for fare and andare");
-  for(let i=0;i<unitThreeChecks.length;i++){
+  assert.deepEqual(await unitThreeTopics.locator(".theory-tree-topic-name").allInnerTexts(),unitThreeChecks.map(item=>item.title),"Unit 3 should explain present and irregular verbs before routine applications");  for(let i=0;i<unitThreeChecks.length;i++){
     await unitThreeTopics.nth(i).click();
     const check=unitThreeChecks[i];
     assert.equal(await page.locator("#theory-title").innerText(),check.displayTitle || check.title,"Unit 3 topic title should match its content");
