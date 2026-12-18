@@ -2410,7 +2410,7 @@ function renderItalianAppliedTopic(category, index, locale) {
       '<h3>Terminaciones en presente</h3><table class="theory-pronoun-table theory-bilingual-table theory-reference-table theory-present-endings-table"><thead>' + presentRows.slice(0,2).join("") + '</thead><tbody>' + presentRows.slice(2).join("") + '</tbody></table>' +
       '<h3>Verbos frecuentes irregulares</h3>' +
       bilingualTable("theory-vocabulary-table",["Italiano","Español"],[["essere","ser / estar"],["avere","tener"],["fare","hacer"],["andare","ir"]]) +
-      '<h3>Ejemplos</h3>' + examplesTable(appliedExamples.concat([["Lavoro in ufficio.","Trabajo en una oficina."],["Prendiamo il treno ogni mattina.","Tomamos el tren cada mañana."],["Dormono otto ore.","Duermen ocho horas."]]));
+      '<p class="theory-slide-text">«In» se usa con algunos lugares, como «in ufficio». «Ogni» significa «cada» y acompaña a un sustantivo singular.</p><h3>Ejemplos</h3>' + examplesTable(appliedExamples.concat([["Lavoro in ufficio.","Trabajo en una oficina."],["Prendiamo il treno ogni mattina.","Tomamos el tren cada mañana."],["Dormono otto ore.","Duermen ocho horas."]]));
   }
   if (category === "Gramática" && index === 8) {
     const avereForms = [["io","ho"],["tu","hai"],["lui / lei","ha"],["Lei","ha"],["noi","abbiamo"],["voi","avete"],["loro","hanno"]];
@@ -2423,7 +2423,7 @@ function renderItalianAppliedTopic(category, index, locale) {
   }
   if (category === "Gramática" && index === 9) {
     const verbs = [["io","faccio","vado"],["tu","fai","vai"],["lui / lei","fa","va"],["Lei","fa","va"],["noi","facciamo","andiamo"],["voi","fate","andate"],["loro","fanno","vanno"]];
-    return '<p class="theory-slide-text"><em>Fare</em> (hacer) y <em>andare</em> (ir) son irregulares en presente y sirven para hablar de actividades y desplazamientos cotidianos.</p>' +
+    return '<p class="theory-slide-text"><em>Fare</em> (hacer) y <em>andare</em> (ir) son irregulares en presente y sirven para hablar de actividades y desplazamientos cotidianos.</p><p class="theory-slide-text">Preposiciones usadas en estos ejemplos: «a» en «a casa»; «al» = «a + il» en «al lavoro»; «in» en «in autobus»; «alle» = «a + le» para indicar la hora.</p>' +
       '<h3>Conjugación en presente</h3><table class="theory-pronoun-table theory-bilingual-table theory-reference-table theory-verb-conjugation-table"><thead><tr><th>Persona</th><th>Fare</th><th>Andare</th></tr></thead><tbody>' +
       verbs.map(([person,fare,andare]) => '<tr><td>' + renderSpokenVariants(person) + '</td><td>' + renderSpokenVariants(fare) + '</td><td>' + renderSpokenVariants(andare) + '</td></tr>').join("") +
       '</tbody></table><h3>Ejemplos</h3>' + examplesTable([["Faccio colazione alle sette.","Desayuno a las siete."],["Vado al lavoro in autobus.","Voy al trabajo en autobús."],["Facciamo una pausa e andiamo a casa.","Hacemos una pausa y vamos a casa."]]);
@@ -2460,7 +2460,7 @@ function renderItalianAppliedTopic(category, index, locale) {
       futureEndings.map(([person,ending]) => '<tr><td>' + renderSpokenVariants(person) + '</td><td>' + renderSpokenVariants(ending) + '</td></tr>').join("") +
       '</tbody></table>' +
       '<p class="theory-slide-text">Algunos verbos tienen raíz irregular: <em>essere → sar-</em>, <em>avere → avr-</em>, <em>andare → andr-</em>, <em>fare → far-</em>.</p>' +
-      '<h3>Ejemplos</h3>' + examplesTable(futureExamples.concat([["Domani lavorerò da casa.","Mañana trabajaré desde casa."],["La prossima settimana andremo a Roma.","La próxima semana iremos a Roma."],["Stasera farò una telefonata.","Esta noche haré una llamada."]]));
+      '<h3>Ejemplos</h3>' + examplesTable(futureExamples.concat([["Domani lavorerò in ufficio.","Mañana trabajaré en la oficina."],["La prossima settimana andremo a Roma.","La próxima semana iremos a Roma."],["Stasera farò una telefonata.","Esta noche haré una llamada."]]));
   }
   if (category === "Vocabulario" && index === 1) {
     return '<p class="theory-slide-text">Los posesivos más frecuentes son «mio / mia» en singular y «miei / mie» en plural; concuerdan con el familiar nombrado.</p>' +
@@ -2484,7 +2484,7 @@ function renderItalianAppliedTopic(category, index, locale) {
       '<h3>Ejemplos</h3>' + examplesTable([["Sono insegnante.","Soy docente."],["Mio padre è medico.","Mi padre es médico."],["Mia sorella è cuoca.","Mi hermana es cocinera."]]);
   }
   if (category === "Vocabulario" && index === 3) {
-    return '<p class="theory-slide-text">Verbos y lugares para describir las actividades de un día habitual. «Svegliarsi» es reflexivo: «mi sveglio» coloca el pronombre antes del verbo conjugado. El presente, fare y andare se explican en los temas anteriores.</p><p class="theory-slide-text">Preposiciones usadas aquí: «a» en «a casa / a letto»; «al» = «a + il»; «in» en «in palestra / in autobus»; «nel» = «in + il»; «alle» = «a + le». Estas formas aparecen en las expresiones de rutina.</p>' +
+    return '<p class="theory-slide-text">Verbos y lugares para describir las actividades de un día habitual. «Svegliarsi» es reflexivo: «mi sveglio» coloca el pronombre antes del verbo conjugado. El presente, fare y andare se explican en los temas anteriores.</p><p class="theory-slide-text">Se retoman «a», «al» e «in» ya explicadas. «Nel» = «in + il» en «nel pomeriggio»; «a casa» y «a letto» son expresiones de lugar. Las preposiciones completas se amplían en la Unidad 5.</p>' +
       bilingualTable("theory-vocabulary-table",["Italiano","Español"],[["svegliarsi","despertarse"],["fare colazione","desayunar"],["andare al lavoro","ir al trabajo"],["studiare","estudiar"],["tornare a casa","volver a casa"],["andare a letto","acostarse"],["la casa","la casa"],["l’ufficio","la oficina"],["la scuola","la escuela"],["la palestra","el gimnasio"]]) +
       '<h3>Ejemplos</h3>' + examplesTable([["Mi sveglio alle sette.","Me despierto a las siete."],["Studio italiano a casa.","Estudio italiano en casa."],["Torno a casa la sera.","Vuelvo a casa por la noche."]]);
   }
