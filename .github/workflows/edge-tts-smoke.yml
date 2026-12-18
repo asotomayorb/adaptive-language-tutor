@@ -27,3 +27,27 @@ jobs:
         run: npm ci
       - name: Synthesize and validate a real MP3 with Microsoft Edge TTS
         run: node scripts/live-tts-smoke.js
+      - name: Verify the deployed Render TTS endpoint
+        env:
+          TUTOR_BASE_URL: https://adaptive-language-tutor-preview-5b3d.onrender.com
+        run: |
+          status=""
+          for i in {1..45}; do
+            status=$(curl -sS -o /tmp/health.json -w "%{http_code}" "$TUTOR_BASE_URL/api/health")
+            if [ "$status" = "200" ]; then break; fi
+            if [ "$status" = "401" ] || [ "$status" = "403" ]; then
+              echo "SKIPPED: Preview still requires authentication; deployed TTS endpoint cannot be tested anonymously."
+              exit 0
+            fi
+            sleep 2
+          done
+          if [ "$status" != "200" ]; then
+            cat /tmp/health.json || true
+            echo "Render health endpoint did not become available (HTTP $status)."
+            exit 1
+          fi
+          curl -sS -D /tmp/tts.headers -o /tmp/tts.mp3 -X POST "$TUTOR_BASE_URL/api/tts" \
+            -H "content-type: application/json" \
+            --data '{"text":"Buongiorno. Mi chiamo Anna.","locale":"it-IT","voice":"it-IT-IsabellaNeural"}'
+          grep -qi "^content-type: audio/mpeg" /tmp/tts.headers
+          node --input-type=module -e 'import fs from "node:fs"; const b=fs.readFileSync("/tmp/tts.mp3"); const id3=b.subarray(0,3).toString("ascii")==="ID3"; const mpeg=b.length>1 && b[0]===255 && (b[1]&224)===224; if(b.length<1000 || (!id3 && !mpeg)) throw new Error("Render returned an invalid or empty MP3"); console.log(JSON.stringify({status:"passed",bytes:b.length,format:"audio/mpeg"}));'
