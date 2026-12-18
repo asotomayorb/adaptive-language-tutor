@@ -46,7 +46,8 @@
 
 ### Acceso y publicación
 - [ ] Abrir la URL de Preview en una ventana privada y confirmar que no aparece el diálogo de autenticación.
-- [x] Confirmar el commit LIVE en Render.\n- [ ] Recorrer los temas modificados en la Preview y comprobar el orden pedagógico.
+- [x] Confirmar el commit LIVE en Render.
+- [ ] Recorrer los temas modificados en la Preview y comprobar el orden pedagógico.
 
 **Estado:** [PENDIENTE: Browser E2E final y prueba humana del usuario (reproducción audible Android/iPhone, acceso en ventana privada y revisión visual del encabezado)].
 
