@@ -2248,7 +2248,7 @@ function formatItalianQuotedExpressions(markup) {
     "che ora è?", "che ore sono?", "e un quarto", "e mezza", "meno un quarto", "quanti anni hai?",
     "quanti anni ha?", "vent’anni", "di dove sei?", "di dov’è?", "del cile", "dal cile", "quanti",
     "di + il", "da + il", "del", "dal", "dov’è", "dov’è…?", "dove sono", "dove sono…?", "a destra", "a sinistra", "andare", "vai", "girare", "gira",
-    "puoi…?", "può…?", "puoi aiutarmi?", "può aiutarmi?", "potere", "avere bisogno di", "bisogno di", "su", "sotto", "andare", "girare", "vai", "gira", "venti", "venire", "lavoro…", "domani…", "voglio comprare…", "vorrei…", "mio padre è medico", "sono insegnante",
+    "puoi…?", "può…?", "puoi aiutarmi?", "può aiutarmi?", "potere", "avere bisogno di", "bisogno di", "aiutare", "aiutarmi", "mi", "su", "sotto", "andare", "girare", "vai", "gira", "venti", "venire", "lavoro…", "domani…", "voglio comprare…", "vorrei…", "mio padre è medico", "sono insegnante",
     "davanti a", "dietro", "accanto a", "vicino a", "lontano da", "tra / fra", "dentro", "fuori", "tu", "anni",
     "mio padre è medico", "sono insegnante", "lavoro…", "domani…", "voglio comprare…", "vorrei…", "non capisco", "può ripetere?"
   ]);
@@ -2327,7 +2327,7 @@ function renderItalianAppliedTopic(category, index, locale) {
     return '<p class="theory-slide-text">El adjetivo normalmente va después del sustantivo y concuerda con él en género y número.</p>' +
       '<h3>Formación de adjetivos</h3><table class="theory-pronoun-table theory-bilingual-table adjective-rules-table"><thead><tr><th>Terminación</th><th>Femenino</th><th>Plural</th></tr></thead><tbody>' +
       adjectiveRules.map(([ending,feminine,plural]) => {
-        const pluralMarkup = String(plural).replace(/-(?:i|e)\\b/g, form => renderSpokenVariants(form));
+        const pluralMarkup = String(plural).replace(/-(?:i|e)/g, form => renderSpokenVariants(form));
         return '<tr><td>' + renderSpokenVariants(ending) + '</td><td>' + renderSpokenVariants(feminine) + '</td><td>' + pluralMarkup + '</td></tr>';
       }).join("") +
       '</tbody></table><h3>Adjetivos frecuentes</h3><table class="theory-pronoun-table theory-bilingual-table adjective-vocabulary-table"><thead><tr><th>Italiano</th><th>Español</th></tr></thead><tbody>' +

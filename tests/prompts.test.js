@@ -63,7 +63,8 @@ test("the frontend exposes only the supported Spanish-to-Italian pair", async ()
     readFile(new URL("../index.html", import.meta.url), "utf8"),
     readFile(new URL("../src/core/language-pair.js", import.meta.url), "utf8")
   ]);
-  assert.match(app, /\[TARGET_LANGUAGE\.label\]: \{ id:TARGET_LANGUAGE\.id, label:TARGET_LANGUAGE\.label, locale:TARGET_LANGUAGE\.locale/);\n  assert.match(pair, /label: "Italiano"/);\n  assert.match(pair, /locale: "it-IT"/);\n  assert.doesNotMatch(pair, /pt-BR|pt-PT/);
+  assert.match(app, /\[TARGET_LANGUAGE\.label\]: \{ id:TARGET_LANGUAGE\.id, label:TARGET_LANGUAGE\.label, locale:TARGET_LANGUAGE\.locale/);
+  assert.match(pair, /label: "Italiano"/);\n  assert.match(pair, /locale: "it-IT"/);\n  assert.doesNotMatch(pair, /pt-BR|pt-PT/);
   assert.doesNotMatch(app, /content\/(?:pt-BR|en)\.js|customLanguageLocales|customLanguageFlags|theorySamples|verbLessons|articleLessons/);
   assert.match(app, /savedSettings\.selectedLanguage = "Italiano"/);
   assert.match(app, /const languageIds = selectedId \? \[selectedId\] : \[\]/);
