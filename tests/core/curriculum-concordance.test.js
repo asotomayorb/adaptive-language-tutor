@@ -35,3 +35,12 @@ test("topics without developed bodies remain explicitly pending a dependency aud
     "Ayuda y necesidades"
   ]);
 });
+
+test("a topic must explain a newly introduced concept before its examples", () => {
+  const incomplete = CURRICULUM_CONCORDANCE.map((topic, index) =>
+    index === 0 ? { ...topic, explainsBeforeExamples:[] } : topic
+  );
+  const result = validateCurriculumConcordance(incomplete, incomplete);
+  assert.equal(result.valid, false);
+  assert.ok(result.issues.some(issue => issue.includes("debe explicar")));
+});
