@@ -6,13 +6,18 @@ Documentos operativos: [especificación de producto](PRODUCT_SPEC.md), [estado t
 
 ## 1. Estado actual
 
-- **Rama funcional única:** `feature/mobile-bottom-navigation`. Aplicar los cambios directamente aquí; no crear ramas de trabajo adicionales.
-- **Checkpoint vigente recuperado:** `checkpoint/ending-cells-blue-2026-12-04`, commit `a6b6dec12dc503a4d874dcbd43806690602e3d5c`. Conserva los colores ABC del detalle y las celdas azules de terminaciones en Por defecto.
-- **Jerarquía de Teoría:** **Nivel → Unidad → Tema**. La nomenclatura vigente es «tema»; no usar «subtema» en la interfaz.
-- **Contenido:** Unidades 1–3 desarrolladas; Unidades 4–6 mantienen títulos y jerarquía, pero sus cuerpos didácticos siguen vacíos.
-- **Paletas:** Por defecto (inicial) y Verde. Azul, Naranjo y Naranjo monocolor fueron retiradas; las preferencias antiguas migran automáticamente a Por defecto.
-- **Preview Render:** [adaptive-language-tutor-preview-5b3d.onrender.com](https://adaptive-language-tutor-preview-5b3d.onrender.com/). Servicio `srv-dbus3hnf3r2c739j9ir0`. [Dashboard Render](https://dashboard.render.com/web/srv-dbus3hnf3r2c739j9ir0).
-- **Validación de esta iteración:** `npm run check` + `npm test` aprobados [47401340193](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47401340193). Browser E2E aprobado [47402237566](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/47402237566), ambos para el código `c99d60258eb66a692a5e0715615391c51efe92da`.
+- **Rama funcional única:** feature/mobile-bottom-navigation.
+- **Checkpoint de respaldo fijado por autorización:** checkpoint/pre-auth-curriculum-review-2026-12-18, creado desde fcc3db694a523b88fde1b341c35942932d215532. Conserva el estado restaurado antes de la reorganización. El código restaurado corresponde a checkpoint/safari-audio-mixing-2026-12-12 (2255964581ea2a3f367cfe8c1b7b52ab48baa79d); los checkpoints posteriores se mantienen intactos.
+- **Jerarquía:** Nivel → Unidad → Tema.
+- **Currículo A1:** 29 temas distribuidos en seis unidades: **4 / 7 / 7 / 3 / 4 / 4**. Unidades 1–4 y 6 tienen contenido aplicado; Unidad 5 conserva sus cuerpos pendientes.
+- **Reorganización:** Familia y Profesiones pasan a Datos personales y entorno; Rutinas y tiempo conserva los temas de presente/pasado/futuro y rutinas; Días y fechas y Precios y pagos se ubican en Números y cantidades. Se incorporan Números cardinales y ordinales y Medidas y cantidades. Cantidades y artículos precede a comida y pedidos en café.
+- **Regla pedagógica vigente:** todo verbo, construcción, regla o concepto debe explicarse antes de su primera aplicación. La explicación debe estar en un tema previo o al comienzo del tema actual, antes de los ejemplos; no introducir formas desconocidas incidentalmente en tablas o frases.
+- **Idiomas disponibles:** español (es-CL) → italiano (it-IT). La arquitectura base puede reutilizarse para otros pares, pero cada uno necesita configuración, locales, interfaz y currículo propios; no se reactivan catálogos antiguos.
+- **Paletas:** Por defecto (inicial) y Verde.
+- **Preview Render:** [adaptive-language-tutor-preview-5b3d.onrender.com](https://adaptive-language-tutor-preview-5b3d.onrender.com/). Servicio srv-dbus3hnf3r2c739j9ir0. [Dashboard Render](https://dashboard.render.com/web/srv-dbus3hnf3r2c739j9ir0).
+- **Autenticación de Preview:** el servidor exige HTTP Basic Auth solo cuando está configurada PREVIEW_PASSWORD. La variable sigue presente en Render. Para eliminar la solicitud, abrir Langapp → Environment, borrar PREVIEW_PASSWORD y guardar; la Preview quedará pública. No se modificó esta variable.
+- **Validación de código:** npm run check + npm test aprobados para 051d5e98793ad732ba64a09049cbf739c4bfd85d. Browser E2E para ese HEAD estaba en ejecución al registrar esta entrada. El deploy de código 051d5e está LIVE; las actualizaciones documentales posteriores están en cola/actualización automática.
+- **Pendiente:** Browser E2E final, confirmación del deploy documental, prueba humana en Android/iPhone y comprobación visual del encabezado restaurado.
 
 ## 2. Jerarquía y navegación de Teoría
 
@@ -46,6 +51,7 @@ Todos los temas desarrollados deben compartir:
 2. Reglas y explicaciones agrupadas en bloques de referencia.
 3. Ejemplos aplicados después de las reglas y bajo el título «Ejemplos».
 4. Pronunciación italiana al tocar cada palabra, frase o variante; sin botones Play ni altavoces junto al texto.
+5. Antes de aplicar cualquier verbo, construcción, regla o concepto, aclararlo en el tema anterior o en el tema actual antes de sus ejemplos.
 
 ### Jerarquía tipográfica global
 
@@ -147,7 +153,8 @@ Requiere Node.js 20.6 o superior.
 npm ci
 npm start
 npm run check
-npm testnpm run test:e2e```
+npm test
+npm run test:e2e```
 
 La aplicación queda disponible en `http://localhost:3000`; desarrollo: `npm run dev`.
 
@@ -163,7 +170,7 @@ Render usa auto-deploy desde `feature/mobile-bottom-navigation`. No se requieren
 
 ## 8. Checkpoints
 
-Un checkpoint es un punto de respaldo concreto, no una rama de trabajo. El checkpoint recuperado `checkpoint/ending-cells-blue-2026-12-04` apunta a `a6b6dec12dc503a4d874dcbd43806690602e3d5c`. Por autorización del usuario, se fijó además `checkpoint/palettes-three-retained-2026-12-04` sobre `4be3ad257d83010fb7066c8b1f0142d9605a1c45`, como respaldo previo al retiro de Azul y los ajustes de tablas verdes. La rama funcional sigue siendo únicamente `feature/mobile-bottom-navigation`.
+Un checkpoint es un respaldo recuperable; no es una rama de trabajo. Checkpoint previo a esta intervención: checkpoint/pre-auth-curriculum-review-2026-12-18, SHA base fcc3db694a523b88fde1b341c35942932d215532. La rama funcional continúa siendo únicamente feature/mobile-bottom-navigation. El checkpoint restaurado subyacente es checkpoint/safari-audio-mixing-2026-12-12 (2255964581ea2a3f367cfe8c1b7b52ab48baa79d). No se han borrado ni movido los checkpoints posteriores.
 
 
 ## 03-12-2026 — Paleta Por defecto azul monocolor e iconos de categorías
@@ -774,3 +781,17 @@ Un checkpoint es un punto de respaldo concreto, no una rama de trabajo. El check
 - Render: la rama funcional tiene auto-deploy; esta restauración puede activar un nuevo despliegue. Sin cambios intencionales de variables de entorno, dependencias ni comandos build/start.
 - Validación: se verificó la referencia y el SHA de restauración en GitHub. No se ejecutó CI ni se confirmó el nuevo deploy LIVE en esta operación. El encabezado requiere revisión visual posterior.
 - **Estado: [PENDIENTE: comprobar el encabezado en el snapshot restaurado y verificar CI/Render LIVE].**
+
+## 18-12-2026 — Prerrequisitos pedagógicos y balance de unidades A1
+
+- Solicitud: fijar checkpoint previo; eliminar o documentar cómo quitar autenticación al abrir Preview; establecer que todo verbo/concepto se aclare antes de aplicarse; equilibrar temas entre unidades sin romper la lógica de sus títulos; evaluar reutilización para otros pares de idiomas.
+- Checkpoint previo fijado por autorización: checkpoint/pre-auth-curriculum-review-2026-12-18, desde el commit fcc3db694a523b88fde1b341c35942932d215532. Conserva el snapshot restaurado antes de esta intervención.
+- Autenticación: código server/index.js aplica HTTP Basic Auth solo cuando existe PREVIEW_PASSWORD. La variable está configurada en Render Langapp; se indicó al usuario eliminarla en Dashboard → Langapp → Environment. No se cambió ni se eliminó desde esta intervención; al quitarla, la URL Preview será pública.
+- Regla pedagógica: añadida a PRODUCT_SPEC.md. Cada concepto debe explicarse en tema anterior o al comienzo del tema actual antes de ejemplos/aplicaciones. Se reforzaron posesivos, venire, svegliarsi, artículos partitivos, números y costare.
+- Reorganización en src/app.js: conteos por unidad 4 / 7 / 7 / 3 / 4 / 4 (29 temas). Familia y Profesiones pasan a Unidad 2; Rutinas y tiempo queda con siete temas ordenados por prerrequisitos; Cantidades y artículos, Comida y productos y Pedir en un café forman Unidad 4; Números cardinales y ordinales, Días y fechas, Medidas y cantidades y Precios y pagos forman Unidad 6. Unidad 5 mantiene cuatro temas y sus cuerpos pendientes.
+- Renderizado de contenido aplicado habilitado para los temas nuevos de Unidades 4 y 6; se añadieron artículos partitivos, vocabulario de alimentos, fórmulas de café, números cardinales/ordinales, medidas y precios con conjugación de costare.
+- Archivos modificados: src/app.js, tests/browser/e2e.js, PRODUCT_SPEC.md, HUMAN_TEST_PLAN.md, PROJECT_STATUS.md y README.md.
+- Pruebas: npm run check + npm test aprobados para el HEAD de código/pruebas 051d5e98793ad732ba64a09049cbf739c4bfd85d. Browser E2E para ese HEAD y los cambios de currículo seguía en ejecución al actualizar este registro; no se declara aprobado hasta concluir.
+- Render: Langapp auto-deploy desde feature/mobile-bottom-navigation. El código 051d5e está LIVE; los commits documentales posteriores están en actualización/cola. Sin cambios de variables, servicios, dependencias, build ni start. Encabezado restaurado pendiente de comprobación visual.
+- Evaluación de reutilización: la navegación, jerarquía, renderizado, persistencia y control TTS son reutilizables; el contenido y la configuración de cada par (origen/objetivo, locales, traducciones, currículo y reglas) deben ser independientes. No se implementaron idiomas adicionales.
+- Estado: [PENDIENTE: Browser E2E final, Render LIVE del HEAD documental y prueba humana en dispositivo; eliminar PREVIEW_PASSWORD requiere acción del usuario en Render].
