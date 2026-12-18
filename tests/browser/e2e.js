@@ -518,21 +518,20 @@ try {
     assert.ok(await tables.count()>0,"each Unit 2 topic should contain a reference table");
     for (let tableIndex=0;tableIndex<await tables.count();tableIndex++) {      const table=tables.nth(tableIndex);
       const headers=(await table.locator("thead th").allInnerTexts()).map(v=>v.trim().toLowerCase());
-      if(i===0) assert.deepEqual(headers,["país","gentilicio","idioma"],"country table should identify country, demonym and language separately");
-      else if(i===2 && tableIndex===0) assert.deepEqual(headers,["masculino","femenino","español"],"profession tables should distinguish masculine and feminine forms");
-      else if(i===3) assert.deepEqual(headers,["singular","plural","sustantivo / regla"],"article tables should use the approved three-column scheme");
-      else if(i===4 && tableIndex===0) assert.deepEqual(headers,["terminación","femenino","plural"],"adjective rule table should show endings, feminine and plural forms");
-      else if(i===4 && tableIndex===1) assert.deepEqual(headers,["italiano","español"],"adjective vocabulary should use Italian and Spanish columns");
-      else if(i===4 && tableIndex===2) assert.deepEqual(headers,["terminación","ejemplo"],"adjective examples should be organized by ending");
-      else if(i===5 && tableIndex===0) assert.deepEqual(headers,["persona","avere"],"Avere conjugation should identify person and verb");
-      else if(i===6 && tableIndex===0) assert.deepEqual(headers,["persona","venire"],"venire conjugation should be clarified before age and origin examples");
+      if(i===1 && tableIndex===0) assert.deepEqual(headers,["masculino","femenino","español"],"profession tables should distinguish masculine and feminine forms");
+      else if(i===2) assert.deepEqual(headers,["singular","plural","sustantivo / regla"],"article tables should use the approved three-column scheme");
+      else if(i===3 && tableIndex===0) assert.deepEqual(headers,["terminación","femenino","plural"],"adjective rule table should show endings, feminine and plural forms");
+      else if(i===3 && tableIndex===1) assert.deepEqual(headers,["italiano","español"],"adjective vocabulary should use Italian and Spanish columns");
+      else if(i===3 && tableIndex===2) assert.deepEqual(headers,["terminación","ejemplo"],"adjective examples should be organized by ending");
+      else if(i===4 && tableIndex===0) assert.deepEqual(headers,["persona","avere"],"Avere conjugation should identify person and verb");
+      else if(i===5 && tableIndex===0) assert.deepEqual(headers,["persona","venire"],"venire conjugation should be clarified before age and origin examples");
       else assert.deepEqual(headers,["italiano","español"],"bilingual tables should use consistent column headings");
       assert.equal(await table.locator("thead em").count(),0,"table headings must remain plain");
       const widths=await table.locator("thead th").evaluateAll(cells=>cells.map(cell=>cell.getBoundingClientRect().width));
       assert.ok(widths.every(width=>width>0),"table columns should have measurable widths");
     }
-    if(i===6) assert.equal(await body.locator("table.theory-examples-table").count(),1,"Age and origin expressions should use the established examples-table format");
-    if(i===3) {
+    if(i===5) assert.equal(await body.locator("table.theory-examples-table").count(),1,"Age and origin expressions should use the established examples-table format");
+    if(i===2) {
       const articleLayout=await body.locator(".theory-topic-content").evaluate(el=>({gap:getComputedStyle(el).gap,margins:[...el.querySelectorAll("table")].map(table=>getComputedStyle(table).margin)}));
       assert.equal(articleLayout.gap,"8px","article topic should use compact, consistent spacing between table sections");
       assert.ok(articleLayout.margins.every(margin=>margin==="3.5px 0px 6px"),"article tables should retain the common 3.5px/6px outer margins");
@@ -540,7 +539,7 @@ try {
       assert.equal(await body.locator(".theory-slide-text").count(),2,"article topic should explain concordance and plural indefinite forms");
       assert.ok(!(await body.innerText()).includes("…"),"article rules should not end in an unexplained ellipsis");
     }
-    if(i===4) {
+    if(i===3) {
       const adjectiveLayout=await body.locator(".theory-topic-content").evaluate(el=>({gap:getComputedStyle(el).gap,margins:[...el.querySelectorAll("table")].map(table=>getComputedStyle(table).margin)}));
       assert.equal(adjectiveLayout.gap,"8px","adjective topic should use compact, consistent spacing between table sections");
       assert.ok(adjectiveLayout.margins.every(margin=>margin==="3.5px 0px 6px"),"adjective tables should retain the common 3.5px/6px outer margins");
@@ -829,6 +828,7 @@ try {
   const countriesBody=page.locator("#theory-description");
   assert.ok((await countriesBody.innerText()).includes("(Italia)") && (await countriesBody.innerText()).includes("italiano"),"Countries and languages should retain its developed bilingual content in Unit 5");
   assert.equal(await countriesBody.locator(".theory-topic-content").count(),1,"the moved Countries and languages topic should retain the shared lesson wrapper");
+  assert.deepEqual((await countriesBody.locator("table thead th").allInnerTexts()).map(v=>v.trim().toLowerCase()),["país","gentilicio","idioma"],"the moved country table should retain its three semantic columns");
   await page.locator("#theory-back").click();
   for(let topicIndex=1;topicIndex<await pendingUnitTopics.count();topicIndex++){
     const laterTitle=await pendingUnitTopics.nth(topicIndex).locator(".theory-tree-topic-name").innerText();
