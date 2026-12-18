@@ -342,6 +342,12 @@ try {
   const unitRows = page.locator("#theory-tree .theory-unit-row");
   assert.equal(await unitRows.count(), 6, "A1 should preserve its six-unit hierarchy");
   assert.deepEqual(await page.locator("#theory-tree .theory-unit-number").allInnerTexts(), ["1.","2.","3.","4.","5.","6."], "only units should carry Arabic numbering");
+  const expectedUnitTopicCounts=[4,7,7,3,4,4];
+  for(let unitIndex=0;unitIndex<expectedUnitTopicCounts.length;unitIndex++){
+    await unitRows.nth(unitIndex).click();
+    assert.equal(await page.locator("#theory-tree .theory-tree-topic").count(),expectedUnitTopicCounts[unitIndex],"A1 topic distribution should remain balanced and aligned with unit titles");
+    await unitRows.nth(unitIndex).click();
+  }
   await unitRows.nth(0).click();
   assert.equal(await unitRows.nth(0).getAttribute("aria-expanded"), "true", "the first unit should expand");
   assert.ok(await page.locator("#theory-tree .theory-tree-topic").count() > 0, "the expanded unit should reveal its topics");
@@ -878,6 +884,41 @@ try {
   assert.deepEqual(await vocabularyIconLetters.evaluateAll(nodes=>nodes.map(el=>getComputedStyle(el).webkitTextFillColor)),["rgb(47, 110, 158)","rgb(217, 119, 54)","rgb(46, 139, 101)"],"ABC detail letters should visibly retain blue, orange and green text fill");
    assert.ok(await page.locator("#theory-tree .theory-tree-category-icon svg").count() > 0, "category rows should use line icons rather than the former text glyphs");
   assert.equal(await page.locator("#theory-detail .back-control").count(), 1, "detail should contain exactly one back arrow");
+  await unitRows.nth(3).click();
+  const unitFourTopics=page.locator("#theory-tree .theory-tree-topic");
+  assert.deepEqual(await unitFourTopics.locator(".theory-tree-topic-name").allInnerTexts(),["Cantidades y artículos","Comida y productos","Pedir en un café"],"Unit 4 should group food vocabulary and ordering with the relevant quantity grammar");
+  const unitFourChecks=[
+    {title:"Cantidades y artículos",terms:["artículo partitivo","del pane","dello zucchero","della frutta","dell’acqua","dei pomodori","degli spaghetti","delle mele"]},
+    {title:"Comida y productos",terms:["il pane","la pasta","il riso","il pesce","la frutta","l’acqua"]},
+    {title:"Pedir en un café",terms:["Un caffè, per favore.","Un cappuccino, grazie.","Il menù, per favore.","Il conto, per favore."]}
+  ];
+  for(let i=0;i<unitFourChecks.length;i++){
+    await unitFourTopics.nth(i).click();
+    const body=page.locator("#theory-description");
+    const content=(await body.innerText()).replace(/\\s+/g," ");
+    for(const term of unitFourChecks[i].terms) assert.ok(content.includes(term),"Unit 4 topic should include "+term);
+    assert.ok(await body.locator("table").count()>0,"Unit 4 topics should present reference or applied examples");
+    await page.locator("#theory-back").click();
+  }
+
+  await unitRows.nth(5).click();
+  const unitSixTopics=page.locator("#theory-tree .theory-tree-topic");
+  assert.deepEqual(await unitSixTopics.locator(".theory-tree-topic-name").allInnerTexts(),["Números cardinales y ordinales","Días y fechas","Medidas y cantidades","Precios y pagos"],"Unit 6 should teach numbers before dates, measures and prices");
+  const unitSixChecks=[
+    {title:"Números cardinales y ordinales",terms:["Números cardinales","Números ordinales","zero","venti","cento","primo","decimo"]},
+    {title:"Días y fechas",terms:["lunedì","domenica","gennaio","Il mio compleanno è il primo maggio."]},
+    {title:"Medidas y cantidades",terms:["un chilo","mezzo litro","un etto","Un chilo di mele.","Due etti di formaggio."]},
+    {title:"Precios y pagos",terms:["Costare en presente","Quanto costa?","Costa cinque euro.","Sono dieci euro.","Il totale è venti euro."]}
+  ];
+  for(let i=0;i<unitSixChecks.length;i++){
+    await unitSixTopics.nth(i).click();
+    const body=page.locator("#theory-description");
+    const content=(await body.innerText()).replace(/\\s+/g," ");
+    for(const term of unitSixChecks[i].terms) assert.ok(content.includes(term),"Unit 6 topic should include "+term);
+    assert.ok(await body.locator("table").count()>0,"Unit 6 topics should present reference or applied examples");
+    await page.locator("#theory-back").click();
+  }
+
   // Use a developed Unit 1 topic for pronunciation interaction; Units 1–3 share the same tap-to-speak model.
   await page.locator("#theory-back").click();
   await unitRows.nth(0).click();
