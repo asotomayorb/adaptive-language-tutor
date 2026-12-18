@@ -2495,7 +2495,7 @@ function renderItalianAppliedTopic(category, index, locale) {
   }
   if (category === "Expresiones" && index === 4) {
     return '<p class="theory-slide-text">Cuenta tu rutina y ordena las actividades del día usando verbos en presente.</p>' +
-      '<h3>Ejemplos</h3>' + examplesTable([["Mi sveglio presto.","Me despierto temprano."],["Faccio colazione e vado al lavoro.","Desayuno y voy al trabajo."],["Studio italiano nel pomeriggio.","Estudio italiano por la tarde."],["Torno a casa la sera.","Vuelvo a casa por la noche."],["Vado a letto prima di dormire.","Me acuesto antes de dormir."]]);
+      '<h3>Ejemplos</h3>' + examplesTable([["Mi sveglio presto.","Me despierto temprano."],["Faccio colazione e vado al lavoro.","Desayuno y voy al trabajo."],["Studio italiano nel pomeriggio.","Estudio italiano por la tarde."],["Torno a casa la sera.","Vuelvo a casa por la noche."],["La sera vado a letto.","Por la noche me acuesto."]]);
   }
   if (category === "Expresiones" && index === 6) {
     return '<p class="theory-slide-text">En un café puedes pedir de forma breve y cortés usando el nombre del producto y «per favore» o «grazie». «Per» significa «para» y aparece también en «per me» (para mí) y «per asporto» (para llevar). Estas fórmulas no necesitan conjugar un verbo.</p>' +
@@ -2505,7 +2505,7 @@ function renderItalianAppliedTopic(category, index, locale) {
     return '<p class="theory-slide-text">«Quanto» significa «cuánto» y pregunta por el precio. «Costare» es un verbo regular en -are; «costa» es su tercera persona singular, formada con las terminaciones del presente ya explicadas. Los números cardinales se introdujeron en la Unidad 4 y se aplican aquí a los precios.</p>' +
       '<h3>Costare en presente</h3><table class="theory-pronoun-table theory-bilingual-table theory-reference-table"><thead><tr><th>Persona</th><th>Costare</th></tr></thead><tbody>' +
       [["io","costo"],["tu","costi"],["lui / lei","costa"],["noi","costiamo"],["voi","costate"],["loro","costano"]].map(([person,form]) => '<tr><td>' + renderSpokenVariants(person) + '</td><td>' + renderSpokenVariants(form) + '</td></tr>').join("") +
-      '</tbody></table><h3>Ejemplos</h3>' + examplesTable([["Quanto costa?","¿Cuánto cuesta?"],["Costa cinque euro.","Cuesta cinco euros."],["Sono dieci euro.","Son diez euros."],["Il totale è venti euro.","El total es veinte euros."],["Carta o contanti?","¿Tarjeta o efectivo?"]]);
+      '</tbody></table><h3>Vocabulario de pago</h3>' + bilingualTable("theory-vocabulary-table",["Italiano","Español"],[["la carta","la tarjeta"],["i contanti","el efectivo"],["il prezzo","el precio"],["il totale","el total"],["il resto","el cambio"],["l’euro","el euro"]]) + '<h3>Ejemplos</h3>' + examplesTable([["Quanto costa?","¿Cuánto cuesta?"],["Costa cinque euro.","Cuesta cinco euros."],["Sono dieci euro.","Son diez euros."],["Il totale è venti euro.","El total es veinte euros."],["Carta o contanti?","¿Tarjeta o efectivo?"]]);
   }
   if (category === "Expresiones" && index === 5) {
     return '<p class="theory-slide-text">Para preguntar la hora, usa <em>Che ora è?</em> o <em>Che ore sono?</em>. La expresión cambia según sea la una o varias horas. «E un quarto» suma quince minutos, «e mezza» suma treinta y «meno un quarto» resta quince. «Alle» (a + le) se explicó en las expresiones de rutina.</p>' +
