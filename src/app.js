@@ -2164,7 +2164,9 @@ const theoryContent = {
     ["Rutinas y lugares", ""],
     ["Días y fechas", ""],
     ["Comida y productos", ""],
-    ["Ciudad y transporte", ""]
+    ["Ciudad y transporte", ""],
+    ["Números cardinales y ordinales", ""],
+    ["Medidas y cantidades", ""]
   ]],
   expressions: ["Expresiones", [
     ["Saludos y despedidas", "Fórmulas frecuentes para iniciar y cerrar un contacto, con opciones de cortesía según la situación."],
@@ -2181,11 +2183,11 @@ const theoryContent = {
 };
 const theoryUnits=[
   {title:"Primeros contactos",categories:{expressions:[0,1,2],grammar:[0]}},
-  {title:"Datos personales y entorno",categories:{vocabulary:[0],grammar:[1,2,8],expressions:[3]}},
-  {title:"Rutinas y tiempo",categories:{vocabulary:[1,2,3,4],grammar:[3,4,5,9],expressions:[4,5]}},
-  {title:"Comida y compras",categories:{vocabulary:[5],expressions:[6,7]}},
+  {title:"Datos personales y entorno",categories:{grammar:[1,2,8],vocabulary:[0,1,2],expressions:[3]}},
+  {title:"Rutinas y tiempo",categories:{grammar:[3,9,4,5],vocabulary:[3],expressions:[4,5]}},
+  {title:"Comida y compras",categories:{grammar:[6],vocabulary:[5],expressions:[6]}},
   {title:"Viajes y orientación",categories:{vocabulary:[6],grammar:[7],expressions:[8,9]}},
-  {title:"Números y cantidades",categories:{grammar:[6]}}
+  {title:"Números y cantidades",categories:{vocabulary:[7,4,8],expressions:[7]}}
 ];
 const theoryCategoryLabels={grammar:"Gramática",vocabulary:"Vocabulario",expressions:"Expresiones"};
 function formatItalianTheoryTitle(value) {
@@ -2304,6 +2306,42 @@ function renderItalianAppliedTopic(category, index, locale) {
       examples.map(([ending,phrase,translation]) => '<tr><td><strong>' + ending + '</strong></td><td>' + renderSpokenVariants(phrase) + '<p>' + translation + '</p></td></tr>').join("") +
       '</tbody></table></section>';
   }
+  if (category === "Gramática" && index === 6) {
+    const partitiveRows = [
+      ["del", "masculino + consonante", "del pane", "pan"],
+      ["dello", "masculino + s impura, z, gn, ps o x", "dello zucchero", "azúcar"],
+      ["della", "femenino + consonante", "della frutta", "fruta"],
+      ["dell’", "singular + vocal", "dell’acqua", "agua"],
+      ["dei", "plural masculino + consonante", "dei pomodori", "tomates"],
+      ["degli", "plural masculino + vocal o s impura", "degli spaghetti", "espaguetis"],
+      ["delle", "plural femenino", "delle mele", "manzanas"]
+    ];
+    return '<p class="theory-slide-text">El artículo partitivo indica una cantidad no especificada. Se forma con la preposición «di» y el artículo definido; la forma depende del género, número y sonido inicial del sustantivo.</p>' +
+      '<h3>Formas del artículo partitivo</h3><table class="theory-pronoun-table theory-bilingual-table theory-reference-table"><thead><tr><th>Forma</th><th>Cuándo se usa</th><th>Ejemplo</th><th>Español</th></tr></thead><tbody>' +
+      partitiveRows.map(([form,rule,example,meaning]) => '<tr><td>' + renderSpokenVariants(form) + '</td><td>' + escapeHTML(rule) + '</td><td>' + renderSpokenVariants(example) + '</td><td>' + escapeHTML(meaning) + '</td></tr>').join("") +
+      '</tbody></table><h3>Ejemplos</h3>' + examplesTable([["Vorrei del pane.","Quisiera pan."],["Compro della frutta.","Compro fruta."],["Prendo dell’acqua.","Tomo agua."],["Vorrei dei pomodori.","Quisiera tomates."],["Compro delle mele.","Compro manzanas."]]);
+  }
+  if (category === "Vocabulario" && index === 7) {
+    const cardinal = [
+      ["zero","cero"],["uno","uno"],["due","dos"],["tre","tres"],["quattro","cuatro"],["cinque","cinco"],
+      ["sei","seis"],["sette","siete"],["otto","ocho"],["nove","nueve"],["dieci","diez"],["undici","once"],
+      ["dodici","doce"],["tredici","trece"],["quattordici","catorce"],["quindici","quince"],["sedici","dieciséis"],
+      ["diciassette","diecisiete"],["diciotto","dieciocho"],["diciannove","diecinueve"],["venti","veinte"],
+      ["trenta","treinta"],["quaranta","cuarenta"],["cinquanta","cincuenta"],["sessanta","sesenta"],
+      ["settanta","setenta"],["ottanta","ochenta"],["novanta","noventa"],["cento","cien"]
+    ];
+    const ordinals = [["primo","primero"],["secondo","segundo"],["terzo","tercero"],["quarto","cuarto"],["quinto","quinto"],["sesto","sexto"],["settimo","séptimo"],["ottavo","octavo"],["nono","noveno"],["decimo","décimo"]];
+    return '<p class="theory-slide-text">Los números cardinales expresan cantidades y precios. Los ordinales indican orden o posición y concuerdan en género y número con el sustantivo.</p>' +
+      '<h3>Números cardinales</h3>' + bilingualTable("theory-vocabulary-table",["Italiano","Español"],cardinal) +
+      '<h3>Números ordinales</h3>' + bilingualTable("theory-vocabulary-table",["Italiano","Español"],ordinals) +
+      '<h3>Ejemplos</h3>' + examplesTable([["Ho vent’anni.","Tengo veinte años."],["Il negozio è al primo piano.","La tienda está en el primer piso."],["Costa trenta euro.","Cuesta treinta euros."]]);
+  }
+  if (category === "Vocabulario" && index === 8) {
+    const measures = [["un litro","un litro"],["mezzo litro","medio litro"],["un chilo","un kilo"],["mezzo chilo","medio kilo"],["un etto","cien gramos"],["un grammo","un gramo"],["una bottiglia","una botella"],["un pacco","un paquete"],["una scatola","una caja"]];
+    return '<p class="theory-slide-text">Para expresar una medida, coloca la cantidad antes de la unidad y usa «di» antes del producto. Esta construcción permite indicar cuánto comprar o consumir.</p>' +
+      '<h3>Medidas frecuentes</h3>' + bilingualTable("theory-vocabulary-table",["Italiano","Español"],measures) +
+      '<h3>Ejemplos</h3>' + examplesTable([["Un chilo di mele.","Un kilo de manzanas."],["Mezzo litro d’acqua.","Medio litro de agua."],["Due etti di formaggio.","Doscientos gramos de queso."],["Una bottiglia di latte.","Una botella de leche."]]);
+  }
   if (category === "Vocabulario" && index === 0) {
     const countries = [
       ["Italia","Italia","italiano / italiana","italiano / italiana","italiano","italiano"],
@@ -2397,9 +2435,9 @@ function renderItalianAppliedTopic(category, index, locale) {
       '<h3>Ejemplos</h3>' + examplesTable(futureExamples.concat([["Domani lavorerò da casa.","Mañana trabajaré desde casa."],["La prossima settimana andremo a Roma.","La próxima semana iremos a Roma."],["Stasera farò una telefonata.","Esta noche haré una llamada."]]));
   }
   if (category === "Vocabulario" && index === 1) {
-    return '<p class="theory-slide-text">Vocabulario de familiares cercanos, con sus artículos y formas de plural.</p>' +
+    return '<p class="theory-slide-text">Los posesivos más frecuentes son «mio / mia» en singular y «miei / mie» en plural; concuerdan con el familiar nombrado. «Avere» para expresar posesión ya se explicó en el tema anterior.</p>' +
       bilingualTable("theory-vocabulary-table",["Italiano","Español"],[["la madre","la madre"],["il padre","el padre"],["i genitori","los padres"],["il fratello","el hermano"],["la sorella","la hermana"],["il figlio / la figlia","el hijo / la hija"],["il marito / la moglie","el marido / la esposa"],["i nonni","los abuelos"]]) +
-      '<h3>Ejemplos</h3>' + examplesTable([["Mia sorella si chiama Anna.","Mi hermana se llama Anna."],["Ho due fratelli.","Tengo dos hermanos."],["I miei genitori abitano in Cile.","Mis padres viven en Chile."]]);
+      '<h3>Ejemplos</h3>' + examplesTable([["Questa è mia sorella.","Esta es mi hermana."],["Ho due fratelli.","Tengo dos hermanos."],["I miei genitori sono cileni.","Mis padres son chilenos."]]);
   }
   if (category === "Vocabulario" && index === 2) {
     const professionRows = [
@@ -2415,25 +2453,31 @@ function renderItalianAppliedTopic(category, index, locale) {
       '</tbody></table>';
     return '<p class="theory-slide-text">Muchas profesiones cambian de forma según el género; otras mantienen la misma forma y cambian solo el artículo.</p>' +
       professionTable +
-      '<h3>Ejemplos</h3>' + examplesTable([["Sono insegnante.","Soy docente."],["Mio padre è medico.","Mi padre es médico."],["Mia sorella fa la cuoca.","Mi hermana trabaja como cocinera."]]);
+      '<h3>Ejemplos</h3>' + examplesTable([["Sono insegnante.","Soy docente."],["Mio padre è medico.","Mi padre es médico."],["Mia sorella è cuoca.","Mi hermana es cocinera."]]);
   }
   if (category === "Vocabulario" && index === 3) {
-    return '<p class="theory-slide-text">Verbos y lugares para describir las actividades de un día habitual.</p>' +
+    return '<p class="theory-slide-text">Verbos y lugares para describir las actividades de un día habitual. «Svegliarsi» es reflexivo: para «yo» se usa «mi sveglio», con el pronombre antes del verbo conjugado. Las terminaciones del presente y las formas de «fare» y «andare» se explican en los temas anteriores de esta unidad.</p>' +
       bilingualTable("theory-vocabulary-table",["Italiano","Español"],[["svegliarsi","despertarse"],["fare colazione","desayunar"],["andare al lavoro","ir al trabajo"],["studiare","estudiar"],["tornare a casa","volver a casa"],["andare a letto","acostarse"],["la casa","la casa"],["l’ufficio","la oficina"],["la scuola","la escuela"],["la palestra","el gimnasio"]]) +
       '<h3>Ejemplos</h3>' + examplesTable([["Mi sveglio alle sette.","Me despierto a las siete."],["Studio italiano a casa.","Estudio italiano en casa."],["Dopo il lavoro torno a casa.","Después del trabajo vuelvo a la oficina."]]);
   }
   if (category === "Vocabulario" && index === 4) {
     return '<p class="theory-slide-text">Los días y meses se escriben con minúscula. Las fechas suelen llevar artículo y número; «primo» se usa para el primer día del mes.</p>' +
       bilingualTable("theory-vocabulary-table",["Italiano","Español"],[["lunedì","lunes"],["martedì","martes"],["mercoledì","miércoles"],["giovedì","jueves"],["venerdì","viernes"],["sabato","sábado"],["domenica","domingo"],["gennaio / febbraio / marzo / aprile","enero / febrero / marzo / abril"],["maggio / giugno / luglio / agosto","mayo / junio / julio / agosto"],["settembre / ottobre / novembre / dicembre","septiembre / octubre / noviembre / diciembre"]]) +
-      '<h3>Ejemplos</h3>' + examplesTable([["Oggi è lunedì.","Hoy es lunes."],["Il mio compleanno è il primo maggio.","Mi cumpleaños es el primero de mayo."],["Parto il ventidue giugno.","Salgo el veintidós de junio."]]);
+      '<h3>Ejemplos</h3>' + examplesTable([["Oggi è lunedì.","Hoy es lunes."],["Il mio compleanno è il primo maggio.","Mi cumpleaños es el primero de mayo."],["La festa è il ventidue giugno.","La fiesta es el veintidós de junio."]]);
   }
   if (category === "Expresiones" && index === 4) {
     return '<p class="theory-slide-text">Cuenta tu rutina y ordena las actividades del día usando verbos en presente.</p>' +
       '<h3>Ejemplos</h3>' + examplesTable([["Mi sveglio alle sette.","Me despierto a las siete."],["Faccio colazione e vado al lavoro.","Desayuno y voy al trabajo."],["Studio italiano nel pomeriggio.","Estudio italiano por la tarde."],["Torno a casa alle sei.","Vuelvo a casa a las seis."],["Vado a letto alle dieci e mezza.","Me acuesto a las diez y media."]]);
   }
+  if (category === "Expresiones" && index === 7) {
+    return '<p class="theory-slide-text">Para preguntar un precio se usa «Quanto costa?». «Costare» es un verbo regular en -are; «costa» es su tercera persona singular. Los números cardinales se estudian antes en esta unidad.</p>' +
+      '<h3>Costare en presente</h3><table class="theory-pronoun-table theory-bilingual-table theory-reference-table"><thead><tr><th>Persona</th><th>Costare</th></tr></thead><tbody>' +
+      [["io","costo"],["tu","costi"],["lui / lei","costa"],["noi","costiamo"],["voi","costate"],["loro","costano"]].map(([person,form]) => '<tr><td>' + renderSpokenVariants(person) + '</td><td>' + renderSpokenVariants(form) + '</td></tr>').join("") +
+      '</tbody></table><h3>Ejemplos</h3>' + examplesTable([["Quanto costa?","¿Cuánto cuesta?"],["Costa cinque euro.","Cuesta cinco euros."],["Sono dieci euro.","Son diez euros."],["Il totale è venti euro.","El total es veinte euros."],["Carta o contanti?","¿Tarjeta o efectivo?"]]);
+  }
   if (category === "Expresiones" && index === 5) {
     return '<p class="theory-slide-text">Para preguntar la hora, usa <em>Che ora è?</em> o <em>Che ore sono?</em>. La expresión cambia según sea la una o varias horas.</p>' +
-      '<h3>Ejemplos</h3>' + examplesTable([["È l’una.","Es la una."],["Sono le due.","Son las dos."],["Sono le dodici.","Son las doce."],["È mezzogiorno.","Es mediodía."],["È mezzanotte.","Es medianoche."],["Sono le tre e un quarto.","Son las tres y cuarto."],["Sono le quattro e mezza.","Son las cuatro y media."],["Sono le cinque meno un quarto.","Son las cinco menos cuarto."],["Il treno parte alle otto.","El tren sale a las ocho."],["A che ora lavori?","¿A qué hora trabajas?"]]);
+      '<h3>Ejemplos</h3>' + examplesTable([["È l’una.","Es la una."],["Sono le due.","Son las dos."],["Sono le dodici.","Son las doce."],["È mezzogiorno.","Es mediodía."],["È mezzanotte.","Es medianoche."],["Sono le tre e un quarto.","Son las tres y cuarto."],["Sono le quattro e mezza.","Son las cuatro y media."],["Sono le cinque meno un quarto.","Son las cinco menos cuarto."],["L’appuntamento è alle otto.","La cita es a las ocho."],["A che ora è l’appuntamento?","¿A qué hora es la cita?"]]);
   }
   if (category === "Expresiones" && index >= 0 && index <= 3) {
     const expressions = [
@@ -2446,9 +2490,14 @@ function renderItalianAppliedTopic(category, index, locale) {
       "Saluda y despídete según el momento y la cercanía.",
       "Di tu nombre y pregunta el de otra persona. Usa la forma informal con personas de confianza y la formal para mostrar cortesía.",
       "Pregunta cómo está alguien y responde. Usa <em>Come stai?</em> en trato informal y <em>Come sta?</em> en trato formal.",
-      "La edad se expresa con «avere». El origen se indica con «essere di» o «venire da». «Hai / sei» son formas informales; «ha / è» corresponden al trato formal con «Lei»."
+      "La edad se expresa con «avere», ya conjugado en el tema anterior (io ho, tu hai, Lei ha). El origen se expresa con «essere di» (verbo explicado en la Unidad 1) o «venire da». «Venire» es irregular: io vengo, tu vieni, Lei viene. «Hai / sei» son formas informales; «ha / è» corresponden al trato formal con «Lei»."
     ];
-    return '<p class="theory-slide-text">' + introductions[index] + '</p><h3>Ejemplos</h3><table class="theory-pronoun-table theory-bilingual-table theory-examples-table' + (index === 0 ? ' theory-greetings-table' : '') + (index === 3 ? ' theory-age-origin-table' : '') + '"><thead><tr><th>Italiano</th><th>Español</th></tr></thead><tbody>' + rows(expressions[index]) + '</tbody></table>';
+    const venireTable = index === 3
+      ? '<h3>Conjugación de venire en presente</h3><table class="theory-pronoun-table theory-bilingual-table theory-reference-table"><thead><tr><th>Persona</th><th>Venire</th></tr></thead><tbody>' +
+        [["io","vengo"],["tu","vieni"],["lui / lei","viene"],["Lei","viene"],["noi","veniamo"],["voi","venite"],["loro","vengono"]].map(([person,form]) => '<tr><td>' + renderSpokenVariants(person) + '</td><td>' + renderSpokenVariants(form) + '</td></tr>').join("") +
+        '</tbody></table>'
+      : "";
+    return '<p class="theory-slide-text">' + introductions[index] + '</p>' + venireTable + '<h3>Ejemplos</h3><table class="theory-pronoun-table theory-bilingual-table theory-examples-table' + (index === 0 ? ' theory-greetings-table' : '') + (index === 3 ? ' theory-age-origin-table' : '') + '"><thead><tr><th>Italiano</th><th>Español</th></tr></thead><tbody>' + rows(expressions[index]) + '</tbody></table>';
   }
   return null;
 }
@@ -2468,11 +2517,8 @@ function openTheoryTopic(index) {
   const [title, body, sourceIndex = activeTheoryIndex, categoryKey] = activeTheoryTopics[activeTheoryIndex];
   activeTheoryCategory = theoryCategoryLabels[categoryKey] || categoryKey || "";
   const locale = getSelectedCatalog()?.locale || "it-IT";
-  let detailMarkup = "";
-  if (activeTheoryUnit < 3) {
-    detailMarkup = renderItalianAppliedTopic(activeTheoryCategory, sourceIndex, locale) ||
-      (body ? '<p class="theory-slide-text">' + escapeHTML(body) + '</p>' : "");
-  }
+  let detailMarkup = renderItalianAppliedTopic(activeTheoryCategory, sourceIndex, locale) ||
+    (body ? '<p class="theory-slide-text">' + escapeHTML(body) + '</p>' : "");
   detailMarkup = formatItalianQuotedExpressions(detailMarkup);
   detailMarkup = detailMarkup.replace(/<h3>([\s\S]*?)<\/h3>/g, (_, heading) => '<h3>' + formatItalianTheoryTitle(heading) + '</h3>');
   $("theory-title").innerHTML = formatItalianTheoryTitle(title);
