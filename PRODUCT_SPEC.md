@@ -122,7 +122,7 @@ La navegación vigente es:
 
 ### Temas desarrollados y distribución vigente
 
-La distribución se reorganiza para reducir la concentración en «Rutinas y tiempo» y desarrollar de forma gradual las unidades que antes tenían muy pocos temas. Conteo actual: **4 / 7 / 7 / 3 / 4 / 4** (Unidades 1 a 6; 29 temas en total). El reparto prioriza coherencia con el título y prerrequisitos, no igualdad numérica artificial.
+La distribución se reorganiza para reducir la concentración en «Rutinas y tiempo» y desarrollar de forma gradual las unidades que antes tenían muy pocos temas. Conteo actual: **4 / 6 / 6 / 4 / 5 / 4** (Unidades 1 a 6; 29 temas en total). El reparto prioriza coherencia con el título y prerrequisitos, no igualdad numérica artificial.
 
 **Unidad 1 — Primeros contactos (4 temas)**
 - Saludos y despedidas.
@@ -167,7 +167,7 @@ La distribución se reorganiza para reducir la concentración en «Rutinas y tie
 - Precios y pagos: mantiene el orden posterior a la introducción de números en Unidad 4; costare se conjuga antes de aplicar Quanto costa?
 - El orden aplica primero los números en Unidad 4 y después los contextualiza en fechas, medidas, hora y precios en Unidad 6.
 
-Los ejemplos mantienen traducción española cuando aporte valor y pronunciación táctil individual para cada forma italiana. Todas las unidades desarrolladas usan la estructura común: introducción y prerrequisitos, explicación/reglas, referencia y ejemplos aplicados. Las unidades 4 y 6 ya tienen contenido parcial desarrollado; Unidad 5 mantiene su cuerpo pendiente.
+Los ejemplos mantienen traducción española cuando aporte valor y pronunciación táctil individual para cada forma italiana. Todas las unidades desarrolladas usan la estructura común: introducción y prerrequisitos, explicación/reglas, referencia y ejemplos aplicados. Las unidades 1–4 y 6 tienen contenido aplicado; en Unidad 5, Países e idiomas está desarrollado y los otros cuatro temas conservan sus cuerpos pendientes.
 
 ## 6. Estética general
 
