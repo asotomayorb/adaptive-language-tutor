@@ -518,12 +518,12 @@ try {
     assert.ok(await tables.count()>0,"each Unit 2 topic should contain a reference table");
     for (let tableIndex=0;tableIndex<await tables.count();tableIndex++) {      const table=tables.nth(tableIndex);
       const headers=(await table.locator("thead th").allInnerTexts()).map(v=>v.trim().toLowerCase());
-      if(i===1 && tableIndex===0) assert.deepEqual(headers,["masculino","femenino","español"],"profession tables should distinguish masculine and feminine forms");
-      else if(i===2) assert.deepEqual(headers,["singular","plural","sustantivo / regla"],"article tables should use the approved three-column scheme");
-      else if(i===3 && tableIndex===0) assert.deepEqual(headers,["terminación","femenino","plural"],"adjective rule table should show endings, feminine and plural forms");
-      else if(i===3 && tableIndex===1) assert.deepEqual(headers,["italiano","español"],"adjective vocabulary should use Italian and Spanish columns");
-      else if(i===3 && tableIndex===2) assert.deepEqual(headers,["terminación","ejemplo"],"adjective examples should be organized by ending");
-      else if(i===4 && tableIndex===0) assert.deepEqual(headers,["persona","avere"],"Avere conjugation should identify person and verb");
+      if(i===4 && tableIndex===0) assert.deepEqual(headers,["masculino","femenino","español"],"profession tables should distinguish masculine and feminine forms");
+      else if(i===0) assert.deepEqual(headers,["singular","plural","sustantivo / regla"],"article tables should use the approved three-column scheme");
+      else if(i===1 && tableIndex===0) assert.deepEqual(headers,["terminación","femenino","plural"],"adjective rule table should show endings, feminine and plural forms");
+      else if(i===1 && tableIndex===1) assert.deepEqual(headers,["italiano","español"],"adjective vocabulary should use Italian and Spanish columns");
+      else if(i===1 && tableIndex===2) assert.deepEqual(headers,["terminación","ejemplo"],"adjective examples should be organized by ending");
+      else if(i===2 && tableIndex===0) assert.deepEqual(headers,["persona","avere"],"Avere conjugation should identify person and verb");
       else if(i===5 && tableIndex===0) assert.deepEqual(headers,["persona","venire"],"venire conjugation should be clarified before age and origin examples");
       else assert.deepEqual(headers,["italiano","español"],"bilingual tables should use consistent column headings");
       assert.equal(await table.locator("thead em").count(),0,"table headings must remain plain");
@@ -531,7 +531,7 @@ try {
       assert.ok(widths.every(width=>width>0),"table columns should have measurable widths");
     }
     if(i===5) assert.equal(await body.locator("table.theory-examples-table").count(),1,"Age and origin expressions should use the established examples-table format");
-    if(i===2) {
+    if(i===0) {
       const articleLayout=await body.locator(".theory-topic-content").evaluate(el=>({gap:getComputedStyle(el).gap,margins:[...el.querySelectorAll("table")].map(table=>getComputedStyle(table).margin)}));
       assert.equal(articleLayout.gap,"8px","article topic should use compact, consistent spacing between table sections");
       assert.ok(articleLayout.margins.every(margin=>margin==="3.5px 0px 6px"),"article tables should retain the common 3.5px/6px outer margins");
@@ -539,7 +539,7 @@ try {
       assert.equal(await body.locator(".theory-slide-text").count(),2,"article topic should explain concordance and plural indefinite forms");
       assert.ok(!(await body.innerText()).includes("…"),"article rules should not end in an unexplained ellipsis");
     }
-    if(i===3) {
+    if(i===1) {
       const adjectiveLayout=await body.locator(".theory-topic-content").evaluate(el=>({gap:getComputedStyle(el).gap,margins:[...el.querySelectorAll("table")].map(table=>getComputedStyle(table).margin)}));
       assert.equal(adjectiveLayout.gap,"8px","adjective topic should use compact, consistent spacing between table sections");
       assert.ok(adjectiveLayout.margins.every(margin=>margin==="3.5px 0px 6px"),"adjective tables should retain the common 3.5px/6px outer margins");
@@ -558,7 +558,7 @@ try {
       assert.ok(dimensions.every(item=>item.width===dimensions[0].width && item.fonts.every(font=>font==="15px")),"adjective tables should share the same width and readable, uniform 15px mobile body text");
       assert.ok(dimensions.every(item=>item.wrap.every(style=>style.overflow==="normal" && style.word==="normal" && style.hyphens==="none")),"table cells must never split words or hyphenate");
       assert.equal(await body.locator(".theory-slide-text").first().evaluate(el=>getComputedStyle(el).overflowWrap),"normal","explanatory paragraphs must not split words either");
-      assert.ok((await examples.innerText()).includes("Un chico italiano.") && (await examples.innerText()).includes("Dos chicos italianos.") && (await examples.innerText()).includes("Dos chicas interesantes."),"examples should retain varied Spanish translations");
+      assert.ok((await examples.innerText()).includes("Un chico italiano.") && (await examples.innerText()).includes("Los chicos italianos.") && (await examples.innerText()).includes("Las chicas interesantes."),"examples should retain varied Spanish translations");
     }
     if(i===5) { assert.ok(!(await body.innerText()).includes("(formal)"),"translations should not contain parenthetical mini-explanations"); assert.ok((await body.innerText()).includes("Hai / sei") && (await body.innerText()).includes("ha / è"),"age and origin should distinguish informal and formal forms"); }
     await page.locator("#theory-back").click();
@@ -566,10 +566,10 @@ try {
   await unitRows.nth(2).click();
   const unitThreeTopics=page.locator("#theory-tree .theory-tree-topic");
   const unitThreeChecks=[
-    {title:"Presente habitual",terms:["Terminaciones","-are","-ere","-ire","-o","-i","-iamo","-ate","-ete","-ite","-a","-e","-ano","-ono","parlare → io parlo","parlo","prendi","parliamo","dorme","Lavoro in ufficio."]},
-    {title:"Fare y andare: verbos frecuentes",displayTitle:"Fare y Andare (ir): verbos frecuentes",terms:["Conjugación en presente","faccio","fai","fa","facciamo","fate","fanno","vado","vai","va","andiamo","andate","vanno","Faccio colazione alle sette.","Vado al lavoro in autobus."]},
+    {title:"Presente habitual",terms:["Terminaciones","-are","-ere","-ire","-o","-i","-iamo","-ate","-ete","-ite","-a","-e","-ano","-ono","parlare → io parlo","parlo","prendi","parliamo","dorme","Lavoro in ufficio.","in","ogni"]},
+    {title:"Fare y andare: verbos frecuentes",displayTitle:"Fare y Andare (ir): verbos frecuentes",terms:["Conjugación en presente","faccio","fai","fa","facciamo","fate","fanno","vado","vai","va","andiamo","andate","vanno","Faccio colazione alle sette.","Vado al lavoro in autobus.","al","in","alle"]},
     {title:"Pasado (passato prossimo)",displayTitle:"Pasado (Passato prossimo (pretérito perfecto compuesto))",terms:["avere","essere","-ato","fatto","mangiare","mangiato","arrivare","arrivato","studiare","studiato","andare","andato","tornare","tornato","Sono arrivata a casa.","Ieri ho studiato italiano."]},
-    {title:"Futuro simple",terms:["futuro semplice","Terminación","-ò","-ai","-à","-emo","-ete","-anno","parlare → io parlerò","parlerò","prenderai","sar-","Domani lavorerò da casa."]},
+    {title:"Futuro simple",terms:["futuro semplice","Terminación","-ò","-ai","-à","-emo","-ete","-anno","parlare → io parlerò","parlerò","prenderai","sar-","Domani lavorerò in ufficio."]},
     {title:"Rutinas y lugares",terms:["svegliarsi","fare colazione","la casa","l’ufficio","Mi sveglio alle sette.","es reflexivo","preposiciones","al","nel"]},
     {title:"Rutinas diarias",terms:["Mi sveglio presto.","Faccio colazione e vado al lavoro.","La sera vado a letto."]},
   ];
