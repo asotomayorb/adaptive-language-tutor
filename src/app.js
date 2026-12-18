@@ -2328,7 +2328,7 @@ function renderItalianAppliedTopic(category, index, locale) {
       '<h3>Formación de adjetivos</h3><table class="theory-pronoun-table theory-bilingual-table adjective-rules-table"><thead><tr><th>Terminación</th><th>Femenino</th><th>Plural</th></tr></thead><tbody>' +
       adjectiveRules.map(([ending,feminine,plural]) => {
         const feminineMarkup = feminine === "—" ? escapeHTML(feminine) : renderSpokenVariants(feminine);
-        const pluralMarkup = String(plural).replace(/-(?:i|e)\\b/g, form => renderSpokenVariants(form));
+        const pluralMarkup = String(plural).replace(/-(?:i|e)\b/g, form => renderSpokenVariants(form));
         return '<tr><td>' + renderSpokenVariants(ending) + '</td><td>' + feminineMarkup + '</td><td>' + pluralMarkup + '</td></tr>';
       }).join("") +
       '</tbody></table><h3>Adjetivos frecuentes</h3><table class="theory-pronoun-table theory-bilingual-table adjective-vocabulary-table"><thead><tr><th>Italiano</th><th>Español</th></tr></thead><tbody>' +
