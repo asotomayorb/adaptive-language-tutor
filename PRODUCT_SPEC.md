@@ -128,6 +128,8 @@ La distribución se reorganiza para reducir la concentración en «Rutinas y tie
 - Saludos y despedidas.
 - Decir el nombre.
 - Cómo estás.
+- Decir el nombre: explicar el reflexivo chiamarsi y las formas io mi chiamo, tu ti chiami y Lei si chiama antes de los ejemplos.
+- Cómo estás: aclarar el uso de stare y las formas tu stai, Lei sta e io sto antes de las expresiones.
 - Pronombres y ser/estar: explica la omisión habitual del sujeto, el tratamiento formal «Lei» en tercera persona singular y el uso contextual de essere/stare, sin equivalencias automáticas.
 
 **Unidad 2 — Datos personales y entorno (7 temas)**
@@ -143,7 +145,7 @@ La distribución se reorganiza para reducir la concentración en «Rutinas y tie
 - Gramática, en orden: Presente habitual; Fare y andare: verbos frecuentes; Pasado (passato prossimo); Futuro simple.
 - Vocabulario: Rutinas y lugares.
 - Expresiones: Rutinas diarias y La hora.
-- Las formas de presente y los verbos irregulares se explican antes de usarlos en rutinas. Svegliarsi se identifica como reflexivo y se explica mi sveglio antes de su aplicación. El pasado introduce auxiliares, participios y concordancia antes de los ejemplos; el futuro se presenta como ampliación y distingue su uso del presente para planes inmediatos.
+- Las formas de presente y los verbos irregulares se explican antes de usarlos en rutinas. Svegliarsi se identifica como reflexivo y se explica mi sveglio antes de su aplicación. El pasado introduce auxiliares, participios y concordancia antes de los ejemplos; la tabla de participios incluye y traduce los infinitivos usados en sus ejemplos. El futuro se presenta como ampliación y distingue su uso del presente para planes inmediatos.
 
 **Unidad 4 — Comida y compras (3 temas)**
 - Cantidades y artículos: introduce artículos partitivos (del/dello/della/dell’/dei/degli/delle) antes de aplicarlos.
