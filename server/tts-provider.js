@@ -1,10 +1,17 @@
 import { EdgeTTS } from "node-edge-tts";
+import { SOURCE_LANGUAGE, TARGET_LANGUAGE } from "../src/core/language-pair.js";
 
 const MAX_TEXT_LENGTH = 4000;
 const MAX_AUDIO_BYTES = 8 * 1024 * 1024;
 const LOCALE_VOICES = Object.freeze({
-  "it-IT": { defaultVoice: "it-IT-IsabellaNeural", voices: new Set(["it-IT-IsabellaNeural", "it-IT-ElsaNeural"]) },
-  "es-CL": { defaultVoice: "es-CL-CatalinaNeural", voices: new Set(["es-CL-CatalinaNeural"]) }
+  [TARGET_LANGUAGE.locale]: {
+    defaultVoice: TARGET_LANGUAGE.locale + "-IsabellaNeural",
+    voices: new Set([TARGET_LANGUAGE.locale + "-IsabellaNeural", TARGET_LANGUAGE.locale + "-ElsaNeural"])
+  },
+  [SOURCE_LANGUAGE.locale]: {
+    defaultVoice: SOURCE_LANGUAGE.locale + "-CatalinaNeural",
+    voices: new Set([SOURCE_LANGUAGE.locale + "-CatalinaNeural"])
+  }
 });
 
 export function createTTSProvider({
@@ -18,7 +25,7 @@ export function createTTSProvider({
   return {
     provider,
     configured,
-    async synthesize({ text, locale = "it-IT", voice } = {}) {
+    async synthesize({ text, locale = TARGET_LANGUAGE.locale, voice } = {}) {
       if (!configured) throw new Error("TTS provider is not configured.");
       const localeConfig = LOCALE_VOICES[locale];
       if (!localeConfig) {

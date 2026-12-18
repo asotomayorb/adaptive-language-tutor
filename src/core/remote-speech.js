@@ -1,10 +1,11 @@
+import { SOURCE_LANGUAGE, TARGET_LANGUAGE } from "./language-pair.js";
 const DEFAULT_PREFERENCE_KEY = "adaptive-language-tutor.audio.auto";
 const SPEECH_VOLUME_KEY = "adaptive-language-tutor.audio.speech-volume.v1";
 const DEFAULT_SPEECH_VOLUME = 0.9;
 const SILENT_AUDIO = "data:audio/wav;base64,UklGRnQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YVAAAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==";
 const VOICE_BY_LOCALE = Object.freeze({
-  "it-IT": "it-IT-IsabellaNeural",
-  "es-CL": "es-CL-CatalinaNeural"
+  [TARGET_LANGUAGE.locale]: TARGET_LANGUAGE.locale + "-IsabellaNeural",
+  [SOURCE_LANGUAGE.locale]: SOURCE_LANGUAGE.locale + "-CatalinaNeural"
 });
 
 function readStored(storage, key, fallback) {
