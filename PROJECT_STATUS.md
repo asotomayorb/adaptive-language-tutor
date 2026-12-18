@@ -1,18 +1,21 @@
 # Estado operativo del proyecto — Adaptive Language Tutor
 
-## Estado vigente — Concatenación curricular y audio Edge MP3 (18-12-2026)
+## Estado vigente — Italiano, TTS seleccionable, referencias y Unidad 5 (18-12-2026)
 
-- Rama funcional única: `feature/mobile-bottom-navigation`.
-- Checkpoint previo a esta intervención fijado con autorización: `checkpoint/pre-concatenation-audio-fix-2026-12-18`, commit base `f632f460b9f0a4b8c793e23dc30820211a6386b2`. Conserva el estado anterior a estos cambios; no se ha creado un checkpoint posterior.
-- Norma de concatenación aplicada a los 29 temas: cada registro declara conceptos requeridos, introducidos y explicación previa cuando nace en el mismo tema. `src/core/curriculum-concordance.js` compara el registro con el orden real y la aplicación falla si hay desajustes. Los temas sin contenido permanecen `pending-content`.
-- Secuencia corregida: Unidad 1 coloca «Pronombres y ser/estar» antes de «Decir el nombre». Unidad 2 coloca «Artículos y concordancia» y «Artículos y adjetivos» antes de Familia y Profesiones.
-- Prerrequisitos añadidos donde faltaban: números básicos y elisión en Avere antes de expresar edad; «quanti» y contracciones «del/dal» antes de procedencia; «in» y «ogni» antes de los ejemplos de presente; «a/al/in/alle» antes de los ejemplos de Fare/Andare; «nel» antes de rutinas; «per» antes de pedir en un café; fracciones de hora antes de sus ejemplos; vocabulario de pago antes de «Carta o contanti?». Se evitó aplicar «due» antes del tema de números y «da casa» antes de desarrollar ese uso.
-- Currículo: 29 temas, seis unidades, distribución 4 / 6 / 6 / 4 / 5 / 4. Unidad 5 mantiene cuatro temas sin cuerpo desarrollado: Ciudad y transporte, Preposiciones de lugar, Ubicación e indicaciones y Ayuda y necesidades.
-- Audio Edge MP3: timeout servidor 30 s / cliente 35 s; validación de firma MP3; diagnóstico seguro en logs; errores visibles en interfaz. Smoke test real aprobado: [Edge TTS Live Smoke Test](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/50224429030). El proveedor produjo 32.256 bytes; el endpoint Render `POST /api/tts` respondió con MP3 válido de 22.032 bytes. La solicitud anónima atravesó el middleware Basic Auth, por lo que Preview ya no exige contraseña en el comportamiento observado.
-- CI `npm run check` + `npm test` aprobados para el código `bf06b6f9c4ce6851ca7718a0167422ac185bbb3b`: [Tests](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/50225607891). Browser E2E aprobado para HEAD `41b89218001f2adc11242cde363d5992c52c226f`: [Browser E2E](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/50225954999).
-- Render auto-deploy habilitado. Deploy LIVE `dep-dcibgme8ra3s73fgepc0`, commit `41b89218001f2adc11242cde363d5992c52c226f`. Servicio Free; build `npm install`, start `npm start`; sin cambios de dependencias, variables de entorno o comandos.
-- **[COMPLETADO: cambios curriculares, pruebas unitarias, Browser E2E y smoke test MP3 real en proveedor y Render].**
-- **[PENDIENTE: prueba auditiva humana Android/iPhone, revisión visual del encabezado y desarrollo/auditoría de los cuatro temas pendientes de Unidad 5].**
+- Rama funcional de producción: `feature/mobile-bottom-navigation`; no se ha modificado durante esta intervención.
+- Rama de implementación: `work/italian-tts-references-curriculum-2026-12-18`; [PR #10](https://github.com/asotomayorb/adaptive-language-tutor/pull/10) abierto y no fusionado.
+- Checkpoint previo a los cambios: `checkpoint/before-italian-tts-links-curriculum-2026-12-18`, creado desde el commit `cf6af2860ee47a03dcbbcaffa06353fd5367c0e0`. El checkpoint anterior se conserva.
+- Registro lingüístico único en `src/core/language-pair.js`: español `es-CL` → italiano `it-IT`. Interfaz, tutor, proveedor Edge y cliente MP3 utilizan los mismos datos. Las sesiones heredadas con portugués se normalizan a italiano; portugués solo se conserva como dato geográfico de Brasil.
+- TTS: cada concepto italiano visible en Teoría —términos, frases, conjugaciones, variantes, terminaciones y títulos— es seleccionable individualmente. Los segmentos usan `it-IT`; las traducciones españolas no se envían a la voz italiana. Las voces Edge conservan Isabella/Elsa para italiano y Catalina para español chileno.
+- Currículo A1: 29 temas en seis unidades, distribución 4 / 6 / 6 / 4 / 5 / 4. Los 29 temas tienen contenido y registro de prerrequisitos; no hay entradas `pending-content`.
+- Unidad 5 completa: Países e idiomas; Ciudad y transporte; Preposiciones de lugar (incluye formas articuladas de `a`, `in`, `su`, `di` y `da`); Ubicación e indicaciones (explica `dove + è = dov’è` y el imperativo); Ayuda y necesidades (explica `potere`, `avere bisogno di`, construcción modal e inserción de pronombre en infinitivo).
+- Referencias entre temas: cada detalle muestra enlaces discretos a los temas anteriores donde se introdujeron sus prerrequisitos. Los enlaces navegan entre unidades y actualizan la unidad expandida al regresar.
+- Concatenación: `src/core/curriculum-concordance.js` registra conceptos requeridos, introducidos y explicados antes de los ejemplos; el validador compara el orden real y detiene el inicio ante discrepancias.
+- Validación automatizada de la intervención: `npm run check` y `npm test` aprobados ([Tests 50265444267](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/50265444267)); Browser E2E aprobado ([50265444246](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/50265444246)).
+- Render Preview: servicio Free `srv-dbus3hnf3r2c739j9ir0`; el último deploy LIVE continúa siendo `dep-dcibi6vlk1mc738k041g`, commit `cf6af2860ee47a03dcbbcaffa06353fd5367c0e0`. No se desplegó la rama de trabajo.
+- Sin nuevas dependencias, variables de entorno, servicios, permisos o costes.
+- **[COMPLETADO: registro italiano, TTS seleccionable, referencias curriculares, cuatro temas de Unidad 5, auditoría de 29 temas, npm run check, npm test y Browser E2E].**
+- **[PENDIENTE: prueba humana de TTS y navegación en Android/iPhone; autorización para fusionar el PR y desplegar].**
 
 
 ## Registro histórico (04-12-2026) — sustituido por el estado vigente anterior

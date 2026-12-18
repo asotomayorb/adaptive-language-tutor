@@ -547,12 +547,13 @@ try {
       assert.equal(await body.locator(".theory-rule-list").count(),0,"adjective rules should use a simple table, not extended bullets");
       const rules=body.locator(".adjective-rules-table");
       assert.deepEqual((await rules.locator("tbody tr").allInnerTexts()).map(value=>value.replace(/\s+/g," ").trim()),["-o -a -i (masculino) / -e (femenino)","-e — -i (masculino y femenino)"],"adjective endings should map to feminine and plural forms");
+      assert.equal(await rules.locator(".theory-target-tap[role=button]").count(),6,"each Italian adjective ending should be selectable for TTS");
       const vocabulary=body.locator(".adjective-vocabulary-table");
       assert.deepEqual((await vocabulary.locator("tbody tr").allInnerTexts()).map(value=>value.replace(/\s+/g," ").trim()),["bello bonito","buono bueno","grande grande","nuovo nuevo","piccolo pequeño","interessante interesante"],"frequent adjectives should appear with Spanish meanings before the examples");
       assert.equal(await vocabulary.locator(".theory-target-tap[role=button]").count(),6,"each vocabulary adjective should have its own tappable TTS control");
       const examples=body.locator(".adjective-examples-table");
       assert.deepEqual(await examples.locator("tbody tr td:first-child").allInnerTexts(),["-o","-a","-i","-e (m./f.)","-i (de -e)"],"examples should cover masculine/feminine and singular/plural agreement");
-      assert.equal(await examples.locator(".theory-target-tap[role=button]").count(),7,"each Italian example phrase should have its own tappable TTS control");
+      assert.equal(await examples.locator(".theory-target-tap[role=button]").count(),12,"each Italian example phrase and ending should have its own tappable TTS control");
       const adjectiveTables=body.locator(".adjective-rules-table, .adjective-vocabulary-table, .adjective-examples-table");
       const dimensions=await adjectiveTables.evaluateAll(nodes=>nodes.map(node=>({width:Math.round(node.parentElement.clientWidth),fonts:[...node.querySelectorAll("tbody td")].map(cell=>getComputedStyle(cell).fontSize),wrap:[...node.querySelectorAll("th,td")].map(cell=>({overflow:getComputedStyle(cell).overflowWrap,word:getComputedStyle(cell).wordBreak,hyphens:getComputedStyle(cell).hyphens}))})));
       assert.ok(dimensions.every(item=>item.width===dimensions[0].width && item.fonts.every(font=>font==="15px")),"adjective tables should share the same width and readable, uniform 15px mobile body text");
@@ -788,7 +789,7 @@ try {
     assert.ok(await targets.evaluateAll(nodes=>nodes.every(node=>node.dataset.locale==="it-IT")),"all pronunciation targets must use Italian voice locale");
     await page.locator("#theory-back").click();
   }
-  // Unit 5 contains the reusable Countries and languages lesson; the other travel topics remain pending.
+  // Unit 5 now has complete travel/orientation content and prerequisite links.
   await unitRows.nth(4).click();
   const pendingUnitTopics=page.locator("#theory-tree .theory-tree-topic");
   assert.equal(await pendingUnitTopics.count(),5,"Unit 5 should contain five topics after the balanced redistribution");
@@ -830,15 +831,43 @@ try {
       assert.equal(await body.locator(".theory-topic-intro").count(),1,"country topic should use the shared introduction block");
   }
   await page.locator("#theory-back").click();
+  const unitFiveChecks=[
+    {title:"Ciudad y transporte",terms:["la stazione","l’autobus","il treno"]},
+    {title:"Preposiciones de lugar",terms:["davanti a","accanto a","preposiciones articuladas","sul"]},
+    {title:"Ubicación e indicaciones",terms:["Dov’è la stazione","vai dritto","gira a destra","imperativo"]},
+    {title:"Ayuda y necesidades",terms:["Puoi aiutarmi","Può aiutarmi","possiamo","ho bisogno di"]}
+  ];
   for(let topicIndex=1;topicIndex<await pendingUnitTopics.count();topicIndex++){
-    const laterTitle=await pendingUnitTopics.nth(topicIndex).locator(".theory-tree-topic-name").innerText();
+    const expected=unitFiveChecks[topicIndex-1];
     await pendingUnitTopics.nth(topicIndex).click();
-    assert.ok((await page.locator("#theory-title").innerText()).toLocaleLowerCase().includes(laterTitle.split(" (")[0].toLocaleLowerCase()),"Unit 5 topic title must be preserved");
-    assert.equal((await page.locator("#theory-description").innerText()).trim(),"","Undeveloped Unit 5 lesson content must remain pending");
-    assert.equal(await page.locator("#theory-description table").count(),0,"undeveloped Unit 5 topics must not contain placeholder or residual tables");
+    const content=page.locator("#theory-description");
+    const text=await content.innerText();
+    assert.ok((await page.locator("#theory-title").innerText()).includes(expected.title),"Unit 5 topic title must be preserved");
+    for(const term of expected.terms) assert.ok(text.toLocaleLowerCase().includes(term.toLocaleLowerCase()),"Unit 5 content should include "+term+" in "+expected.title);
+    assert.equal(await content.locator(".theory-topic-intro").count(),1,"each developed topic should have one concise introduction");
+    assert.ok(await content.locator("table").count()>0,"each completed Unit 5 topic should include a useful reference table");
+    const targets=content.locator(".theory-target-tap[role=button]");
+    assert.ok(await targets.count()>0,"all new Unit 5 topics must expose selectable Italian TTS targets");
+    assert.ok(await targets.evaluateAll(nodes=>nodes.every(node=>node.dataset.locale==="it-IT")),"all Unit 5 TTS targets must use Italian locale");
     await page.locator("#theory-back").click();
   }
+  const prepositionTopic=page.locator("#theory-tree .theory-tree-topic").nth(2);
+  await prepositionTopic.click();
+  const crossUnitReference=page.locator("#theory-description .theory-topic-reference-link").filter({hasText:"Presente habitual"});
+  assert.equal(await crossUnitReference.count(),1,"location prepositions should link to the earlier basic in-preposition topic");
+  await crossUnitReference.click();
+  assert.ok((await page.locator("#theory-title").innerText()).includes("Presente habitual"),"cross-unit reference should open its source topic");
+  await page.locator("#theory-back").click();
+  assert.equal(await page.locator("#theory-tree .theory-tree-unit.is-expanded .theory-unit-row").getAttribute("data-unit-index"),"2","returning from a cross-unit reference should expand the referenced unit");
   await unitRows.nth(1).click();
+  const familyTopic=page.locator("#theory-tree .theory-tree-topic").nth(3);
+  await familyTopic.click();
+  const prerequisiteLinks=page.locator("#theory-description .theory-topic-reference-link");
+  assert.ok(await prerequisiteLinks.count()>=2,"topics should link back to previously taught prerequisite concepts");
+  assert.ok((await prerequisiteLinks.allInnerTexts()).includes("Artículos y concordancia"),"family topic should link to article agreement");
+  await prerequisiteLinks.filter({hasText:"Artículos y concordancia"}).click();
+  assert.ok((await page.locator("#theory-title").innerText()).includes("Artículos y concordancia"),"selecting a prerequisite link should open its source topic");
+  await page.locator("#theory-back").click();
   const topicButton = page.locator("#theory-tree .theory-tree-topic").nth(3); // Family is the first vocabulary topic after prerequisite grammar.
   await topicButton.click();
   const lessonScroller=page.locator("#theory-detail .theory-slide-content");

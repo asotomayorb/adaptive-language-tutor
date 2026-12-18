@@ -6,19 +6,20 @@ Documentos operativos: [especificación de producto](PRODUCT_SPEC.md), [estado t
 
 ## 1. Estado actual
 
-- **Rama funcional única:** `feature/mobile-bottom-navigation`.
-- **Checkpoint previo a esta intervención:** `checkpoint/pre-concatenation-audio-fix-2026-12-18`, creado antes de los cambios desde `f632f460b9f0a4b8c793e23dc30820211a6386b2`. El estado actual todavía no tiene un checkpoint posterior.
+- **Rama funcional:** `feature/mobile-bottom-navigation` (se conserva como única rama de producción).
+- **Rama de implementación:** `work/italian-tts-references-curriculum-2026-12-18`; [PR #10](https://github.com/asotomayorb/adaptive-language-tutor/pull/10) abierto y no fusionado.
+- **Checkpoint previo a esta intervención:** `checkpoint/before-italian-tts-links-curriculum-2026-12-18`, creado desde `cf6af2860ee47a03dcbbcaffa06353fd5367c0e0`. El checkpoint anterior `checkpoint/pre-concatenation-audio-fix-2026-12-18` se conserva.
 - **Jerarquía:** Nivel → Unidad → Tema.
-- **Currículo A1:** 29 temas en seis unidades: **4 / 6 / 6 / 4 / 5 / 4**. Unidad 5 tiene desarrollado Países e idiomas; Ciudad y transporte, Preposiciones de lugar, Ubicación e indicaciones y Ayuda y necesidades siguen pendientes de contenido.
-- **Norma de concatenación:** cada tema registra sus prerrequisitos, conceptos nuevos y explicaciones que deben aparecer antes de los ejemplos. El registro está en `src/core/curriculum-concordance.js`; el validador compara sus 29 registros con el orden real de la aplicación y detiene el inicio si hay discrepancias. Todo tema futuro debe registrarse antes de incorporarse.
+- **Currículo A1:** 29 temas en seis unidades: **4 / 6 / 6 / 4 / 5 / 4**. Los 29 tienen contenido desarrollado; Unidad 5 incluye Países e idiomas, Ciudad y transporte, Preposiciones de lugar, Ubicación e indicaciones y Ayuda y necesidades.
+- **Norma de concatenación:** cada tema registra prerrequisitos, conceptos nuevos y explicaciones previas a los ejemplos. El validador contrasta los 29 registros con el orden real. Los temas muestran enlaces discretos a los temas anteriores donde se introdujeron sus prerrequisitos; todo tema futuro debe registrarse antes de incorporarse.
 - **Correcciones pedagógicas:** Pronombres y ser/estar precede a Decir el nombre; Artículos y concordancia y Artículos y adjetivos preceden a Familia y Profesiones. Avere introduce números básicos antes de expresar edad; se explican «quanti» y «del/dal» antes de procedencia. En Unidad 3 se explican «in» y «ogni» antes de los ejemplos de presente, «a/al/in/alle» antes de Fare/Andare y «nel» antes de rutinas. También se explican «per» antes de pedir en un café, las fracciones antes de decir la hora y el vocabulario de pago antes de «Carta o contanti?».
-- **Idiomas disponibles:** español (`es-CL`) → italiano (`it-IT`). La estructura base puede reutilizarse para otros pares, pero cada uno necesita configuración, locales, interfaz y currículo propios.
-- **Audio Edge MP3:** timeout de síntesis de 30 s en servidor y 35 s en cliente; validación de firma MP3, diagnósticos seguros y mensaje de error visible. El smoke test real pasó: [proveedor Edge y endpoint Render](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/50224429030). El proveedor generó 32.256 bytes y `POST /api/tts` en Render devolvió 22.032 bytes válidos (`audio/mpeg`).
+- **Idiomas disponibles:** español (`es-CL`) → italiano (`it-IT`), centralizados en `src/core/language-pair.js` y compartidos por interfaz, tutor y TTS. Las sesiones heredadas que indiquen portugués se normalizan a italiano. Portugués permanece solo como dato correcto del vocabulario de Brasil, no como idioma objetivo.
+- **Audio Edge MP3:** timeout de síntesis de 30 s en servidor y 35 s en cliente; validación de firma MP3, diagnósticos seguros y mensaje de error visible. Todo concepto italiano de Teoría —palabras, variantes, conjugaciones, terminaciones, títulos y ejemplos— es seleccionable individualmente para TTS con `it-IT`; las traducciones españolas no se envían a la voz italiana. El smoke test real del proveedor y endpoint Render permanece registrado en [Edge TTS](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/50224429030).
 - **Autenticación Preview:** el endpoint TTS atravesó el middleware Basic Auth sin credenciales; la autenticación no está activa en el comportamiento observado. No se ha confirmado si `PREVIEW_PASSWORD` fue eliminada o quedó vacía.
-- **Validación:** `npm run check` y `npm test` aprobados ([run 50225955013](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/50225955013)); Browser E2E aprobado ([run 50225954999](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/50225954999)) para el código `41b89218001f2adc11242cde363d5992c52c226f`.
-- **Render Preview:** [adaptive-language-tutor-preview-5b3d.onrender.com](https://adaptive-language-tutor-preview-5b3d.onrender.com/). Servicio `srv-dbus3hnf3r2c739j9ir0`. [Dashboard Render](https://dashboard.render.com/web/srv-dbus3hnf3r2c739j9ir0). Último deploy verificado LIVE: `dep-dcibhoa7nims73c28kl0`, commit `0df209d3a257b2cb3e46e17f7382bf6ea0f54ff8`.
+- **Validación de esta intervención:** `npm run check` y `npm test` aprobados ([Tests 50265444267](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/50265444267)); Browser E2E aprobado ([Browser E2E 50265444246](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/50265444246)).
+- **Render Preview:** [adaptive-language-tutor-preview-5b3d.onrender.com](https://adaptive-language-tutor-preview-5b3d.onrender.com/). Servicio `srv-dbus3hnf3r2c739j9ir0`. [Dashboard Render](https://dashboard.render.com/web/srv-dbus3hnf3r2c739j9ir0). Último deploy LIVE verificado: `dep-dcibi6vlk1mc738k041g`, commit `cf6af2860ee47a03dcbbcaffa06353fd5367c0e0`. La rama de implementación no se ha desplegado.
 - **Infraestructura:** plan Free, auto-deploy habilitado, build `npm install`, start `npm start`. Sin nuevas dependencias, variables de entorno ni cambios de comandos.
-- **Pendiente:** prueba auditiva en Android/iPhone y revisión visual del encabezado por el usuario; desarrollar y auditar los cuatro temas pendientes de Unidad 5.
+- **Pendiente:** prueba humana de pronunciación TTS en Android/iPhone, revisión visual y navegación por referencias en dispositivo. El PR #10 no está fusionado; la fusión y el despliegue requieren autorización expresa.
 
 
 ## 2. Jerarquía y navegación de Teoría
@@ -811,3 +812,16 @@ Un checkpoint es un respaldo recuperable; no es una rama de trabajo. Checkpoint 
 - Autenticación: la integración no dispone de operación para borrar la variable; Render todavía la lista. Se intentó establecerla vacía. Para eliminar la clave definitivamente, borrar `PREVIEW_PASSWORD` desde Dashboard → Langapp → Environment y guardar. La Preview será pública.
 - Reutilización: la jerarquía, navegación, persistencia y partes del motor de audio son compartibles; el renderizador y las reglas actuales aún contienen lógica específica del italiano. Para admitir otros pares sin duplicar la aplicación, separar configuración de origen/objetivo, locales, catálogos, contenido y reglas por par. No se habilitaron idiomas nuevos.
 - Estado: **[PENDIENTE: Browser E2E final; eliminación manual de PREVIEW_PASSWORD; deploy documental LIVE; prueba humana y comprobación visual del encabezado restaurado].**
+
+
+## 18-12-2026 — Registro italiano, TTS seleccionable, referencias y Unidad 5
+
+- Checkpoint pre-intervención: `checkpoint/before-italian-tts-links-curriculum-2026-12-18` (base `cf6af2860ee47a03dcbbcaffa06353fd5367c0e0`).
+- Implementación aislada en `work/italian-tts-references-curriculum-2026-12-18`; PR #10 abierto contra `feature/mobile-bottom-navigation`, sin fusionar ni desplegar.
+- Registro común de idioma en `src/core/language-pair.js`; aplicación, prompts, proveedor Edge y cliente MP3 utilizan español `es-CL` e italiano `it-IT`. Se normalizan sesiones heredadas que indiquen portugués.
+- Se amplió la selección TTS de texto italiano en prosa, títulos, tablas, variantes y terminaciones. Los enlaces secundarios permiten abrir los temas fuente de los prerrequisitos, también entre unidades.
+- Unidad 5 completa; se explican las preposiciones articuladas y la contracción `dove + è` antes de aplicarlas. El registro curricular no deja temas pendientes.
+- Archivos de implementación: `src/core/language-pair.js`, `src/app.js`, `src/core/curriculum-concordance.js`, `server/prompts.js`, `server/tts-provider.js`, `src/core/remote-speech.js`, `src/theory-polish.css`, `tests/core/language-pair.test.js`, `tests/core/curriculum-concordance.test.js`, `tests/prompts.test.js` y `tests/browser/e2e.js`; documentación: README, PRODUCT_SPEC, PROJECT_STATUS y HUMAN_TEST_PLAN.
+- Validaciones: `npm run check` y `npm test` aprobados (run 50265444267); Browser E2E aprobado (run 50265444246).
+- Render permanece en el deploy anterior; no se ha realizado despliegue ni se han añadido servicios, costes, dependencias o variables de entorno.
+- Estado: [COMPLETADO: implementación y validación automatizada]. [PENDIENTE: prueba humana en dispositivo y autorización para fusionar/desplegar].

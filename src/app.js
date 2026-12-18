@@ -6,7 +6,8 @@ import { createSpeechController, isSafariIOS } from "./core/speech.js";
 import { createRemoteSpeechController } from "./core/remote-speech.js";
 import { createBackgroundAudioController } from "./core/background-audio.js";
 import { syncSpeechMusicForSpeech } from "./core/speech-audio-policy.js";
-import { validateCurriculumConcordance } from "./core/curriculum-concordance.js";
+import { CURRICULUM_CONCORDANCE, validateCurriculumConcordance } from "./core/curriculum-concordance.js";
+import { TARGET_LANGUAGE } from "./core/language-pair.js";
 
 const $ = id => document.getElementById(id);
 const audioSettings = $("audio-settings");
@@ -29,7 +30,7 @@ const backgroundAudio = createBackgroundAudioController({
   }
 });
 const languageDefinitions = {
-  "Italiano": { id:"it-IT", label:"Italiano", locale:"it-IT", flag:"🇮🇹" }
+  [TARGET_LANGUAGE.label]: { id:TARGET_LANGUAGE.id, label:TARGET_LANGUAGE.label, locale:TARGET_LANGUAGE.locale, flag:TARGET_LANGUAGE.flag }
 };
 const catalogs = Object.fromEntries(Object.entries(languageDefinitions).map(([name,definition]) => [name, definition.catalog || { id:definition.id, label:definition.label, locale:definition.locale, exercises:[] }]));
 const remoteSpeech = createRemoteSpeechController({ audio:$("speech-audio"), onStatus:status => updateAudioStatus({ ...status, engine:"remote" }) });
@@ -240,7 +241,7 @@ function bindTheoryTargetText(root) {
     target.dataset.locale = locale;
     target.setAttribute("role", "button");
     target.setAttribute("tabindex", "0");
-    target.setAttribute("aria-label", "Escuchar " + spokenText + " en italiano");
+    target.setAttribute("aria-label", "Escuchar " + spokenText + " en " + TARGET_LANGUAGE.label.toLowerCase());
     const speak = () => speech.speak(spokenText, locale);
     target.addEventListener("click", speak);
     target.addEventListener("keydown", event => {
@@ -2238,8 +2239,18 @@ function formatItalianTheoryTitle(value) {
 }
 function formatItalianQuotedExpressions(markup) {
   const italianExpressions = new Set([
-    "lei", "essere", "stare", "un / una", "dei", "degli", "delle", "primo",
-    "come stai?", "come sta?", "avere", "essere di", "venire da", "hai / sei", "ha / è"
+    "lei", "essere", "stare", "un / una", "dei", "degli", "delle", "primo", "come stai?", "come sta?",
+    "avere", "essere di", "venire da", "hai / sei", "ha / è", "mio / mia", "miei / mie",
+    "in", "in ufficio", "ogni", "ogni mattina", "a", "al", "a casa", "al lavoro", "in autobus",
+    "alle", "a + il", "a + le", "nel", "in + il", "nel pomeriggio", "a letto", "svegliarsi",
+    "mi sveglio", "fare colazione", "andare al lavoro", "tornare a casa", "andare a letto",
+    "per", "per favore", "grazie", "per me", "per asporto", "quanto", "costare", "costa",
+    "che ora è?", "che ore sono?", "e un quarto", "e mezza", "meno un quarto", "quanti anni hai?",
+    "quanti anni ha?", "vent’anni", "di dove sei?", "di dov’è?", "del cile", "dal cile", "quanti",
+    "di + il", "da + il", "del", "dal", "dov’è", "dov’è…?", "dove", "è", "dove sono", "dove sono…?", "a destra", "a sinistra", "andare", "vai", "girare", "gira",
+    "puoi…?", "può…?", "puoi aiutarmi?", "puoi aiutarmi", "può aiutarmi?", "del cile / dal cile", "potere", "avere bisogno di", "bisogno di", "aiutare", "aiutarmi", "mi", "su", "sotto", "andare", "girare", "vai", "gira", "venti", "venire", "lavoro…", "domani…", "voglio comprare…", "vorrei…", "mio padre è medico", "sono insegnante",
+    "davanti a", "dietro", "accanto a", "vicino a", "lontano da", "tra / fra", "dentro", "fuori", "tu", "anni",
+    "mio padre è medico", "sono insegnante", "lavoro…", "domani…", "voglio comprare…", "vorrei…", "non capisco", "può ripetere?"
   ]);
   return String(markup).replace(/«([^»<>]+)»/g, (whole, expression) => {
     const normalized = expression.trim().replace(/\s+/g, " ").toLocaleLowerCase("it");
@@ -2315,11 +2326,15 @@ function renderItalianAppliedTopic(category, index, locale) {
     const examples = [["-o","Un ragazzo italiano.","Un chico italiano."],["-a","Una ragazza italiana.","Una chica italiana."],["-i","I ragazzi italiani.","Los chicos italianos."],["-e (m./f.)","Un ragazzo interessante. / Una ragazza interessante.","Un chico interesante. / Una chica interesante."],["-i (de -e)","I ragazzi interessanti. / Le ragazze interessanti.","Los chicos interesantes. / Las chicas interesantes."]];
     return '<p class="theory-slide-text">El adjetivo normalmente va después del sustantivo y concuerda con él en género y número.</p>' +
       '<h3>Formación de adjetivos</h3><table class="theory-pronoun-table theory-bilingual-table adjective-rules-table"><thead><tr><th>Terminación</th><th>Femenino</th><th>Plural</th></tr></thead><tbody>' +
-      adjectiveRules.map(([ending,feminine,plural]) => '<tr><td>' + renderSpokenVariants(ending) + '</td><td>' + feminine + '</td><td>' + plural + '</td></tr>').join("") +
+      adjectiveRules.map(([ending,feminine,plural]) => {
+        const feminineMarkup = feminine === "—" ? escapeHTML(feminine) : renderSpokenVariants(feminine);
+        const pluralMarkup = String(plural).replace(/-(?:i|e)\b/g, form => renderSpokenVariants(form));
+        return '<tr><td>' + renderSpokenVariants(ending) + '</td><td>' + feminineMarkup + '</td><td>' + pluralMarkup + '</td></tr>';
+      }).join("") +
       '</tbody></table><h3>Adjetivos frecuentes</h3><table class="theory-pronoun-table theory-bilingual-table adjective-vocabulary-table"><thead><tr><th>Italiano</th><th>Español</th></tr></thead><tbody>' +
       adjectives.map(([word,meaning]) => '<tr><td>' + renderSpokenVariants(word) + '</td><td>' + meaning + '</td></tr>').join("") +
       '</tbody></table><section class="theory-example adjective-example-block"><h3>Ejemplos</h3><table class="theory-pronoun-table theory-bilingual-table theory-examples-table adjective-examples-table"><thead><tr><th>Terminación</th><th>Ejemplo</th></tr></thead><tbody>' +
-      examples.map(([ending,phrase,translation]) => '<tr><td><strong>' + ending + '</strong></td><td>' + renderSpokenVariants(phrase) + '<p>' + translation + '</p></td></tr>').join("") +
+      examples.map(([ending,phrase,translation]) => '<tr><td><strong><span class="theory-target-word">' + escapeHTML(ending) + '</span></strong></td><td>' + renderSpokenVariants(phrase) + '<p>' + translation + '</p></td></tr>').join("") +
       '</tbody></table></section>';
   }
   if (category === "Gramática" && index === 6) {
@@ -2365,6 +2380,55 @@ function renderItalianAppliedTopic(category, index, locale) {
     return '<p class="theory-slide-text">Para expresar una medida, coloca la cantidad antes de la unidad y usa «di» antes del producto. Esta construcción permite indicar cuánto comprar o consumir.</p>' +
       '<h3>Medidas frecuentes</h3>' + bilingualTable("theory-vocabulary-table",["Italiano","Español"],measures) +
       '<h3>Ejemplos</h3>' + examplesTable([["Un chilo di mele.","Un kilo de manzanas."],["Mezzo litro d’acqua.","Medio litro de agua."],["Due etti di formaggio.","Doscientos gramos de queso."],["Una bottiglia di latte.","Una botella de leche."]]);
+  }
+  if (category === "Vocabulario" && index === 6) {
+    const cityTerms = [
+      ["la città","la ciudad"],["il centro","el centro"],["la piazza","la plaza"],["la strada","la calle"],["la via","la vía"],
+      ["la stazione","la estación"],["la fermata","la parada"],["la biglietteria","la taquilla"],["il binario","el andén"],
+      ["l’aeroporto","el aeropuerto"],["il treno","el tren"],["l’autobus","el autobús"],["la metropolitana","el metro"],
+      ["il tram","el tranvía"],["il taxi","el taxi"],["il biglietto","el billete"],["la mappa","el mapa"],
+      ["la farmacia","la farmacia"],["l’ospedale","el hospital"],["il museo","el museo"],["il supermercato","el supermercado"],
+      ["la banca","el banco"],["il ponte","el puente"]
+    ];
+    return '<p class="theory-slide-text">Vocabulario básico para reconocer lugares de una ciudad y medios de transporte. Aprende cada sustantivo junto con su artículo: ayuda a identificar el género y a construir después expresiones de ubicación.</p>' +
+      bilingualTable("theory-vocabulary-table",["Italiano","Español"],cityTerms) +
+      '<h3>Ejemplos</h3>' + examplesTable([["La stazione è in centro.","La estación está en el centro."],["Prendo l’autobus in piazza.","Tomo el autobús en la plaza."],["Il treno parte dal binario due.","El tren sale del andén dos."],["Cerco una farmacia.","Busco una farmacia."]]);
+  }
+  if (category === "Gramática" && index === 7) {
+    const placeRows = [
+      ["a","a / en (ciudad, destino o punto)","a Roma; alla stazione"],["in","en / dentro de (país, región o transporte)","in Italia; in autobus"],
+      ["da","de / desde; en casa de alguien","da Maria; dal centro"],["di","de (origen o pertenencia)","di Roma"],["su","sobre / encima de","sul tavolo"],
+      ["sotto","debajo de","sotto il ponte"],["davanti a","delante de","davanti alla stazione"],["dietro","detrás de","dietro il museo"],
+      ["accanto a","al lado de","accanto alla farmacia"],["vicino a","cerca de","vicino al centro"],["lontano da","lejos de","lontano dalla piazza"],
+      ["tra / fra","entre","tra la banca e il bar"],["dentro","dentro de","dentro la stazione"],["fuori","fuera de","fuori dal museo"]
+    ];
+    const articulated = [["al / allo / alla / all’","a + il / lo / la / l’"],["ai / agli / alle","a + i / gli / le"],
+      ["nel / nello / nella / nell’","in + il / lo / la / l’"],["nei / negli / nelle","in + i / gli / le"],
+      ["sul / sullo / sulla / sull’","su + il / lo / la / l’"],["sui / sugli / sulle","su + i / gli / le"],
+      ["del / dello / della / dell’","di + il / lo / la / l’"],["dei / degli / delle","di + i / gli / le"],
+      ["dal / dallo / dalla / dall’","da + il / lo / la / l’"],["dai / dagli / dalle","da + i / gli / le"]];
+    return '<p class="theory-slide-text">Las preposiciones de lugar indican dónde está algo, hacia dónde se va o desde dónde se viene. Algunas se usan solas y otras se unen al artículo definido. «A» e «in» ya aparecieron en expresiones habituales; aquí se amplían sus usos y se presentan otras relaciones espaciales.</p>' +
+      '<h3>Preposiciones de lugar</h3><table class="theory-pronoun-table theory-bilingual-table theory-reference-table"><thead><tr><th>Italiano</th><th>Español</th><th>Ejemplo</th></tr></thead><tbody>' +
+      placeRows.map(([term,meaning,example]) => '<tr><td>' + renderSpokenVariants(term) + '</td><td>' + escapeHTML(meaning) + '</td><td>' + renderSpokenVariants(example) + '</td></tr>').join("") +
+      '</tbody></table><h3>Preposiciones articuladas</h3><p class="theory-slide-text">Cuando «a», «in» o «su» preceden a un artículo definido, normalmente se combinan en una sola palabra. La forma depende del género, número y sonido inicial del sustantivo.</p>' +
+      '<table class="theory-pronoun-table theory-bilingual-table theory-reference-table"><thead><tr><th>Formas</th><th>Composición</th></tr></thead><tbody>' +
+      articulated.map(([forms,composition]) => '<tr><td>' + renderSpokenVariants(forms) + '</td><td>' + renderSpokenVariants(composition) + '</td></tr>').join("") +
+      '</tbody></table><h3>Ejemplos</h3>' + examplesTable([["Il museo è vicino alla stazione.","El museo está cerca de la estación."],["La farmacia è accanto al supermercato.","La farmacia está al lado del supermercado."],["Il libro è sul tavolo.","El libro está sobre la mesa."],["La fermata è davanti alla banca.","La parada está delante del banco."]]);
+  }
+  if (category === "Expresiones" && index === 8) {
+    const commands = [["andare","vai","ve"],["girare","gira","gira"],["attraversare","attraversa","cruza"],["prendere","prendi","toma"],["continuare","continua","continúa"]];
+    return '<p class="theory-slide-text">Para pedir o dar indicaciones, primero pregunta por el lugar y después describe el recorrido. «Dov’è» es la contracción de «dove» + «è» y pregunta dónde está un lugar singular; «Dove sono» se usa con varios lugares u objetos. Para dar una instrucción directa a una persona con «tu», se usa el imperativo: por ejemplo, «andare» → «vai» y «girare» → «gira». Las formas de la tabla se explican aquí antes de los ejemplos.</p>' +
+      '<h3>Preguntar por un lugar</h3>' + examplesTable([["Dov’è la stazione, per favore?","¿Dónde está la estación, por favor?"],["Dove sono i bagni?","¿Dónde están los baños?"],["La fermata è qui vicino.","La parada está cerca de aquí."]]) +
+      '<h3>Imperativo informal para dar indicaciones</h3><table class="theory-pronoun-table theory-bilingual-table theory-reference-table"><thead><tr><th>Infinitivo</th><th>Indicación (tu)</th><th>Español</th></tr></thead><tbody>' +
+      commands.map(([infinitive,form,meaning]) => '<tr><td>' + renderSpokenVariants(infinitive) + '</td><td>' + renderSpokenVariants(form) + '</td><td>' + escapeHTML(meaning) + '</td></tr>').join("") +
+      '</tbody></table><h3>Ejemplos de recorrido</h3>' + examplesTable([["Vai dritto e gira a destra.","Sigue derecho y gira a la derecha."],["Attraversa la piazza e prendi la seconda strada a sinistra.","Cruza la plaza y toma la segunda calle a la izquierda."],["La farmacia è accanto alla banca.","La farmacia está al lado del banco."],["La stazione è davanti al museo.","La estación está delante del museo."]]);
+  }
+  if (category === "Expresiones" && index === 9) {
+    const potere = [["io","posso"],["tu","puoi"],["lui / lei","può"],["Lei","può"],["noi","possiamo"],["voi","potete"],["loro","possono"]];
+    return '<p class="theory-slide-text">Para pedir ayuda, usa «potere» (poder) en presente y adapta la forma al trato informal o formal. «Puoi…?» se dirige a «tu»; «Può…?» usa «Lei» formal. Con «potere», el verbo siguiente queda en infinitivo. En «puoi aiutarmi», el pronombre «mi» se une al infinitivo: «aiutare» + «mi» = «aiutarmi». La construcción «avere bisogno di» significa necesitar y se forma con «avere» + «bisogno di» + sustantivo o infinitivo. Estas estructuras se presentan antes de las expresiones modelo.</p>' +
+      '<h3>Potere en presente</h3><table class="theory-pronoun-table theory-bilingual-table theory-reference-table"><thead><tr><th>Persona</th><th>Potere</th></tr></thead><tbody>' +
+      potere.map(([person,form]) => '<tr><td>' + renderSpokenVariants(person) + '</td><td>' + renderSpokenVariants(form) + '</td></tr>').join("") +
+      '</tbody></table><h3>Expresiones para pedir ayuda</h3>' + examplesTable([["Puoi aiutarmi, per favore?","¿Puedes ayudarme, por favor?"],["Può aiutarmi, per favore?","¿Puede ayudarme, por favor? (formal)"],["Ho bisogno di un biglietto.","Necesito un billete."],["Ho bisogno di andare in ospedale.","Necesito ir al hospital."],["Non capisco. Può ripetere?","No entiendo. ¿Puede repetir?"],["Parla più lentamente, per favore.","Habla más despacio, por favor."],["Ho bisogno di una mappa.","Necesito un mapa."],["Dov’è il bagno?","¿Dónde está el baño?"]]);
   }
   if (category === "Vocabulario" && index === 0) {
     const countries = [
@@ -2546,12 +2610,38 @@ const theoryCategoryIcons = {
   expressions:'<svg class="category-icon-svg category-icon-chat" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5.5h11a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3H9l-4.5 3v-3.2A3 3 0 0 1 2 12.5v-4a3 3 0 0 1 2-3Z"/><path d="M10 5.5v-1A2.5 2.5 0 0 1 12.5 2h6A2.5 2.5 0 0 1 21 4.5v6a2.5 2.5 0 0 1-2.5 2.5H18"/></svg>'
 };
 
+function getPriorTheoryReferences(unitIndex, categoryKey, sourceIndex) {
+  const currentPosition = CURRICULUM_CONCORDANCE.findIndex(item => item.unit === unitIndex + 1 && item.category === categoryKey && item.index === sourceIndex);
+  if (currentPosition < 0) return [];
+  const current = CURRICULUM_CONCORDANCE[currentPosition];
+  const references = new Map();
+  for (const concept of current.requires || []) {
+    for (let position = 0; position < currentPosition; position += 1) {
+      const source = CURRICULUM_CONCORDANCE[position];
+      if (!source.introduces?.includes(concept)) continue;
+      references.set(source.unit + ":" + source.category + ":" + source.index, source);
+      break;
+    }
+  }
+  return [...references.values()];
+}
+
+function openTheoryReference(unitNumber, categoryKey, sourceIndex) {
+  const unitIndex = Number(unitNumber) - 1;
+  if (!Number.isInteger(unitIndex) || unitIndex < 0 || unitIndex >= theoryUnits.length) return;
+  expandedTheoryUnit = unitIndex;
+  populateTheoryUnits();
+  populateTheoryTopics(unitIndex);
+  const targetIndex = activeTheoryTopics.findIndex(topic => topic[2] === Number(sourceIndex) && topic[3] === categoryKey);
+  if (targetIndex >= 0) openTheoryTopic(targetIndex);
+}
+
 function openTheoryTopic(index) {
   if (!activeTheoryTopics.length) return;
   activeTheoryIndex = Math.max(0, Math.min(index, activeTheoryTopics.length - 1));
   const [title, body, sourceIndex = activeTheoryIndex, categoryKey] = activeTheoryTopics[activeTheoryIndex];
   activeTheoryCategory = theoryCategoryLabels[categoryKey] || categoryKey || "";
-  const locale = getSelectedCatalog()?.locale || "it-IT";
+  const locale = getSelectedCatalog()?.locale || TARGET_LANGUAGE.locale;
   let detailMarkup = renderItalianAppliedTopic(activeTheoryCategory, sourceIndex, locale) ||
     (body ? '<p class="theory-slide-text">' + escapeHTML(body) + '</p>' : "");
   detailMarkup = formatItalianQuotedExpressions(detailMarkup);
@@ -2595,6 +2685,22 @@ function openTheoryTopic(index) {
     (section || normalizedContent).append(node);
   });
   normalizedContent.querySelectorAll("em").forEach(element => element.classList.add("theory-target-word"));
+  const priorReferences = getPriorTheoryReferences(activeTheoryUnit, categoryKey, sourceIndex);
+  if (priorReferences.length) {
+    const note = document.createElement("p");
+    note.className = "theory-topic-reference-note";
+    note.append("Conceptos vistos anteriormente: ");
+    priorReferences.forEach((reference, referenceIndex) => {
+      if (referenceIndex) note.append(" · ");
+      const link = document.createElement("button");
+      link.type = "button";
+      link.className = "theory-topic-reference-link";
+      link.textContent = reference.title;
+      link.addEventListener("click", () => openTheoryReference(reference.unit, reference.category, reference.index));
+      note.append(link);
+    });
+    normalizedContent.append(note);
+  }
   $("theory-description").replaceChildren(normalizedContent);
   bindSpeakerButtons($("theory-description"));
   bindTheoryTargetText($("theory-description"));
