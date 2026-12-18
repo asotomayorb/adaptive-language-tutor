@@ -1,9 +1,9 @@
 # Estado operativo del proyecto — Adaptive Language Tutor
 
-**Fecha de auditoría:** 03-12-2026  
+**Fecha de auditoría:** 18-12-2026  
 **Repositorio:** https://github.com/asotomayorb/adaptive-language-tutor  
 **Rama de desarrollo:** `feature/mobile-bottom-navigation`  
-**Checkpoint conservado:** `checkpoint/palette-and-table-refinement-2026-12-01` (`c496af6985659b9e301e430064fd5d8590d5329d`).  
+**Checkpoint previo a esta intervención:** `checkpoint/pre-concatenation-audio-fix-2026-12-18` (`f632f460b9f0a4b8c793e23dc30820211a6386b2`).  
 **Workspace Render:** My Workspace (`tea-dbus0u5g1s2s73coteeg`).  
 **Servicio Preview:** `adaptive-language-tutor-preview-5b3d` (`srv-dbus3hnf3r2c739j9ir0`).  
 **URL:** https://adaptive-language-tutor-preview-5b3d.onrender.com/
@@ -12,9 +12,9 @@
 
 - Idioma de origen: español (es-CL). Idioma objetivo: italiano (it-IT).
 - La jerarquía A1 mantiene seis unidades y 29 temas, con distribución **4 / 6 / 6 / 4 / 5 / 4**.
-- Contenido aplicado disponible en Unidades 1–6; en Unidad 5, Países e idiomas está desarrollado y los otros cuatro temas mantienen sus cuerpos pendientes.
+- Contenido desarrollado en Unidades 1–4 y 6; en Unidad 5, Países e idiomas está desarrollado y los otros cuatro temas mantienen sus cuerpos pendientes.
 - Norma de concatenación: cada tema debe registrar prerrequisitos y conceptos introducidos; comprobar que se explicaron en temas anteriores o antes de los ejemplos del propio tema. El registro de 29 temas está en `src/core/curriculum-concordance.js`; los temas sin cuerpo siguen pendientes de auditoría. Unidad 1: Pronombres y ser/estar precede a Decir el nombre. Unidad 2: Artículos y concordancia y Artículos y adjetivos preceden a Familia y Profesiones.
-- El servicio Render usa autenticación HTTP Basic solo si está definida PREVIEW_PASSWORD. La variable está presente; eliminarla en Environment del servicio Langapp para que la Preview no solicite usuario/contraseña. Al hacerlo, la URL queda pública.
+- El endpoint Preview respondió sin autenticación HTTP Basic durante la prueba de integración del 18-12-2026: `/api/health` y `POST /api/tts` fueron accesibles sin credenciales. La Preview está públicamente accesible; verificarlo también desde una ventana privada.
 
 ## 2. Prueba humana pendiente
 
@@ -26,14 +26,14 @@
 ### Prerrequisitos pedagógicos
 - [ ] Unidad 1: comprobar que chiamarsi y sus formas io mi chiamo / tu ti chiami / Lei si chiama se explican antes de las frases para presentarse.
 - [ ] Unidad 1: comprobar que stare y las formas tu stai / Lei sta / io sto se aclaran antes de las preguntas y respuestas sobre el estado.
-- [ ] Unidad 2: comprobar que Avere aparece antes de Edad y procedencia; revisar la conjugación completa, incluida Lei.
-- [ ] Unidad 2: comprobar que venire tiene conjugación antes de los ejemplos de origen; verificar hai/sei informal frente a ha/è formal.
-- [ ] Unidad 2: comprobar que mio/mia/miei/mie se explican antes de los ejemplos de Familia y Profesiones.
-- [ ] Unidad 3: comprobar que Presente habitual y Fare/andare preceden a Rutinas y lugares; verificar que svegliarsi se explica como reflexivo antes de Mi sveglio.
+- [ ] Unidad 2: comprobar que Avere aparece antes de Edad y procedencia; revisar la conjugación completa, incluida Lei, y que los números básicos se expliquen antes de «Ho vent’anni».
+- [ ] Unidad 2: comprobar que venire tiene conjugación antes de los ejemplos de origen; verificar «quanti», «di + il = del», «da + il = dal» y hai/sei informal frente a ha/è formal.
+- [ ] Unidad 2: comprobar que Artículos y concordancia y Artículos y adjetivos preceden a Familia y Profesiones; revisar mio/mia/miei/mie y la omisión del artículo en profesiones después de essere.
+- [ ] Unidad 3: comprobar que Presente habitual y Fare/andare preceden a Rutinas y lugares; verificar que svegliarsi se explica como reflexivo y que a/al/in/nel/alle se aclaran antes de usarse.
 - [ ] Unidad 3: comprobar que los verbos y participios usados en passato prossimo aparecen explicados y traducidos en la tabla previa a los ejemplos.
-- [ ] Unidad 4: comprobar que los artículos partitivos se explican antes de las expresiones de comida y café; comprobar que cardinales y ordinales se introducen antes de aplicarlos.
+- [ ] Unidad 4: comprobar que los artículos partitivos se explican antes de las expresiones de comida y café; que cardinales amplía los números básicos de Avere; y que ordinales se explican antes de aplicarse.
 - [ ] Unidad 5: comprobar que Países e idiomas conserva su contenido al trasladarse desde Unidad 2 y precede a los temas de ciudad y orientación.
-- [ ] Unidad 6: comprobar que Días y fechas, Medidas y cantidades, La hora y Precios y pagos aplican números ya explicados en Unidad 4; verificar que costare se conjuga antes de Quanto costa?.
+- [ ] Unidad 6: comprobar que Días y fechas, Medidas y cantidades, La hora y Precios y pagos aplican números ya explicados; revisar fracciones de hora (un quarto/mezza/meno un quarto), vocabulario de pago y que costare se conjuga antes de Quanto costa?.
 
 ### Audio, tablas y lectura
 - [ ] Tocar palabras, variantes y frases italianas; confirmar voz it-IT y que cada variante se pronuncia de forma independiente.\n- [ ] Con Edge MP3 seleccionado, confirmar que `POST /api/tts` devuelve `audio/mpeg` no vacío y que el navegador reproduce el sonido. Si falla, registrar el mensaje visible y comprobar el diagnóstico `[tts]` en logs Render; no dar por validado solo por HTTP 200.\n- [ ] Confirmar que una respuesta de error del backend se muestra en la interfaz; cambiar manualmente a Voz del dispositivo y comprobar el fallback explícito.\n- [ ] Probar una frase corta y una larga; validar timeout de 30 s en servidor/35 s en cliente y que detener o cambiar de sección cancela el audio pendiente.
@@ -42,7 +42,7 @@
 - [ ] Verificar en Android Chrome y Safari iPhone que la lectura se entiende y no interfiere indebidamente con la música.
 
 ### Acceso y publicación
-- [ ] Tras eliminar PREVIEW_PASSWORD en Render, abrir la URL de Preview en una ventana privada y confirmar que no aparece el diálogo de autenticación.
+- [ ] Abrir la URL de Preview en una ventana privada y confirmar que no aparece el diálogo de autenticación.
 - [ ] Confirmar el commit LIVE en Render y recorrer los temas modificados en la Preview.
 
 **Estado:** [PENDIENTE: Browser E2E final, despliegue Render y prueba humana del usuario].
