@@ -3,7 +3,7 @@
 ## Estado vigente — Italiano, TTS seleccionable, referencias y Unidad 5 (18-12-2026)
 
 - Rama funcional de producción: `feature/mobile-bottom-navigation`; no se ha modificado durante esta intervención.
-- Rama de implementación: `work/italian-tts-references-curriculum-2026-12-18`; [PR #10](https://github.com/asotomayorb/adaptive-language-tutor/pull/10) abierto y no fusionado.
+- Implementación integrada: [PR #10](https://github.com/asotomayorb/adaptive-language-tutor/pull/10), fusionado mediante squash en `da96872e82e0871601916a13f8fc5363d81fc403`.
 - Checkpoint previo a los cambios: `checkpoint/before-italian-tts-links-curriculum-2026-12-18`, creado desde el commit `cf6af2860ee47a03dcbbcaffa06353fd5367c0e0`. El checkpoint anterior se conserva.
 - Registro lingüístico único en `src/core/language-pair.js`: español `es-CL` → italiano `it-IT`. Interfaz, tutor, proveedor Edge y cliente MP3 utilizan los mismos datos. Las sesiones heredadas con portugués se normalizan a italiano; portugués solo se conserva como dato geográfico de Brasil.
 - TTS: cada concepto italiano visible en Teoría —términos, frases, conjugaciones, variantes, terminaciones y títulos— es seleccionable individualmente. Los segmentos usan `it-IT`; las traducciones españolas no se envían a la voz italiana. Las voces Edge conservan Isabella/Elsa para italiano y Catalina para español chileno.
@@ -12,10 +12,10 @@
 - Referencias entre temas: cada detalle muestra enlaces discretos a los temas anteriores donde se introdujeron sus prerrequisitos. Los enlaces navegan entre unidades y actualizan la unidad expandida al regresar.
 - Concatenación: `src/core/curriculum-concordance.js` registra conceptos requeridos, introducidos y explicados antes de los ejemplos; el validador compara el orden real y detiene el inicio ante discrepancias.
 - Validación automatizada de la intervención: `npm run check` y `npm test` aprobados ([Tests 50265444267](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/50265444267)); Browser E2E aprobado ([50265444246](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/50265444246)).
-- Render Preview: servicio Free `srv-dbus3hnf3r2c739j9ir0`; el último deploy LIVE continúa siendo `dep-dcibi6vlk1mc738k041g`, commit `cf6af2860ee47a03dcbbcaffa06353fd5367c0e0`. No se desplegó la rama de trabajo.
+- Render Preview LIVE: servicio Free `srv-dbus3hnf3r2c739j9ir0`; deploy funcional `dep-dcigcm3tqb8s73ebf1hg`, commit `da96872e82e0871601916a13f8fc5363d81fc403`. La documentación de publicación también está sincronizada y LIVE.
 - Sin nuevas dependencias, variables de entorno, servicios, permisos o costes.
 - **[COMPLETADO: registro italiano, TTS seleccionable, referencias curriculares, cuatro temas de Unidad 5, auditoría de 29 temas, npm run check, npm test y Browser E2E].**
-- **[PENDIENTE: prueba humana de TTS y navegación en Android/iPhone; autorización para fusionar el PR y desplegar].**
+- **[PENDIENTE: prueba humana de TTS, referencias, navegación y layout en Android/iPhone].**
 
 
 ## Registro histórico (04-12-2026) — sustituido por el estado vigente anterior
