@@ -36,7 +36,10 @@
 - [ ] Unidad 6: comprobar que Días y fechas, Medidas y cantidades, La hora y Precios y pagos aplican números ya explicados; revisar fracciones de hora (un quarto/mezza/meno un quarto), vocabulario de pago y que costare se conjuga antes de Quanto costa?.
 
 ### Audio, tablas y lectura
-- [ ] Tocar palabras, variantes y frases italianas; confirmar voz it-IT y que cada variante se pronuncia de forma independiente.\n- [ ] Con Edge MP3 seleccionado, confirmar que `POST /api/tts` devuelve `audio/mpeg` no vacío y que el navegador reproduce el sonido. Si falla, registrar el mensaje visible y comprobar el diagnóstico `[tts]` en logs Render; no dar por validado solo por HTTP 200.\n- [ ] Confirmar que una respuesta de error del backend se muestra en la interfaz; cambiar manualmente a Voz del dispositivo y comprobar el fallback explícito.\n- [ ] Probar una frase corta y una larga; validar timeout de 30 s en servidor/35 s en cliente y que detener o cambiar de sección cancela el audio pendiente.
+- [ ] Tocar palabras, variantes y frases italianas; confirmar voz it-IT y que cada variante se pronuncia de forma independiente.
+- [ ] Con Edge MP3 seleccionado, confirmar que el navegador reproduce el sonido. El proveedor y el endpoint Render ya superaron una prueba automatizada de MP3 real; falta la comprobación auditiva en dispositivo.
+- [ ] Confirmar que una respuesta de error del backend se muestra en la interfaz; cambiar manualmente a Voz del dispositivo y comprobar el fallback explícito.
+- [ ] Probar una frase corta y una larga; validar timeout de 30 s en servidor/35 s en cliente y que detener o cambiar de sección cancela el audio pendiente.
 - [ ] Revisar tablas, ajuste de texto, scroll horizontal solo cuando sea necesario y ausencia de desbordamientos.
 - [ ] Probar ambas paletas, Por defecto y Verde, en los temas nuevos.
 - [ ] Verificar en Android Chrome y Safari iPhone que la lectura se entiende y no interfiere indebidamente con la música.
