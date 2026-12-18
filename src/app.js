@@ -2522,7 +2522,7 @@ function renderItalianAppliedTopic(category, index, locale) {
       "Saluda y despídete según el momento y la cercanía.",
       "El verbo reflexivo <em class=\"theory-target-word\">chiamarsi</em> significa llamarse: <em class=\"theory-target-word\">io mi chiamo</em>, <em class=\"theory-target-word\">tu ti chiami</em> y <em class=\"theory-target-word\">Lei si chiama</em>. Usa la pregunta informal con tu y la formal con Lei.",
       "El verbo <em class=\"theory-target-word\">stare</em> expresa estado o condición. En estas preguntas se usan <em class=\"theory-target-word\">tu stai</em> y <em class=\"theory-target-word\">Lei sta</em>; para responder, <em class=\"theory-target-word\">io sto</em>.",
-      "«Quanti anni hai?» pregunta la edad. «Essere di» y «venire da» expresan el origen. «Hai / sei» son formas informales; «ha / è» corresponden al trato formal con «Lei»."
+      "«Quanti anni hai?» pregunta la edad. «essere di» y «venire da» expresan el origen. «Hai / sei» son formas informales; «ha / è» corresponden al trato formal con «Lei»."
     ];
     const originRules = index === 3
       ? '<h3>Construcciones de edad y procedencia</h3><p>«Quanti» significa «cuántos» y concuerda con «anni». Con artículo masculino singular, «di + il» se contrae en «del» y «da + il» en «dal»: «del Cile / dal Cile». «Vent’anni» conserva la elisión explicada en Avere. «Venire» es irregular y se conjuga como se muestra a continuación.</p>'
