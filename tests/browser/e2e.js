@@ -404,10 +404,12 @@ try {
       assert.equal(await greetingCell.locator(".theory-speech-variant").first().evaluate(el=>getComputedStyle(el).whiteSpace),"normal","Italian greeting phrases should wrap instead of pushing the Spanish column");
     }
     if (i === 1) {
+      assert.ok(topicText.includes("chiamarsi") && topicText.includes("io mi chiamo") && topicText.includes("tu ti chiami") && topicText.includes("Lei si chiama"),"the reflexive verb chiamarsi must be explained before name examples");
       const nameQuestionCell = page.locator("#theory-description table tbody tr").nth(1).locator("td").first();
       assert.equal(await nameQuestionCell.locator(".theory-speech-variant").count(), 2, "formal and informal name questions should share one cell with separate speech controls");
     }
     if (i === 2) {
+      assert.ok(topicText.includes("tu stai") && topicText.includes("Lei sta") && topicText.includes("io sto"),"stare forms must be clarified before asking and answering about someone's condition");
       const stateQuestionCell = page.locator("#theory-description table tbody tr").first().locator("td").first();
       assert.equal(await stateQuestionCell.locator(".theory-speech-variant").count(), 2, "formal and informal state questions should share one cell with separate speech controls");
     }
@@ -598,7 +600,7 @@ try {
   const unitThreeChecks=[
     {title:"Presente habitual",terms:["Terminaciones","-are","-ere","-ire","-o","-i","-iamo","-ate","-ete","-ite","-a","-e","-ano","-ono","parlare → io parlo","parlo","prendi","parliamo","dorme","Lavoro in ufficio."]},
     {title:"Fare y andare: verbos frecuentes",displayTitle:"Fare y Andare (ir): verbos frecuentes",terms:["Conjugación en presente","faccio","fai","fa","facciamo","fate","fanno","vado","vai","va","andiamo","andate","vanno","Faccio colazione alle sette.","Vado al lavoro in autobus."]},
-    {title:"Pasado (passato prossimo)",displayTitle:"Pasado (Passato prossimo (pretérito perfecto compuesto))",terms:["avere","essere","-ato","fatto","Sono arrivata a casa.","Ieri ho studiato italiano."]},
+    {title:"Pasado (passato prossimo)",displayTitle:"Pasado (Passato prossimo (pretérito perfecto compuesto))",terms:["avere","essere","-ato","fatto","mangiare","mangiato","arrivare","arrivato","studiare","studiato","andare","andato","tornare","tornato","Sono arrivata a casa.","Ieri ho studiato italiano."]},
     {title:"Futuro simple",terms:["futuro semplice","Terminación","-ò","-ai","-à","-emo","-ete","-anno","parlare → io parlerò","parlerò","prenderai","sar-","Domani lavorerò da casa."]},
     {title:"Rutinas y lugares",terms:["svegliarsi","fare colazione","la casa","l’ufficio","Mi sveglio alle sette.","es reflexivo"]},
     {title:"Rutinas diarias",terms:["Mi sveglio alle sette.","Faccio colazione e vado al lavoro.","Vado a letto alle dieci e mezza."]},
