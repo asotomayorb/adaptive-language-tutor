@@ -21,7 +21,7 @@ test("a topic cannot apply a concept before its first explanation", () => {
   const withoutPronouns = CURRICULUM_CONCORDANCE.map((topic, index) =>
     index === 0 ? { ...topic, introduces:topic.introduces.filter(concept => concept !== "subject-pronouns") } : topic
   );
-  const result = validateCurriculumConcordance(withoutPronouns);
+  const result = validateCurriculumConcordance(withoutPronouns, withoutPronouns);
   assert.equal(result.valid, false);
   assert.ok(result.issues.some(issue => issue.includes("subject-pronouns")));
 });
