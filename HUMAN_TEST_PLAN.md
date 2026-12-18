@@ -13,7 +13,7 @@
 - Idioma de origen: español (es-CL). Idioma objetivo: italiano (it-IT).
 - La jerarquía A1 mantiene seis unidades y 29 temas, con distribución **4 / 6 / 6 / 4 / 5 / 4**.
 - Contenido aplicado disponible en Unidades 1–6; en Unidad 5, Países e idiomas está desarrollado y los otros cuatro temas mantienen sus cuerpos pendientes.
-- Regla editorial nueva: todo verbo, construcción, regla o concepto debe explicarse antes de su primera aplicación. Si depende de otro tema, ese tema debe precederlo en la secuencia. Se revisaron en especial avere/edad, venire/origen, presente y fare/andare/rutinas, partitivo/comida y números/fechas/medidas/precios.
+- Norma de concatenación: cada tema debe registrar prerrequisitos y conceptos introducidos; comprobar que se explicaron en temas anteriores o antes de los ejemplos del propio tema. El registro de 29 temas está en `src/core/curriculum-concordance.js`; los temas sin cuerpo siguen pendientes de auditoría. Unidad 1: Pronombres y ser/estar precede a Decir el nombre. Unidad 2: Artículos y concordancia y Artículos y adjetivos preceden a Familia y Profesiones.
 - El servicio Render usa autenticación HTTP Basic solo si está definida PREVIEW_PASSWORD. La variable está presente; eliminarla en Environment del servicio Langapp para que la Preview no solicite usuario/contraseña. Al hacerlo, la URL queda pública.
 
 ## 2. Prueba humana pendiente
@@ -36,7 +36,7 @@
 - [ ] Unidad 6: comprobar que Días y fechas, Medidas y cantidades, La hora y Precios y pagos aplican números ya explicados en Unidad 4; verificar que costare se conjuga antes de Quanto costa?.
 
 ### Audio, tablas y lectura
-- [ ] Tocar palabras, variantes y frases italianas en los nuevos temas; confirmar voz it-IT y que cada variante se pronuncia de forma independiente.
+- [ ] Tocar palabras, variantes y frases italianas; confirmar voz it-IT y que cada variante se pronuncia de forma independiente.\n- [ ] Con Edge MP3 seleccionado, confirmar que `POST /api/tts` devuelve `audio/mpeg` no vacío y que el navegador reproduce el sonido. Si falla, registrar el mensaje visible y comprobar el diagnóstico `[tts]` en logs Render; no dar por validado solo por HTTP 200.\n- [ ] Confirmar que una respuesta de error del backend se muestra en la interfaz; cambiar manualmente a Voz del dispositivo y comprobar el fallback explícito.\n- [ ] Probar una frase corta y una larga; validar timeout de 30 s en servidor/35 s en cliente y que detener o cambiar de sección cancela el audio pendiente.
 - [ ] Revisar tablas, ajuste de texto, scroll horizontal solo cuando sea necesario y ausencia de desbordamientos.
 - [ ] Probar ambas paletas, Por defecto y Verde, en los temas nuevos.
 - [ ] Verificar en Android Chrome y Safari iPhone que la lectura se entiende y no interfiere indebidamente con la música.
