@@ -46,7 +46,7 @@ Reglas:
 - Idioma de origen fijo: español (`es-CL`).
 - Idioma objetivo activo y único: italiano (`it-IT`).
 - La interfaz no ofrece selección de otros idiomas. No mantener catálogos, traducciones didácticas ni flujos paralelos para otras lenguas.
-- Si en el futuro se decide incorporar otro idioma, se reconstruirá desde cero replicando los criterios pedagógicos, editoriales y de presentación validados para italiano; no se reactivarán versiones antiguas.
+- La arquitectura base puede reutilizarse para otro par de idiomas, pero no se deben reutilizar sin adaptación los contenidos, ejemplos, reglas gramaticales ni traducciones italianas. Cada nuevo par define idioma de origen, idioma objetivo, locales TTS, interfaz/instrucciones, currículo y persistencia segregada. No reactivar catálogos antiguos: crear un paquete de contenido nuevo sobre la estructura común y validar el par completo.
 - Las consignas auxiliares, reglas, traducciones y explicaciones se presentan en español. El contenido que se aprende, produce o escucha se presenta en italiano.
 - En Teoría, la lectura automática está desactivada. El usuario activa la pronunciación manual del fragmento italiano.
 - Edge MP3 es el motor TTS inicial: el navegador solicita cada segmento a `POST /api/tts` y reproduce el MP3 mediante un único elemento de audio. El backend usa `node-edge-tts`, sin cuenta, clave API ni variables de entorno; voces permitidas: italiano (`it-IT-IsabellaNeural`/`it-IT-ElsaNeural`) y español chileno (`es-CL-CatalinaNeural`). El endpoint limita el texto a 4.000 caracteres, la salida a 8 MB y las solicitudes a 30 por 10 minutos. La conexión depende de un protocolo online no oficial, sin SLA ni garantía de continuidad; el texto se envía al servicio remoto de Microsoft para sintetizarlo.
@@ -105,44 +105,66 @@ La navegación vigente es:
 - Una regla por línea o elemento. Usar listas, subtítulos, tablas breves y sangría para expresar relaciones; una subregla se anida bajo su regla principal. Las excepciones forman un bloque separado y explican el caso, no son ejemplos sueltos.
 - Mantener separado el contenido de tiempos verbales distintos. Una excepción del pasado no se coloca en el futuro, aunque el mismo verbo sea irregular en ambos.
 - Los ejemplos corresponden al idioma activo y llevan traducción española cuando sea útil.
+- **Regla obligatoria de prerrequisitos pedagógicos:** antes de aplicar un verbo, conjugación, construcción, regla, categoría o concepto en ejemplos, expresiones, vocabulario contextual o actividades, el tema debe haberlo explicado previamente. La explicación puede estar en un tema anterior o, si es un concepto propio del tema actual, debe aparecer antes de su primera aplicación: significado/función, forma o estructura necesaria, restricciones y una referencia suficiente para interpretar el uso. Si depende de un tema anterior, ese tema debe aparecer antes en el recorrido y la aplicación debe remitir a él cuando la dependencia no sea evidente. No presentar formas conjugadas, estructuras o ejemplos que dependan de conocimientos todavía no introducidos. Revisar también los ejemplos de vocabulario: no introducir verbos o reglas gramaticales nuevos de manera incidental. Las pruebas deben verificar los prerrequisitos críticos y su orden, no solo la presencia de palabras.
+
 - En títulos y explicaciones, las expresiones italianas se muestran en **negrita y cursiva**, sin delimitadores angulares; se añade la traducción española entre paréntesis cuando corresponda. En tablas se mantienen en **negrita sin cursiva**. Los encabezados de tablas no heredan ese formato. El resto del texto del cuerpo de las celdas (traducciones, notas y explicaciones en español) va en peso regular; solo las expresiones italianas pronunciables destacan en negrita.
 - No modificar contenido ya aprobado por una tarea de estilo que no lo incluya expresamente.
 
 ### Tablas y ejemplos
 
 - **Regla estricta y global de tablas (todas las unidades, presentes y futuras): ninguna palabra puede cortarse, dividirse, guionarse automáticamente ni desbordarse fuera de su celda o del viewport.** Las celdas se dimensionan con algoritmo automático e intrínseco (table-layout: auto): cada columna recibe espacio según el contenido de toda la tabla, procurando minimizar el número total de renglones usados por las celdas en conjunto, no optimizar cada columna de forma aislada. Las frases se ajustan solo entre palabras. Las palabras/etiquetas indivisibles conservan su ancho mínimo completo. Primero se aprovecha todo el ancho disponible y se distribuye proporcionalmente entre columnas; solo si el ancho mínimo intrínseco de la tabla supera el viewport, su contenedor individual activa scroll horizontal. Nunca se desplaza horizontalmente la página. No usar anchos porcentuales fijos ni layout fijo como excepción en tablas existentes. Ajustes secundarios: padding de 8 px en los cuatro lados; márgenes exteriores 3,5 px arriba y 6 px abajo. El scroll es el último recurso, no el comportamiento predeterminado. En Artículos y Artículos y adjetivos, el espacio entre bloques/tablas se compacta conforme al espaciado común.
-- Jerarquía tipográfica común para todos los temas desarrollados (Unidades 1–3): título de sección «Teoría» **24 px**; ruta **12 px**; categoría **11 px**; título del tema K **22 px**; títulos internos (sub-temas, ejemplos y similares) E/H **17 px** con margen superior de **4 px**; contenido —introducciones, explicaciones, reglas, listas y celdas del cuerpo de tablas— D/F/G **15 px**, idéntico en párrafos y tablas; encabezados de tablas **14 px**. El único tamaño de texto distinto dentro de una tabla es el encabezado. Padding de celdas G **8 px en los cuatro lados**; margen de tablas G **3,5 px superior y 6 px inferior**. Los mismos valores se aplican en móvil y escritorio, sin una escala tipográfica distinta por viewport.
+- Jerarquía tipográfica común para todos los temas desarrollados: título de sección «Teoría» **24 px**; ruta **12 px**; categoría **11 px**; título del tema K **22 px**; títulos internos (sub-temas, ejemplos y similares) E/H **17 px** con margen superior de **4 px**; contenido —introducciones, explicaciones, reglas, listas y celdas del cuerpo de tablas— D/F/G **15 px**, idéntico en párrafos y tablas; encabezados de tablas **14 px**. El único tamaño de texto distinto dentro de una tabla es el encabezado. Padding de celdas G **8 px en los cuatro lados**; margen de tablas G **3,5 px superior y 6 px inferior**. Los mismos valores se aplican en móvil y escritorio, sin una escala tipográfica distinta por viewport.
 - La regla estricta de tablas prevalece en todas las vistas: palabras completas, sin cortes ni desbordamiento; columnas automáticas proporcionales según el contenido global para reducir renglones totales; scroll horizontal individual solo cuando el mínimo intrínseco de palabras completas lo exija.
 - Priorizar encabezados breves y columnas que reflejen las categorías relevantes. Usar tablas compactas frente a párrafos o listas extensas cuando la comparación sea más clara.
 - Agrupar ejemplos por forma, terminación o categoría gramatical pertinente; no usar pronombres como eje si no representan la regla.
 - Cada palabra, frase o variante italiana separada por «/», guion u otro separador debe tener pronunciación individual al tocar el propio texto. Si el contenido de origen trae «//» consecutivos, se normalizan visualmente a un único «/». No añadir botones Play, altavoces ni iconos de audio dentro de tablas o ejemplos; tampoco añadir etiquetas de género, traducciones ni puntuación auxiliar al fragmento pronunciado.
 - Las capturas de referencia aportan estructura, no instrucciones para copiar fondos oscuros o tipografía ajena. Conservar la estética clara y tipografía base de la app.
 
-### Temas desarrollados
+### Temas desarrollados y distribución vigente
 
-Unidad 1 conserva cuatro temas desarrollados:
+La distribución se reorganiza para reducir la concentración en «Rutinas y tiempo» y desarrollar de forma gradual las unidades que antes tenían muy pocos temas. Conteo actual: **4 / 7 / 7 / 3 / 4 / 4** (Unidades 1 a 6; 29 temas en total). El reparto prioriza coherencia con el título y prerrequisitos, no igualdad numérica artificial.
+
+**Unidad 1 — Primeros contactos (4 temas)**
 - Saludos y despedidas.
 - Decir el nombre.
 - Cómo estás.
-- Pronombres y ser/estar.
+- Pronombres y ser/estar: explica la omisión habitual del sujeto, el tratamiento formal «Lei» en tercera persona singular y el uso contextual de essere/stare, sin equivalencias automáticas.
 
-Unidad 2 conserva cinco temas desarrollados:
-- Profesiones: las formas masculinas y femeninas italianas son objetivos TTS individuales (incluidas las formas de la columna Femenino); deben verse identificadas como texto italiano táctil y usar locale `it-IT`.
-- Países e idiomas: tabla País / Gentilicio / Idioma. Mostrar la traducción española entre paréntesis solo junto al país, en la primera columna; no repetir traducciones en las columnas de gentilicio e idioma. Eliminar botones Play: cada forma italiana se pronuncia tocando el texto, y las variantes separadas por /, guion u otro separador deben ser objetivos TTS independientes. Ajustar el ancho de las columnas al contenido para una composición equilibrada, sin forzar anchos iguales; permitir que el texto se envuelva entre palabras y variantes sin desbordarse, y mantener alineadas las celdas de cada fila.
-- Artículos y concordancia: reglas breves antes de tablas separadas para artículos definidos e indefinidos. Las tablas usan las columnas Singular / Plural / Sustantivo-regla; identificar el género en Singular e incluir sustantivos concretos con su cambio al plural. Aclarar que no hay una forma plural directa de `un/una`; presentar `dei/degli/delle` como formas partitivas frecuentes para cantidades no especificadas, con ejemplos pronunciables.
-- Artículos y adjetivos: conservar el párrafo introductorio breve, tabla de reglas Terminación / Femenino / Plural y tabla de ejemplos Terminación / Ejemplo aplicado. Para adjetivos en -o: femenino -a; plural -i masculino y -e femenino. Para adjetivos en -e: misma forma en singular masculino/femenino y plural -i. Los ejemplos deben cubrir masculino/femenino y singular/plural; frases italianas con TTS individual y traducción española.
-- Avere: expresar edad y posesión: desarrollar la conjugación completa en presente, incluida la forma formal Lei; explicar su uso para posesión y edad (avere + anni) y enlazar su función de auxiliar en passato prossimo con el tema correspondiente.
-- Edad y procedencia: explicar `avere` para la edad, `essere di` y `venire da` para el origen, con distinción explícita entre preguntas informales (`hai/sei`) y formales (`ha/è`, tratamiento `Lei`); evitar aclaraciones parentéticas redundantes en las traducciones.
-- Pronombres y ser/estar (Unidad 1): explicar la omisión habitual del pronombre sujeto, el uso formal de `Lei` con tercera persona singular y evitar equivalencias automáticas entre `essere/stare` y «ser/estar»; incluir contextos y ejemplos italianos breves.
+**Unidad 2 — Datos personales y entorno (7 temas)**
+- Países e idiomas: tabla País / Gentilicio / Idioma. Traducción española solo junto al país; variantes italianas con pronunciación independiente.
+- Familia: introduce mio/mia/miei/mie antes de aplicarlos.
+- Profesiones: formas masculinas y femeninas, con pronunciación independiente y locale it-IT.
+- Artículos y concordancia: reglas breves antes de tablas separadas de artículos definidos e indefinidos; género, plural y uso partitivo frecuente.
+- Artículos y adjetivos: reglas -o/-a y -e, con aplicaciones de género y número.
+- Avere: conjugación completa en presente, incluida la forma formal Lei; posesión, edad y referencia a su función auxiliar en passato prossimo.
+- Edad y procedencia: avere debe estar explicado antes de las preguntas de edad; essere di se apoya en Unidad 1; venire da incluye la conjugación de venire antes de sus ejemplos. Distinguir hai/sei informal de ha/è formal.
 
-Unidad 3 — «Rutinas y tiempo» se desarrolla con diez temas, respetando la jerarquía y la estructura común:
-- Gramática: Presente habitual, Pasado (`passato prossimo`), Futuro simple y Fare y andare: verbos frecuentes. El presente se enseña como recurso central para hábitos y rutinas; el `passato prossimo` incluye auxiliares `avere/essere`, participios regulares y frecuentes irregulares, y concordancia básica con `essere`. El futuro se presenta como introducción/alcance ampliado, distinguiéndolo del uso del presente con marcadores temporales para planes inmediatos. Fare y andare incluyen conjugación completa en presente y ejemplos cotidianos.
-- Vocabulario: Familia, Profesiones, Rutinas y lugares, Días y fechas.
+**Unidad 3 — Rutinas y tiempo (7 temas)**
+- Gramática, en orden: Presente habitual; Fare y andare: verbos frecuentes; Pasado (passato prossimo); Futuro simple.
+- Vocabulario: Rutinas y lugares.
 - Expresiones: Rutinas diarias y La hora.
-Los temas incluyen vocabulario y ejemplos funcionales de nivel inicial, con traducción española y pronunciación táctil independiente por frase/variante.
+- Las formas de presente y los verbos irregulares se explican antes de usarlos en rutinas. Svegliarsi se identifica como reflexivo y se explica mi sveglio antes de su aplicación. El pasado introduce auxiliares, participios y concordancia antes de los ejemplos; el futuro se presenta como ampliación y distingue su uso del presente para planes inmediatos.
 
-- En Presente habitual y Futuro simple, los ejemplos de aplicación mantienen el formato tabular bilingüe común «Italiano / Español»; no se sustituyen por tarjetas individuales.
-Unidad 1 debe permanecer intacta durante cambios limitados a Unidad 2. Las Unidades 4–6 conservan únicamente títulos de unidades y temas, categorías y jerarquía; sus cuerpos permanecen vacíos hasta su desarrollo. Las Unidades 1–3 siguen la misma estructura visual y editorial común.
+**Unidad 4 — Comida y compras (3 temas)**
+- Cantidades y artículos: introduce artículos partitivos (del/dello/della/dell’/dei/degli/delle) antes de aplicarlos.
+- Comida y productos.
+- Pedir en un café: fórmulas de cortesía sin usar verbos aún no enseñados.
+
+**Unidad 5 — Viajes y orientación (4 temas)**
+- Ciudad y transporte.
+- Preposiciones de lugar.
+- Ubicación e indicaciones.
+- Ayuda y necesidades.
+- El cuerpo de estos temas sigue pendiente; al desarrollarlos, las preposiciones deben preceder a las expresiones que las aplican.
+
+**Unidad 6 — Números y cantidades (4 temas)**
+- Números cardinales y ordinales.
+- Días y fechas (reubicado desde Unidad 3 para que los números precedan a las fechas).
+- Medidas y cantidades.
+- Precios y pagos (reubicado desde Unidad 4 para que los números y costare se expliquen antes de su aplicación).
+- El orden enseña primero los números; después fechas y medidas; finalmente precios, con la conjugación de costare antes de los ejemplos.
+
+Los ejemplos mantienen traducción española cuando aporte valor y pronunciación táctil individual para cada forma italiana. Todas las unidades desarrolladas usan la estructura común: introducción y prerrequisitos, explicación/reglas, referencia y ejemplos aplicados. Las unidades 4 y 6 ya tienen contenido parcial desarrollado; Unidad 5 mantiene su cuerpo pendiente.
 
 ## 6. Estética general
 
