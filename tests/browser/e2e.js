@@ -502,6 +502,17 @@ try {
       assert.ok(await heading.locator("em").count()>0,"Italian headings should use bold italics without angle quotes");
       assert.ok((await heading.innerText()).includes(" ("),"Italian headings should include Spanish translations");
     }
+    if(check.title==="Profesiones") {
+      const feminineTable=body.locator("table.theory-vocabulary-table").first();
+      const feminineTarget=feminineTable.locator("tbody tr").first().locator("td").nth(1).locator(".theory-target-word");
+      assert.equal(await feminineTarget.innerText(),"la medica","the feminine profession form should be identified as Italian target text");
+      assert.equal(await feminineTarget.getAttribute("role"),"button","the feminine form should be keyboard and touch accessible for TTS");
+      assert.equal(await feminineTarget.getAttribute("aria-label"),"Escuchar la medica en italiano","the feminine form should announce its Italian pronunciation action");
+      assert.equal(await feminineTarget.getAttribute("data-locale"),"it-IT","the feminine form should use the Italian voice");
+      assert.equal(await feminineTarget.evaluate(el=>getComputedStyle(el).fontWeight),"750","Italian feminine profession form should remain bold against regular cell copy");
+      await feminineTarget.click();
+      assert.deepEqual(await page.evaluate(()=>window.__spoken.at(-1)),{text:"la medica",lang:"it-IT"},"tapping the feminine profession should pronounce exactly that form in Italian");
+    }
     const tables=body.locator("table");
     assert.ok(await tables.count()>0,"each Unit 2 topic should contain a reference table");
     for (let tableIndex=0;tableIndex<await tables.count();tableIndex++) {      const table=tables.nth(tableIndex);
@@ -693,17 +704,6 @@ try {
       assert.ok(paragraphSizes.length>0 && paragraphSizes.every(size=>size==="15px"),"Articles and Adjectives paragraphs should use the defined 15px body size");
       assert.ok(tableTextSizes.length>0 && tableTextSizes.every(size=>size==="15px"),"Articles and Adjectives table text and nested content should match paragraphs at 15px");
       assert.equal(new Set([...paragraphSizes,...tableTextSizes]).size,1,"Articles and Adjectives prose and table content should share one text size");
-    }
-    if(check.title==="Profesiones") {
-      const feminineTable=body.locator("table.theory-vocabulary-table").first();
-      const feminineTarget=feminineTable.locator("tbody tr").first().locator("td").nth(1).locator(".theory-target-word");
-      assert.equal(await feminineTarget.innerText(),"la medica","the feminine profession form should be identified as Italian target text");
-      assert.equal(await feminineTarget.getAttribute("role"),"button","the feminine form should be keyboard and touch accessible for TTS");
-      assert.equal(await feminineTarget.getAttribute("aria-label"),"Escuchar la medica en italiano","the feminine form should announce its Italian pronunciation action");
-      assert.equal(await feminineTarget.getAttribute("data-locale"),"it-IT","the feminine form should use the Italian voice");
-      assert.equal(await feminineTarget.evaluate(el=>getComputedStyle(el).fontWeight),"750","Italian feminine profession form should remain bold against regular cell copy");
-      await feminineTarget.click();
-      assert.deepEqual(await page.evaluate(()=>window.__spoken.at(-1)),{text:"la medica",lang:"it-IT"},"tapping the feminine profession should pronounce exactly that form in Italian");
     }
     if(check.title==="Futuro simple") {
       const futureTable=body.locator("table.theory-future-table");
