@@ -1,18 +1,18 @@
 # Estado operativo del proyecto — Adaptive Language Tutor
 
-## Estado vigente — Balance A1 y corrección del formateador (18-12-2026)
+## Estado vigente — Concatenación curricular y audio Edge MP3 (18-12-2026)
 
 - Rama funcional única: `feature/mobile-bottom-navigation`.
-- Checkpoint de respaldo fijado antes de esta intervención por autorización del usuario: `checkpoint/pre-auth-curriculum-review-2026-12-18`, desde `fcc3db694a523b88fde1b341c35942932d215532`. No se ha movido ni sobrescrito.
-- Distribución A1 vigente: **4 / 6 / 6 / 4 / 5 / 4** temas (29 en total). Unidad 2 agrupa Familia, Profesiones, Artículos y concordancia, Artículos y adjetivos, Avere y Edad/procedencia. Unidad 3 mantiene los contenidos de rutinas y tiempos verbales. Unidad 4 adelanta números antes de su uso en compras. Países e idiomas pasa a Unidad 5. La hora se agrupa en Unidad 6 con fechas, medidas y precios.
-- Regla pedagógica obligatoria: explicar todo verbo, conjugación, construcción, regla o concepto antes de aplicarlo. La explicación puede estar en un tema anterior o antes de los ejemplos del tema actual; no introducir formas desconocidas incidentalmente.
-- Corrección técnica: `formatItalianTheoryTitle` ahora delimita palabras completas, conserva el espacio previo al término y traduce `costare` como «costar», sin transformar el segmento `stare` dentro de `costare`.
-- Validación para HEAD `6464f0dddfa6fad63f9d3b6cc66a7163ed5b3d23`: `npm run check` y `npm test` aprobados en [50219013939](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/50219013939). Browser E2E [50219013949](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/50219013949) sigue en ejecución; no declararlo aprobado hasta finalizar.
-- Render Langapp: servicio `srv-dbus3hnf3r2c739j9ir0`, Preview https://adaptive-language-tutor-preview-5b3d.onrender.com/, rama `feature/mobile-bottom-navigation`, auto-deploy habilitado, plan Free. Deploy LIVE `dep-dciaml0a427s73fjgnog`, commit `6464f0dddfa6fad63f9d3b6cc66a7163ed5b3d23`. Build `npm install`; start `npm start`. Sin cambios de dependencias ni comandos.
-- Autenticación: Render sigue listando `PREVIEW_PASSWORD`. Se intentó establecerla vacía y desplegar, pero la integración disponible no permite eliminar la clave; su valor no puede leerse desde aquí. Para quitarla definitivamente, el usuario debe borrarla en Dashboard → Langapp → Environment y guardar. El backend deja de pedir autenticación si la variable está vacía o ausente. Al eliminarla, la Preview será pública.
-- Contenido: Unidades 1–4 y 6 tienen contenido aplicado; en Unidad 5, Países e idiomas está desarrollado y los otros cuatro temas conservan sus cuerpos pendientes.
-- Reutilización internacional: navegación, estructura de pantallas, persistencia y parte de audio pueden compartirse. El renderizador y las reglas actuales aún contienen lógica italiana específica; una base multiidioma limpia requiere separar configuración por par (origen/objetivo), catálogo, locales, contenido y reglas pedagógicas. No se implementaron otros idiomas.
-- Pendientes: Browser E2E final; eliminar PREVIEW_PASSWORD desde el Dashboard; prueba humana Android/iPhone y revisión visual del encabezado restaurado.
+- Checkpoint previo a esta intervención fijado con autorización: `checkpoint/pre-concatenation-audio-fix-2026-12-18`, commit base `f632f460b9f0a4b8c793e23dc30820211a6386b2`. El checkpoint anterior `checkpoint/pre-auth-curriculum-review-2026-12-18` se conserva intacto.
+- Norma de concatenación: cada tema registra conceptos requeridos e introducidos; ningún concepto se aplica antes de explicarse. El registro `src/core/curriculum-concordance.js` contiene los 29 temas y el validador compara referencias y orden reales de la app con el registro. Los temas sin contenido desarrollado se marcan pendientes de auditoría.
+- Orden corregido: Unidad 1 presenta «Pronombres y ser/estar» antes de «Decir el nombre»; Unidad 2 presenta artículos y concordancia antes de Familia y Profesiones. Se mantienen seis unidades y 29 temas (4 / 6 / 6 / 4 / 5 / 4).
+- Unidad 5: Países e idiomas está desarrollado; Ciudad y transporte, Preposiciones de lugar, Ubicación e indicaciones y Ayuda y necesidades siguen pendientes de contenido y auditoría de prerrequisitos.
+- Audio Edge MP3: timeout de síntesis ampliado a 30 s y espera cliente a 35 s; se valida cabecera MP3 y se registran errores seguros en backend. El cliente muestra el mensaje de error devuelto en vez de ocultar el motivo. No se incorporan dependencias ni servicios externos adicionales.
+- Checkpoint técnico creado antes de estos cambios; no se ha creado un checkpoint posterior.
+- CI y Browser E2E para HEAD `b3b59e7786431fbaf4a916d5bd1ed2a292c0a3ed` están en ejecución: [Tests](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/50223649316), [Browser E2E](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/50223648693).
+- Render auto-deploy habilitado. Deploy del HEAD más reciente en cola al momento de esta actualización; no declarar LIVE hasta verificar. Build `npm install`, start `npm start`; sin cambios de variables, dependencias o comandos.
+- **[PENDIENTE: confirmar CI/E2E, verificar Render LIVE, comprobar generación MP3 real y prueba auditiva humana en Android/iPhone].**
+
 
 ## Estado actual verificado (04-12-2026)
 - Rama funcional única: `feature/mobile-bottom-navigation`.
