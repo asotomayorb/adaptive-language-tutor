@@ -921,7 +921,7 @@ try {
     {title:"Días y fechas",terms:["lunedì","domenica","gennaio","Il mio compleanno è il primo maggio."]},
     {title:"Medidas y cantidades",terms:["un chilo","mezzo litro","un etto","Un chilo di mele.","Due etti di formaggio."]},
     {title:"La hora",terms:["Che ora è?","È l’una.","Sono le due.","È mezzogiorno.","È mezzanotte.","L’appuntamento è alle otto."]},
-    {title:"Precios y pagos",terms:["Unidad 4","Costare en presente","Quanto costa?","Costa cinque euro.","Sono dieci euro.","Il totale è venti euro."]}
+    {title:"Precios y pagos",terms:["Unidad 4","Costare (costar) en presente","Quanto costa?","Costa cinque euro.","Sono dieci euro.","Il totale è venti euro."]}
   ];
   for(let i=0;i<unitSixChecks.length;i++){
     await unitSixTopics.nth(i).click();
