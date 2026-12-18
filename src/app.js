@@ -2197,6 +2197,7 @@ function formatItalianTheoryTitle(value) {
     "passato prossimo":"pretérito perfecto compuesto",
     "parlare":"hablar",
     "andare":"ir",
+    "costare":"costar",
     "paesi e nazionalità":"países y nacionalidades",
     "aggettivi qualificativi":"adjetivos calificativos",
     "articoli determinativi":"artículos definidos",
