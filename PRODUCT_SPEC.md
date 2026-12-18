@@ -132,8 +132,7 @@ La distribución se reorganiza para reducir la concentración en «Rutinas y tie
 - Cómo estás: aclarar el uso de stare y las formas tu stai, Lei sta e io sto antes de las expresiones.
 - Pronombres y ser/estar: explica la omisión habitual del sujeto, el tratamiento formal «Lei» en tercera persona singular y el uso contextual de essere/stare, sin equivalencias automáticas.
 
-**Unidad 2 — Datos personales y entorno (7 temas)**
-- Países e idiomas: tabla País / Gentilicio / Idioma. Traducción española solo junto al país; variantes italianas con pronunciación independiente.
+**Unidad 2 — Datos personales y entorno (6 temas)**
 - Familia: introduce mio/mia/miei/mie antes de aplicarlos.
 - Profesiones: formas masculinas y femeninas, con pronunciación independiente y locale it-IT.
 - Artículos y concordancia: reglas breves antes de tablas separadas de artículos definidos e indefinidos; género, plural y uso partitivo frecuente.
@@ -141,30 +140,32 @@ La distribución se reorganiza para reducir la concentración en «Rutinas y tie
 - Avere: conjugación completa en presente, incluida la forma formal Lei; posesión, edad y referencia a su función auxiliar en passato prossimo.
 - Edad y procedencia: avere debe estar explicado antes de las preguntas de edad; essere di se apoya en Unidad 1; venire da incluye la conjugación de venire antes de sus ejemplos. Distinguir hai/sei informal de ha/è formal.
 
-**Unidad 3 — Rutinas y tiempo (7 temas)**
+**Unidad 3 — Rutinas y tiempo (6 temas)**
 - Gramática, en orden: Presente habitual; Fare y andare: verbos frecuentes; Pasado (passato prossimo); Futuro simple.
 - Vocabulario: Rutinas y lugares.
-- Expresiones: Rutinas diarias y La hora.
-- Las formas de presente y los verbos irregulares se explican antes de usarlos en rutinas. Svegliarsi se identifica como reflexivo y se explica mi sveglio antes de su aplicación. El pasado introduce auxiliares, participios y concordancia antes de los ejemplos; la tabla de participios incluye y traduce los infinitivos usados en sus ejemplos. El futuro se presenta como ampliación y distingue su uso del presente para planes inmediatos.
+- Expresiones: Rutinas diarias.
+- Las formas de presente y los verbos irregulares se explican antes de usarlos en rutinas. Svegliarsi se identifica como reflexivo y se explica mi sveglio antes de su aplicación. El pasado introduce auxiliares, participios y concordancia antes de los ejemplos; la tabla de participios incluye y traduce los infinitivos usados en sus ejemplos. El futuro se presenta como ampliación y distingue su uso del presente para planes inmediatos. La hora se reubica en Unidad 6 junto con fechas y cantidades.
 
-**Unidad 4 — Comida y compras (3 temas)**
+**Unidad 4 — Comida y compras (4 temas)**
 - Cantidades y artículos: introduce artículos partitivos (del/dello/della/dell’/dei/degli/delle) antes de aplicarlos.
+- Números cardinales y ordinales: se adelantan desde Unidad 6 para introducir números antes de su aplicación en compras, medidas, fechas y precios; incluye concordancia masculina/femenina en singular/plural.
 - Comida y productos.
 - Pedir en un café: fórmulas de cortesía sin usar verbos aún no enseñados.
 
-**Unidad 5 — Viajes y orientación (4 temas)**
+**Unidad 5 — Viajes y orientación (5 temas)**
+- Países e idiomas: reubicado desde Unidad 2 porque contextualiza destinos, nacionalidades e idiomas; conserva su contenido aplicado.
 - Ciudad y transporte.
 - Preposiciones de lugar.
 - Ubicación e indicaciones.
 - Ayuda y necesidades.
-- El cuerpo de estos temas sigue pendiente; al desarrollarlos, las preposiciones deben preceder a las expresiones que las aplican.
+- Los cuatro temas de viaje/orientación distintos de Países e idiomas mantienen sus cuerpos pendientes; al desarrollarlos, las preposiciones deben preceder a las expresiones que las aplican.
 
 **Unidad 6 — Números y cantidades (4 temas)**
-- Números cardinales y ordinales: presentar cardinales y formas ordinales masculinas/femeninas en singular/plural antes de su aplicación en fechas, medidas y precios.
-- Días y fechas (reubicado desde Unidad 3 para que los números precedan a las fechas).
+- Días y fechas.
 - Medidas y cantidades.
-- Precios y pagos (reubicado desde Unidad 4 para que los números y costare se expliquen antes de su aplicación).
-- El orden enseña primero los números; después fechas y medidas; finalmente precios, con la conjugación de costare antes de los ejemplos.
+- La hora: reubicada desde Unidad 3 para agrupar expresiones de tiempo con números y cantidades.
+- Precios y pagos: mantiene el orden posterior a la introducción de números en Unidad 4; costare se conjuga antes de aplicar Quanto costa?
+- El orden aplica primero los números en Unidad 4 y después los contextualiza en fechas, medidas, hora y precios en Unidad 6.
 
 Los ejemplos mantienen traducción española cuando aporte valor y pronunciación táctil individual para cada forma italiana. Todas las unidades desarrolladas usan la estructura común: introducción y prerrequisitos, explicación/reglas, referencia y ejemplos aplicados. Las unidades 4 y 6 ya tienen contenido parcial desarrollado; Unidad 5 mantiene su cuerpo pendiente.
 
