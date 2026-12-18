@@ -909,7 +909,7 @@ try {
   const unitSixTopics=page.locator("#theory-tree .theory-tree-topic");
   assert.deepEqual(await unitSixTopics.locator(".theory-tree-topic-name").allInnerTexts(),["Números cardinales y ordinales","Días y fechas","Medidas y cantidades","Precios y pagos"],"Unit 6 should teach numbers before dates, measures and prices");
   const unitSixChecks=[
-    {title:"Números cardinales y ordinales",terms:["Números cardinales","Números ordinales","zero","venti","cento","primo","decimo"]},
+    {title:"Números cardinales y ordinales",terms:["Números cardinales","Ordinales en singular","Ordinales en plural","zero","venti","cento","primo","prima","primi","prime","decimo"]},
     {title:"Días y fechas",terms:["lunedì","domenica","gennaio","Il mio compleanno è il primo maggio."]},
     {title:"Medidas y cantidades",terms:["un chilo","mezzo litro","un etto","Un chilo di mele.","Due etti di formaggio."]},
     {title:"Precios y pagos",terms:["Costare en presente","Quanto costa?","Costa cinque euro.","Sono dieci euro.","Il totale è venti euro."]}
