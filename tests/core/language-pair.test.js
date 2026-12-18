@@ -1,0 +1,13 @@
+import assert from "node:assert/strict";
+import { LANGUAGE_PAIR, SOURCE_LANGUAGE, TARGET_LANGUAGE, isTargetLanguageLocale } from "../../src/core/language-pair.js";
+assert.equal(LANGUAGE_PAIR.source,SOURCE_LANGUAGE);
+assert.equal(LANGUAGE_PAIR.target,TARGET_LANGUAGE);
+assert.equal(SOURCE_LANGUAGE.locale,"es-CL");
+assert.equal(TARGET_LANGUAGE.id,"it-IT");
+assert.equal(TARGET_LANGUAGE.code,"it");
+assert.equal(TARGET_LANGUAGE.label,"Italiano");
+assert.equal(TARGET_LANGUAGE.locale,"it-IT");
+assert.equal(isTargetLanguageLocale("it-IT"),true);
+assert.equal(isTargetLanguageLocale("it"),true);
+assert.equal(isTargetLanguageLocale("pt-BR"),false);
+assert.equal(isTargetLanguageLocale("pt-PT"),false);
