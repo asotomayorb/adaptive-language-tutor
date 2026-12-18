@@ -2404,7 +2404,9 @@ function renderItalianAppliedTopic(category, index, locale) {
     ];
     const articulated = [["al / allo / alla / all’","a + il / lo / la / l’"],["ai / agli / alle","a + i / gli / le"],
       ["nel / nello / nella / nell’","in + il / lo / la / l’"],["nei / negli / nelle","in + i / gli / le"],
-      ["sul / sullo / sulla / sull’","su + il / lo / la / l’"],["sui / sugli / sulle","su + i / gli / le"]];
+      ["sul / sullo / sulla / sull’","su + il / lo / la / l’"],["sui / sugli / sulle","su + i / gli / le"],
+      ["del / dello / della / dell’","di + il / lo / la / l’"],["dei / degli / delle","di + i / gli / le"],
+      ["dal / dallo / dalla / dall’","da + il / lo / la / l’"],["dai / dagli / dalle","da + i / gli / le"]];
     return '<p class="theory-slide-text">Las preposiciones de lugar indican dónde está algo, hacia dónde se va o desde dónde se viene. Algunas se usan solas y otras se unen al artículo definido. «A» e «in» ya aparecieron en expresiones habituales; aquí se amplían sus usos y se presentan otras relaciones espaciales.</p>' +
       '<h3>Preposiciones de lugar</h3><table class="theory-pronoun-table theory-bilingual-table theory-reference-table"><thead><tr><th>Italiano</th><th>Español</th><th>Ejemplo</th></tr></thead><tbody>' +
       placeRows.map(([term,meaning,example]) => '<tr><td>' + renderSpokenVariants(term) + '</td><td>' + escapeHTML(meaning) + '</td><td>' + renderSpokenVariants(example) + '</td></tr>').join("") +
