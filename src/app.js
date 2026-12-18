@@ -2183,11 +2183,11 @@ const theoryContent = {
 };
 const theoryUnits=[
   {title:"Primeros contactos",categories:{expressions:[0,1,2],grammar:[0]}},
-  {title:"Datos personales y entorno",categories:{vocabulary:[0,1,2],grammar:[1,2,8],expressions:[3]}},
-  {title:"Rutinas y tiempo",categories:{grammar:[3,9,4,5],vocabulary:[3],expressions:[4,5]}},
-  {title:"Comida y compras",categories:{grammar:[6],vocabulary:[5],expressions:[6]}},
-  {title:"Viajes y orientación",categories:{vocabulary:[6],grammar:[7],expressions:[8,9]}},
-  {title:"Números y cantidades",categories:{vocabulary:[7,4,8],expressions:[7]}}
+  {title:"Datos personales y entorno",categories:{vocabulary:[1,2],grammar:[1,2,8],expressions:[3]}},
+  {title:"Rutinas y tiempo",categories:{grammar:[3,9,4,5],vocabulary:[3],expressions:[4]}},
+  {title:"Comida y compras",categories:{grammar:[6],vocabulary:[5],expressions:[6,7]}},
+  {title:"Viajes y orientación",categories:{vocabulary:[0,6],grammar:[7],expressions:[8,9]}},
+  {title:"Números y cantidades",categories:{vocabulary:[7,4,8],expressions:[5]}}
 ];
 const theoryCategoryLabels={grammar:"Gramática",vocabulary:"Vocabulario",expressions:"Expresiones"};
 function formatItalianTheoryTitle(value) {
