@@ -8,32 +8,42 @@
 **Servicio Preview:** `adaptive-language-tutor-preview-5b3d` (`srv-dbus3hnf3r2c739j9ir0`).  
 **URL:** https://adaptive-language-tutor-preview-5b3d.onrender.com/
 
-## 1. Alcance vigente
+## 1. Alcance vigente — 18-12-2026
 
-- **Idioma de origen:** español (`es-CL`).
-- **Idioma objetivo:** italiano (`it-IT`), único idioma disponible.
-- **UI activa:** Teoría y Estadísticas.
-- **Contenido desarrollado y validado por CI/E2E:** Unidades 1, 2 y 3.
-- **Unidad 3:** diez temas desarrollados bajo la estructura común de Teoría.
-- **Unidades 4–6:** conservar títulos de unidades y temas, categorías y jerarquía; sus cuerpos permanecen vacíos hasta su desarrollo.
-- **Ruta, Entrenamiento y tutor IA:** en espera. Mantener únicamente infraestructura que siga siendo una dependencia útil de su futura reactivación. Cuando se reactiven, usar español como origen e italiano como destino.
-- **Versiones de portugués e inglés:** descartadas como versiones de producto. No mantener sus catálogos ni contenido; una eventual versión posterior se reconstruirá desde el modelo italiano y no se reactivarán los catálogos antiguos.
-- **Otros idiomas heredados:** descartados. No mostrar ni mantener selectores, catálogos o contenido multilingüe.
+- Idioma de origen: español (es-CL). Idioma objetivo: italiano (it-IT).
+- La jerarquía A1 mantiene seis unidades y 29 temas, con distribución **4 / 7 / 7 / 3 / 4 / 4**.
+- Contenido aplicado disponible en Unidades 1–4 y 6; Unidad 5 mantiene sus cuerpos pendientes.
+- Regla editorial nueva: todo verbo, construcción, regla o concepto debe explicarse antes de su primera aplicación. Si depende de otro tema, ese tema debe precederlo en la secuencia. Se revisaron en especial avere/edad, venire/origen, presente y fare/andare/rutinas, partitivo/comida y números/fechas/medidas/precios.
+- El servicio Render usa autenticación HTTP Basic solo si está definida PREVIEW_PASSWORD. La variable está presente; eliminarla en Environment del servicio Langapp para que la Preview no solicite usuario/contraseña. Al hacerlo, la URL queda pública.
 
-## 2. Resultado de la auditoría de código
+## 2. Prueba humana pendiente
 
-| Elemento | Estado | Decisión |
-|---|---|---|
-| `src/app.js` | Activo | Reducir definiciones de idioma a Italiano; retirar lógica multilingüe; conservar teoría de Unidades 1–3; dejar sin renderer de contenido las Unidades 4–6. |
-| `src/content/pt-BR.js`, `src/content/en.js` | Obsoletos | Eliminar ambos catálogos. |
-| Helpers y datos de teoría para múltiples idiomas | Obsoletos | Eliminar definiciones de idiomas, muestras, verbos, artículos y contenido aplicado que no correspondan al modelo italiano. |
-| `server/prompts.js` | Infraestructura en espera | Fijar el contrato español → italiano, también al normalizar datos de sesión heredados. |
-| `src/core/pedagogy.js`, `src/core/storage.js`, `src/core/speech.js`, `src/core/tutor-client.js`, `server/*` | En espera / dependencias | Conservar para los módulos futuros; ajustar las pruebas y el prompt al par español-italiano. |
-| `scripts/live-provider-smoke.js` y workflow asociado | Validación del backend en espera | Mantener la prueba directa del proveedor en italiano. El smoke de navegador se retira porque prueba una UI de tutor IA que no está expuesta en la versión activa. |
-| `tests/content.test.js`, `tests/content-speech.test.js` | Obsoletos | Retirar pruebas específicas de los catálogos eliminados; añadir cobertura de alcance lingüístico y normalización del par activo en `tests/prompts.test.js`. |
-| `HUMAN_TEST_PLAN.md`, `PRODUCT_SPEC.md`, `README.md` | Documentación | Reescribir el alcance para evitar instrucciones históricas que parezcan vigentes. |
+### Navegación y distribución
+- [ ] Abrir cada unidad y confirmar el conteo de temas: 4, 7, 7, 3, 4 y 4.
+- [ ] Confirmar que el orden corresponde al título de cada unidad y que Anterior/Siguiente sigue la secuencia de la unidad.
+- [ ] Verificar que el detalle de temas de Unidades 4 y 6 ya muestra contenido; Unidad 5 continúa pendiente.
 
-Los registros históricos de sesiones de otros idiomas pueden permanecer en el almacenamiento local del navegador, pero la aplicación no debe mostrarlos como idiomas disponibles ni mezclarlos en las estadísticas actuales. No borrar datos locales automáticamente durante esta limpieza.
+### Prerrequisitos pedagógicos
+- [ ] Unidad 2: comprobar que Avere aparece antes de Edad y procedencia; revisar la conjugación completa, incluida Lei.
+- [ ] Unidad 2: comprobar que venire tiene conjugación antes de los ejemplos de origen; verificar hai/sei informal frente a ha/è formal.
+- [ ] Unidad 2: comprobar que mio/mia/miei/mie se explican antes de los ejemplos de Familia y Profesiones.
+- [ ] Unidad 3: comprobar que Presente habitual y Fare/andare preceden a Rutinas y lugares; verificar que svegliarsi se explica como reflexivo antes de Mi sveglio.
+- [ ] Unidad 4: comprobar que los artículos partitivos se explican antes de las expresiones de comida y café.
+- [ ] Unidad 6: comprobar que los números preceden a Días y fechas, Medidas y cantidades y Precios y pagos; verificar que costare se conjuga antes de Quanto costa?
+
+### Audio, tablas y lectura
+- [ ] Tocar palabras, variantes y frases italianas en los nuevos temas; confirmar voz it-IT y que cada variante se pronuncia de forma independiente.
+- [ ] Revisar tablas, ajuste de texto, scroll horizontal solo cuando sea necesario y ausencia de desbordamientos.
+- [ ] Probar ambas paletas, Por defecto y Verde, en los temas nuevos.
+- [ ] Verificar en Android Chrome y Safari iPhone que la lectura se entiende y no interfiere indebidamente con la música.
+
+### Acceso y publicación
+- [ ] Tras eliminar PREVIEW_PASSWORD en Render, abrir la URL de Preview en una ventana privada y confirmar que no aparece el diálogo de autenticación.
+- [ ] Confirmar el commit LIVE en Render y recorrer los temas modificados en la Preview.
+
+**Estado:** [PENDIENTE: Browser E2E final, despliegue Render y prueba humana del usuario].
+
+---
 
 ## 3. Elementos retenidos en espera
 
