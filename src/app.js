@@ -2217,7 +2217,7 @@ function formatItalianTheoryTitle(value) {
   return plainTitle.replace(new RegExp("(^|[^\\p{L}\\p{M}])(" + terms + ")(?=$|[^\\p{L}\\p{M}])","giu"), (_, prefix, match) => {
     const translation = translations[match.toLowerCase()];
     const label = match.charAt(0).toUpperCase() + match.slice(1);
-    return '<em class="theory-target-word">' + label + '</em> (' + translation + ')';
+    return prefix + '<em class="theory-target-word">' + label + '</em> (' + translation + ')';
   });
 }
 function formatItalianQuotedExpressions(markup) {
