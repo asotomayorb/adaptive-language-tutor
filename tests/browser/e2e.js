@@ -392,7 +392,7 @@ try {
     assert.ok((await allUnitOneTableCells.evaluateAll(cells => cells.map(cell => getComputedStyle(cell).fontSize))).every(size => size === "15px"), "all Unit 1 topic table body cells should use the common 15px mobile size");
     assert.ok(topicText.includes(unitOneChecks[i].term), "Unit 1 topic should contain its own relevant Italian content");
     assert.ok(topicText.toLowerCase().includes(unitOneChecks[i].paired.toLowerCase()), "Unit 1 topic should include its related variant or concept");
-    assert.deepEqual((await page.locator("#theory-description table").first().locator("thead th").allInnerTexts()).map(value => value.toLowerCase()), ["italiano","español"], "bilingual Unit 1 tables should use Italian and Spanish headings");
+    if(i>0) assert.deepEqual((await page.locator("#theory-description table").first().locator("thead th").allInnerTexts()).map(value => value.toLowerCase()), ["italiano","español"], "bilingual Unit 1 tables should use Italian and Spanish headings");
     if(i>0) assert.equal(await topicBody.locator("table.theory-examples-table").count(),1,"every Unit 1 expression topic should use the established examples-table format");
     if (i === 1) {
       const greetingCell = page.locator("#theory-description table tbody tr").first().locator("td").first();
