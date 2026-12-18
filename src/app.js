@@ -2336,11 +2336,13 @@ function renderItalianAppliedTopic(category, index, locale) {
       ["trenta","treinta"],["quaranta","cuarenta"],["cinquanta","cincuenta"],["sessanta","sesenta"],
       ["settanta","setenta"],["ottanta","ochenta"],["novanta","noventa"],["cento","cien"]
     ];
-    const ordinals = [["primo","primero"],["secondo","segundo"],["terzo","tercero"],["quarto","cuarto"],["quinto","quinto"],["sesto","sexto"],["settimo","séptimo"],["ottavo","octavo"],["nono","noveno"],["decimo","décimo"]];
-    return '<p class="theory-slide-text">Los números cardinales expresan cantidades y precios. Los ordinales indican orden o posición y concuerdan en género y número con el sustantivo.</p>' +
+    const ordinalsSingular = [["primo / prima","primero / primera"],["secondo / seconda","segundo / segunda"],["terzo / terza","tercero / tercera"],["quarto / quarta","cuarto / cuarta"],["quinto / quinta","quinto / quinta"],["sesto / sesta","sexto / sexta"],["settimo / settima","séptimo / séptima"],["ottavo / ottava","octavo / octava"],["nono / nona","noveno / novena"],["decimo / decima","décimo / décima"]];
+    const ordinalsPlural = [["primi / prime","primeros / primeras"],["secondi / seconde","segundos / segundas"],["terzi / terze","terceros / terceras"],["quarti / quarte","cuartos / cuartas"],["quinti / quinte","quintos / quintas"],["sesti / seste","sextos / sextas"],["settimi / settime","séptimos / séptimas"],["ottavi / ottave","octavos / octavas"],["noni / none","novenos / novenas"],["decimi / decime","décimos / décimas"]];
+    return '<p class="theory-slide-text">Los números cardinales expresan cantidades y precios. Los ordinales indican orden o posición y concuerdan con el sustantivo en género y número; aquí se presentan las formas masculinas y femeninas en singular y plural.</p>' +
       '<h3>Números cardinales</h3>' + bilingualTable("theory-vocabulary-table",["Italiano","Español"],cardinal) +
-      '<h3>Números ordinales</h3>' + bilingualTable("theory-vocabulary-table",["Italiano","Español"],ordinals) +
-      '<h3>Ejemplos</h3>' + examplesTable([["Ho vent’anni.","Tengo veinte años."],["Il negozio è al primo piano.","La tienda está en el primer piso."],["Il numero è trenta.","El número es treinta."]]);
+      '<h3>Ordinales en singular</h3>' + bilingualTable("theory-vocabulary-table",["Italiano","Español"],ordinalsSingular) +
+      '<h3>Ordinales en plural</h3>' + bilingualTable("theory-vocabulary-table",["Italiano","Español"],ordinalsPlural) +
+      '<h3>Ejemplos</h3>' + examplesTable([["Il primo giorno.","El primer día."],["La prima volta.","La primera vez."],["I primi giorni.","Los primeros días."],["Le prime lezioni.","Las primeras clases."],["Il numero è trenta.","El número es treinta."]]);
   }
   if (category === "Vocabulario" && index === 8) {
     const measures = [["un litro","un litro"],["mezzo litro","medio litro"],["un chilo","un kilo"],["mezzo chilo","medio kilo"],["un etto","cien gramos"],["un grammo","un gramo"],["una bottiglia","una botella"],["un pacco","un paquete"],["una scatola","una caja"]];
