@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { createTTSProvider } from "../server/tts-provider.js";
 
+// Live provider check: validates the real Edge service, not a mocked stream.
 const startedAt = Date.now();
 const provider = createTTSProvider();
 const audio = await provider.synthesize({
