@@ -31,7 +31,7 @@
 - [ ] Unidad 2: comprobar que Artículos y concordancia y Artículos y adjetivos preceden a Familia y Profesiones; revisar mio/mia/miei/mie y la omisión del artículo en profesiones después de essere.
 - [ ] Unidad 3: comprobar que Presente habitual y Fare/andare preceden a Rutinas y lugares; verificar que svegliarsi se explica como reflexivo y que a/al/in/nel/alle se aclaran antes de usarse.
 - [ ] Unidad 3: comprobar que los verbos y participios usados en passato prossimo aparecen explicados y traducidos en la tabla previa a los ejemplos.
-- [ ] Unidad 4: comprobar que los artículos partitivos se explican antes de las expresiones de comida y café; que cardinales amplía los números básicos de Avere; y que ordinales se explican antes de aplicarse.
+- [ ] Unidad 4: comprobar que los artículos partitivos se explican antes de las expresiones de comida; que cardinales amplía los números básicos de Avere; que ordinales se explican antes de aplicarse; y que «per» se explica antes de «per me / per asporto».
 - [ ] Unidad 5: comprobar que Países e idiomas conserva su contenido al trasladarse desde Unidad 2 y precede a los temas de ciudad y orientación.
 - [ ] Unidad 6: comprobar que Días y fechas, Medidas y cantidades, La hora y Precios y pagos aplican números ya explicados; revisar fracciones de hora (un quarto/mezza/meno un quarto), vocabulario de pago y que costare se conjuga antes de Quanto costa?.
 
