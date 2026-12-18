@@ -886,7 +886,7 @@ try {
   assert.ok(await page.locator("#theory-counter").evaluate(el => el.parentElement.classList.contains("theory-route-row")), "topic counter should share the route row");
   assert.equal(await page.locator(".theory-route-row #theory-counter").count(), 1, "counter should appear exactly once at the right of the route");
   assert.equal(await page.locator(".theory-topic-title-row #theory-counter").count(), 0, "counter should no longer occupy the topic-title row");
-  const vocabularyTreeLetters=page.locator("#theory-tree .theory-category-icon--vocabulary .abc-letter");
+  const vocabularyTreeLetters=page.locator("#theory-tree .theory-category-icon--vocabulary").first().locator(".abc-letter");
   assert.equal(await vocabularyTreeLetters.count(),3,"vocabulary icon should expose its three-letter ABC glyph");
   assert.deepEqual(await vocabularyTreeLetters.evaluateAll(nodes=>nodes.map(node=>node.textContent.trim().toLowerCase())),["a","b","c"],"vocabulary icon should retain the bilingual letter glyph");
   const vocabularyIconLetters=page.locator("#theory-category .theory-category-icon--vocabulary .abc-letter");
