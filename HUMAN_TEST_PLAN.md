@@ -29,7 +29,7 @@
 - [ ] Unidad 2: comprobar que Avere aparece antes de Edad y procedencia; revisar la conjugación completa, incluida Lei, y que los números básicos se expliquen antes de «Ho vent’anni».
 - [ ] Unidad 2: comprobar que venire tiene conjugación antes de los ejemplos de origen; verificar «quanti», «di + il = del», «da + il = dal» y hai/sei informal frente a ha/è formal.
 - [ ] Unidad 2: comprobar que Artículos y concordancia y Artículos y adjetivos preceden a Familia y Profesiones; revisar mio/mia/miei/mie y la omisión del artículo en profesiones después de essere.
-- [ ] Unidad 3: comprobar que Presente habitual y Fare/andare preceden a Rutinas y lugares; verificar que svegliarsi se explica como reflexivo y que a/al/in/nel/alle se aclaran antes de usarse.
+- [ ] Unidad 3: comprobar que Presente habitual explica «in» y «ogni» antes de los ejemplos; Fare/andare explica «a», «al», «in» y «alle» antes de aplicarlos; Rutinas y lugares explica «nel» y reutiliza las formas previas. Verificar también que svegliarsi se explica como reflexivo.
 - [ ] Unidad 3: comprobar que los verbos y participios usados en passato prossimo aparecen explicados y traducidos en la tabla previa a los ejemplos.
 - [ ] Unidad 4: comprobar que los artículos partitivos se explican antes de las expresiones de comida; que cardinales amplía los números básicos de Avere; que ordinales se explican antes de aplicarse; y que «per» se explica antes de «per me / per asporto».
 - [ ] Unidad 5: comprobar que Países e idiomas conserva su contenido al trasladarse desde Unidad 2 y precede a los temas de ciudad y orientación.
@@ -46,9 +46,9 @@
 
 ### Acceso y publicación
 - [ ] Abrir la URL de Preview en una ventana privada y confirmar que no aparece el diálogo de autenticación.
-- [ ] Confirmar el commit LIVE en Render y recorrer los temas modificados en la Preview.
+- [x] Confirmar el commit LIVE en Render.\n- [ ] Recorrer los temas modificados en la Preview y comprobar el orden pedagógico.
 
-**Estado:** [PENDIENTE: Browser E2E final, despliegue Render y prueba humana del usuario].
+**Estado:** [PENDIENTE: Browser E2E final y prueba humana del usuario (reproducción audible Android/iPhone, acceso en ventana privada y revisión visual del encabezado)].
 
 ---
 
