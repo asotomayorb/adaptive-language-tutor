@@ -3,18 +3,19 @@
 ## Estado vigente — Concatenación curricular y audio Edge MP3 (18-12-2026)
 
 - Rama funcional única: `feature/mobile-bottom-navigation`.
-- Checkpoint previo a esta intervención fijado con autorización: `checkpoint/pre-concatenation-audio-fix-2026-12-18`, commit base `f632f460b9f0a4b8c793e23dc30820211a6386b2`. El checkpoint anterior `checkpoint/pre-auth-curriculum-review-2026-12-18` se conserva intacto.
-- Norma de concatenación: cada tema registra conceptos requeridos e introducidos; ningún concepto se aplica antes de explicarse. El registro `src/core/curriculum-concordance.js` contiene los 29 temas y el validador compara referencias y orden reales de la app con el registro. Los temas sin contenido desarrollado se marcan pendientes de auditoría.
-- Orden corregido: Unidad 1 presenta «Pronombres y ser/estar» antes de «Decir el nombre»; Unidad 2 presenta artículos y concordancia antes de Familia y Profesiones. Se mantienen seis unidades y 29 temas (4 / 6 / 6 / 4 / 5 / 4).
-- Unidad 5: Países e idiomas está desarrollado; Ciudad y transporte, Preposiciones de lugar, Ubicación e indicaciones y Ayuda y necesidades siguen pendientes de contenido y auditoría de prerrequisitos.
-- Audio Edge MP3: timeout de síntesis ampliado a 30 s y espera cliente a 35 s; se valida cabecera MP3 y se registran errores seguros en backend. El cliente muestra el mensaje de error devuelto en vez de ocultar el motivo. No se incorporan dependencias ni servicios externos adicionales.
-- Checkpoint técnico creado antes de estos cambios; no se ha creado un checkpoint posterior.
-- CI y Browser E2E para HEAD `b3b59e7786431fbaf4a916d5bd1ed2a292c0a3ed` están en ejecución: [Tests](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/50223649316), [Browser E2E](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/50223648693).
-- Render auto-deploy habilitado. Deploy del HEAD más reciente en cola al momento de esta actualización; no declarar LIVE hasta verificar. Build `npm install`, start `npm start`; sin cambios de variables, dependencias o comandos.
-- **[PENDIENTE: confirmar CI/E2E, verificar Render LIVE, comprobar generación MP3 real y prueba auditiva humana en Android/iPhone].**
+- Checkpoint previo a esta intervención fijado con autorización: `checkpoint/pre-concatenation-audio-fix-2026-12-18`, commit base `f632f460b9f0a4b8c793e23dc30820211a6386b2`. Conserva el estado anterior a estos cambios; no se ha creado un checkpoint posterior.
+- Norma de concatenación aplicada a los 29 temas: cada registro declara conceptos requeridos, introducidos y explicación previa cuando nace en el mismo tema. `src/core/curriculum-concordance.js` compara el registro con el orden real y la aplicación falla si hay desajustes. Los temas sin contenido permanecen `pending-content`.
+- Secuencia corregida: Unidad 1 coloca «Pronombres y ser/estar» antes de «Decir el nombre». Unidad 2 coloca «Artículos y concordancia» y «Artículos y adjetivos» antes de Familia y Profesiones.
+- Prerrequisitos añadidos donde faltaban: números básicos y elisión en Avere antes de expresar edad; «quanti» y contracciones «del/dal» antes de procedencia; preposiciones y contracciones de rutina antes de usarlas; «per» antes de pedir en un café; fracciones de hora antes de sus ejemplos; vocabulario de pago antes de «Carta o contanti?». Unidad 4 amplía los números básicos con cardinales y ordinales.
+- Currículo: 29 temas, seis unidades, distribución 4 / 6 / 6 / 4 / 5 / 4. Unidad 5 mantiene cuatro temas sin cuerpo desarrollado: Ciudad y transporte, Preposiciones de lugar, Ubicación e indicaciones y Ayuda y necesidades.
+- Audio Edge MP3: timeout servidor 30 s / cliente 35 s; validación de firma MP3; diagnóstico seguro en logs; errores visibles en interfaz. Smoke test real aprobado: [Edge TTS Live Smoke Test](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/50224429030). El proveedor produjo 32.256 bytes; el endpoint Render `POST /api/tts` respondió con MP3 válido de 22.032 bytes. La solicitud anónima atravesó el middleware Basic Auth, por lo que Preview ya no exige contraseña en el comportamiento observado.
+- CI `npm run check` + `npm test` aprobados para HEAD `24832628b8484bbbba4f18d7660dacbf7cfca6ad`: [Tests](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/50224814339). Browser E2E de ese HEAD en ejecución al actualizar este registro: [Browser E2E](https://github.com/asotomayorb/adaptive-language-tutor/actions/runs/50224814349).
+- Render auto-deploy habilitado. Deploy LIVE `dep-dcibce68ra3s73fgbnqg`, commit `24832628b8484bbbba4f18d7660dacbf7cfca6ad`. Servicio Free; build `npm install`, start `npm start`; sin cambios de dependencias, variables de entorno o comandos.
+- **[COMPLETADO: cambios técnicos, pruebas unitarias y smoke test MP3 real en proveedor y Render].**
+- **[PENDIENTE: resultado final Browser E2E, prueba auditiva humana en Android/iPhone y desarrollo/auditoría de los cuatro temas pendientes de Unidad 5].**
 
 
-## Estado actual verificado (04-12-2026)
+## Registro histórico (04-12-2026) — sustituido por el estado vigente anterior
 - Rama funcional única: `feature/mobile-bottom-navigation`.
 - Checkpoint fijado con autorización del usuario: `checkpoint/palettes-three-retained-2026-12-04` apunta al estado previo `4be3ad257d83010fb7066c8b1f0142d9605a1c45`.
 - Jerarquía de Teoría: **Nivel → Unidad → Tema**; la ruta muestra el nivel y la unidad numerada al comienzo del segmento de unidad.
