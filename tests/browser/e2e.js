@@ -468,7 +468,7 @@ try {
   assert.deepEqual(await unitTwoTopics.locator(".theory-tree-topic-name").allInnerTexts(), ["Países e idiomas","Familia","Profesiones","Artículos y concordancia","Artículos y adjetivos","Avere: expresar edad y posesión","Edad y procedencia"], "Unit 2 should introduce vocabulary and grammar before applying them in personal introductions");
   const unitTwoChecks = [
     {title:"Países e idiomas", terms:["(Italia)","italiano"]},
-    {title:"Familia", terms:["mio / mia","la madre","il padre","i genitori","Questa è mia sorella.","I miei genitori sono cileni."]},
+    {title:"Familia", terms:["mio / mia","la madre","il padre","i genitori","Questa è mia sorella.","Mia madre è Anna."]},
     {title:"Profesiones", terms:["il medico","la medica","lo studente","la studentessa","Sono insegnante.","Mia sorella è cuoca."]},
     {title:"Artículos y concordancia", terms:["Artículos definidos","Artículos indefinidos","lo","masculino","gli","z, gn, ps o x","un’","femenino","il libro","i libri","lo studente","gli studenti","dei libri","degli amici","delle case"]},
     {title:"Artículos y adjetivos", terms:["ragazzo","ragazza","Due ragazzi italiani.","Un ragazzo interessante.","Una ragazza interessante.","Due ragazzi interessanti."]},
