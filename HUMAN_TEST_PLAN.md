@@ -11,17 +11,17 @@
 ## 1. Alcance vigente — 18-12-2026
 
 - Idioma de origen: español (es-CL). Idioma objetivo: italiano (it-IT).
-- La jerarquía A1 mantiene seis unidades y 29 temas, con distribución **4 / 7 / 7 / 3 / 4 / 4**.
-- Contenido aplicado disponible en Unidades 1–4 y 6; Unidad 5 mantiene sus cuerpos pendientes.
+- La jerarquía A1 mantiene seis unidades y 29 temas, con distribución **4 / 6 / 6 / 4 / 5 / 4**.
+- Contenido aplicado disponible en Unidades 1–6; en Unidad 5, Países e idiomas está desarrollado y los otros cuatro temas mantienen sus cuerpos pendientes.
 - Regla editorial nueva: todo verbo, construcción, regla o concepto debe explicarse antes de su primera aplicación. Si depende de otro tema, ese tema debe precederlo en la secuencia. Se revisaron en especial avere/edad, venire/origen, presente y fare/andare/rutinas, partitivo/comida y números/fechas/medidas/precios.
 - El servicio Render usa autenticación HTTP Basic solo si está definida PREVIEW_PASSWORD. La variable está presente; eliminarla en Environment del servicio Langapp para que la Preview no solicite usuario/contraseña. Al hacerlo, la URL queda pública.
 
 ## 2. Prueba humana pendiente
 
 ### Navegación y distribución
-- [ ] Abrir cada unidad y confirmar el conteo de temas: 4, 7, 7, 3, 4 y 4.
+- [ ] Abrir cada unidad y confirmar el conteo de temas: 4, 6, 6, 4, 5 y 4.
 - [ ] Confirmar que el orden corresponde al título de cada unidad y que Anterior/Siguiente sigue la secuencia de la unidad.
-- [ ] Verificar que el detalle de temas de Unidades 4 y 6 ya muestra contenido; Unidad 5 continúa pendiente.
+- [ ] Verificar que Unidad 4 incluye números antes de su uso en compras; Unidad 5 incluye Países e idiomas y mantiene pendientes sus otros cuatro temas; Unidad 6 incluye fechas, medidas, hora y precios.
 
 ### Prerrequisitos pedagógicos
 - [ ] Unidad 1: comprobar que chiamarsi y sus formas io mi chiamo / tu ti chiami / Lei si chiama se explican antes de las frases para presentarse.
@@ -31,8 +31,9 @@
 - [ ] Unidad 2: comprobar que mio/mia/miei/mie se explican antes de los ejemplos de Familia y Profesiones.
 - [ ] Unidad 3: comprobar que Presente habitual y Fare/andare preceden a Rutinas y lugares; verificar que svegliarsi se explica como reflexivo antes de Mi sveglio.
 - [ ] Unidad 3: comprobar que los verbos y participios usados en passato prossimo aparecen explicados y traducidos en la tabla previa a los ejemplos.
-- [ ] Unidad 4: comprobar que los artículos partitivos se explican antes de las expresiones de comida y café.
-- [ ] Unidad 6: comprobar que los números preceden a Días y fechas, Medidas y cantidades y Precios y pagos; revisar ordinales masculinos/femeninos en singular/plural y que costare se conjugue antes de Quanto costa?
+- [ ] Unidad 4: comprobar que los artículos partitivos se explican antes de las expresiones de comida y café; comprobar que cardinales y ordinales se introducen antes de aplicarlos.
+- [ ] Unidad 5: comprobar que Países e idiomas conserva su contenido al trasladarse desde Unidad 2 y precede a los temas de ciudad y orientación.
+- [ ] Unidad 6: comprobar que Días y fechas, Medidas y cantidades, La hora y Precios y pagos aplican números ya explicados en Unidad 4; verificar que costare se conjuga antes de Quanto costa?.
 
 ### Audio, tablas y lectura
 - [ ] Tocar palabras, variantes y frases italianas en los nuevos temas; confirmar voz it-IT y que cada variante se pronuncia de forma independiente.
