@@ -33,7 +33,7 @@ test("Edge TTS requests the selected Italian voice and returns MP3 chunks", asyn
     voice: "it-IT-ElsaNeural",
     lang: "it-IT",
     outputFormat: "audio-24khz-48kbitrate-mono-mp3",
-    timeout: 15000
+    timeout: 30000
   });
 });
 
