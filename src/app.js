@@ -2183,7 +2183,7 @@ const theoryContent = {
 };
 const theoryUnits=[
   {title:"Primeros contactos",categories:{expressions:[0,1,2],grammar:[0]}},
-  {title:"Datos personales y entorno",categories:{grammar:[1,2,8],vocabulary:[0,1,2],expressions:[3]}},
+  {title:"Datos personales y entorno",categories:{vocabulary:[0,1,2],grammar:[1,2,8],expressions:[3]}},
   {title:"Rutinas y tiempo",categories:{grammar:[3,9,4,5],vocabulary:[3],expressions:[4,5]}},
   {title:"Comida y compras",categories:{grammar:[6],vocabulary:[5],expressions:[6]}},
   {title:"Viajes y orientación",categories:{vocabulary:[6],grammar:[7],expressions:[8,9]}},
@@ -2321,6 +2321,12 @@ function renderItalianAppliedTopic(category, index, locale) {
       partitiveRows.map(([form,rule,example,meaning]) => '<tr><td>' + renderSpokenVariants(form) + '</td><td>' + escapeHTML(rule) + '</td><td>' + renderSpokenVariants(example) + '</td><td>' + escapeHTML(meaning) + '</td></tr>').join("") +
       '</tbody></table><h3>Ejemplos</h3>' + examplesTable([["Vorrei del pane.","Quisiera pan."],["Compro della frutta.","Compro fruta."],["Prendo dell’acqua.","Tomo agua."],["Vorrei dei pomodori.","Quisiera tomates."],["Compro delle mele.","Compro manzanas."]]);
   }
+  if (category === "Vocabulario" && index === 5) {
+    const foods = [["il pane","el pan"],["la pasta","la pasta"],["il riso","el arroz"],["la carne","la carne"],["il pesce","el pescado"],["il formaggio","el queso"],["la frutta","la fruta"],["la verdura","la verdura"],["il pomodoro","el tomate"],["la mela","la manzana"],["l’acqua","el agua"],["il latte","la leche"]];
+    return '<p class="theory-slide-text">Alimentos y productos frecuentes para comprar o pedir. Se presentan con su artículo para reconocer el género y usar después las formas de cantidad.</p>' +
+      bilingualTable("theory-vocabulary-table",["Italiano","Español"],foods) +
+      '<h3>Ejemplos</h3>' + examplesTable([["Il pane fresco.","El pan fresco."],["La frutta di stagione.","La fruta de temporada."],["L’acqua naturale.","El agua sin gas."]]);
+  }
   if (category === "Vocabulario" && index === 7) {
     const cardinal = [
       ["zero","cero"],["uno","uno"],["due","dos"],["tre","tres"],["quattro","cuatro"],["cinque","cinco"],
@@ -2334,7 +2340,7 @@ function renderItalianAppliedTopic(category, index, locale) {
     return '<p class="theory-slide-text">Los números cardinales expresan cantidades y precios. Los ordinales indican orden o posición y concuerdan en género y número con el sustantivo.</p>' +
       '<h3>Números cardinales</h3>' + bilingualTable("theory-vocabulary-table",["Italiano","Español"],cardinal) +
       '<h3>Números ordinales</h3>' + bilingualTable("theory-vocabulary-table",["Italiano","Español"],ordinals) +
-      '<h3>Ejemplos</h3>' + examplesTable([["Ho vent’anni.","Tengo veinte años."],["Il negozio è al primo piano.","La tienda está en el primer piso."],["Costa trenta euro.","Cuesta treinta euros."]]);
+      '<h3>Ejemplos</h3>' + examplesTable([["Ho vent’anni.","Tengo veinte años."],["Il negozio è al primo piano.","La tienda está en el primer piso."],["Il numero è trenta.","El número es treinta."]]);
   }
   if (category === "Vocabulario" && index === 8) {
     const measures = [["un litro","un litro"],["mezzo litro","medio litro"],["un chilo","un kilo"],["mezzo chilo","medio kilo"],["un etto","cien gramos"],["un grammo","un gramo"],["una bottiglia","una botella"],["un pacco","un paquete"],["una scatola","una caja"]];
@@ -2437,7 +2443,7 @@ function renderItalianAppliedTopic(category, index, locale) {
   if (category === "Vocabulario" && index === 1) {
     return '<p class="theory-slide-text">Los posesivos más frecuentes son «mio / mia» en singular y «miei / mie» en plural; concuerdan con el familiar nombrado. «Avere» para expresar posesión ya se explicó en el tema anterior.</p>' +
       bilingualTable("theory-vocabulary-table",["Italiano","Español"],[["la madre","la madre"],["il padre","el padre"],["i genitori","los padres"],["il fratello","el hermano"],["la sorella","la hermana"],["il figlio / la figlia","el hijo / la hija"],["il marito / la moglie","el marido / la esposa"],["i nonni","los abuelos"]]) +
-      '<h3>Ejemplos</h3>' + examplesTable([["Questa è mia sorella.","Esta es mi hermana."],["Ho due fratelli.","Tengo dos hermanos."],["I miei genitori sono cileni.","Mis padres son chilenos."]]);
+      '<h3>Ejemplos</h3>' + examplesTable([["Questa è mia sorella.","Esta es mi hermana."],["Questi sono i miei fratelli.","Estos son mis hermanos."],["I miei genitori sono cileni.","Mis padres son chilenos."]]);
   }
   if (category === "Vocabulario" && index === 2) {
     const professionRows = [
@@ -2468,6 +2474,10 @@ function renderItalianAppliedTopic(category, index, locale) {
   if (category === "Expresiones" && index === 4) {
     return '<p class="theory-slide-text">Cuenta tu rutina y ordena las actividades del día usando verbos en presente.</p>' +
       '<h3>Ejemplos</h3>' + examplesTable([["Mi sveglio alle sette.","Me despierto a las siete."],["Faccio colazione e vado al lavoro.","Desayuno y voy al trabajo."],["Studio italiano nel pomeriggio.","Estudio italiano por la tarde."],["Torno a casa alle sei.","Vuelvo a casa a las seis."],["Vado a letto alle dieci e mezza.","Me acuesto a las diez y media."]]);
+  }
+  if (category === "Expresiones" && index === 6) {
+    return '<p class="theory-slide-text">En un café puedes pedir de forma breve y cortés usando el nombre del producto y «per favore» o «grazie». Estas fórmulas no necesitan conjugar un verbo.</p>' +
+      '<h3>Fórmulas frecuentes</h3>' + examplesTable([["Un caffè, per favore.","Un café, por favor."],["Un cappuccino, grazie.","Un capuchino, gracias."],["Per me un tè.","Para mí, un té."],["Il menù, per favore.","La carta, por favor."],["Il conto, per favore.","La cuenta, por favor."],["Da portare via, per favore.","Para llevar, por favor."]]);
   }
   if (category === "Expresiones" && index === 7) {
     return '<p class="theory-slide-text">Para preguntar un precio se usa «Quanto costa?». «Costare» es un verbo regular en -are; «costa» es su tercera persona singular. Los números cardinales se estudian antes en esta unidad.</p>' +
