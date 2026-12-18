@@ -342,7 +342,7 @@ try {
   const unitRows = page.locator("#theory-tree .theory-unit-row");
   assert.equal(await unitRows.count(), 6, "A1 should preserve its six-unit hierarchy");
   assert.deepEqual(await page.locator("#theory-tree .theory-unit-number").allInnerTexts(), ["1.","2.","3.","4.","5.","6."], "only units should carry Arabic numbering");
-  const expectedUnitTopicCounts=[4,7,7,3,4,4];
+  const expectedUnitTopicCounts=[4,6,6,4,5,4];
   for(let unitIndex=0;unitIndex<expectedUnitTopicCounts.length;unitIndex++){
     await unitRows.nth(unitIndex).click();
     assert.equal(await page.locator("#theory-tree .theory-tree-topic").count(),expectedUnitTopicCounts[unitIndex],"A1 topic distribution should remain balanced and aligned with unit titles");
@@ -467,9 +467,8 @@ try {
   assert.equal(await unitRows.nth(0).getAttribute("aria-expanded"), "false", "opening another unit should collapse the previous one");
   assert.equal(await unitRows.nth(1).getAttribute("aria-expanded"), "true", "the newly selected unit should be expanded");
   const unitTwoTopics = page.locator("#theory-tree .theory-tree-topic");
-  assert.deepEqual(await unitTwoTopics.locator(".theory-tree-topic-name").allInnerTexts(), ["Países e idiomas","Familia","Profesiones","Artículos y concordancia","Artículos y adjetivos","Avere: expresar edad y posesión","Edad y procedencia"], "Unit 2 should introduce vocabulary and grammar before applying them in personal introductions");
+  assert.deepEqual(await unitTwoTopics.locator(".theory-tree-topic-name").allInnerTexts(), ["Familia","Profesiones","Artículos y concordancia","Artículos y adjetivos","Avere: expresar edad y posesión","Edad y procedencia"], "Unit 2 should introduce vocabulary and grammar before applying them in personal introductions");
   const unitTwoChecks = [
-    {title:"Países e idiomas", terms:["(Italia)","italiano"]},
     {title:"Familia", terms:["mio / mia","la madre","il padre","i genitori","Questa è mia sorella.","Mia madre è Anna."]},
     {title:"Profesiones", terms:["il medico","la medica","lo studente","la studentessa","Sono insegnante.","Mia sorella è cuoca."]},
     {title:"Artículos y concordancia", terms:["Artículos definidos","Artículos indefinidos","lo","masculino","gli","z, gn, ps o x","un’","femenino","il libro","i libri","lo studente","gli studenti","dei libri","degli amici","delle case"]},
@@ -821,16 +820,22 @@ try {
     assert.ok(await targets.evaluateAll(nodes=>nodes.every(node=>node.dataset.locale==="it-IT")),"all pronunciation targets must use Italian voice locale");
     await page.locator("#theory-back").click();
   }
-  // Unit 5 remains a planned outline; Units 4 and 6 now contain developed content.
+  // Unit 5 contains the reusable Countries and languages lesson; the other travel topics remain pending.
   await unitRows.nth(4).click();
   const pendingUnitTopics=page.locator("#theory-tree .theory-tree-topic");
-  assert.equal(await pendingUnitTopics.count(),4,"Unit 5 should retain its four planned topics");
-  for(let topicIndex=0;topicIndex<await pendingUnitTopics.count();topicIndex++){
+  assert.equal(await pendingUnitTopics.count(),5,"Unit 5 should contain five topics after the balanced redistribution");
+  assert.deepEqual(await pendingUnitTopics.locator(".theory-tree-topic-name").allInnerTexts(),["Países e idiomas","Ciudad y transporte","Preposiciones de lugar","Ubicación e indicaciones","Ayuda y necesidades"],"Unit 5 topics should match travel and orientation");
+  await pendingUnitTopics.first().click();
+  const countriesBody=page.locator("#theory-description");
+  assert.ok((await countriesBody.innerText()).includes("(Italia)") && (await countriesBody.innerText()).includes("italiano"),"Countries and languages should retain its developed bilingual content in Unit 5");
+  assert.equal(await countriesBody.locator(".theory-topic-content").count(),1,"the moved Countries and languages topic should retain the shared lesson wrapper");
+  await page.locator("#theory-back").click();
+  for(let topicIndex=1;topicIndex<await pendingUnitTopics.count();topicIndex++){
     const laterTitle=await pendingUnitTopics.nth(topicIndex).locator(".theory-tree-topic-name").innerText();
     await pendingUnitTopics.nth(topicIndex).click();
     assert.ok((await page.locator("#theory-title").innerText()).toLocaleLowerCase().includes(laterTitle.split(" (")[0].toLocaleLowerCase()),"Unit 5 topic title must be preserved");
-    assert.equal((await page.locator("#theory-description").innerText()).trim(),"","Unit 5 lesson content must remain pending");
-    assert.equal(await page.locator("#theory-description table").count(),0,"Unit 5 must not contain placeholder or residual tables");
+    assert.equal((await page.locator("#theory-description").innerText()).trim(),"","Undeveloped Unit 5 lesson content must remain pending");
+    assert.equal(await page.locator("#theory-description table").count(),0,"undeveloped Unit 5 topics must not contain placeholder or residual tables");
     await page.locator("#theory-back").click();
   }
   await unitRows.nth(1).click();
