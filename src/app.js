@@ -2312,7 +2312,7 @@ function renderItalianAppliedTopic(category, index, locale) {
   if (category === "Gramática" && index === 2) {
     const adjectiveRules = [["-o","-a","-i (masculino) / -e (femenino)"],["-e","—","-i (masculino y femenino)"]];
     const adjectives = [["bello","bonito"],["buono","bueno"],["grande","grande"],["nuovo","nuevo"],["piccolo","pequeño"],["interessante","interesante"]];
-    const examples = [["-o","Un ragazzo italiano.","Un chico italiano."],["-a","Una ragazza italiana.","Una chica italiana."],["-i","Due ragazzi italiani.","Dos chicos italianos."],["-e (m./f.)","Un ragazzo interessante. / Una ragazza interessante.","Un chico interesante. / Una chica interesante."],["-i (de -e)","Due ragazzi interessanti. / Due ragazze interessanti.","Dos chicos interesantes. / Dos chicas interesantes."]];
+    const examples = [["-o","Un ragazzo italiano.","Un chico italiano."],["-a","Una ragazza italiana.","Una chica italiana."],["-i","I ragazzi italiani.","Los chicos italianos."],["-e (m./f.)","Un ragazzo interessante. / Una ragazza interessante.","Un chico interesante. / Una chica interesante."],["-i (de -e)","Due ragazzi interessanti. / Due ragazze interessanti.","Dos chicos interesantes. / Dos chicas interesantes."]];
     return '<p class="theory-slide-text">El adjetivo normalmente va después del sustantivo y concuerda con él en género y número.</p>' +
       '<h3>Formación de adjetivos</h3><table class="theory-pronoun-table theory-bilingual-table adjective-rules-table"><thead><tr><th>Terminación</th><th>Femenino</th><th>Plural</th></tr></thead><tbody>' +
       adjectiveRules.map(([ending,feminine,plural]) => '<tr><td>' + renderSpokenVariants(ending) + '</td><td>' + feminine + '</td><td>' + plural + '</td></tr>').join("") +
@@ -2414,10 +2414,12 @@ function renderItalianAppliedTopic(category, index, locale) {
   }
   if (category === "Gramática" && index === 8) {
     const avereForms = [["io","ho"],["tu","hai"],["lui / lei","ha"],["Lei","ha"],["noi","abbiamo"],["voi","avete"],["loro","hanno"]];
-    return '<p class="theory-slide-text"><em>Avere</em> significa tener y es irregular en presente. Expresa posesión y edad; también es auxiliar en el <em>passato prossimo</em>, que se estudia en otro tema.</p>' +
+    const basicNumbers = [["zero","cero"],["uno","uno"],["due","dos"],["tre","tres"],["quattro","cuatro"],["cinque","cinco"],["sei","seis"],["sette","siete"],["otto","ocho"],["nove","nueve"],["dieci","diez"],["undici","once"],["dodici","doce"],["tredici","trece"],["quattordici","catorce"],["quindici","quince"],["sedici","dieciséis"],["diciassette","diecisiete"],["diciotto","dieciocho"],["diciannove","diecinueve"],["venti","veinte"],["trenta","treinta"],["quaranta","cuarenta"],["cinquanta","cincuenta"],["sessanta","sesenta"],["settanta","setenta"],["ottanta","ochenta"],["novanta","noventa"],["cento","cien"]];
+    return '<p class="theory-slide-text"><em>Avere</em> significa tener y es irregular en presente. Expresa posesión y edad; también es auxiliar en el <em>passato prossimo</em>, que se estudia en otro tema. Para expresar la edad se usa <em>avere + número + anni</em>. Los números básicos necesarios para hablar de la edad se presentan aquí; el sistema cardinal y ordinal completo se amplía en la Unidad 4. En «vent’anni» se elide la vocal final de «venti» ante «anni».</p>' +
       '<h3>Conjugación de avere en presente</h3><table class="theory-pronoun-table theory-bilingual-table theory-reference-table theory-verb-conjugation-table"><thead><tr><th>Persona</th><th>Avere</th></tr></thead><tbody>' +
       avereForms.map(([person,form]) => '<tr><td>' + renderSpokenVariants(person) + '</td><td>' + renderSpokenVariants(form) + '</td></tr>').join("") +
-      '</tbody></table><h3>Ejemplos</h3>' + examplesTable([["Ho vent’anni.","Tengo veinte años."],["Hai un fratello.","Tienes un hermano."],["Abbiamo una casa.","Tenemos una casa."]]);
+      '</tbody></table><h3>Números básicos</h3>' + bilingualTable("theory-vocabulary-table",["Italiano","Español"],basicNumbers) +
+      '<h3>Ejemplos</h3>' + examplesTable([["Ho vent’anni.","Tengo veinte años."],["Hai un fratello.","Tienes un hermano."],["Abbiamo una casa.","Tenemos una casa."]]);
   }
   if (category === "Gramática" && index === 9) {
     const verbs = [["io","faccio","vado"],["tu","fai","vai"],["lui / lei","fa","va"],["Lei","fa","va"],["noi","facciamo","andiamo"],["voi","fate","andate"],["loro","fanno","vanno"]];
@@ -2463,7 +2465,7 @@ function renderItalianAppliedTopic(category, index, locale) {
   if (category === "Vocabulario" && index === 1) {
     return '<p class="theory-slide-text">Los posesivos más frecuentes son «mio / mia» en singular y «miei / mie» en plural; concuerdan con el familiar nombrado.</p>' +
       bilingualTable("theory-vocabulary-table",["Italiano","Español"],[["la madre","la madre"],["il padre","el padre"],["i genitori","los padres"],["il fratello","el hermano"],["la sorella","la hermana"],["il figlio / la figlia","el hijo / la hija"],["il marito / la moglie","el marido / la esposa"],["i nonni","los abuelos"]]) +
-      '<h3>Ejemplos</h3>' + examplesTable([["Questa è mia sorella.","Esta es mi hermana."],["Questi sono i miei fratelli.","Estos son mis hermanos."],["Mia madre è Anna.","Mi madre es Ana."]]);
+      '<h3>Ejemplos</h3>' + examplesTable([["Mia sorella è Anna.","Mi hermana es Ana."],["Questi sono i miei fratelli.","Estos son mis hermanos."],["Mia madre è Anna.","Mi madre es Ana."]]);
   }
   if (category === "Vocabulario" && index === 2) {
     const professionRows = [
@@ -2477,14 +2479,14 @@ function renderItalianAppliedTopic(category, index, locale) {
     const professionTable = '<table class="theory-pronoun-table theory-bilingual-table theory-vocabulary-table"><thead><tr><th>Masculino</th><th>Femenino</th><th>Español</th></tr></thead><tbody>' +
       professionRows.map(([masculine,feminine,spanish]) => '<tr><td>' + renderSpokenVariants(masculine) + '</td><td>' + renderSpokenVariants(feminine) + '</td><td>' + escapeHTML(spanish) + '</td></tr>').join("") +
       '</tbody></table>';
-    return '<p class="theory-slide-text">Muchas profesiones cambian de forma según el género; otras mantienen la misma forma y cambian solo el artículo.</p>' +
+    return '<p class="theory-slide-text">Muchas profesiones cambian de forma según el género; otras mantienen la misma forma y cambian solo el artículo. En una presentación con «essere», la profesión en singular suele ir sin artículo: «Sono insegnante» o «Mio padre è medico». La tabla muestra los sustantivos con su artículo cuando se nombran.</p>' +
       professionTable +
       '<h3>Ejemplos</h3>' + examplesTable([["Sono insegnante.","Soy docente."],["Mio padre è medico.","Mi padre es médico."],["Mia sorella è cuoca.","Mi hermana es cocinera."]]);
   }
   if (category === "Vocabulario" && index === 3) {
-    return '<p class="theory-slide-text">Verbos y lugares para describir las actividades de un día habitual. «Svegliarsi» es reflexivo: para «yo» se usa «mi sveglio», con el pronombre antes del verbo conjugado. Las terminaciones del presente y las formas de «fare» y «andare» se explican en los temas anteriores de esta unidad.</p>' +
+    return '<p class="theory-slide-text">Verbos y lugares para describir las actividades de un día habitual. «Svegliarsi» es reflexivo: para «yo» se usa «mi sveglio», con el pronombre antes del verbo conjugado. Las terminaciones del presente y las formas de «fare» y «andare» se explican en los temas anteriores de esta unidad. También se explican aquí las preposiciones necesarias: «a» en «a casa / a letto», «al» = «a + il» en «al lavoro», «in» en «in palestra / in autobus», «nel» = «in + il» en «nel pomeriggio» y «alle» = «a + le» en «alle sette».</p>' +
       bilingualTable("theory-vocabulary-table",["Italiano","Español"],[["svegliarsi","despertarse"],["fare colazione","desayunar"],["andare al lavoro","ir al trabajo"],["studiare","estudiar"],["tornare a casa","volver a casa"],["andare a letto","acostarse"],["la casa","la casa"],["l’ufficio","la oficina"],["la scuola","la escuela"],["la palestra","el gimnasio"]]) +
-      '<h3>Ejemplos</h3>' + examplesTable([["Mi sveglio alle sette.","Me despierto a las siete."],["Studio italiano a casa.","Estudio italiano en casa."],["Dopo il lavoro torno a casa.","Después del trabajo vuelvo a la oficina."]]);
+      '<h3>Ejemplos</h3>' + examplesTable([["Mi sveglio alle sette.","Me despierto a las siete."],["Studio italiano a casa.","Estudio italiano en casa."],["Torno a casa la sera.","Vuelvo a casa por la noche."]]);
   }
   if (category === "Vocabulario" && index === 4) {
     return '<p class="theory-slide-text">Los días y meses se escriben con minúscula. Las fechas suelen llevar artículo y número; «primo» se usa para el primer día del mes.</p>' +
@@ -2493,20 +2495,20 @@ function renderItalianAppliedTopic(category, index, locale) {
   }
   if (category === "Expresiones" && index === 4) {
     return '<p class="theory-slide-text">Cuenta tu rutina y ordena las actividades del día usando verbos en presente.</p>' +
-      '<h3>Ejemplos</h3>' + examplesTable([["Mi sveglio alle sette.","Me despierto a las siete."],["Faccio colazione e vado al lavoro.","Desayuno y voy al trabajo."],["Studio italiano nel pomeriggio.","Estudio italiano por la tarde."],["Torno a casa alle sei.","Vuelvo a casa a las seis."],["Vado a letto alle dieci e mezza.","Me acuesto a las diez y media."]]);
+      '<h3>Ejemplos</h3>' + examplesTable([["Mi sveglio presto.","Me despierto temprano."],["Faccio colazione e vado al lavoro.","Desayuno y voy al trabajo."],["Studio italiano nel pomeriggio.","Estudio italiano por la tarde."],["Torno a casa la sera.","Vuelvo a casa por la noche."],["Vado a letto prima di dormire.","Me acuesto antes de dormir."]]);
   }
   if (category === "Expresiones" && index === 6) {
-    return '<p class="theory-slide-text">En un café puedes pedir de forma breve y cortés usando el nombre del producto y «per favore» o «grazie». Estas fórmulas no necesitan conjugar un verbo.</p>' +
+    return '<p class="theory-slide-text">En un café puedes pedir de forma breve y cortés usando el nombre del producto y «per favore» o «grazie». «Per» significa «para» y aparece también en «per me» (para mí) y «per asporto» (para llevar). Estas fórmulas no necesitan conjugar un verbo.</p>' +
       '<h3>Fórmulas frecuentes</h3>' + examplesTable([["Un caffè, per favore.","Un café, por favor."],["Un cappuccino, grazie.","Un capuchino, gracias."],["Per me un tè.","Para mí, un té."],["Il menù, per favore.","La carta, por favor."],["Il conto, per favore.","La cuenta, por favor."],["Per asporto, per favore.","Para llevar, por favor."]]);
   }
   if (category === "Expresiones" && index === 7) {
-    return '<p class="theory-slide-text">Para preguntar un precio se usa «Quanto costa?». «Costare» es un verbo regular en -are; «costa» es su tercera persona singular. Los números cardinales se introdujeron en la Unidad 4 y se aplican aquí a los precios.</p>' +
+    return '<p class="theory-slide-text">«Quanto» significa «cuánto» y pregunta por el precio. «Costare» es un verbo regular en -are; «costa» es su tercera persona singular, formada con las terminaciones del presente ya explicadas. Los números cardinales se introdujeron en la Unidad 4 y se aplican aquí a los precios.</p>' +
       '<h3>Costare en presente</h3><table class="theory-pronoun-table theory-bilingual-table theory-reference-table"><thead><tr><th>Persona</th><th>Costare</th></tr></thead><tbody>' +
       [["io","costo"],["tu","costi"],["lui / lei","costa"],["noi","costiamo"],["voi","costate"],["loro","costano"]].map(([person,form]) => '<tr><td>' + renderSpokenVariants(person) + '</td><td>' + renderSpokenVariants(form) + '</td></tr>').join("") +
       '</tbody></table><h3>Ejemplos</h3>' + examplesTable([["Quanto costa?","¿Cuánto cuesta?"],["Costa cinque euro.","Cuesta cinco euros."],["Sono dieci euro.","Son diez euros."],["Il totale è venti euro.","El total es veinte euros."],["Carta o contanti?","¿Tarjeta o efectivo?"]]);
   }
   if (category === "Expresiones" && index === 5) {
-    return '<p class="theory-slide-text">Para preguntar la hora, usa <em>Che ora è?</em> o <em>Che ore sono?</em>. La expresión cambia según sea la una o varias horas.</p>' +
+    return '<p class="theory-slide-text">Para preguntar la hora, usa <em>Che ora è?</em> o <em>Che ore sono?</em>. La expresión cambia según sea la una o varias horas. «E un quarto» suma quince minutos, «e mezza» suma treinta y «meno un quarto» resta quince. «Alle» (a + le) se explicó en las expresiones de rutina.</p>' +
       '<h3>Ejemplos</h3>' + examplesTable([["È l’una.","Es la una."],["Sono le due.","Son las dos."],["Sono le dodici.","Son las doce."],["È mezzogiorno.","Es mediodía."],["È mezzanotte.","Es medianoche."],["Sono le tre e un quarto.","Son las tres y cuarto."],["Sono le quattro e mezza.","Son las cuatro y media."],["Sono le cinque meno un quarto.","Son las cinco menos cuarto."],["L’appuntamento è alle otto.","La cita es a las ocho."],["A che ora è l’appuntamento?","¿A qué hora es la cita?"]]);
   }
   if (category === "Expresiones" && index >= 0 && index <= 3) {
@@ -2520,7 +2522,7 @@ function renderItalianAppliedTopic(category, index, locale) {
       "Saluda y despídete según el momento y la cercanía.",
       "El verbo reflexivo <em class=\"theory-target-word\">chiamarsi</em> significa llamarse: <em class=\"theory-target-word\">io mi chiamo</em>, <em class=\"theory-target-word\">tu ti chiami</em> y <em class=\"theory-target-word\">Lei si chiama</em>. Usa la pregunta informal con tu y la formal con Lei.",
       "El verbo <em class=\"theory-target-word\">stare</em> expresa estado o condición. En estas preguntas se usan <em class=\"theory-target-word\">tu stai</em> y <em class=\"theory-target-word\">Lei sta</em>; para responder, <em class=\"theory-target-word\">io sto</em>.",
-      "La edad se expresa con «avere», ya conjugado en el tema anterior (io ho, tu hai, Lei ha). El origen se expresa con «essere di» (verbo explicado en la Unidad 1) o «venire da». «Venire» es irregular: io vengo, tu vieni, Lei viene. «Hai / sei» son formas informales; «ha / è» corresponden al trato formal con «Lei»."
+      "«Quanti» significa «cuántos» y concuerda en masculino plural con «anni». La edad usa «avere» y los números básicos ya explicados. El origen se expresa con «essere di» o «venire da». Con artículo masculino singular, «di + il» se contrae en «del» y «da + il» en «dal»: «del Cile / dal Cile». «Venire» es irregular: io vengo, tu vieni, Lei viene. «Hai / sei» son formas informales; «ha / è» corresponden al trato formal con «Lei». La forma «vent’anni» conserva la elisión explicada en Avere."
     ];
     const venireTable = index === 3
       ? '<h3>Conjugación de venire en presente</h3><table class="theory-pronoun-table theory-bilingual-table theory-reference-table"><thead><tr><th>Persona</th><th>Venire</th></tr></thead><tbody>' +
