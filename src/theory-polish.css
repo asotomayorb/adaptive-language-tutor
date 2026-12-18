@@ -1003,6 +1003,30 @@ body[data-color-theme="verde"] #screen-theory #theory-description .theory-table-
 }
 
 
+.theory-topic-reference-note {
+  margin:12px 0 4px!important;
+  color:#7B8794!important;
+  font-size:12px!important;
+  line-height:1.45!important;
+}
+.theory-topic-reference-link {
+  display:inline;
+  padding:0!important;
+  border:0!important;
+  background:transparent!important;
+  color:#718096!important;
+  font:inherit!important;
+  text-decoration:underline;
+  text-decoration-color:#AAB4BF;
+  text-underline-offset:2px;
+  cursor:pointer;
+}
+.theory-topic-reference-link:hover,
+.theory-topic-reference-link:focus-visible {
+  color:#315F8C!important;
+  text-decoration-color:currentColor;
+}
+
 /* 06-12-2026: improve example-row contrast against each palette's page surface. */
 body[data-color-theme="por-defecto"] #screen-theory #theory-description .theory-table-scroll>table.theory-examples-table tbody tr:nth-child(even) td,
 body[data-color-theme="por-defecto"] #screen-theory #theory-description .theory-table-scroll>table.adjective-examples-table tbody tr:nth-child(even) td,

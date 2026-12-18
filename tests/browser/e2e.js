@@ -788,7 +788,7 @@ try {
     assert.ok(await targets.evaluateAll(nodes=>nodes.every(node=>node.dataset.locale==="it-IT")),"all pronunciation targets must use Italian voice locale");
     await page.locator("#theory-back").click();
   }
-  // Unit 5 contains the reusable Countries and languages lesson; the other travel topics remain pending.
+  // Unit 5 now has complete travel/orientation content and prerequisite links.
   await unitRows.nth(4).click();
   const pendingUnitTopics=page.locator("#theory-tree .theory-tree-topic");
   assert.equal(await pendingUnitTopics.count(),5,"Unit 5 should contain five topics after the balanced redistribution");
@@ -830,14 +830,35 @@ try {
       assert.equal(await body.locator(".theory-topic-intro").count(),1,"country topic should use the shared introduction block");
   }
   await page.locator("#theory-back").click();
+  const unitFiveChecks=[
+    {title:"Ciudad y transporte",terms:["la stazione","l’autobus","il treno"]},
+    {title:"Preposiciones de lugar",terms:["davanti a","accanto a","preposiciones articuladas","sul"]},
+    {title:"Ubicación e indicaciones",terms:["Dov’è la stazione?","vai dritto","gira a destra","imperativo"]},
+    {title:"Ayuda y necesidades",terms:["Puoi aiutarmi","Può aiutarmi","possiamo","ho bisogno di"]}
+  ];
   for(let topicIndex=1;topicIndex<await pendingUnitTopics.count();topicIndex++){
-    const laterTitle=await pendingUnitTopics.nth(topicIndex).locator(".theory-tree-topic-name").innerText();
+    const expected=unitFiveChecks[topicIndex-1];
     await pendingUnitTopics.nth(topicIndex).click();
-    assert.ok((await page.locator("#theory-title").innerText()).toLocaleLowerCase().includes(laterTitle.split(" (")[0].toLocaleLowerCase()),"Unit 5 topic title must be preserved");
-    assert.equal((await page.locator("#theory-description").innerText()).trim(),"","Undeveloped Unit 5 lesson content must remain pending");
-    assert.equal(await page.locator("#theory-description table").count(),0,"undeveloped Unit 5 topics must not contain placeholder or residual tables");
+    const content=page.locator("#theory-description");
+    const text=await content.innerText();
+    assert.ok((await page.locator("#theory-title").innerText()).includes(expected.title),"Unit 5 topic title must be preserved");
+    for(const term of expected.terms) assert.ok(text.toLocaleLowerCase().includes(term.toLocaleLowerCase()),"Unit 5 content should include "+term+" in "+expected.title);
+    assert.equal(await content.locator(".theory-topic-intro").count(),1,"each developed topic should have one concise introduction");
+    assert.ok(await content.locator("table").count()>0,"each completed Unit 5 topic should include a useful reference table");
+    const targets=content.locator(".theory-target-tap[role=button]");
+    assert.ok(await targets.count()>0,"all new Unit 5 topics must expose selectable Italian TTS targets");
+    assert.ok(await targets.evaluateAll(nodes=>nodes.every(node=>node.dataset.locale==="it-IT")),"all Unit 5 TTS targets must use Italian locale");
     await page.locator("#theory-back").click();
   }
+  await unitRows.nth(1).click();
+  const familyTopic=page.locator("#theory-tree .theory-tree-topic").nth(3);
+  await familyTopic.click();
+  const prerequisiteLinks=page.locator("#theory-description .theory-topic-reference-link");
+  assert.ok(await prerequisiteLinks.count()>=2,"topics should link back to previously taught prerequisite concepts");
+  assert.ok((await prerequisiteLinks.allInnerTexts()).includes("Artículos y concordancia"),"family topic should link to article agreement");
+  await prerequisiteLinks.filter({hasText:"Artículos y concordancia"}).click();
+  assert.ok((await page.locator("#theory-title").innerText()).includes("Artículos y concordancia"),"selecting a prerequisite link should open its source topic");
+  await page.locator("#theory-back").click();
   await unitRows.nth(1).click();
   const topicButton = page.locator("#theory-tree .theory-tree-topic").nth(3); // Family is the first vocabulary topic after prerequisite grammar.
   await topicButton.click();
