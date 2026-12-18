@@ -2203,7 +2203,7 @@ const actualCurriculumSequence = theoryUnits.flatMap((unit, unitIndex) =>
 );
 const curriculumConcordance = validateCurriculumConcordance(actualCurriculumSequence);
 if (!curriculumConcordance.valid) {
-  console.error("Curriculum prerequisite validation failed:", curriculumConcordance.issues);
+  throw new Error("Curriculum prerequisite validation failed: " + curriculumConcordance.issues.join("; "));
 }
 function formatItalianTheoryTitle(value) {
   const translations = {
