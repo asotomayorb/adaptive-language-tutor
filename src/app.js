@@ -2247,7 +2247,7 @@ function formatItalianQuotedExpressions(markup) {
     "per", "per favore", "grazie", "per me", "per asporto", "quanto", "costare", "costa",
     "che ora è?", "che ore sono?", "e un quarto", "e mezza", "meno un quarto", "quanti anni hai?",
     "quanti anni ha?", "vent’anni", "di dove sei?", "di dov’è?", "del cile", "dal cile", "quanti",
-    "di + il", "da + il", "del", "dal", "dov’è", "dov’è…?", "dove sono", "dove sono…?", "a destra", "a sinistra", "andare", "vai", "girare", "gira",
+    "di + il", "da + il", "del", "dal", "dov’è", "dov’è…?", "dove", "è", "dove sono", "dove sono…?", "a destra", "a sinistra", "andare", "vai", "girare", "gira",
     "puoi…?", "può…?", "puoi aiutarmi?", "puoi aiutarmi", "può aiutarmi?", "del cile / dal cile", "potere", "avere bisogno di", "bisogno di", "aiutare", "aiutarmi", "mi", "su", "sotto", "andare", "girare", "vai", "gira", "venti", "venire", "lavoro…", "domani…", "voglio comprare…", "vorrei…", "mio padre è medico", "sono insegnante",
     "davanti a", "dietro", "accanto a", "vicino a", "lontano da", "tra / fra", "dentro", "fuori", "tu", "anni",
     "mio padre è medico", "sono insegnante", "lavoro…", "domani…", "voglio comprare…", "vorrei…", "non capisco", "può ripetere?"
@@ -2417,7 +2417,7 @@ function renderItalianAppliedTopic(category, index, locale) {
   }
   if (category === "Expresiones" && index === 8) {
     const commands = [["andare","vai","ve"],["girare","gira","gira"],["attraversare","attraversa","cruza"],["prendere","prendi","toma"],["continuare","continua","continúa"]];
-    return '<p class="theory-slide-text">Para pedir o dar indicaciones, primero pregunta por el lugar y después describe el recorrido. «Dov’è…?» pregunta dónde está un lugar singular; «Dove sono…?» se usa con varios lugares u objetos. Para dar una instrucción directa a una persona con «tu», se usa el imperativo: por ejemplo, «andare» → «vai» y «girare» → «gira». Las formas de la tabla se explican aquí antes de los ejemplos.</p>' +
+    return '<p class="theory-slide-text">Para pedir o dar indicaciones, primero pregunta por el lugar y después describe el recorrido. «Dov’è» es la contracción de «dove» + «è» y pregunta dónde está un lugar singular; «Dove sono» se usa con varios lugares u objetos. Para dar una instrucción directa a una persona con «tu», se usa el imperativo: por ejemplo, «andare» → «vai» y «girare» → «gira». Las formas de la tabla se explican aquí antes de los ejemplos.</p>' +
       '<h3>Preguntar por un lugar</h3>' + examplesTable([["Dov’è la stazione, per favore?","¿Dónde está la estación, por favor?"],["Dove sono i bagni?","¿Dónde están los baños?"],["La fermata è qui vicino.","La parada está cerca de aquí."]]) +
       '<h3>Imperativo informal para dar indicaciones</h3><table class="theory-pronoun-table theory-bilingual-table theory-reference-table"><thead><tr><th>Infinitivo</th><th>Indicación (tu)</th><th>Español</th></tr></thead><tbody>' +
       commands.map(([infinitive,form,meaning]) => '<tr><td>' + renderSpokenVariants(infinitive) + '</td><td>' + renderSpokenVariants(form) + '</td><td>' + escapeHTML(meaning) + '</td></tr>').join("") +
